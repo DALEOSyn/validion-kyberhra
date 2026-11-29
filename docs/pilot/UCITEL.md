@@ -8,6 +8,7 @@ Hra **Lipovec · internetové prípady** od VALIDION (trasy Kancelária STOPA a 
 - **Rodičia:** pošlite im vopred list `RODICIA.md` (alebo jeho text v Edupage).
 - **Vyskúšajte si jeden prípad sami.** Trvá asi 7 až 9 minút.
 - **Otvorte hru na zariadeniach ešte pred hodinou.**
+- **Vstupný lístok (nepovinné):** ak chcete zistiť, či deti po týždni spoznajú podvod a vyberú bezpečný krok, vytlačte lístok `LISTOK.md`. Deti vyplnia verziu A na začiatku hodiny (3 minúty, ubraté z hrania) a lístok s rovnakými otázkami (verzia B) o týždeň. Je bez mien a spočítate ho za celú triedu. Súčty z lístka o týždeň pošlite koordinátorovi pilotu alebo ich pridajte ako komentár k vášmu záznamu.
 
 ## Priebeh hodiny (45 minút)
 | Čas | Čo robíte |
@@ -26,7 +27,7 @@ Hra **Lipovec · internetové prípady** od VALIDION (trasy Kancelária STOPA a 
 - Podrobnosti o konkrétnom dieťati nepíšte do žiadneho formulára. Pošlite ich súkromne koordinátorovi pilotu, ktorého kontakt dostanete od VALIDION.
 
 ## Po hodine
-Vyplňte formulár **„Pilotná hodina (učiteľ)“** na `github.com/DALEOSyn/validion-kyberhra/issues` (tlačidlo „New issue“). Zaberie asi 10 minút. Formulár je verejný, preto doň nepíšte mená detí, školu, mesto ani triedu. Ak nemáte účet GitHub alebo ho nechcete použiť, pošlite odpovede koordinátorovi pilotu a ten ich zapíše.
+Vyplňte formulár **„Pilotná hodina (učiteľ)“** na `github.com/DALEOSyn/validion-kyberhra/issues` (tlačidlo „New issue“). Zaberie asi 10 minút. Formulár je verejný, preto doň nepíšte mená detí, školu, mesto ani triedu. Ak nemáte účet GitHub alebo ho nechcete použiť, vyplňte papierový záznam `ZAZNAM.md` a pošlite ho koordinátorovi pilotu. Ten ho zapíše.
 
 Na obrazovke „O hre“ je aj okienko „Pripomienka pre dospelých“. Ak ho použijete na školskom zariadení, po odoslaní alebo skopírovaní zatvorte kartu prehliadača, aby rozpísaný text nevidel ďalší žiak.
 

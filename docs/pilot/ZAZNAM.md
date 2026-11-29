@@ -1,0 +1,55 @@
+# Záznam z pilotnej hodiny (papierová verzia)
+
+Pre učiteľov, ktorí nechcú použiť formulár na GitHube. Má rovnaké otázky ako formulár „Pilotná hodina (učiteľ)“ na GitHube.
+Vyplnený záznam (fotku alebo sken) pošlite koordinátorovi pilotu. Ten ho prepíše do formulára a fotku zmaže.
+
+**Nepíšte sem mená detí, názov školy, mesto ani označenie triedy.** Ak bolo niektoré dieťa rozrušené, podrobnosti
+sem nepíšte. Povedzte ich koordinátorovi pilotu osobne alebo telefonicky. Ak dieťa prezradí, že je v ohrození,
+postupujte podľa pravidiel školy a dajte mu číslo Linky detskej istoty 116 111.
+
+---
+
+**Trasa** (zakrúžkujte): Kancelária STOPA (11–12 rokov) · Ozvena (13–15 rokov)
+
+**Ktoré prípady trieda hrala** (zakrúžkujte):
+J1 Drak zadarmo · J2 Kód pre kamaráta · J3 Zámok na účte · J4 Kričiaca obrazovka ·
+T1 Ľahká brigáda · T2 Cheat zadarmo · T3 Bez signálu · T4 Nové číslo
+
+**Počet detí na hodine:** ______
+
+**Koľko detí dokončilo aspoň jeden prípad:** ______
+
+**Koľko minút trval jeden prípad (zvyčajne):** ______
+
+**Bavilo vás to?** (počet hlasov) Áno, veľmi: ____ · Trochu: ____ · Nie: ____
+
+**Bolo to zrozumiteľné?** (počet hlasov) Áno: ____ · Niekde nie: ____ · Nie: ____
+
+**Kde sa deti zasekli** (obrazovka, otázka alebo slovo, ktoré nepoznali):
+
+&nbsp;
+
+&nbsp;
+
+**Čo povedali deti** (bez mien a bez osobných príbehov):
+
+&nbsp;
+
+&nbsp;
+
+**Bol niekto rozrušený?** Nie · Áno (podrobnosti iba koordinátorovi, nie sem)
+
+**Použili by ste hru znova?** Áno · Možno, po úpravách · Nie
+
+**Vstupný lístok** (ak ste ho použili): súčty za triedu z verzie A (na začiatku hodiny). Súčty z verzie B pošlite
+koordinátorovi o týždeň, stačí e-mailom.
+
+&nbsp;
+
+**Pripomienka** (čokoľvek ďalšie o hre, nie opis konkrétneho dieťaťa):
+
+&nbsp;
+
+&nbsp;
+
+☐ Záznam neobsahuje mená detí, školy, mesta ani iné osobné údaje.

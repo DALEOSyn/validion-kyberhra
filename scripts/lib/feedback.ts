@@ -40,6 +40,7 @@ export const F = {
   quotes: 'Čo povedali deti (bez mien)',
   upset: 'Bol niekto rozrušený',
   again: 'Použili by ste hru znova',
+  listok: 'Vstupný lístok (nepovinné)',
   role: 'Odbornosť',
   area: 'Oblasť',
   severity: 'Závažnosť',
