@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { prepareClipboard, readClipboard } from './clipboard.ts';
 import AxeBuilder from '@axe-core/playwright';
 import { EMAIL_PORT, FEEDBACK_EMAIL } from '../../playwright.config.ts';
 
@@ -16,7 +17,7 @@ async function axe(page: Page) {
 }
 
 const errors = new WeakMap<Page, string[]>();
-test.beforeEach(async ({ page, context }) => {
+test.beforeEach(async ({ page, context, browserName }) => {
   const errs: string[] = [];
   errors.set(page, errs);
   page.on('console', (m) => m.type() === 'error' && errs.push(m.text()));
@@ -25,7 +26,7 @@ test.beforeEach(async ({ page, context }) => {
     const url = new URL(req.url());
     if (!['127.0.0.1', 'localhost'].includes(url.hostname) && !url.protocol.startsWith('data')) errs.push(`external request: ${req.url()}`);
   });
-  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await prepareClipboard(context, page, browserName);
 });
 test.afterEach(async ({ page }) => {
   expect(errors.get(page) ?? []).toEqual([]);
@@ -77,7 +78,7 @@ test.describe('default build (no e-mail address)', () => {
     await expect(about.locator('[data-about="sukromie"]')).toContainText('Neodosiela ani postup, ani nič o tvojom zariadení.');
   });
 
-  test('the box offers only „Kopírovať text“ and copies the issue-form text', async ({ page }) => {
+  test('the box offers only „Kopírovať text“ and copies the issue-form text', async ({ page, browserName }) => {
     await page.goto('./');
     const box = await openAndFill(page);
     await expect(box.getByRole('link')).toHaveCount(0);
@@ -91,7 +92,7 @@ test.describe('default build (no e-mail address)', () => {
     expect(csp).toContain("connect-src 'self';");
     await box.getByRole('button', { name: 'Kopírovať text' }).click();
     await expect(box.getByRole('status')).toHaveText('Text je skopírovaný. Môžete ho vložiť do e-mailu alebo do formulára.');
-    expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(EXPECTED);
+    expect(await readClipboard(page, browserName)).toBe(EXPECTED);
     // the textarea stops at 500 characters
     await box.getByRole('textbox', { name: 'Pripomienka' }).fill('a'.repeat(600));
     await expect(box.getByText('500 z 500 znakov')).toBeVisible();
@@ -137,7 +138,7 @@ test('when copying fails, the text waits selected in a field (QA review)', async
 test.describe('build with VITE_FEEDBACK_EMAIL', () => {
   test.use({ baseURL: `http://127.0.0.1:${EMAIL_PORT}/` });
 
-  test('„Poslať e-mailom“ is a mailto: link with the subject and the issue-form body', async ({ page }) => {
+  test('„Poslať e-mailom“ is a mailto: link with the subject and the issue-form body', async ({ page, browserName }) => {
     await page.goto('./');
     const box = await openAndFill(page);
     await expect(box.getByText('Otvorí sa vaša e-mailová aplikácia. Hra sama nič neodošle.')).toBeVisible();
@@ -153,7 +154,7 @@ test.describe('build with VITE_FEEDBACK_EMAIL', () => {
     expect(csp).toContain("connect-src 'self';");
     // copying works here too
     await box.getByRole('button', { name: 'Kopírovať text' }).click();
-    expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(EXPECTED);
+    expect(await readClipboard(page, browserName)).toBe(EXPECTED);
     await axe(page);
   });
 

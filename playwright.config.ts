@@ -1,9 +1,13 @@
-import { defineConfig, devices } from '@playwright/test';
+import { chromium, defineConfig, devices, firefox, webkit, type BrowserType, type Project } from '@playwright/test';
+import { existsSync } from 'node:fs';
 
 /**
  * Smoke play-through against the production build (vite preview), so the CSP and service worker are exercised.
- * Run with `npm run e2e` (always --trace off). Browsers come from PLAYWRIGHT_BROWSERS_PATH; CI downloads Chromium
- * only when none is found (.github/workflows/ci.yml). In CI a failed test is retried once (QA F14: one cold-start run
+ * Run with `npm run e2e` (always --trace off). Browsers come from PLAYWRIGHT_BROWSERS_PATH; CI downloads Chromium,
+ * WebKit and Firefox only when one is not found (.github/workflows/ci.yml).
+ * Engines: Chromium (desktop, phone-360), WebKit (desktop-safari, iphone) and Firefox (desktop-firefox). In CI, or
+ * with PW_ALL_BROWSERS=1, every project runs, so a missing browser fails loudly. Locally, a project whose browser is
+ * not installed is left out with a note, so `npm run e2e` stays usable on a machine that has only Chromium. In CI a failed test is retried once (QA F14: one cold-start run
  * timed out on serviceWorker.ready); a test that needs the retry is reported as flaky.
  */
 const port = Number(process.env['PW_PORT'] ?? 4173);
@@ -15,6 +19,26 @@ export const FEEDBACK_EMAIL = 'pripomienky@validion.example';
 export const SEND_PORT = Number(process.env['PW_SEND_PORT'] ?? port + 2);
 export const FEEDBACK_ENDPOINT = 'https://feedback.validion.example/api/feedback';
 
+const engines: Record<'chromium' | 'webkit' | 'firefox', BrowserType> = { chromium, webkit, firefox };
+const allProjects: (Project & { name: string; engine: keyof typeof engines })[] = [
+  { name: 'desktop', engine: 'chromium', use: { ...devices['Desktop Chrome'], viewport: { width: 1920, height: 1080 } } },
+  { name: 'phone-360', engine: 'chromium', use: { ...devices['Desktop Chrome'], viewport: { width: 360, height: 740 }, hasTouch: true } },
+  { name: 'desktop-safari', engine: 'webkit', use: { ...devices['Desktop Safari'], viewport: { width: 1440, height: 900 } } },
+  { name: 'iphone', engine: 'webkit', use: { ...devices['iPhone 15'] } },
+  { name: 'desktop-firefox', engine: 'firefox', use: { ...devices['Desktop Firefox'], viewport: { width: 1440, height: 900 } } },
+];
+const installed = (e: keyof typeof engines): boolean => {
+  try {
+    return existsSync(engines[e].executablePath());
+  } catch {
+    return false;
+  }
+};
+const requireAll = !!process.env['CI'] || process.env['PW_ALL_BROWSERS'] === '1';
+const missing = requireAll ? [] : [...new Set(allProjects.map((p) => p.engine))].filter((e) => !installed(e));
+if (missing.length) console.warn(`playwright.config.ts: no ${missing.join(', ')} installed here, so those projects are left out (CI runs them).`);
+const projects = allProjects.filter((p) => !missing.includes(p.engine)).map(({ engine: _engine, ...p }) => p);
+
 export default defineConfig({
   testDir: 'tests/e2e',
   fullyParallel: true,
@@ -22,10 +46,7 @@ export default defineConfig({
   retries: process.env['CI'] ? 1 : 0,
   reporter: 'list',
   use: { baseURL, trace: 'off' },
-  projects: [
-    { name: 'desktop', use: { ...devices['Desktop Chrome'], viewport: { width: 1920, height: 1080 } } },
-    { name: 'phone-360', use: { ...devices['Desktop Chrome'], viewport: { width: 360, height: 740 }, hasTouch: true } },
-  ],
+  projects,
   webServer: [
     {
       command: `npm run build && npx vite preview --port ${port} --strictPort --host 127.0.0.1`,

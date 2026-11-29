@@ -37,9 +37,14 @@ SIL Open Font License) are bundled from `@fontsource`; nothing is loaded from a 
 `.github/workflows/ci.yml` runs on Roman's self-hosted runner: typecheck, lint, content validation, Vitest, red-line
 lint and build, then the Playwright e2e job (`--trace off`, one retry in CI).
 
-- **Runner prerequisites:** Node 22 and a Playwright Chromium that matches `@playwright/test` (set
-  `PLAYWRIGHT_BROWSERS_PATH`, e.g. `/opt/pw-browsers`). If none is found, the job runs `npx playwright install chromium`
-  (no `--with-deps`, no sudo); the system libraries must already be on the runner.
+- **Runner prerequisites:** Node 22 and Playwright Chromium, WebKit and Firefox that match `@playwright/test` (set
+  `PLAYWRIGHT_BROWSERS_PATH`, e.g. `/opt/pw-browsers`). A missing browser is downloaded with `npx playwright install
+  <browser>` (no `--with-deps`, no sudo); the system libraries must already be on the runner (once, as admin:
+  `sudo npx playwright install-deps chromium webkit firefox`).
+- **e2e projects:** `desktop` and `phone-360` (Chromium), `desktop-safari` and `iphone` (WebKit), `desktop-firefox`.
+  In CI (or with `PW_ALL_BROWSERS=1`) all run; locally a project whose browser is not installed is left out with a note.
+- **Fallback:** `checks-hosted` runs typecheck, lint, validation, unit tests, red lines and build on `ubuntu-latest`,
+  with no secrets, so those checks report even when the self-hosted runner is offline. e2e needs the self-hosted runner.
 - **Fork safety:** jobs run only on pushes and on pull requests from branches of this repository, never on fork PRs.
   Before the repository is made public, also turn on "Require approval for all outside collaborators"
   (Settings > Actions > General).
