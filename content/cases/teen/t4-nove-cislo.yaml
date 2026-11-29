@@ -223,9 +223,9 @@ arc_scene:
     - speaker: sara
       text: Dax nie je skutočný človek. Je to maska. Za ňou je skupina ľudí ďaleko odtiaľto. Stačí im, keď sa ponáhľame.
     - speaker: matej
-      text: Červené svetlo svieti. NAHRÁVAME. Epizóda 5 „Požičané ja“ ide do éteru.
+      text: Červené svetlo svieti. Epizóda 5 „Požičané ja“ ide do éteru.
     - speaker: sara
-      text: Spomaľ. Over si to inou cestou. Povedz to niekomu.
+      text: Spomaľ. Over si to inou cestou. Povedz to niekomu, komu dôveruješ.
 
 stars:
   - type: clues

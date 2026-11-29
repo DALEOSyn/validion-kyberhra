@@ -167,8 +167,9 @@ export function trackIssues(t: Track): string[] {
 
 /**
  * A track's completion block (GDD §7) against its cases: the completion screen lists each case's `debrief.rule`, so a
- * rule must not be written again in the block or in an arc scene (one source of truth). The „Ak sa to už stalo“
- * pointer names a trusted adult (Red Line 8).
+ * rule must not be written again in the block or in an arc scene (one source of truth). The duplication check is an
+ * exact match only (case and whitespace ignored): a reworded rule is not caught, so reviewers still read for it. The
+ * „Ak sa to už stalo“ pointer names a trusted adult with the exact phrase „dospelému, ktorému dôveruješ“ (Red Line 8).
  */
 export function completionIssues(t: Track, cases: Record<string, Case>): string[] {
   const out: string[] = [];
@@ -186,7 +187,7 @@ export function completionIssues(t: Track, cases: Record<string, Case>): string[
       if (sceneText.includes(rule)) out.push(`case ${other.id}: arc_scene repeats the rule of ${c.id}; the completion screen lists it`);
     }
   }
-  if (!/dospel/i.test(done.if_it_happened)) out.push(`track ${t.id}: completion.if_it_happened must name a trusted adult („dospelému, ktorému dôveruješ“) (Red Line 8)`);
+  if (!/dospelému, ktorému dôveruješ/.test(done.if_it_happened)) out.push(`track ${t.id}: completion.if_it_happened must name a trusted adult („dospelému, ktorému dôveruješ“) (Red Line 8)`);
   return out;
 }
 

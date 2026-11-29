@@ -9,8 +9,10 @@ tracks:
       V meste niekto rozposiela falošné výhry, kradne účty a nastražuje podvodné odkazy.
       Podpisuje sa ako Tieň. Naša kancelária rieši prípad za prípadom. Pridáš sa?
     planned_cases: 4
-    # Ranks are badges, not role nouns (GDD §7, Red Line 9).
-    rank_label: Odznak
+    # Ranks are badges, not role nouns (GDD §7, Red Line 9). The label is „Lupa“, so it does not clash with the
+    # completion badge „Odznak STOPA“ (QA review of the completion screen).
+    rank_label: Lupa
+    rank_new: Nová lupa
     ranks:
       - { min_stars: 0, name: Papierová lupa }
       - { min_stars: 3, name: Bronzová lupa }
@@ -23,7 +25,9 @@ tracks:
       badge: Odznak STOPA
       badge_note: Na odznak stačí uzavrieť všetky štyri prípady. Na počte hviezd nezáleží.
       done: Všetky štyri prípady sú uzavreté.
-      card: Kancelária STOPA zostáva otvorená. Ukáž svoje stopy doma alebo kamarátovi.
+      card: >-
+        Lea, Fúzik aj celá kancelária sú v bezpečí. Kancelária STOPA zostáva otvorená.
+        Povedz štyri pravidlá doma alebo kamarátovi.
       rules_title: Štyri pravidlá STOPY
       if_it_happened: >-
         Toto sa môže stať komukoľvek. Ak sa ti niečo z toho už stalo, povedz to dospelému, ktorému dôveruješ.
@@ -88,6 +92,7 @@ tracks:
       rules_title: Štyri pravidlá Ozveny
       if_it_happened: >-
         Toto sa môže stať komukoľvek. Ak sa ti niečo z toho už stalo, povedz to hneď dospelému, ktorému dôveruješ.
+        Ak ide o účet, zmeň heslo z iného zariadenia a odhlás všetky zariadenia.
         Ak išlo o peniaze, rodič volá banke na číslo z karty alebo z aplikácie. Kontakty nájdeš pod tlačidlom Pomoc.
     cast:
       - id: sara

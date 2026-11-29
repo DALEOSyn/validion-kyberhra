@@ -251,5 +251,8 @@ describe('track completion (GDD §7)', () => {
     expect(completionIssues(dupCard, cases).join('\n')).toMatch(/completion repeats the rule/);
     const noAdult = { ...junior, completion: { ...junior.completion, if_it_happened: 'Zmeň heslo.' } };
     expect(completionIssues(noAdult, cases).join('\n')).toMatch(/trusted adult/);
+    // „dospelý“ alone is not enough: the pointer names the trusted adult in full
+    const vague = { ...junior, completion: { ...junior.completion, if_it_happened: 'Povedz to dospelým.' } };
+    expect(completionIssues(vague, cases).join('\n')).toMatch(/trusted adult/);
   });
 });

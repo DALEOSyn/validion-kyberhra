@@ -410,7 +410,7 @@ function DebriefStep(props: { c: Case; track: Track; run: CaseRun; info: Debrief
           </div>
           {info.rankAfter !== info.rankBefore && (
             <p class="rank" role="status">
-              Nový {track.rank_label.toLowerCase()}: {info.rankAfter}.
+              {track.rank_new ?? `Nový ${track.rank_label.toLowerCase()}`}: {info.rankAfter}.
             </p>
           )}
           {!best && <p class="calm">{d.calm}</p>}
@@ -554,8 +554,10 @@ export function CaseView(props: CaseViewProps) {
   const [info, setInfo] = useState<DebriefInfo | null>(null);
   const [debriefPage, setDebriefPage] = useState(0);
   const { busyRef } = props;
-  // The track is complete once this (last) case is recorded: offer the completion screen (GDD §7).
-  const onComplete = props.onComplete && isTrackComplete(props.progress, track) ? props.onComplete : undefined;
+  // Offered only on the track's last case, once every case is closed (GDD §7): replaying an earlier case of a
+  // completed track ends as usual.
+  const isLast = track.cases[track.cases.length - 1] === c.id;
+  const onComplete = props.onComplete && isLast && isTrackComplete(props.progress, track) ? props.onComplete : undefined;
   if (busyRef) busyRef.current = inProgress(stage);
   useEffect(
     () => () => {

@@ -887,13 +887,21 @@ ol {
 .badge-card .medal {
   fill: var(--star-on);
 }
-.badge-card .rim {
+.badge-card .mark {
+  fill: var(--surface);
+}
+.badge-card .mark-line {
   fill: none;
   stroke: var(--surface);
   stroke-width: 3;
+  stroke-linecap: round;
 }
-.badge-card .star {
-  fill: var(--surface);
+.badge-card .mark-line.thick {
+  stroke-width: 4;
+}
+.done-line {
+  margin: 0;
+  font-weight: 700;
 }
 .badge-card p {
   margin: 4px 0 0;

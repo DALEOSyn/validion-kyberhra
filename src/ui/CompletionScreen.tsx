@@ -21,12 +21,22 @@ export function CompletionScreen({ track, cases, help, onList }: Props) {
   return (
     <section class="screen completion" data-screen="completion">
       <StageHeading>{done.stamp}</StageHeading>
+      <p class="done-line">{done.done}</p>
       <div class="badge-card">
-        <svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true">
+        <svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true" data-badge={track.theme === 'teen' ? 'mic' : 'lens'}>
           <path class="ribbon" d="M20 4 L32 22 L44 4 Z" />
           <circle class="medal" cx="32" cy="38" r="22" />
-          <circle class="rim" cx="32" cy="38" r="16" />
-          <path d="M32 27 L35 35 L43 35 L37 40 L39 48 L32 43 L25 48 L27 40 L21 35 L29 35 Z" class="star" />
+          {track.theme === 'teen' ? (
+            <>
+              <rect class="mark" x="27" y="25" width="10" height="16" rx="5" />
+              <path class="mark-line" d="M23 36 a9 9 0 0 0 18 0 M32 45 L32 51 M27 51 L37 51" />
+            </>
+          ) : (
+            <>
+              <circle class="mark-line" cx="30" cy="36" r="8" />
+              <path class="mark-line thick" d="M36 42 L43 49" />
+            </>
+          )}
         </svg>
         <div>
           <h3 class="badge-name">{done.badge}</h3>
@@ -41,6 +51,7 @@ export function CompletionScreen({ track, cases, help, onList }: Props) {
             <li key={r.id} data-rule={r.id}>
               <span class="muted small">
                 Prípad č. {r.number}: {r.title}
+                <span class="sr-only">. </span>
               </span>
               <span class="rule">{r.rule}</span>
             </li>

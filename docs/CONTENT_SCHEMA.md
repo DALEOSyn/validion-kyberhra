@@ -48,7 +48,8 @@ tracks:
       V meste niekto rozposiela falošné výhry ...
     placeholder: false         # true shows a PLACEHOLDER banner
     planned_cases: 4           # empty "pribudne" slots up to this number
-    rank_label: Odznak         # HUD chip and "Nový odznak: …" line
+    rank_label: Lupa           # HUD chip, and the debrief line „Nový <rank_label>: …“
+    rank_new: Nová lupa        # optional: that debrief line when „Nový …“ does not fit the gender of the label
     ranks:                     # badges, rising min_stars, one must be 0 (GDD §7)
       - { min_stars: 0, name: Papierová lupa }
       - { min_stars: 3, name: Bronzová lupa }
@@ -79,15 +80,18 @@ list (GDD §7). It is worked out from the saved case progress (`isTrackComplete`
 no storage key of its own, and „Vymazať postup“ clears it with the stars.
 
 Once complete, the track screen shows `badge` · `done` and the `button`, and the last case's arc scene (§10) shows the
-`button` too (on its debrief when it has no arc scene). The button opens the **completion screen**
-(`src/ui/CompletionScreen.tsx`), in this order: `stamp` (heading, takes focus), the badge with `badge_note`, the final
+`button` too (on its debrief when it has no arc scene). Only the last case offers it: replaying an earlier case of a
+completed track ends as usual. The button opens the **completion screen**
+(`src/ui/CompletionScreen.tsx`), in this order: `stamp` (heading, takes focus), `done`, the badge (a magnifier on
+the junior theme, a microphone on the teen theme) with `badge_note`, the final
 `card`, `rules_title` with **each case's `debrief.rule` in track order**, „Ak sa to už stalo“ with `if_it_happened`, a
 „Späť na prípady“ button and the help line (116 111).
 
 - Do not write the rules here or in an arc scene: the screen takes them from the debriefs, so a rule is written once.
-  The validator fails when a case rule appears in the completion block or in any arc scene of the track.
+  The validator fails when a case rule appears in the completion block or in any arc scene of the track. It
+  compares exact text only (case and spaces ignored), so a reworded rule slips through: reviewers still read for it.
 - `if_it_happened` is one short pointer, not a list: „Toto sa môže stať komukoľvek.“, tell a trusted adult (the
-  validator needs „dospel…“), one fixing step, and where help is („pod tlačidlom Pomoc“).
+  validator needs the exact phrase „dospelému, ktorému dôveruješ“), one fixing step, and where help is („pod tlačidlom Pomoc“).
 - The whole block is teaching text: no exclamation marks.
 
 ## 4. A case file, field by field
@@ -250,7 +254,7 @@ debrief:
 ```
 
 The debrief is shown as four short pages, each scannable on a phone (PSYCHOLOGY C3):
-1. **Pravidlo:** the stars, the „UZAVRETÉ“ stamp, `rule`, `note`, the „Nový odznak: …“ line and, when the decision was
+1. **Pravidlo:** the stars, the „UZAVRETÉ“ stamp, `rule`, `note`, the „Nová lupa: …“ line (`rank_new`) and, when the decision was
    not best, `calm`;
 2. **Stopy:** found clues and „Prehliadnuté stopy“;
 3. **Ak sa to už stalo:** `if_it_happened` and the help line (first entry of `help.yaml`);

@@ -67,7 +67,7 @@ test('J1 "Drak zadarmo" plays from the start screen to the closed case file', as
   // the debrief comes in four short pages
   await expect(page.getByText('UZAVRETÉ')).toBeVisible();
   await expect(page.getByRole('img', { name: 'Hviezdy: 3 z 3' })).toBeVisible();
-  await expect(page.getByText('Nový odznak: Bronzová lupa.')).toBeVisible();
+  await expect(page.getByText('Nová lupa: Bronzová lupa.')).toBeVisible();
   await axe(page);
   await page.getByRole('button', { name: 'Ďalej: Stopy' }).click();
   await expect(page.getByText('Stopy v tomto prípade')).toBeVisible();
@@ -335,6 +335,19 @@ for (const t of loaded.content?.tracks ?? []) {
       for (const next of ['Stopy', 'Ak sa to už stalo', 'Stopa v príbehu']) await page.getByRole('button', { name: `Ďalej: ${next}` }).click();
       await expect(page.getByText(c.debrief.story_clue.title)).toBeVisible();
       await axe(page);
+      // replay of a completed track: only the last case offers the completion screen (after its arc scene)
+      const toCompletion = page.getByRole('button', { name: t.completion.button, exact: true });
+      const isLast = t.cases[t.cases.length - 1] === c.id;
+      if (c.arc_scene) {
+        await expect(toCompletion).toHaveCount(0);
+        await page.getByRole('button', { name: c.arc_scene.button, exact: true }).click();
+        await expect(page.getByRole('heading', { name: c.arc_scene.stamp })).toBeFocused();
+      }
+      await expect(toCompletion).toHaveCount(isLast ? 1 : 0);
+      if (isLast) {
+        await toCompletion.click();
+        await expect(page.getByRole('heading', { name: t.completion.stamp, level: 2 })).toBeFocused();
+      }
     });
   }
 }

@@ -66,6 +66,8 @@ export const TrackSchema = z.strictObject({
   placeholder: z.boolean().default(false),
   planned_cases: z.number().int().min(1).max(12).optional(),
   rank_label: text.default('Hodnosť'),
+  /** The debrief line when the rank changes, e.g. „Nová lupa“. Default: „Nový “ + rank_label in lower case. */
+  rank_new: text.optional(),
   ranks: z.array(RankSchema).min(1),
   cast: z.array(CastMemberSchema).min(1),
   cases: z.array(id).min(1),

@@ -65,6 +65,8 @@ for (const t of loaded.content?.tracks ?? []) {
     await expect(page.getByRole('heading', { name: `${t.title}: ${t.completion.badge}`, level: 1 })).toBeAttached();
     await expect(page.getByRole('heading', { name: t.completion.badge, level: 3 })).toBeVisible();
     await expect(page.getByText(t.completion.card)).toBeVisible();
+    await expect(page.locator('.done-line')).toHaveText(t.completion.done);
+    await expect(page.locator('.badge-card svg')).toHaveAttribute('data-badge', t.theme === 'teen' ? 'mic' : 'lens');
     await expect(page.getByRole('heading', { name: t.completion.rules_title, level: 3 })).toBeVisible();
     // the four rules are the cases' debrief rules, in order
     await expect(page.locator('.done-rules .rule')).toHaveText(rules);
