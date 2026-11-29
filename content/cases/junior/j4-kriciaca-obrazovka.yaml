@@ -179,27 +179,23 @@ debrief:
     title: Stopa k Tieňovi č. 4
     text: V rohu okna bol malý drak 🐉. Štyri triky, jeden drak.
 
+# The four rules and the final card are on the completion screen (tracks.yaml `completion`), not repeated here.
 arc_scene:
   button: Záver príbehu
-  stamp: Spis uzavretý · Odznak STOPA
+  stamp: Záver príbehu · Nástenka STOPY
   lines:
     - speaker: mira
-      text: Štyri triky, jeden drak. Pripni ich na nástenku.
+      text: Štyri triky, jeden drak. Pripni ich na nástenku a spoj ich červenou niťou.
     - speaker: fuzik
-      text: Haf. Falošná výhra, vypýtaný kód, uniknuté heslo, strašiace okno.
+      text: Haf. Falošná výhra, vypýtaný kód, uniknuté heslo, strašiace okno. Nič múdre, len rýchle.
     - speaker: babi-zora
       text: Toto zanesieme spolu s vašimi rodičmi na políciu.
+    - speaker: babi-zora
+      text: Polícia ďakuje. Tieň nie je jeden človek z Lipovca. Je to skupina podvodníkov ďaleko odtiaľto.
     - speaker: mira
-      text: Polícia ďakuje. Tieň je skupina podvodníkov ďaleko odtiaľto. Ďalej je to práca polície.
+      text: Kto presne to je, to už je práca pre políciu. My sme našli to podstatné.
     - speaker: mira
       text: Tieň nevyhrá, keď ľudia vedia, na čo si dať pozor. Teraz to vieš aj ty.
-  closing: >-
-    Štyri pravidlá STOPY.
-    1. Keď výhra chce prihlásenie cez odkaz, tak otvor hru vlastnou cestou.
-    2. Keď niekto chce kód z tvojho telefónu, tak ho nepošli nikomu.
-    3. Keď nastavuješ heslo, tak daj dlhé, iné a zapni druhý zámok.
-    4. Keď okno ženie inštalovať aplikáciu, tak ho zavri a nič neinštaluj.
-    Kancelária STOPA zostáva otvorená. Ukáž svoje stopy doma alebo kamarátovi.
 
 stars:
   - type: clues

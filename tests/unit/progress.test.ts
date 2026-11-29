@@ -8,10 +8,12 @@ import {
   parseProgress,
   recordCase,
   saveProgress,
+  isTrackComplete,
+  trackRules,
   trackStars,
   type StorageLike,
 } from '../../src/engine/progress.ts';
-import type { Track } from '../../src/content/schema.ts';
+import type { Case, Track } from '../../src/content/schema.ts';
 
 function memory(): StorageLike & { data: Map<string, string> } {
   const data = new Map<string, string>();
@@ -81,5 +83,30 @@ describe('progress', () => {
     saveProgress(p, s);
     expect(clearProgress(s)).toEqual(emptyProgress());
     expect(s.data.has(STORAGE_KEY)).toBe(false);
+  });
+
+  it('a track is complete when every case is closed, with any stars, and needs no storage key of its own', () => {
+    let p = emptyProgress();
+    expect(isTrackComplete(p, track)).toBe(false);
+    p = recordCase(recordCase(p, 'c1', 0), 'c2', 3);
+    expect(isTrackComplete(p, track)).toBe(false);
+    p = recordCase(p, 'c3', 0);
+    expect(isTrackComplete(p, track)).toBe(true);
+    // derived from the saved cases only
+    const s = memory();
+    saveProgress(p, s);
+    expect([...s.data.keys()]).toEqual([STORAGE_KEY]);
+    expect(isTrackComplete(loadProgress(s), track)).toBe(true);
+    // an open case, or a planned case that does not exist yet, keeps the track open
+    expect(isTrackComplete({ ...p, cases: { ...p.cases, c2: { stars: 3, closed: false } } }, track)).toBe(false);
+    expect(isTrackComplete(p, { ...track, planned_cases: 4 })).toBe(false);
+    expect(isTrackComplete(clearProgress(s), track)).toBe(false);
+  });
+
+  it("lists the rules from the cases' debriefs in track order", () => {
+    const mk = (id: string, number: number) => ({ id, number, title: `T${number}`, debrief: { rule: `Keď ${id}, tak ${number}.` } }) as unknown as Case;
+    const cases = { c3: mk('c3', 3), c1: mk('c1', 1), c2: mk('c2', 2) };
+    expect(trackRules(track, cases).map((r) => r.rule)).toEqual(['Keď c1, tak 1.', 'Keď c2, tak 2.', 'Keď c3, tak 3.']);
+    expect(trackRules(track, { c1: mk('c1', 1) })).toHaveLength(1);
   });
 });

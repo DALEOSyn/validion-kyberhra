@@ -165,6 +165,31 @@ export function trackIssues(t: Track): string[] {
   return out;
 }
 
+/**
+ * A track's completion block (GDD §7) against its cases: the completion screen lists each case's `debrief.rule`, so a
+ * rule must not be written again in the block or in an arc scene (one source of truth). The „Ak sa to už stalo“
+ * pointer names a trusted adult (Red Line 8).
+ */
+export function completionIssues(t: Track, cases: Record<string, Case>): string[] {
+  const out: string[] = [];
+  const done = t.completion;
+  const norm = (x: string) => x.replace(/\s+/g, ' ').trim().toLowerCase();
+  const blockText = norm([done.stamp, done.badge, done.badge_note ?? '', done.done, done.card, done.rules_title, done.if_it_happened].join(' '));
+  const trackCases = t.cases.map((x) => cases[x]).filter((x): x is Case => !!x);
+  for (const c of trackCases) {
+    const rule = norm(c.debrief.rule);
+    if (blockText.includes(rule)) out.push(`track ${t.id}: completion repeats the rule of ${c.id}; the completion screen lists it already`);
+    for (const other of trackCases) {
+      const scene = other.arc_scene;
+      if (!scene) continue;
+      const sceneText = norm([scene.stamp, scene.closing ?? '', ...scene.lines.map((l) => l.text)].join(' '));
+      if (sceneText.includes(rule)) out.push(`case ${other.id}: arc_scene repeats the rule of ${c.id}; the completion screen lists it`);
+    }
+  }
+  if (!/dospel/i.test(done.if_it_happened)) out.push(`track ${t.id}: completion.if_it_happened must name a trusted adult („dospelému, ktorému dôveruješ“) (Red Line 8)`);
+  return out;
+}
+
 export function loadContent(root: string): LoadResult {
   const errors: string[] = [];
   const files: string[] = [];
@@ -207,6 +232,7 @@ export function loadContent(root: string): LoadResult {
       else if (c.number !== i + 1) errors.push(`case ${cid}: number is ${c.number} but it is case ${i + 1} in tracks.yaml`);
     });
   }
+  for (const t of tracks) errors.push(...completionIssues(t, cases));
   for (const c of Object.values(cases)) {
     if (!tracks.some((t) => t.cases.includes(c.id))) errors.push(`case ${c.id}: not listed in tracks.yaml under track ${c.track}`);
   }

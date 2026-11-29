@@ -2,7 +2,7 @@
  * Progress: best stars per case and closed cases, per track. Lives in localStorage only (Red Line 7),
  * behind a versioned key. Every storage call is wrapped: private mode or a full disk must never break play.
  */
-import type { Track, TrackId } from '../content/schema.ts';
+import type { Case, Track, TrackId } from '../content/schema.ts';
 
 export const STORAGE_KEY = 'stopa.progress.v1';
 const VERSION = 1;
@@ -107,4 +107,21 @@ export function isUnlocked(p: Progress, track: Track, caseId: string): boolean {
   if (i === 0) return true;
   const prevId = track.cases[i - 1];
   return prevId !== undefined && p.cases[prevId]?.closed === true;
+}
+
+/**
+ * A track is complete when every planned case exists and is closed (any stars; GDD §7 badge). Derived from the saved
+ * case progress, so it needs no storage key of its own.
+ */
+export function isTrackComplete(p: Progress, track: Track): boolean {
+  if (track.cases.length === 0 || track.cases.length < (track.planned_cases ?? 0)) return false;
+  return track.cases.every((id) => p.cases[id]?.closed === true);
+}
+
+/** The cases of a track in order, with their rules (each case's `debrief.rule`, never written twice). */
+export function trackRules(track: Track, cases: Record<string, Case>): { id: string; number: number; title: string; rule: string }[] {
+  return track.cases
+    .map((id) => cases[id])
+    .filter((c): c is Case => !!c)
+    .map((c) => ({ id: c.id, number: c.number, title: c.title, rule: c.debrief.rule }));
 }

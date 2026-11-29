@@ -8,6 +8,7 @@ import { type Draft, EMPTY_DRAFT } from './feedback/comment.ts';
 import { AboutScreen } from './ui/About.tsx';
 import type { SendStatus } from './ui/CommentBox.tsx';
 import { CaseView } from './ui/CaseView.tsx';
+import { CompletionScreen } from './ui/CompletionScreen.tsx';
 import { HelpScreen } from './ui/Help.tsx';
 import { StartScreen } from './ui/StartScreen.tsx';
 import { TrackScreen } from './ui/TrackScreen.tsx';
@@ -16,7 +17,11 @@ import { setSound } from './ui/sound.ts';
 /** Neutral game title on the start screen; each track keeps its own name and look inside it. */
 export const START_TITLE = 'Lipovec · internetové prípady';
 
-type Screen = { name: 'start' } | { name: 'track'; track: TrackId } | { name: 'case'; track: TrackId; caseId: string; play: number };
+type Screen =
+  | { name: 'start' }
+  | { name: 'track'; track: TrackId }
+  | { name: 'case'; track: TrackId; caseId: string; play: number }
+  | { name: 'completion'; track: TrackId };
 
 export function App() {
   const [progress, setProgress] = useState<Progress>(() => loadProgress());
@@ -72,6 +77,10 @@ export function App() {
         const back: Screen = { name: 'track', track: cur.track };
         if (busyRef.current) setLeaveTo(back);
         else setScreen(back);
+      } else if (cur.name === 'completion') {
+        history.pushState({ stopa: true }, '');
+        pushed.current = true;
+        setScreen({ name: 'track', track: cur.track });
       } else if (cur.name === 'track') {
         setHelpOpen(false);
         setAboutOpen(false);
@@ -177,6 +186,7 @@ export function App() {
         cases={content.cases}
         progress={progress}
         onOpen={(caseId) => setScreen({ name: 'case', track: track.id, caseId, play: Date.now() })}
+        onCompletion={() => setScreen({ name: 'completion', track: track.id })}
         onReset={() => update({ ...clearProgress(), sound: progress.sound, lastTrack: progress.lastTrack })}
         onBack={() => setScreen({ name: 'start' })}
       />
@@ -198,16 +208,27 @@ export function App() {
           onNextCase={() => nextId && setScreen({ name: 'case', track: track.id, caseId: nextId, play: Date.now() })}
           onAgain={() => setScreen({ ...screen, play: Date.now() })}
           onList={() => setScreen({ name: 'track', track: track.id })}
+          onComplete={() => setScreen({ name: 'completion', track: track.id })}
           busyRef={busyRef}
         />
       );
     }
+  } else if (track && screen.name === 'completion') {
+    view = <CompletionScreen track={track} cases={content.cases} help={content.help} onList={() => setScreen({ name: 'track', track: track.id })} />;
   }
 
-  // Case and help screens get a page-level h1 for screen-reader navigation (QA F18); the start and track screens
+  // Case, completion and help screens get a page-level h1 for screen-reader navigation (QA F18); the start and track screens
   // show their own visible h1.
   const caseTitle = screen.name === 'case' ? content.cases[screen.caseId]?.title : undefined;
-  const pageH1 = helpOpen ? 'Pomoc' : aboutOpen ? 'O hre' : track && caseTitle ? `${track.title}: ${caseTitle}` : null;
+  const pageH1 = helpOpen
+    ? 'Pomoc'
+    : aboutOpen
+      ? 'O hre'
+      : track && caseTitle
+        ? `${track.title}: ${caseTitle}`
+        : track && screen.name === 'completion'
+          ? `${track.title}: ${track.completion.badge}`
+          : null;
   /** While the leave-case dialog is open, everything else is inert, so the dialog is truly modal (QA F17). */
   const modal = leaveTo !== null;
 

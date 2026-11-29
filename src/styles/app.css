@@ -854,6 +854,72 @@ ol {
   color: var(--ink);
 }
 
+/* track completion */
+.track-done {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  border: 2px solid var(--star-on);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+  background: var(--surface);
+}
+.track-done p {
+  margin: 0;
+  flex: 1 1 14em;
+}
+.badge-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  border: 2px solid var(--star-on);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  background: var(--surface);
+}
+.badge-card svg {
+  flex: 0 0 64px;
+}
+.badge-card .ribbon {
+  fill: var(--btn-bg);
+}
+.badge-card .medal {
+  fill: var(--star-on);
+}
+.badge-card .rim {
+  fill: none;
+  stroke: var(--surface);
+  stroke-width: 3;
+}
+.badge-card .star {
+  fill: var(--surface);
+}
+.badge-card p {
+  margin: 4px 0 0;
+}
+.badge-name {
+  font-family: var(--f-display);
+  font-weight: 800;
+  font-size: 1.3rem;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.done-rules {
+  gap: 10px;
+}
+.done-rules li {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.done-rules .rule {
+  font-size: 1.05rem;
+}
+.completion h3 {
+  margin: 0;
+}
+
 /* help */
 .help-entries {
   list-style: none;

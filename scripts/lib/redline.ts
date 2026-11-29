@@ -10,7 +10,8 @@
  *              past or adjective forms such as "klikol si", "ak si klikla", "si pripravený". A heuristic:
  *              it catches the common shapes, not every one. Reviewers still read for tone.
  * 4. exclaim   Exclamation marks in teaching text (Red Line 5): hints, decoys, why, consequence, later, calm,
- *              lock-up feedback, recall feedback and the whole debrief. All of about.yaml is teaching text too.
+ *              lock-up feedback, recall feedback, the whole debrief and a track's `completion` block. All of
+ *              about.yaml is teaching text too.
  * 5. phone     An unmasked phone-like number: 9 or more digits in one run of digits, spaces, dashes or slashes, with
  *              an optional "+" (Red Line 3). Mask digits with x or • ("0900 xxx xxx"). Not checked in sources.yaml,
  *              help.yaml and about.yaml, where real help lines are listed on purpose.
@@ -135,7 +136,7 @@ export function genderIssues(text: string): string[] {
   return GENDER_RULES.filter(([re]) => re.test(text)).map(([, what]) => `${what}: use present tense, an imperative or a noun phrase`);
 }
 
-const TEACHING_KEYS = new Set(['hint', 'decoy', 'why', 'consequence', 'later', 'calm', 'correct', 'wrong_order_hint', 'debrief', 'feedback']);
+const TEACHING_KEYS = new Set(['hint', 'decoy', 'why', 'consequence', 'later', 'calm', 'correct', 'wrong_order_hint', 'debrief', 'feedback', 'completion']);
 
 /** True when a value at this path is teaching text (no exclamation marks). */
 export function isTeachingPath(path: (string | number)[]): boolean {

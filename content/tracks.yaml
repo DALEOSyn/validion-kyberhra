@@ -17,6 +17,17 @@ tracks:
       - { min_stars: 6, name: Strieborná lupa }
       - { min_stars: 9, name: Zlatá lupa }
     footer: Hra Kryptoria, aplikácia Bzuk, mesto Lipovec aj všetky adresy sú vymyslené.
+    # Completion screen after the J4 arc scene (GDD §5.2, §7). The four rules come from the cases' debrief.rule.
+    completion:
+      stamp: Kancelária STOPA · Všetky prípady uzavreté
+      badge: Odznak STOPA
+      badge_note: Na odznak stačí uzavrieť všetky štyri prípady. Na počte hviezd nezáleží.
+      done: Všetky štyri prípady sú uzavreté.
+      card: Kancelária STOPA zostáva otvorená. Ukáž svoje stopy doma alebo kamarátovi.
+      rules_title: Štyri pravidlá STOPY
+      if_it_happened: >-
+        Toto sa môže stať komukoľvek. Ak sa ti niečo z toho už stalo, povedz to dospelému, ktorému dôveruješ.
+        Spolu zmeňte heslo a podvod nahláste. Kontakty nájdeš pod tlačidlom Pomoc.
     cast:
       - id: mira
         name: Mira
@@ -55,7 +66,7 @@ tracks:
       prejde overovacím stolom. To miesto je teraz tvoje. Over to skôr, než to pustíme do éteru.
     planned_cases: 4
     # Ranks are badges ("preukaz"), not role nouns (GDD §7, Red Line 9). The "Odvysielané" badge for finishing all
-    # four cases has no field in the schema yet; the T4 arc scene stamp carries it for now.
+    # four cases is in `completion` below.
     rank_label: Preukaz
     ranks:
       - { min_stars: 0, name: stáž }
@@ -65,6 +76,19 @@ tracks:
     footer: >-
       Ozvena, Lipovec, Záber, Bzuk, Klipko, Kovoboj, Telko Lúč, Kvapka Partners aj všetky mená, čísla, účty
       a adresy v hre sú vymyslené.
+    # Completion screen after the T4 arc scene (GDD §6.3, §7). The four rules come from the cases' debrief.rule.
+    completion:
+      stamp: Spis uzavretý. Odvysielané.
+      badge: Odznak „Odvysielané“
+      badge_note: Na odznak stačí uzavrieť všetky štyri spisy. Na počte hviezd nezáleží.
+      done: Všetky štyri spisy sú uzavreté.
+      card: >-
+        Epizóda 5 „Požičané ja“ je vonku. Spis má polícia a všetci sú v bezpečí.
+        Overovací stôl zostáva tvoj. Pravidlá povedz doma alebo kamarátom.
+      rules_title: Štyri pravidlá Ozveny
+      if_it_happened: >-
+        Toto sa môže stať komukoľvek. Ak sa ti niečo z toho už stalo, povedz to hneď dospelému, ktorému dôveruješ.
+        Ak išlo o peniaze, rodič volá banke na číslo z karty alebo z aplikácie. Kontakty nájdeš pod tlačidlom Pomoc.
     cast:
       - id: sara
         name: Sára

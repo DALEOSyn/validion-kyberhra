@@ -61,7 +61,34 @@ tracks:
         # kind: person | dog | unknown ; hair_style: short | long | bun | none ; band: optional headband colour
     cases:                     # order = case numbers; next case unlocks when the previous one is closed
       - j1-drak-zadarmo
+    completion:                # required: the end of the track (§3a)
+      stamp: Kancelária STOPA · Všetky prípady uzavreté
+      badge: Odznak STOPA
+      badge_note: Na odznak stačí uzavrieť všetky štyri prípady. Na počte hviezd nezáleží.   # optional
+      done: Všetky štyri prípady sú uzavreté.
+      card: Kancelária STOPA zostáva otvorená. Ukáž svoje stopy doma alebo kamarátovi.
+      rules_title: Štyri pravidlá STOPY
+      if_it_happened: Toto sa môže stať komukoľvek. Ak sa ti niečo z toho už stalo, povedz to dospelému, ...
+      button: Záverečná karta a odznak   # default
 ```
+
+## 3a. Track completion
+
+A track is **complete** when every case in `cases:` is closed (any stars) and `planned_cases` is not larger than the
+list (GDD §7). It is worked out from the saved case progress (`isTrackComplete` in `src/engine/progress.ts`); there is
+no storage key of its own, and „Vymazať postup“ clears it with the stars.
+
+Once complete, the track screen shows `badge` · `done` and the `button`, and the last case's arc scene (§10) shows the
+`button` too (on its debrief when it has no arc scene). The button opens the **completion screen**
+(`src/ui/CompletionScreen.tsx`), in this order: `stamp` (heading, takes focus), the badge with `badge_note`, the final
+`card`, `rules_title` with **each case's `debrief.rule` in track order**, „Ak sa to už stalo“ with `if_it_happened`, a
+„Späť na prípady“ button and the help line (116 111).
+
+- Do not write the rules here or in an arc scene: the screen takes them from the debriefs, so a rule is written once.
+  The validator fails when a case rule appears in the completion block or in any arc scene of the track.
+- `if_it_happened` is one short pointer, not a list: „Toto sa môže stať komukoľvek.“, tell a trusted adult (the
+  validator needs „dospel…“), one fixing step, and where help is („pod tlačidlom Pomoc“).
+- The whole block is teaching text: no exclamation marks.
 
 ## 4. A case file, field by field
 
@@ -84,7 +111,7 @@ tracks:
 | `arc_scene` | no | story scene after the debrief, for the last case of a track (§10) |
 | `stars` | yes, 1–3 | one star per rule (§11) |
 
-Stage order: [recall] → intro → scan → decision → its consequence → [verify → feedback] → [trust_or_trap] → [lock_up] → debrief → [arc_scene].
+Stage order: [recall] → intro → scan → decision → its consequence → [verify → feedback] → [trust_or_trap] → [lock_up] → debrief → [arc_scene] → [completion screen, after the last case once the track is complete (§3a)].
 
 **Dialogue line:** `{ speaker: <cast id>, text: ... }`.
 
@@ -236,11 +263,15 @@ The debrief is shown as four short pages, each scannable on a phone (PSYCHOLOGY 
 ```yaml
 arc_scene:
   button: Záver príbehu            # default „Pokračovať v príbehu“; shown on the debrief
-  stamp: Spis uzavretý. Odvysielané.
+  stamp: Záver príbehu · Kto je Dax?
   lines:
     - { speaker: sara, text: Spomaľ. Over si to inou cestou. Povedz to niekomu. }
   closing: Optional sticky note under the dialogue.
 ```
+
+The arc scene tells the story ending only. When the track is complete it ends with the `completion.button` (§3a),
+which leads to the completion screen with the badge, the four rules and the final card; do not put the rules or the
+final card in `closing`.
 
 ## 11. stars (1–3 rules, one star each)
 
@@ -422,7 +453,7 @@ Reads every YAML value in `content/` (comments and keys are ignored). Rules live
 | domains | all files except top-level `sources.yaml`, `help.yaml`, `about.yaml` | any domain, e-mail host or URL whose TLD is not `.example`/`.test`/`.invalid` (also `GDD.md`, `@name.desk`) | use a reserved TLD, or write handles with `_` |
 | denylist | same | real brands in `scripts/redline-denylist.txt`; case-insensitive, diacritics ignored; names of 5+ letters also in Slovak forms (`Robloxe`, `Slovenskej sporiteľne`) | use a fictional brand from the cast/world; add new real names to the denylist |
 | gender | everywhere (not source titles) | `(a)`, `/a` endings; `hráč`; `ak si klikol`, `ak si to už poslal`, `keď si už heslo zadal`, `dobre si to zvládla`, `a klikol si`, `klikla si`, `si pripravený`, `buď opatrný`, `zostaň pokojná` | present tense, imperative, infinitive, noun phrase |
-| exclaim | teaching text: `hint`, `decoy`, `why`, `consequence`, `later`, `calm`, `correct`, `wrong_order_hint`, `feedback`, the whole `debrief`, all of `about.yaml` | `!` | a full stop |
+| exclaim | teaching text: `hint`, `decoy`, `why`, `consequence`, `later`, `calm`, `correct`, `wrong_order_hint`, `feedback`, the whole `debrief`, a track's `completion` block, all of `about.yaml` | `!` | a full stop |
 | phone | all files except top-level `sources.yaml`, `help.yaml`, `about.yaml` | an unmasked phone-like number: 9+ digits in one run of digits, spaces, `-`, `/`, optional `+` | mask digits: `0900 xxx xxx`, `+421 9•• ••• •12` |
 | iban | everywhere | an IBAN that passes the mod-97 check | use check digits that fail it, e.g. `SK00 …` |
 

@@ -32,6 +32,30 @@ export const RankSchema = z.strictObject({
   name: text,
 });
 
+/**
+ * The completion screen of a track (GDD §7): shown after the arc scene of the last case and reopenable from the track
+ * screen once every case is closed. The rules are not written here: the screen lists each case's `debrief.rule`, so
+ * they are never duplicated.
+ */
+export const CompletionSchema = z.strictObject({
+  /** Heading of the completion screen, e.g. „Spis uzavretý. Odvysielané.“ */
+  stamp: text,
+  /** The badge for finishing every case, any stars (GDD §7), e.g. „Odznak STOPA“. */
+  badge: text,
+  /** One calm line under the badge, e.g. that any stars are enough. */
+  badge_note: text.optional(),
+  /** Short line on the track screen once the track is done, e.g. „Všetky štyri prípady sú uzavreté.“ */
+  done: text,
+  /** The final card. */
+  card: text,
+  /** Heading above the list of the cases' rules. */
+  rules_title: text,
+  /** A short „Ak sa to už stalo“ pointer: tell a trusted adult, one fixing step, where help is. */
+  if_it_happened: text,
+  /** Button on the arc scene and on the track screen that opens the completion screen. */
+  button: text.default('Záverečná karta a odznak'),
+});
+
 export const TrackSchema = z.strictObject({
   id: z.enum(['junior', 'teen']),
   title: text,
@@ -46,6 +70,7 @@ export const TrackSchema = z.strictObject({
   cast: z.array(CastMemberSchema).min(1),
   cases: z.array(id).min(1),
   footer: text.optional(),
+  completion: CompletionSchema,
 });
 
 export const TracksFileSchema = z.strictObject({
@@ -373,6 +398,7 @@ export const AboutFileSchema = z.strictObject({
 export type Avatar = z.output<typeof AvatarSchema>;
 export type CastMember = z.output<typeof CastMemberSchema>;
 export type Rank = z.output<typeof RankSchema>;
+export type Completion = z.output<typeof CompletionSchema>;
 export type Track = z.output<typeof TrackSchema>;
 export type TrackId = Track['id'];
 export type Segment = SegmentData;
