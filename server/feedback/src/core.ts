@@ -60,8 +60,19 @@ export type Payload = z.infer<typeof PayloadSchema>;
 const EMAIL = /[\p{L}\p{N}._%+-]+@[\p{L}\p{N}-]+(?:\.[\p{L}\p{N}-]+)+/giu;
 const URL_SCHEME = /\b(?:[a-z][a-z0-9+.-]*:\/\/|www\.)[^\s<>"']+/gi;
 const URL_BARE = /\b(?:[a-z0-9-]+\.)+(?:[a-z]{2,24}\/[^\s<>"']*|(?:sk|cz|eu|com|org|net|info|io|app|me|de|at|hu|pl|ua|uk|example|test|invalid)\b)/gi;
-/** An IBAN as people write it: uppercase country code, check digits, then groups of 4 (spaced or not). */
-const IBAN = /\b[A-Z]{2}\d{2}(?:[ ]?[A-Z0-9]{4}){2,7}(?:[ ]?[A-Z0-9]{1,4})?\b/g;
+/**
+ * An IBAN as people write it: country code, check digits, then groups of 4 (spaced or not), in any letter case.
+ * Case-insensitive, so „sk31 1200 …“ is caught too; ibanLike() then keeps ordinary lowercase words that only fit the
+ * shape (e.g. „ok12 hra je …“, „sk12 abcd efgh ijkl“) by redacting a match that is not all uppercase only when it holds
+ * at least 10 digits (every real IBAN has more).
+ */
+// The short last group must hold a digit, so a following word („… 7541 je tu“) is not swallowed.
+const IBAN = /\b[A-Z]{2}\d{2}(?:[ ]?[A-Z0-9]{4}){2,7}(?:[ ]?(?=[A-Z]{0,3}\d)[A-Z0-9]{1,4})?\b/gi;
+const IBAN_MIN_DIGITS = 10;
+function ibanLike(m: string): string {
+  const digits = m.replace(/\D/g, '').length;
+  return m === m.toUpperCase() || digits >= IBAN_MIN_DIGITS ? REDACTED : m;
+}
 const PHONE = /(?<![\p{L}\p{N}])\+?\d(?:[ \t()./-]*\d){8,}(?![\p{L}\p{N}])/gu;
 
 /**
@@ -79,7 +90,7 @@ export function redact(text: string): string {
     .replace(EMAIL, REDACTED)
     .replace(URL_SCHEME, REDACTED)
     .replace(URL_BARE, REDACTED)
-    .replace(IBAN, REDACTED)
+    .replace(IBAN, ibanLike)
     .replace(PHONE, REDACTED)
     .replace(/</g, '&lt;')
     .replace(/@(?=[\p{L}\p{N}_-])/gu, '@ ');

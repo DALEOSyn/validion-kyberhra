@@ -207,3 +207,74 @@ test('without a role or text, nothing is sent', async ({ page }) => {
   await expect(box.getByRole('status')).toHaveText('Najprv napíšte pripomienku.');
   expect(posted).toBe(false);
 });
+
+/** A mocked endpoint that holds the POST until `release()` and then answers with `status`. */
+async function slowEndpoint(page: Page, status: number) {
+  const posts: PwRequest[] = [];
+  let release: () => void = () => undefined;
+  const gate = new Promise<void>((r) => (release = r));
+  await page.route(FEEDBACK_ENDPOINT, async (route) => {
+    const cors = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': 'Content-Type', 'Access-Control-Allow-Methods': 'POST' };
+    if (route.request().method() === 'OPTIONS') return route.fulfill({ status: 204, headers: cors });
+    posts.push(route.request());
+    await gate;
+    return route.fulfill({ status, contentType: 'application/json', headers: cors, body: status === 200 ? '{"ok":true}' : '{"ok":false}' });
+  });
+  return { posts, release: () => release() };
+}
+
+async function closeAndReopen(page: Page) {
+  await page.getByRole('button', { name: 'Späť do hry' }).click();
+  await expect(page.locator('[data-comment-box]')).toHaveCount(0);
+  await page.getByRole('button', { name: 'O hre' }).click();
+  return page.locator('[data-comment-box]');
+}
+
+test('closing „O hre“ while sending keeps the lock and shows the outcome after reopening, with one POST', async ({ page }) => {
+  const { posts, release } = await slowEndpoint(page, 200);
+  let box = await openAndFill(page);
+  await box.getByRole('button', { name: 'Odoslať' }).click();
+  await expect(box.getByRole('status')).toHaveText('Pripomienka sa odosiela.');
+
+  box = await closeAndReopen(page);
+  // the form is open again, still sending and locked
+  await expect(box.getByRole('status')).toHaveText('Pripomienka sa odosiela.');
+  await expect(box.getByRole('textbox', { name: 'Pripomienka' })).toBeDisabled();
+  await expect(box.getByRole('textbox', { name: 'Pripomienka' })).toHaveValue('Deti pochopili pravidlo.');
+  const sendBtn = box.getByRole('button', { name: 'Odoslať' });
+  await expect(sendBtn).toHaveAttribute('aria-disabled', 'true');
+  // a click on the reopened box does not post a second time
+  await sendBtn.dispatchEvent('click');
+  release();
+  await expect(box.getByRole('status')).toHaveText('Ďakujeme. Pripomienka je odoslaná. Na pripomienky neodpovedáme. Ak niekto potrebuje pomoc hneď, volajte Linku detskej istoty 116 111.');
+  await expect(box.getByRole('textbox', { name: 'Pripomienka' })).toHaveValue('');
+  await expect(box.getByRole('textbox', { name: 'Pripomienka' })).toBeEnabled();
+  expect(posts).toHaveLength(1);
+  await axe(page);
+
+  // the thank-you is still there after another close and reopen; editing the draft clears it
+  box = await closeAndReopen(page);
+  await expect(box.getByRole('status')).toHaveText('Ďakujeme. Pripomienka je odoslaná. Na pripomienky neodpovedáme. Ak niekto potrebuje pomoc hneď, volajte Linku detskej istoty 116 111.');
+  await box.getByRole('radio', { name: 'Z rodiny' }).check();
+  await expect(box.getByRole('status')).toHaveText('');
+  expect(posts).toHaveLength(1);
+});
+
+test('a send that fails while „O hre“ is closed shows the failure after reopening, and the text stays', async ({ page }) => {
+  const { posts, release } = await slowEndpoint(page, 500);
+  let box = await openAndFill(page);
+  await box.getByRole('button', { name: 'Odoslať' }).click();
+  await expect(box.getByRole('status')).toHaveText('Pripomienka sa odosiela.');
+  await page.getByRole('button', { name: 'Späť do hry' }).click();
+  release();
+  await expect.poll(() => posts.length).toBe(1);
+  await page.getByRole('button', { name: 'O hre' }).click();
+  box = page.locator('[data-comment-box]');
+  await expect(box.getByRole('status')).toHaveText('Pripomienku sa teraz nepodarilo odoslať. Text zostal v poli. Môžete ho skopírovať tlačidlom „Kopírovať text“.');
+  await expect(box.getByRole('textbox', { name: 'Pripomienka' })).toHaveValue('Deti pochopili pravidlo.');
+  await expect(box.getByRole('textbox', { name: 'Pripomienka' })).toBeEnabled();
+  // editing clears the old outcome
+  await box.getByRole('textbox', { name: 'Pripomienka' }).fill('Deti pochopili pravidlo. Doplnok.');
+  await expect(box.getByRole('status')).toHaveText('');
+  expect(posts).toHaveLength(1);
+});

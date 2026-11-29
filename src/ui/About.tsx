@@ -1,7 +1,7 @@
 import type { About } from '../content/schema.ts';
 import type { Draft } from '../feedback/comment.ts';
 import { StageHeading } from './Heading.tsx';
-import { CommentBox } from './CommentBox.tsx';
+import { CommentBox, type SendState } from './CommentBox.tsx';
 import { aboutLines } from '../content/about.ts';
 
 /** Whether this build has „Odoslať“ (build-time constant; picks the `when_send` paragraphs of about.yaml). */
@@ -12,7 +12,7 @@ const SEND = __FEEDBACK_ENDPOINT__ !== null;
  * The section with `comment_box: true` also shows the comment box (CommentBox.tsx; it sends a comment only when an adult presses „Odoslať“ in a build with an endpoint).
  * Addresses are plain text: no links except the comment box's mailto: (same rule as the help screen).
  */
-export function AboutScreen({ about, onClose, draft, onDraft }: { about: About; onClose: () => void; draft: Draft; onDraft: (d: Draft | ((prev: Draft) => Draft)) => void }) {
+export function AboutScreen({ about, onClose, draft, onDraft, send }: { about: About; onClose: () => void; draft: Draft; onDraft: (d: Draft | ((prev: Draft) => Draft)) => void; send: SendState }) {
   return (
     <section class="screen" aria-label={about.title} data-screen="about">
       <StageHeading>{about.title}</StageHeading>
@@ -29,7 +29,7 @@ export function AboutScreen({ about, onClose, draft, onDraft }: { about: About; 
             </p>
           )}
           {s.address_note && <p class="small">{s.address_note}</p>}
-          {s.comment_box && <CommentBox version={__APP_VERSION__} draft={draft} onDraft={onDraft} />}
+          {s.comment_box && <CommentBox version={__APP_VERSION__} draft={draft} onDraft={onDraft} send={send} />}
         </section>
       ))}
       <p class="note">{about.help_line}</p>

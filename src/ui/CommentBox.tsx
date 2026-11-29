@@ -8,11 +8,13 @@ import { payload, sendComment } from '../feedback/send.ts';
  * copies the comment to the clipboard, and „Poslať e-mailom“ is a plain mailto: link that opens the adult's own mail
  * app. That link is the only mailto: and the only <a> in the game; the eslint exception is for this file alone and
  * allows only an <a> whose href is `mailtoUrl(...)`. Only when the build sets VITE_FEEDBACK_ENDPOINT, „Odoslať“ posts
- * what the adult typed (src/feedback/send.ts; Red Line 7 as narrowed 2026-11-26). The draft lives in App's memory
- * (props), never in storage; the honeypot lives in this component's state.
+ * what the adult typed (src/feedback/send.ts; Red Line 7 as narrowed 2026-11-26). The draft and the send state live
+ * in App's memory (props), never in storage; the honeypot and the copy/mail messages live in this component's state.
  *
- * While a comment is being sent, the fields are disabled (one <fieldset disabled>) and a ref guards against a second
- * POST from a fast double-click. After it is sent, the draft is cleared only if it still equals what was sent.
+ * While a comment is being sent, the fields are disabled (one <fieldset disabled>) and App's in-flight ref guards
+ * against a second POST from a fast double-click. Both live in App, so closing and reopening „O hre“ while a send is
+ * running keeps the box locked and still shows the outcome when it arrives. After it is sent, the draft is cleared
+ * only if it still equals what was sent.
  */
 
 /** Build-time address; null hides „Poslať e-mailom“. */
@@ -26,21 +28,51 @@ export function mailtoUrl(email: string, subject: string, body: string): string 
   return `mailto:${encodeURI(email)}?subject=${enc(subject)}&body=${enc(body)}`;
 }
 
-type Status = 'idle' | 'needRole' | 'needText' | 'copied' | 'copyFailed' | 'mailOpened' | 'sending' | 'sent' | 'sendFailed' | 'offline' | 'rate' | 'tooLong';
+/** The state of „Odoslať“; kept in App (memory only) so it survives closing „O hre“. */
+export type SendStatus = 'idle' | 'sending' | 'sent' | 'sendFailed' | 'offline' | 'rate' | 'tooLong';
+/** What App keeps for the box: the shown send outcome and the in-flight flag (a ref, set synchronously). */
+export interface SendState {
+  status: SendStatus;
+  setStatus: (s: SendStatus) => void;
+  inFlight: { current: boolean };
+}
+type Status = 'idle' | 'needRole' | 'needText' | 'copied' | 'copyFailed' | 'mailOpened' | SendStatus;
 
 /** After these, „Kopírovať text“ is the way on: it gets focus and is described by the status line. */
 const SEND_PROBLEMS: readonly Status[] = ['sendFailed', 'offline', 'rate', 'tooLong'];
 const STATUS_ID = 'comment-status';
 
-export function CommentBox({ version, draft, onDraft, email = EMAIL }: { version: string; draft: Draft; onDraft: (d: Draft | ((prev: Draft) => Draft)) => void; email?: string | null }) {
-  const [status, setStatus] = useState<Status>('idle');
+export function CommentBox({
+  version,
+  draft,
+  onDraft,
+  send: sendState,
+  email = EMAIL,
+}: {
+  version: string;
+  draft: Draft;
+  onDraft: (d: Draft | ((prev: Draft) => Draft)) => void;
+  send: SendState;
+  email?: string | null;
+}) {
+  /** Copy/mail/validation messages; a send outcome (from App) wins while it is set. */
+  const [local, setLocal] = useState<Status>('idle');
+  const status: Status = sendState.status !== 'idle' ? sendState.status : local;
+  const setStatus = (s: Status) => {
+    // A running send keeps its status (and the lock) until its answer arrives.
+    if (sendState.status !== 'sending') sendState.setStatus('idle');
+    setLocal(s);
+  };
   const [hp, setHp] = useState('');
   const fallback = useRef<HTMLTextAreaElement>(null);
   const copyButton = useRef<HTMLButtonElement>(null);
   const statusLine = useRef<HTMLParagraphElement>(null);
-  /** Set synchronously on the first click, so a second click before the re-render cannot post again. */
-  const inFlight = useRef(false);
-  const [startOpen] = useState(() => !sameDraft(draft, EMPTY_DRAFT));
+  /** App's flag, set synchronously on the first click, so a second click before the re-render cannot post again. */
+  const inFlight = sendState.inFlight;
+  // Open when a draft is kept from before, or a send is running or has an outcome to show.
+  const [startOpen] = useState(() => !sameDraft(draft, EMPTY_DRAFT) || sendState.status !== 'idle');
+  /** The status at mount: a reopened box shows the last outcome without moving focus or scrolling. */
+  const shown = useRef<Status>(status);
   const { role, rating, text } = draft;
 
   const comment: Comment | null = role ? { role, case: draft.case, rating, text } : null;
@@ -54,16 +86,19 @@ export function CommentBox({ version, draft, onDraft, email = EMAIL }: { version
     fallback.current?.select();
   }, [status]);
   useEffect(() => {
+    if (shown.current === status) return;
+    shown.current = status;
     if (SEND_PROBLEMS.includes(status)) copyButton.current?.focus();
     // On a small screen the status line can sit below the fold: bring it into view after sending.
     if (status === 'sent' || SEND_PROBLEMS.includes(status)) statusLine.current?.scrollIntoView?.({ block: 'nearest' });
   }, [status]);
 
-  const sending = status === 'sending';
+  const sending = status === 'sending' || inFlight.current;
   const set = (patch: Partial<Draft>) => {
     // The fields are disabled while sending; this guard keeps the status (and the button) as they are anyway.
     if (sending || inFlight.current) return;
     onDraft({ ...draft, ...patch });
+    // Editing clears the shown outcome (also a send outcome kept from before „O hre“ was closed).
     if (status !== 'idle') setStatus('idle');
   };
   /** After „Odoslať“ the box is empty: a further click keeps the thank-you instead of asking for a role. */
@@ -90,15 +125,18 @@ export function CommentBox({ version, draft, onDraft, email = EMAIL }: { version
     if (problem || !comment || !ENDPOINT) return setStatus(problem ?? 'needRole');
     inFlight.current = true;
     const sent = draft;
-    setStatus('sending');
+    // Read from props now: if „O hre“ closes meanwhile, these App setters still apply when the answer arrives.
+    const { setStatus: setSend } = sendState;
+    setLocal('idle');
+    setSend('sending');
     try {
       const result = await sendComment(ENDPOINT, payload(comment, version, hp));
       if (result === 'sent') {
         // Clear only what was sent: if the draft changed meanwhile, keep it.
         onDraft((cur) => (sameDraft(cur, sent) ? EMPTY_DRAFT : cur));
         setHp('');
-        setStatus('sent');
-      } else setStatus(result === 'failed' ? 'sendFailed' : result);
+        setSend('sent');
+      } else setSend(result === 'failed' ? 'sendFailed' : result);
     } finally {
       inFlight.current = false;
     }
@@ -125,7 +163,10 @@ export function CommentBox({ version, draft, onDraft, email = EMAIL }: { version
 
       {/* The form itself stays folded until an adult opens it; it starts open when a draft is kept from before. */}
       <details class="comment-form" open={startOpen}>
-      <summary>{TEXTS.openForm}</summary>
+      {/* The span carries the flex layout: older Safari ignores display:flex on <summary> (src/styles/app.css). */}
+      <summary>
+        <span class="comment-summary">{TEXTS.openForm}</span>
+      </summary>
       {/* One wrapper, so every field is disabled while the comment is being sent. */}
       <fieldset class="comment-fields" disabled={sending}>
       <fieldset>

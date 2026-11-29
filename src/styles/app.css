@@ -1122,31 +1122,45 @@ a.btn {
 }
 /* The adult form, folded behind „Formulár pre dospelých“ (CommentBox.tsx). */
 .comment-form {
+  /* Older Safari and Chrome ignore `display` on <details>; it then stays block, which looks the same here because the
+     spacing comes from the margin rule below, not from `gap`. */
   display: flex;
   flex-direction: column;
 }
 .comment-form[open] > * + * {
   margin-top: 10px;
 }
+/* Cross-browser <summary> (checked by reading, only Chromium is installed here): Firefox draws the triangle as
+   `::marker` of a `display: list-item` summary, hidden by `list-style: none`; Safari draws it as
+   `::-webkit-details-marker`, hidden below. Older Safari ignores `display: flex` on <summary> itself, so the flex
+   layout sits on an inner span (.comment-summary) and the summary stays a plain block. */
 .comment-form > summary {
-  min-height: 44px;
-  display: flex;
-  align-items: center;
+  display: block;
+  list-style: none;
   font-weight: 800;
   cursor: pointer;
-}
-.comment-form > summary::before {
-  content: '▸' / '';
-  margin-right: 8px;
-}
-.comment-form[open] > summary::before {
-  content: '▾' / '';
 }
 .comment-form > summary::-webkit-details-marker {
   display: none;
 }
-.comment-form > summary {
-  list-style: none;
+.comment-form > summary::marker {
+  content: '';
+}
+.comment-summary {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+}
+/* The arrow is decoration: `content: 'x' / ''` gives it empty alt text. Browsers that do not know the alt syntax
+   (Safari < 17.4, Firefox < 128) drop that declaration and keep the plain one before it. */
+.comment-summary::before {
+  content: '▸';
+  content: '▸' / '';
+  margin-right: 8px;
+}
+.comment-form[open] .comment-summary::before {
+  content: '▾';
+  content: '▾' / '';
 }
 .comment-box fieldset.comment-fields {
   gap: 10px;
