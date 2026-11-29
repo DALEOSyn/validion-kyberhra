@@ -143,6 +143,15 @@ test('„O hre“ opens from the start screen and closes by keyboard like help',
   // the heading has focus at once, so focusing the back button next is not undone by a late heading focus
   // (read once, no waiting: a retrying assertion would hide the old late-focus race)
   expect(await page.evaluate(() => `${document.activeElement?.tagName} ${document.activeElement?.textContent}`)).toBe('H2 O hre');
+  // and still has it after a frame and a task, when a late (post-paint) focus call would have run
+  expect(
+    await page.evaluate(
+      () =>
+        new Promise<string>((done) =>
+          requestAnimationFrame(() => setTimeout(() => done(`${document.activeElement?.tagName} ${document.activeElement?.textContent}`), 0)),
+        ),
+    ),
+  ).toBe('H2 O hre');
   const back = page.getByRole('button', { name: 'Späť do hry' });
   await back.focus();
   await page.keyboard.press('Enter');

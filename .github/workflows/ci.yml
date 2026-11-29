@@ -76,7 +76,7 @@ jobs:
     needs: checks
     if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository
     runs-on: [self-hosted]
-    timeout-minutes: 20
+    timeout-minutes: 30
     env:
       CI: '1'
     steps:
@@ -96,6 +96,16 @@ jobs:
             else
               echo "No Playwright $b found: downloading it (no system deps)."
               npx playwright install "$b"
+            fi
+          done
+      - name: Preflight, every browser launches (fails fast on missing system libraries)
+        run: |
+          for b in chromium webkit firefox; do
+            if node -e "require('@playwright/test')[process.argv[1]].launch().then((b) => b.close()).catch((e) => { console.error(e.message); process.exit(1); })" "$b"; then
+              echo "Playwright $b launches."
+            else
+              echo "::error::$b cannot launch: run sudo npx playwright install-deps chromium webkit firefox (see README)"
+              exit 1
             fi
           done
       - run: npm run e2e

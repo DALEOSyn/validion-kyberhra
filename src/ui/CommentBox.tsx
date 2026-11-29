@@ -116,6 +116,9 @@ export function CommentBox({
     if (problem && keepSent()) return;
     if (problem) return setStatus(problem);
     try {
+      // writeText must stay the first await in this handler: Safari and Firefox allow it only while the click's user
+      // activation lasts, and an await before it would lose that. The e2e stub for WebKit/Firefox
+      // (tests/e2e/clipboard.ts) ignores activation and would hide such a bug, so tests/unit/comment.test.ts checks it.
       await navigator.clipboard.writeText(body);
       setStatus('copied');
     } catch {

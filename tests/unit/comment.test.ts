@@ -94,3 +94,19 @@ describe('the game sends nothing about the child (Red Line 7, narrowed 2026-11-2
     expect(box).not.toMatch(/\b(localStorage|sessionStorage|indexedDB|caches)\s*[.[]/);
   });
 });
+
+describe('CommentBox copy keeps the user gesture', () => {
+  it('navigator.clipboard.writeText is the first await in the copy handler (WebKit/Firefox need user activation)', () => {
+    const src = readFileSync(resolve(root, 'src/ui/CommentBox.tsx'), 'utf8');
+    const start = src.indexOf('const copy = async () => {');
+    expect(start).toBeGreaterThan(-1);
+    const end = src.indexOf('\n  };', start);
+    // line comments out, so the explaining comment above the call does not count
+    const handler = src.slice(start, end).replace(/\/\/.*$/gm, '');
+    expect(end).toBeGreaterThan(start);
+    const firstAwait = handler.match(/\bawait\s+[^;]*/)?.[0];
+    expect(firstAwait).toBe('await navigator.clipboard.writeText(body)');
+    // nothing may sit between the click and the call, not even a then() chain or a promise helper
+    expect(handler.slice(0, handler.indexOf(firstAwait ?? '')).match(/\bthen\(|Promise\b|setTimeout|requestAnimationFrame/)).toBeNull();
+  });
+});
