@@ -35,28 +35,39 @@ export function gateTask(r1: number, r2: number): GateTask {
   return { a, b, words: `${TEENS[a]} krát ${DIGITS[b]}` };
 }
 
-/** The prompt shown above the field. Informal ty, no gendered forms, no exclamation mark (Red Lines 5 and 9). */
-export function gatePrompt(t: GateTask): string {
-  return `Napíš číslom, koľko je ${t.words}.`;
-}
-
 /**
- * Whether `input` is the right answer: digits only (spaces around are fine), no words, no signs, no decimals.
- * An empty field is not an answer (the UI asks for one calmly).
+ * The prompt shown above the field. The gate speaks to the adult, so it uses the formal vy (DECISIONS.md, adults'
+ * texts); only the child note speaks to the child with ty. No gendered forms, no exclamation mark (Red Lines 5 and 9).
  */
-export function gateCorrect(t: GateTask, input: string): boolean {
-  const v = input.trim();
-  return /^\d{1,4}$/.test(v) && Number(v) === t.a * t.b;
+export function gatePrompt(t: GateTask): string {
+  return `Napíšte číslom, koľko je ${t.words}.`;
 }
 
-/** The texts of the gate (store builds only). Calm, informal ty, no exclamation marks. */
+/** What an answer is: nothing typed, not a plain number (words, signs, decimals, full-width digits), wrong or right. */
+export type GateAnswer = 'empty' | 'notNumber' | 'wrong' | 'right';
+
+/** Sorts an answer; spaces around it are fine. Only ASCII digits count as a number. */
+export function gateAnswer(t: GateTask, input: string): GateAnswer {
+  const v = input.trim();
+  if (!v) return 'empty';
+  if (!/^[0-9]{1,4}$/.test(v)) return 'notNumber';
+  return Number(v) === t.a * t.b ? 'right' : 'wrong';
+}
+
+/** Whether `input` is the right answer (see gateAnswer). */
+export function gateCorrect(t: GateTask, input: string): boolean {
+  return gateAnswer(t, input) === 'right';
+}
+
+/** The texts of the gate (store builds only). Formal vy to the adult, ty in the child note; calm, no exclamation marks. */
 export const GATE_TEXTS = {
-  title: 'Pre dospelých',
-  intro: 'Toto otvorí niečo mimo hry. Najprv to musí potvrdiť dospelý.',
-  childNote: 'Si dieťa? Zavolaj k tomu dospelého, ktorému dôveruješ.',
+  title: 'Otázka pre dospelého',
+  intro: 'Tento krok otvorí e-mail mimo hry. Najprv ho potvrdí dospelý.',
+  childNote: 'Toto je krok pre dospelého. Požiadaj o pomoc dospelého, ktorému dôveruješ, alebo zvoľ „Zrušiť“ a hraj ďalej. Pomoc nájdeš vždy v časti „Kde nájsť pomoc“.',
   label: 'Výsledok číslom',
   confirm: 'Pokračovať',
   cancel: 'Zrušiť',
-  empty: 'Napíš výsledok číslom.',
-  wrong: 'To nie je správny výsledok. Skús to znova alebo zvoľ „Zrušiť“.',
+  /** For an empty field and for anything that is not a plain number. */
+  empty: 'Napíšte výsledok číslom.',
+  wrong: 'Tento výsledok nesedí. Skúste to znova alebo zvoľte „Zrušiť“.',
 } as const;

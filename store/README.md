@@ -27,33 +27,47 @@ and then `scripts/store-check.ts dist-store`. Same game, same content, same CSP 
 |---|---|---|
 | „Odoslať“ in the comment box | only when `VITE_FEEDBACK_ENDPOINT` is set | **never**: the endpoint is dropped even when the variable is set (src/config.ts `buildEndpoint`), so the send code, the honeypot and the endpoint URL are not in the bundle, and the CSP stays `connect-src 'self'` |
 | „Kopírovať text“ | yes | yes (stays on the device, needs no gate) |
-| „Poslať e-mailom“ (mailto:) | when `VITE_FEEDBACK_EMAIL` is set, opens at once | when `VITE_FEEDBACK_EMAIL` is set, opens **only after the parental gate**, on every click |
+| „Poslať e-mailom“ | when `VITE_FEEDBACK_EMAIL` is set: an `<a href="mailto:…">`, opens at once | when `VITE_FEEDBACK_EMAIL` is set: a **button with no href**, opens the parental gate on every click; only a right answer opens the mail app (`location.assign` of the mailto: URL) |
 | Privacy texts („O hre“, Zásady ochrany súkromia) | the `when_send` variant that matches the build | always the „Hra ju sama nikam neodošle.“ variant |
+
+**Without `VITE_FEEDBACK_EMAIL` the store app is copy-only:** no „Poslať e-mailom“, so nothing in the app leads
+outside it and the parental gate never appears. Set `VITE_FEEDBACK_EMAIL` for `npm run build:store` only if the store
+app should offer the e-mail route (then the gate guards it).
 
 **Choice made for the comment box:** keep it, without „Odoslať“. It is folded under „Formulár pre dospelých“, copying
 keeps the text on the device, and the only way out (the adult's own mail app) is behind the parental gate. Hiding the
 whole box would also have been kids-safe, but it would remove the only feedback route for teachers using the store
 app; if a store reviewer objects to a free-text box in a kids app, hiding it is a one-line change in `About.tsx`.
 
-**Outside links in the game.** There is exactly one: the comment box's mailto: (eslint allows `<a>` only there, and
-tests/unit/gate.test.ts fails if any other file under `src/` gets an `href`). The help screen, „O hre“ and the legal
+**Outside links in the game.** There is exactly one way out: the comment box's e-mail. In the web build it is an
+`<a href=mailtoUrl(…)>`; in the store build it is a button, so no href exists that a middle-click, context menu,
+long-press or drag could open past the gate (sceptic and QA review). eslint allows `<a>` only in CommentBox.tsx and,
+there, only one navigation, `location.assign(mailtoUrl(…))`; tests/unit/gate.test.ts fails if any other file under
+`src/` gets an `href` or navigates. The help screen, „O hre“ and the legal
 pages show web addresses **as plain text**, never links, in every build. Phone numbers (116 111, 112, 158, …) are also
 plain text in every build, never `tel:` links (same test), so a child can always read and dial them; nothing about
 the help lines is gated. If an outside link is ever added, it must go through `ParentalGate` in the store build.
 
-**The parental gate** (src/engine/gate.ts, src/ui/ParentalGate.tsx): a modal dialog titled „Pre dospelých“, „Toto
-otvorí niečo mimo hry. Najprv to musí potvrdiť dospelý.“, and a multiplication written in words, e.g. „Napíš číslom,
-koľko je štrnásť krát sedem.“ (11–19 × 3–9). Labelled field, focused on open; a wrong or empty answer shows a calm
-line and keeps the same task; „Zrušiť“ and Escape close it and return focus to the link. No timer, no lock-out, no
+**The parental gate** (src/engine/gate.ts, src/ui/ParentalGate.tsx): a modal dialog titled „Otázka pre dospelého“,
+„Tento krok otvorí e-mail mimo hry. Najprv ho potvrdí dospelý.“, a note for the child („Toto je krok pre dospelého.
+Požiadaj o pomoc dospelého, ktorému dôveruješ, alebo zvoľ „Zrušiť“ a hraj ďalej. Pomoc nájdeš vždy v časti „Kde nájsť
+pomoc“.“), and a multiplication written in words, e.g. „Napíšte číslom, koľko je štrnásť krát sedem.“ (11–19 × 3–9).
+It speaks to the adult with the formal vy, and to the child with ty. Labelled field, focused on open; an empty or
+non-number answer asks „Napíšte výsledok číslom.“, a wrong number „Tento výsledok nesedí. Skúste to znova alebo
+zvoľte „Zrušiť“.“, and the task stays; „Zrušiť“ and Escape close it (also when focus has left the dialog; the app's
+own Escape handler then does nothing) and return focus to the button. No timer, no lock-out, no
 exclamation marks. It is a speed bump in the sense the kids programmes ask for, not a security check: a 13-year-old
 can solve it, which is why the outside link behind it is only the adult feedback e-mail.
 
 **Checks.** `scripts/store-check.ts` fails the store build when any built file contains `workers.dev`, the Worker's
 name `kancelaria-stopa-feedback`, the host of `FEEDBACK_ENDPOINT` / `VITE_FEEDBACK_ENDPOINT` when set, or the
-honeypot field `stopa_hp`; when the CSP's `connect-src` is not exactly `'self'`; or when the gate is missing.
+honeypot field `stopa_hp`; when it uses `sendBeacon`, `XMLHttpRequest`, `WebSocket` or `EventSource`; when any
+http(s):// host appears other than w3.org (SVG namespaces) and the help screen's plain-text addresses (content/help.yaml
+`url`); when the CSP's `connect-src` is not exactly `'self'`; or when the gate is missing.
 tests/unit/gate.test.ts covers the gate logic, the switches and the check; tests/e2e/store.spec.ts plays the store
-build (built with an endpoint set on purpose): no „Odoslať“, gate on the mailto:, wrong answer stays, right answer
-lets exactly one click through, Escape and „Zrušiť“ return focus, axe, no request to another origin.
+build (built with an endpoint set on purpose): no „Odoslať“, no `a[href^="mailto:"]` before or after the gate, empty /
+non-number / wrong answers keep the gate, the right answer opens the mail app once, Escape (also after Tab has left
+the dialog) and „Zrušiť“ return focus without closing „O hre“, axe, no request to another origin.
 
 ## 2. Kids-category rules, summary (from memory; re-check each)
 
@@ -68,12 +82,15 @@ The audience is 11–15, so the junior track's players are under 13. Every store
 - Links out of the app in content for children should sit behind an adult check: the parental gate.
 
 **Apple App Store, Kids category** (guideline 1.3 and the Kids section of 5.1.4, from memory):
-- Choose one age band: 9–11 (junior track fits; the teen track's content is mild enough). The age band cannot be changed easily later.
+- Choose one age band: 9–11 fits the junior track (11–12) only partly and **misstates the teen track (13–15)**:
+  Apple shows the band on the listing, so parents and teachers of 13–15-year-olds would read it as a children's app
+  below their age. The age band cannot be changed easily later.
 - No third-party analytics or advertising; no data sent off the device (store build: none).
 - **Parental gate** before links out of the app, purchases or requests for permission: done for the one mailto:.
 - Privacy policy required; App Privacy label "Data Not Collected".
 - Alternative: list outside the Kids category with an age rating of 9+ (no Kids-category review, but no Kids badge).
-  Recommendation: Kids category, 9–11, because the junior track is the main audience. Roman decides.
+  Trade-off for Roman: Kids 9–11 (Kids badge and review, teen track misstated) or a normal listing at 9+ with the
+  description naming both age ranges (honest for both tracks, no Kids badge). Roman decides.
 
 **Microsoft Store:**
 - No separate kids programme in the same sense; age rating through the IARC questionnaire in Partner Center.
@@ -168,3 +185,15 @@ build, the kids categories and Slovak texts.
 6. **Pilot texts.** Store uploads only after v1.0 (`PILOT = false`), so the store app never shows „Pilotná verzia“.
    content/about.yaml still has the line „Toto je pilotná verzia. Hru ešte vylepšujeme.“ as plain content; it has to
    go in the v1.0 switch (docs/RELEASE.md) before any store build is packaged.
+7. **Store variants of other „O hre“ lines** (content/about.yaml, section `pripomienky` and `sukromie`). These are
+   right for the web pilot but not for a store app, and need a store variant (like `when_send`, e.g. `when_store`)
+   before packaging:
+   - „Učiteľ alebo rodič môže pripomienku alebo chybu zapísať na tejto adrese.“ with the public
+     `github.com/DALEOSyn/validion-kyberhra/issues` address and the note that the forms there are public: a public
+     issue tracker reached from a kids app (even as plain text) is questionable for the Kids / Families reviews.
+   - „Bez účtu GitHub môže učiteľ poslať pripomienku koordinátorovi pilotu od VALIDION.“: names a GitHub account and
+     the pilot coordinator, neither of which fits a released store app.
+   - „Pripomienku z rámčeka nižšie môžete aj skopírovať alebo poslať zo svojho vlastného e-mailu.“: in a copy-only store
+     build (no `VITE_FEEDBACK_EMAIL`) there is no e-mail button.
+   - „Postup sa ukladá len v tomto prehliadači na tomto zariadení.“: in an app shell there is no browser from the
+     player's point of view; „len v tejto aplikácii na tomto zariadení“ (and the „Vymazať postup“ line) for stores.

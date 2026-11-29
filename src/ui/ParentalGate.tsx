@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
-import { GATE_TEXTS, gateCorrect, gatePrompt, gateTask, type GateTask } from '../engine/gate.ts';
+import { GATE_TEXTS, gateAnswer, gatePrompt, gateTask, type GateTask } from '../engine/gate.ts';
 
 /**
  * The parental gate (store builds only, src/engine/gate.ts). A modal <dialog> (showModal: the rest of the page is
@@ -25,9 +25,10 @@ export function ParentalGate({ onPass, onCancel, task: fixed }: { onPass: () => 
   }, []);
 
   const confirm = () => {
-    if (!value.trim()) return setMsg('empty');
-    if (!gateCorrect(task, value)) {
-      setMsg('wrong');
+    const kind = gateAnswer(task, value);
+    if (kind !== 'right') {
+      // An empty field or a non-number asks for a number; only a real number can be „wrong“.
+      setMsg(kind === 'wrong' ? 'wrong' : 'empty');
       input.current?.select();
       return;
     }
@@ -42,7 +43,7 @@ export function ParentalGate({ onPass, onCancel, task: fixed }: { onPass: () => 
       class="gate"
       data-gate
       aria-labelledby="gate-h"
-      aria-describedby="gate-d"
+      aria-describedby="gate-d gate-child"
       // The native cancel (Escape, or a platform back gesture): close our way, so focus returns to the opener.
       onCancel={(e) => {
         e.preventDefault();
@@ -63,7 +64,9 @@ export function ParentalGate({ onPass, onCancel, task: fixed }: { onPass: () => 
         {GATE_TEXTS.title}
       </h2>
       <p id="gate-d">{GATE_TEXTS.intro}</p>
-      <p class="small">{GATE_TEXTS.childNote}</p>
+      <p class="small" id="gate-child">
+        {GATE_TEXTS.childNote}
+      </p>
       <p class="gate-task" id="gate-task">
         {gatePrompt(task)}
       </p>

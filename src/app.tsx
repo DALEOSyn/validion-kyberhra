@@ -198,6 +198,9 @@ export function App() {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== 'Escape') return;
+      // While the parental gate is open (store build), Escape belongs to it alone, even when focus has left the
+      // dialog (e.g. to the page body): it closes the gate, never „O hre“ behind it (QA N1).
+      if (document.querySelector('dialog[data-gate][open]')) return;
       if (leaveOpenRef.current) {
         e.preventDefault();
         setLeaveTo(null);

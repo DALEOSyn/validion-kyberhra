@@ -5,12 +5,14 @@ import tseslint from 'typescript-eslint';
 const NO_LINK = { selector: "JSXOpeningElement[name.name='a']", message: 'No links: the game opens nothing outside itself. Show addresses as text.' };
 const NO_MAILTO_LITERAL = { selector: 'Literal[value=/mailto:/i]', message: 'The only mailto: is the comment box (src/ui/CommentBox.tsx).' };
 const NO_MAILTO_TEMPLATE = { selector: 'TemplateElement[value.raw=/mailto:/i]', message: 'The only mailto: is the comment box (src/ui/CommentBox.tsx).' };
+const NO_NAVIGATE = { selector: "CallExpression > MemberExpression.callee[property.name=/^(assign|replace|open)$/][object.name=/^(location|window)$/]", message: 'No navigation away from the game.' };
 const SRC_SYNTAX = [
   { selector: "JSXOpeningElement[name.name='form']", message: 'No forms: the game never submits anything (Red Line 2).' },
   { selector: "JSXAttribute[name.name='dangerouslySetInnerHTML']", message: 'Render content as text, never as HTML.' },
   { selector: "MemberExpression[property.name=/^(innerHTML|outerHTML|sendBeacon|fetch)$/]", message: 'No raw HTML, no beacons, no network calls.' },
   { selector: "AssignmentExpression > MemberExpression.left[property.name='href']", message: 'No navigation away from the game.' },
-  { selector: "CallExpression > MemberExpression.callee[property.name=/^(assign|replace|open)$/][object.name=/^(location|window)$/]", message: 'No navigation away from the game.' },
+  NO_NAVIGATE,
+  { selector: "CallExpression > MemberExpression.callee[property.name=/^(assign|replace)$/][object.property.name='location']", message: 'No navigation away from the game.' },
   NO_MAILTO_LITERAL,
   NO_MAILTO_TEMPLATE,
 ];
@@ -50,7 +52,8 @@ export default tseslint.config(
   {
     // The one exception (Roman, 2026-11-26): the comment box's „Poslať e-mailom“ is a plain mailto: link that opens
     // the adult's own mail app. Only this file may write "mailto:", and it may render only an <a> whose href is
-    // `mailtoUrl(...)` and that spreads no props; every other rule still applies.
+    // `mailtoUrl(...)` and that spreads no props; in the store build it is a button behind the parental gate that calls
+    // location.assign(mailtoUrl(...)). Every other rule still applies.
     files: ['src/ui/CommentBox.tsx'],
     rules: {
       'no-restricted-syntax': [
@@ -60,7 +63,14 @@ export default tseslint.config(
           message: 'The only link is the comment box mailto: its href must be mailtoUrl(...).',
         },
         { selector: "JSXOpeningElement[name.name='a']:has(JSXSpreadAttribute)", message: 'No spread props on the mailto: link.' },
-        ...SRC_SYNTAX.filter((r) => r !== NO_MAILTO_LITERAL && r !== NO_MAILTO_TEMPLATE),
+        // The store build's „Poslať e-mailom“ (a button, so no href can bypass the parental gate) opens the mail app
+        // with location.assign(mailtoUrl(...)) after the gate: the one navigation allowed, and only with that argument.
+        {
+          selector:
+            "CallExpression > MemberExpression.callee[property.name=/^(assign|replace|open)$/][object.name=/^(location|window)$/]:not([object.name='location'][property.name='assign'][parent.arguments.length=1][parent.arguments.0.callee.name='mailtoUrl'])",
+          message: 'The only navigation is location.assign(mailtoUrl(...)) after the parental gate.',
+        },
+        ...SRC_SYNTAX.filter((r) => r !== NO_MAILTO_LITERAL && r !== NO_MAILTO_TEMPLATE && r !== NO_NAVIGATE),
       ],
     },
   },

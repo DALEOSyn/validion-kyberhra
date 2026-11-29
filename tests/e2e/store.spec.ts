@@ -1,35 +1,30 @@
 import { expect, test, type Page } from '@playwright/test';
 import { axe } from './play.ts';
-import { STORE_PORT } from '../../playwright.config.ts';
+import { FEEDBACK_EMAIL, STORE_PORT } from '../../playwright.config.ts';
 
 /**
  * The store build (VITE_STORE=1, playwright.config.ts dist-store-e2e; store/README.md). It is built with
  * VITE_FEEDBACK_ENDPOINT and VITE_FEEDBACK_EMAIL set, to show that the endpoint is dropped (no „Odoslať“, CSP
- * connect-src 'self') and that the one outside link, the comment box's mailto:, opens only after the parental gate.
+ * connect-src 'self') and that the one way out, the comment box's „Poslať e-mailom“ (a button, no href), opens the
+ * mail app only after the parental gate.
  * Every request to another origin fails the test.
  */
 test.use({ baseURL: `http://127.0.0.1:${STORE_PORT}/` });
 
 const errors = new WeakMap<Page, string[]>();
+/** mailto: navigations seen (Chromium reports them as a request; WebKit and Firefox may not). */
+const mailtos = new WeakMap<Page, string[]>();
 test.beforeEach(async ({ page }) => {
   const errs: string[] = [];
+  const mails: string[] = [];
   errors.set(page, errs);
-  page.on('console', (m) => m.type() === 'error' && errs.push(m.text()));
+  mailtos.set(page, mails);
+  page.on('console', (m) => m.type() === 'error' && !/mailto:/.test(m.text()) && errs.push(m.text()));
   page.on('pageerror', (e) => errs.push(e.message));
   page.on('request', (req) => {
+    if (req.url().startsWith('mailto:')) return void mails.push(req.url());
     const url = new URL(req.url());
     if (!['127.0.0.1', 'localhost'].includes(url.hostname) && !url.protocol.startsWith('data')) errs.push(`external request: ${req.url()}`);
-  });
-  // Record whether each click on the mailto: link was let through (not defaultPrevented), and keep the test page
-  // from actually leaving for the mail app. Preact's handler sits on the link, so this document listener runs after it.
-  await page.addInitScript(() => {
-    const w = window as unknown as { mailClicks: boolean[] };
-    w.mailClicks = [];
-    document.addEventListener('click', (e) => {
-      if (!(e.target instanceof Element) || !e.target.closest('a[href^="mailto:"]')) return;
-      w.mailClicks.push(!e.defaultPrevented);
-      e.preventDefault();
-    });
   });
 });
 test.afterEach(async ({ page }) => {
@@ -48,7 +43,6 @@ async function answer(page: Page): Promise<number> {
   expect(a && b, task).toBeTruthy();
   return (a ?? 0) * (b ?? 0);
 }
-const mailClicks = (page: Page) => page.evaluate(() => (window as unknown as { mailClicks: boolean[] }).mailClicks);
 
 async function openBox(page: Page) {
   await page.goto('./');
@@ -72,33 +66,50 @@ test('no „Odoslať“ and no connection beyond the app, even with an endpoint 
   await expect(box.getByRole('button', { name: 'Kopírovať text' })).toBeVisible();
 });
 
-test('the mailto: link opens only after the parental gate; a wrong answer keeps it, Escape and „Zrušiť“ return focus', async ({ page }) => {
+test('„Poslať e-mailom“ is a button with no mailto: href; the mail app opens only after the parental gate', async ({ page, browserName }) => {
   const box = await openBox(page);
-  const mail = box.getByRole('link', { name: 'Poslať e-mailom' });
-  const gate = page.getByRole('dialog', { name: 'Pre dospelých' });
+  const mail = box.getByRole('button', { name: 'Poslať e-mailom' });
+  const gate = page.getByRole('dialog', { name: 'Otázka pre dospelého' });
+  // no href that a middle-click, context menu, long-press or drag could open past the gate (sceptic, QA B1)
+  await expect(page.locator('a[href^="mailto:"]')).toHaveCount(0);
+  await expect(page.locator('a')).toHaveCount(0);
 
   await mail.click();
   await expect(gate).toBeVisible();
   const field = gate.getByRole('textbox', { name: 'Výsledok číslom' });
   await expect(field).toBeFocused();
-  await expect(gate).toContainText('Toto otvorí niečo mimo hry.');
-  expect(await mailClicks(page)).toEqual([false]);
+  await expect(gate).toContainText('Tento krok otvorí e-mail mimo hry. Najprv ho potvrdí dospelý.');
+  await expect(gate).toContainText('Pomoc nájdeš vždy v časti „Kde nájsť pomoc“.');
   await axe(page);
 
-  // empty, then wrong: the gate stays with the same task, calm message, nothing opens
+  // empty, not a number, then wrong: the gate stays with the same task, calm message, nothing opens
   const task = await page.locator('#gate-task').textContent();
+  expect(task).toMatch(/^Napíšte číslom, koľko je /);
   await gate.getByRole('button', { name: 'Pokračovať' }).click();
-  await expect(gate.getByRole('status')).toHaveText('Napíš výsledok číslom.');
+  await expect(gate.getByRole('status')).toHaveText('Napíšte výsledok číslom.');
+  await field.fill('abc');
+  await field.press('Enter');
+  await expect(gate.getByRole('status')).toHaveText('Napíšte výsledok číslom.');
   const right = await answer(page);
   await field.fill(String(right + 1));
   await field.press('Enter');
-  await expect(gate.getByRole('status')).toHaveText('To nie je správny výsledok. Skús to znova alebo zvoľ „Zrušiť“.');
+  await expect(gate.getByRole('status')).toHaveText('Tento výsledok nesedí. Skúste to znova alebo zvoľte „Zrušiť“.');
   await expect(gate).toBeVisible();
   await expect(page.locator('#gate-task')).toHaveText(task ?? '');
-  expect(await mailClicks(page)).toEqual([false]);
+  await expect(page.locator('a[href^="mailto:"]')).toHaveCount(0);
 
-  // Escape closes only the gate (not „O hre“) and returns focus to the link
+  // Escape closes only the gate (not „O hre“) and returns focus to the button
   await field.press('Escape');
+  await expect(gate).toHaveCount(0);
+  await expect(page.locator('[data-screen="about"]')).toBeVisible();
+  await expect(mail).toBeFocused();
+
+  // Escape after Tab has left the dialog's last button (focus may go to the page) still closes only the gate (QA N1)
+  await mail.click();
+  await expect(gate).toBeVisible();
+  await gate.getByRole('button', { name: 'Zrušiť' }).focus();
+  await page.keyboard.press('Tab');
+  await page.keyboard.press('Escape');
   await expect(gate).toHaveCount(0);
   await expect(page.locator('[data-screen="about"]')).toBeVisible();
   await expect(mail).toBeFocused();
@@ -109,22 +120,24 @@ test('the mailto: link opens only after the parental gate; a wrong answer keeps 
   await gate.getByRole('button', { name: 'Zrušiť' }).click();
   await expect(gate).toHaveCount(0);
   await expect(mail).toBeFocused();
-  expect(await mailClicks(page)).toEqual([false, false]);
+  expect(mailtos.get(page)).toEqual([]);
 
-  // the right answer lets exactly one click through
+  // the right answer opens the mail app once, with the comment
   await mail.click();
   await expect(gate).toBeVisible();
   await gate.getByRole('textbox', { name: 'Výsledok číslom' }).fill(String(await answer(page)));
   await gate.getByRole('button', { name: 'Pokračovať' }).click();
   await expect(gate).toHaveCount(0);
-  expect(await mailClicks(page)).toEqual([false, false, false, true]);
   await expect(box.getByRole('status')).toHaveText('Ak sa e-mailová aplikácia neotvorila, použite tlačidlo „Kopírovať text“.');
   await expect(mail).toBeFocused();
-
-  // the next click asks again
+  if (browserName === 'chromium') {
+    await expect.poll(() => mailtos.get(page)?.length).toBe(1);
+    expect(mailtos.get(page)?.[0]?.startsWith(`mailto:${FEEDBACK_EMAIL}?subject=Pripomienka%20k%20hre%20`)).toBe(true);
+  }
+  // still no mailto: href in the page, and the next click asks again
+  await expect(page.locator('a[href^="mailto:"]')).toHaveCount(0);
   await mail.click();
   await expect(gate).toBeVisible();
-  expect(await mailClicks(page)).toEqual([false, false, false, true, false]);
 });
 
 test('help numbers stay visible as plain text, with no tel: link', async ({ page }) => {

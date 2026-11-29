@@ -10,7 +10,7 @@ each console: `store/README.md` §4. Every limit and questionnaire wording here 
   appear only inside the game's help screen. No exclamation marks, no fear, no gendered forms about the player
   (Red Lines 5 and 9). No „certifikované“, „schválené ministerstvom“ or similar claims.
 - **Facts used:** two tracks, Kancelária STOPA (11–12) and Ozvena (13–15), four cases each, about 5 minutes per case,
-  one track fits a 45-minute lesson; teacher pack in docs/ucitel/. If content changes before submission, update here.
+  one track fits a 45-minute lesson; teacher pack in docs/ucitel/ (not published yet, so the description says "na vyžiadanie od VALIDION" until it is). If content changes before submission, update here.
 - Native Slovak read needed before submission (like every new text; docs/RELEASE.md condition 3).
 
 ---
@@ -51,9 +51,9 @@ Detektívna hra o podvodoch na internete pre deti od 11 do 15 rokov. Bez reklám
 ## 3. Promotional text (App Store, limit 170) and short description (Microsoft Store)
 
 ```text
-Bezplatná detektívna hra pre deti od 11 do 15 rokov. Rieš internetové prípady, hľadaj stopy a over si veci inou cestou. Bez reklám, bez účtov, bez zberu údajov.
+Bezplatná detektívna hra pre deti od 11 do 15 rokov. Deti riešia internetové prípady, hľadajú stopy a overujú si veci inou cestou. Bez reklám, účtov a zberu údajov.
 ```
-160 characters.
+164 characters.
 
 ## 4. Full description (all three stores, limit 4000)
 
@@ -68,34 +68,34 @@ DVE TRASY
 • Kancelária STOPA (odporúčame 11 – 12 rokov): detektívny klub spolužiakov, jedna stopa za druhou, jedno pravidlo v každom prípade.
 • Ozvena (odporúčame 13 – 15 rokov): školský podcast a jeho overovací stôl. Lepšie urobené podvrhy, viac dôkazov a následky, ktoré na seba nadväzujú.
 
-ČO SA DETI NAUČIA
+ČO SI DETI V HRE PRECVIČIA
 • spoznať falošnú výhru, podvodný odkaz a správu, ktorá súri
 • nikomu nedávať kód z SMS ani heslo
 • čo robiť pri vyskakovacom okne, ktoré straší
 • spoznať ponuku „ľahkej brigády“, ktorá je v skutočnosti podvod
 • prečo je „cheat zadarmo“ riziko pre účet
-• čo znamená, keď mobil zrazu stratí signál
+• čo môže znamenať, keď mobil bez zjavného dôvodu stratí signál
 • ako overiť správu „to som ja, mám nové číslo“
 • povedať to dospelému, ktorému dôverujú
 
-Hra učí len obranu: hľadať stopy, overiť si vec inou cestou a požiadať o pomoc. Po každom prípade nasleduje zhrnutie: stopy, jedno pravidlo a čo robiť, ak sa to už stalo. Pomýliť sa je v poriadku, hra vysvetlí, čo pomôže nabudúce.
+Hra učí len obranu: hľadať stopy, overiť si vec inou cestou a požiadať o pomoc. Po každom prípade nasleduje zhrnutie: stopy, jedno pravidlo a čo robiť, ak sa to už stalo. Pomýliť sa je v poriadku. Hra vysvetlí, čo pomôže nabudúce.
 
 DO ŠKOLY
-Jeden prípad trvá asi 5 minút, celá trasa sa zmestí do jednej vyučovacej hodiny. Pre učiteľov je k dispozícii plán hodiny, otázky do diskusie a diplom na vytlačenie.
+Jeden prípad trvá asi 5 minút, celá trasa sa zmestí do jednej vyučovacej hodiny. Plán hodiny, otázky do diskusie a diplom na vytlačenie sú pre učiteľov na vyžiadanie od VALIDION.
 
 SÚKROMIE
 • Hra nezbiera žiadne údaje a nič neodosiela.
 • Žiadne reklamy, účty, nákupy ani meno dieťaťa.
 • Postup sa ukladá len v zariadení.
 • Hrá sa aj bez internetu.
-• Odkaz na e-mail pre dospelých je chránený otázkou pre dospelých.
+• Pred otvorením e-mailu sa zobrazí jednoduchá otázka pre dospelého.
 
 POMOC
-Na obrazovke „Kde nájsť pomoc“ sú kontakty na linky pomoci pre deti a rady, čo robiť pri vydieraní, šikanovaní alebo keď cudzí človek chce tajomstvo.
+Na obrazovke „Kde nájsť pomoc“ sú kontakty na linky pomoci pre deti. Sú tam aj rady, čo robiť pri vydieraní, pri šikanovaní alebo keď cudzí človek žiada, aby niečo zostalo tajomstvom. Kontakty na pomoc sú v hre vždy dostupné, bez otázky pre dospelého.
 
 Všetky aplikácie, hry, mená a adresy v hre sú vymyslené. Kód hry má licenciu MIT, texty licenciu CC BY-SA 4.0.
 ```
-1,987 characters.
+2,133 characters.
 
 ## 5. Product features (Microsoft Store, up to 20 lines, 200 each)
 
@@ -167,7 +167,7 @@ The same facts for every questionnaire:
 
 - **Google Play, Target audience and content:** age groups **9–12 and 13–15** (the junior track is 11–12). „Appeals to
   children“: Yes. That brings the app under the **Families policy** (README §2). Ads: No.
-- **App Store:** Kids category, age band **9–11** (or, outside Kids, an age rating of 9+); Made for Kids → parental
+- **App Store:** Kids category, age band **9–11**, or, outside Kids, an age rating of 9+ (trade-off in README §2: 9–11 misstates the teen track); Made for Kids → parental
   gate present: Yes.
 - **Microsoft Store / IARC:** same answers as above; expected result the lowest or second-lowest band (e.g. PEGI 3 or
   PEGI 7). If the result is higher, an answer was misread.
@@ -179,14 +179,16 @@ The same facts for every questionnaire:
 
 Evidence in the code:
 
-- No runtime network calls in the store build: the only `fetch` (src/feedback/send.ts) is dropped from the bundle,
-  `scripts/store-check.ts` refuses the build if the feedback host or the send UI is present, and the CSP is
-  `connect-src 'self'`; tests/e2e/store.spec.ts fails on any request to another origin.
+- No request to any other origin; CSP `connect-src 'self'`. (The game loads only its own files.) The comment send code
+  (src/feedback/send.ts) is dropped from the store bundle, and `scripts/store-check.ts` refuses the build if the
+  feedback host, the send UI, `sendBeacon`, `XMLHttpRequest`, `WebSocket` or `EventSource`, or any URL host other than
+  w3.org and the help screen's plain-text addresses is present; tests/e2e/store.spec.ts fails on any request to
+  another origin.
 - Storage: progress and the sound setting in `localStorage` only (src/engine/progress.ts); nothing leaves the device.
   The comment draft lives in memory only.
 - No accounts, no names, no identifiers, no location, camera, microphone or contacts; no third-party SDK, analytics or ads.
-- „Kopírovať text“ copies the adult's comment to the clipboard on the device; „Poslať e-mailom“ opens the adult's own
-  mail app after the parental gate. The game itself sends nothing.
+- „Kopírovať text“ copies the adult's comment to the clipboard on the device; „Poslať e-mailom“ (only when the store
+  build sets `VITE_FEEDBACK_EMAIL`) opens the adult's own mail app after the parental gate. The game itself sends nothing.
 
 | Store | Question | Answer |
 |---|---|---|
