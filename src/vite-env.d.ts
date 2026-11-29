@@ -12,8 +12,12 @@ declare const __APP_VERSION__: string;
 /** The comment box's „Odoslať“ endpoint, or null (src/config.ts feedbackEndpoint), injected by `define` in vite.config.ts. */
 declare const __FEEDBACK_ENDPOINT__: string | null;
 
+/** VITE_LEGAL_DRAFT_PREVIEW=1 (e2e builds only): show the legal pages even while placeholders remain (src/content/legal.ts). */
+declare const __LEGAL_DRAFT_PREVIEW__: boolean;
+
 /** Build-time env (see src/config.ts feedbackEmail and feedbackEndpoint). */
 interface ImportMetaEnv {
   readonly VITE_FEEDBACK_EMAIL?: string;
   readonly VITE_FEEDBACK_ENDPOINT?: string;
+  readonly VITE_LEGAL_DRAFT_PREVIEW?: string;
 }

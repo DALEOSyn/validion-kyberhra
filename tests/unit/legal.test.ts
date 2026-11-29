@@ -4,6 +4,7 @@ import { resolve } from 'node:path';
 import { parse } from 'yaml';
 import { aboutLines } from '../../src/content/about.ts';
 import { PILOT } from '../../src/config.ts';
+import { hasPlaceholder, legalVisible, PLACEHOLDER_RE } from '../../src/content/legal.ts';
 import { legalIssues, loadContent, PLACEHOLDER, placeholderIssues } from '../../scripts/lib/content.ts';
 import { denyMatchers, fileRules, lintValue, parseDenylist } from '../../scripts/lib/redline.ts';
 import { LEGAL_PAGE_IDS, LegalFileSchema, type Legal } from '../../src/content/schema.ts';
@@ -40,9 +41,17 @@ describe('content/legal.yaml (adults’ pages from „O hre“)', () => {
       expect(t).toMatch(/localStorage/);
       expect(t).toMatch(/GitHub Pages/);
       expect(t).toMatch(/Úrad na ochranu osobných údajov Slovenskej republiky/);
-      expect(t).toMatch(/12 mesiacov/);
-      expect(t).toContain(`${PLACEHOLDER}: potvrdiť dobu uchovávania`);
+      expect(t).toMatch(/uzavreté prípady/);
+      expect(t).toMatch(/12 mesiacov po skončení pilotu/);
+      expect(t).toMatch(/nikdy nezverejníme a vymažeme ju hneď, ako ju vybavíme/);
+      expect(t).toMatch(/verejnom repozitári s históriou zmien/);
+      expect(t).not.toMatch(/anonymn/);
+      expect(t).toMatch(/len podľa textu, prípadu a času odoslania/);
     }
+    expect(page('sukromie').intro).toBe('Táto stránka vysvetľuje, aké údaje hra spracúva. O dieťati hra nezbiera nič.');
+    expect(send).toMatch(/kým ju nevybavíme, najdlhšie 12 mesiacov od doručenia/);
+    expect(send).toContain(`${PLACEHOLDER}: potvrdiť dobu uchovávania 12 mesiacov]`);
+    expect(send).toMatch(/Cloudflare ako poskytovateľ siete pri spojení vidí IP adresu/);
     expect(send).toMatch(/„Odoslať“/);
     expect(send).toMatch(/kto píše, prípad, hodnotenie a text pripomienky/);
     expect(send).toMatch(/verzia hry/);
@@ -59,7 +68,8 @@ describe('content/legal.yaml (adults’ pages from „O hre“)', () => {
     const imp = pageText('prevadzkovatel', false);
     for (const p of ['obchodné meno', 'sídlo', 'IČO', 'kontaktný e-mail']) expect(imp).toContain(`${PLACEHOLDER}: ${p}]`);
     const acc = pageText('pristupnost', false);
-    for (const t of ['WCAG 2.1', 'AA', 'axe-core', 'klávesnic', '320 px', '200 %', 'obmedzenie pohybu', 'Chromium', 'skutočných']) expect(acc).toContain(t);
+    for (const t of ['WCAG 2.1', 'AA', 'axe-core', 'klávesnic', '320 px', '200 %', 'obmedzenie pohybu', 'Chromium', 'skutočných', 'do 30 dní', 'podnet', 'Slovenská obchodná inšpekcia']) expect(acc).toContain(t);
+    expect(legal?.note).toMatch(/pre rodičov a učiteľov/);
     expect(page('pristupnost').updated).toMatch(/2026/);
   });
 
@@ -95,6 +105,25 @@ describe('content/legal.yaml (adults’ pages from „O hre“)', () => {
   });
 });
 
+describe('placeholders hide the legal pages in the live game', () => {
+  it('PLACEHOLDER_RE catches loose spellings, not ordinary words', () => {
+    for (const t of ['[DOPLNIŤ: IČO]', '[doplniť: x]', '[ DOPLNIT: x]', '[Doplnit x]']) expect(PLACEHOLDER_RE.test(t), t).toBe(true);
+    for (const t of ['Doplniť neskôr', 'DOPLNIŤ', '(DOPLNIŤ)', 'IČO 12345678']) expect(PLACEHOLDER_RE.test(t), t).toBe(false);
+  });
+  it('hasPlaceholder looks into every string; legalVisible hides the pages while one remains unless previewed', () => {
+    expect(hasPlaceholder({ a: ['ok', { b: 'x [ doplnit: y]' }] })).toBe(true);
+    expect(hasPlaceholder({ a: ['ok', { b: 'x' }], n: 1, z: null })).toBe(false);
+    expect(legalVisible({ a: '[DOPLNIŤ: IČO]' }, false)).toBe(false);
+    expect(legalVisible({ a: '[DOPLNIŤ: IČO]' }, true)).toBe(true);
+    expect(legalVisible({ a: 'IČO 12345678' }, false)).toBe(true);
+    // today's legal.yaml still has placeholders, so the default build shows no legal pages (e2e checks it too)
+    expect(legalVisible(legal, false)).toBe(false);
+  });
+  it('the deploy workflow never sets the preview flag', () => {
+    expect(readFileSync(resolve(ROOT, '.github/workflows/pages.yml'), 'utf8')).not.toMatch(/LEGAL_DRAFT_PREVIEW/);
+  });
+});
+
 describe('release guard: no [DOPLNIŤ placeholders once PILOT is false', () => {
   it('placeholderIssues allows them in the pilot and names each one otherwise', () => {
     const v = { a: 'IČO [DOPLNIŤ: IČO], sídlo [DOPLNIŤ: sídlo]', b: ['ok', { c: '[DOPLNIŤ: e-mail]' }] };
@@ -104,6 +133,7 @@ describe('release guard: no [DOPLNIŤ placeholders once PILOT is false', () => {
     expect(out[0]).toMatch(/^legal\.yaml: a: placeholder "\[DOPLNIŤ: IČO\]"/);
     expect(out[1]).toMatch(/^legal\.yaml: b\.1\.c: placeholder "\[DOPLNIŤ: e-mail\]"/);
     expect(placeholderIssues('legal.yaml', { a: 'Doplniť neskôr', b: 'IČO 12345678' }, false)).toEqual([]);
+    expect(placeholderIssues('about.yaml', { a: 'x [ doplnit: kontakt]' }, false)).toEqual(['about.yaml: a: placeholder "[ doplnit: kontakt]" must be filled in before a release with PILOT = false']);
   });
 
   it('loadContent refuses the content (and so the build) with PILOT false while placeholders remain', () => {

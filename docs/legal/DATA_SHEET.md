@@ -17,7 +17,7 @@ Kontakt vo veciach ochrany osobných údajov: [DOPLNIŤ: kontaktný e-mail].
 | --- | --- |
 | Účet, prihlásenie, meno, trieda, škola | Nie. Hra sa na nič z toho nepýta. |
 | Cookies, analytika, reklama, sledovanie | Nie. Stránka má prísnu politiku obsahu (CSP), ktorá povolí spojenie len s vlastnou adresou hry, prípadne so serverom pre pripomienky. |
-| Postup v hre | Hviezdy, posledná trasa a nastavenie zvuku sú len v úložisku prehliadača (localStorage) v danom zariadení. Neodosielajú sa. Vymaže ich tlačidlo „Vymazať postup“ alebo vymazanie údajov stránky v prehliadači. |
+| Postup v hre | Hviezdy, uzavreté prípady, posledná trasa a nastavenie zvuku sú len v úložisku prehliadača (localStorage) v danom zariadení. Neodosielajú sa. Tlačidlo „Vymazať postup“ vymaže hviezdy a uzavreté prípady; všetko vymaže vymazanie údajov stránky v prehliadači. |
 | Hra bez internetu | Prehliadač si uloží súbory hry (service worker). Neobsahujú údaje o dieťati. |
 | Čo hra odosiela o dieťati | Nič. |
 
@@ -31,17 +31,22 @@ vymazať tlačidlom „Vymazať postup“ alebo použiť súkromné okno prehlia
   500 znakov a verzia hry. Nič o dieťati ani o zariadení.
 - Cesta: prehliadač → server pre pripomienky na službe Cloudflare Workers (Cloudflare, Inc., USA), ktorý ju len
   posunie ďalej a neukladá → neverejný záznam (issue) v súkromnom repozitári na službe GitHub (GitHub, Inc., USA).
-  Údaje sa teda spracúvajú aj mimo EÚ. Záruky prenosu: [DOPLNIŤ: záruky prenosu do USA].
+  Údaje sa teda spracúvajú aj mimo EÚ. Záruky prenosu: [DOPLNIŤ: záruky prenosu do USA]. Cloudflare ako
+  poskytovateľ siete pri spojení vidí IP adresu a bežné údaje o spojení, podobne ako GitHub Pages pri načítaní hry.
 - Server nezapisuje ani neukladá IP adresu ani údaje o prehliadači (user agent). Na obmedzenie počtu pripomienok
-  si v pamäti drží len jednosmerný odtlačok (hash) IP adresy s náhodnou soľou. Záznamy (logy) služby sú vypnuté.
+  si v pamäti drží len jednosmerný odtlačok (hash) IP adresy s náhodnou soľou. Workers Logs a Logpush sú vypnuté.
 - Server pred uložením nahradí e-mailové adresy, telefónne čísla, odkazy a čísla účtov textom „[odstránené]“.
-- Pripomienky číta poverená osoba z tímu VALIDION. Pripomienka, ktorú zrejme napísalo dieťa alebo ktorá obsahuje niečo
-  osobné o dieťati, sa nezverejní a po vybavení sa vymaže. Ostatné pripomienky bez osobných údajov sa po kontrole
-  môžu zverejniť v prehľade pripomienok k hre.
-- Doba uchovávania: 12 mesiacov od doručenia. [DOPLNIŤ: potvrdiť dobu uchovávania 12 mesiacov]
+- Pripomienky číta poverená osoba z tímu VALIDION.
+- Doba uchovávania v súkromnom repozitári: kým sa pripomienka nevybaví, najdlhšie 12 mesiacov od doručenia.
+  [DOPLNIŤ: potvrdiť dobu uchovávania 12 mesiacov] Pripomienka, ktorú zrejme napísalo dieťa alebo ktorá obsahuje
+  niečo osobné o dieťati, sa nezverejní a vymaže sa hneď po vybavení.
+- Schválená pripomienka bez osobných údajov sa môže exportovať do verejného súboru `docs/feedback/feedback.csv` vo
+  verejnom repozitári hry. Ten má verejnú históriu zmien, preto tam pripomienka zostane verejná aj po uplynutí doby
+  uchovávania.
 - Účel: zlepšovanie hry. Právny základ: [DOPLNIŤ: právny základ spracúvania].
 - Pripomienku možno namiesto odoslania aj skopírovať alebo poslať vlastným e-mailom. Pri e-maile VALIDION dostane
-  adresu odosielateľa; e-mail sa po spracovaní vymaže a pripomienka sa uloží bez adresy.
+  adresu odosielateľa. Pripomienka sa po kontrole prepíše bez adresy do verejného záznamu (issue) v repozitári hry a
+  e-mail sa vymaže, najneskôr 12 mesiacov po skončení pilotu.
 
 ## Webhosting
 
@@ -51,8 +56,9 @@ tieto údaje nedostáva.
 
 ## Práva a dozor
 
-Dotknuté osoby majú práva podľa GDPR (prístup, oprava, vymazanie, obmedzenie, námietka). Pripomienky sú anonymné,
-preto ich možno nájsť len podľa času odoslania, prípadu a textu. Dozorný orgán: Úrad na ochranu osobných údajov
+Dotknuté osoby majú práva podľa GDPR (prístup, oprava, vymazanie, obmedzenie, námietka). Pripomienka neobsahuje meno
+ani kontakt, ak ich odosielateľ sám nenapíše do textu, preto ju možno nájsť len podľa textu, prípadu a času
+odoslania. Dozorný orgán: Úrad na ochranu osobných údajov
 Slovenskej republiky, Hraničná 12, 820 07 Bratislava 27.
 
 ## Odporúčanie pre školu

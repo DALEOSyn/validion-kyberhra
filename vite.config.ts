@@ -121,10 +121,13 @@ export default defineConfig(({ mode }) => {
   // VITE_FEEDBACK_ENDPOINT (optional) turns on „Odoslať“ and adds only its origin to connect-src. Unset: the build is
   // as before (the send code is a dead branch and is dropped from the bundle). A malformed value fails the build.
   const endpoint = feedbackEndpoint(env.VITE_FEEDBACK_ENDPOINT);
+  // VITE_LEGAL_DRAFT_PREVIEW=1 (e2e builds only, never in pages.yml) shows the legal pages of „O hre“ even while
+  // content/legal.yaml still has [DOPLNIŤ placeholders; without it they stay hidden until every one is filled in.
+  const legalPreview = env.VITE_LEGAL_DRAFT_PREVIEW === '1';
   return {
     base: './',
-    /** The version from package.json (pilot label) and the comment endpoint or null (src/vite-env.d.ts). */
-    define: { __APP_VERSION__: JSON.stringify(pkg.version), __FEEDBACK_ENDPOINT__: JSON.stringify(endpoint) },
+    /** The version from package.json (pilot label), the comment endpoint or null, and the legal-draft preview flag (src/vite-env.d.ts). */
+    define: { __APP_VERSION__: JSON.stringify(pkg.version), __FEEDBACK_ENDPOINT__: JSON.stringify(endpoint), __LEGAL_DRAFT_PREVIEW__: JSON.stringify(legalPreview) },
     plugins: [preact(), contentPlugin(), serviceWorkerPlugin(), cspPlugin(endpoint), noindexPlugin()],
     build: { target: 'es2022', sourcemap: false, assetsInlineLimit: 0 },
   };

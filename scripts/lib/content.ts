@@ -7,6 +7,7 @@ import { basename, join, relative } from 'node:path';
 import { parse } from 'yaml';
 import { aboutLines } from '../../src/content/about.ts';
 import { PILOT } from '../../src/config.ts';
+import { PLACEHOLDER_RE } from '../../src/content/legal.ts';
 import { strings } from './redline.ts';
 import type { z } from 'zod';
 import {
@@ -182,7 +183,7 @@ export function legalIssues(legal: Legal): string[] {
   return out;
 }
 
-/** The marker of a value VALIDION still has to supply, e.g. `[DOPLNIŤ: IČO]`. */
+/** The marker of a value VALIDION still has to supply, e.g. `[DOPLNIŤ: IČO]` (matched by PLACEHOLDER_RE). */
 export const PLACEHOLDER = '[DOPLNIŤ';
 
 /**
@@ -194,7 +195,8 @@ export function placeholderIssues(file: string, value: unknown, pilot: boolean):
   if (pilot) return [];
   const out: string[] = [];
   for (const [path, t] of strings(value)) {
-    if (t.includes(PLACEHOLDER)) out.push(`${file}: ${path.join('.')}: placeholder "${t.slice(t.indexOf(PLACEHOLDER)).split(']')[0]}]" must be filled in before a release with PILOT = false`);
+    const m = PLACEHOLDER_RE.exec(t);
+    if (m) out.push(`${file}: ${path.join('.')}: placeholder "${t.slice(m.index).split(']')[0]}]" must be filled in before a release with PILOT = false`);
   }
   return out;
 }

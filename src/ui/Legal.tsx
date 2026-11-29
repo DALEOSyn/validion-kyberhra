@@ -10,13 +10,18 @@ export const LEGAL_BACK = 'Späť na „O hre“';
 
 /**
  * One page for adults from content/legal.yaml (privacy notice, imprint, accessibility statement), opened from „O hre“.
- * Plain text only: addresses are never links (no links except the comment box's mailto:).
+ * Plain text only: addresses are never links (no links except the comment box's mailto:). A back button sits at the
+ * top and at the bottom; browser Back and Escape do the same (src/app.tsx).
  */
-export function LegalView({ page, onBack }: { page: LegalPage; onBack: () => void }) {
+export function LegalView({ page, note, onBack }: { page: LegalPage; note: string; onBack: () => void }) {
   return (
     <section class="screen legal" aria-label={page.title} data-screen="legal" data-legal={page.id}>
       <StageHeading>{page.title}</StageHeading>
+      <button type="button" class="btn alt legal-back-top" data-legal-back="top" onClick={onBack}>
+        {LEGAL_BACK}
+      </button>
       <p class="small muted legal-updated">{page.updated}</p>
+      <p class="small legal-note">{note}</p>
       {page.intro && <p>{page.intro}</p>}
       {page.sections.map((s) => (
         <section key={s.id} class="about-section" data-legal-section={s.id} aria-labelledby={`legal-${page.id}-${s.id}`}>
@@ -32,7 +37,7 @@ export function LegalView({ page, onBack }: { page: LegalPage; onBack: () => voi
           )}
         </section>
       ))}
-      <button type="button" class="btn" onClick={onBack}>
+      <button type="button" class="btn" data-legal-back="bottom" onClick={onBack}>
         {LEGAL_BACK}
       </button>
     </section>

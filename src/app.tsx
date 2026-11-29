@@ -23,6 +23,11 @@ type Screen =
   | { name: 'case'; track: TrackId; caseId: string; play: number }
   | { name: 'completion'; track: TrackId };
 
+/** After a legal page closes, focus goes back to the „O hre“ button that opened it. */
+function focusLegalOpener(id: LegalPageId) {
+  requestAnimationFrame(() => document.querySelector<HTMLButtonElement>(`[data-legal-open="${id}"]`)?.focus());
+}
+
 export function App() {
   const [progress, setProgress] = useState<Progress>(() => loadProgress());
   const [screen, setScreen] = useState<Screen>({ name: 'start' });
@@ -54,26 +59,49 @@ export function App() {
     document.title = track ? `${track.title} · ${START_TITLE}` : START_TITLE;
   }, [theme, track]);
 
-  // Browser and Android Back (QA F7): one history entry of our own while away from the start screen. Back from a case
-  // goes to its track (asking first while the case is mid-play), back from a track goes to the start screen. The
-  // entry is never popped by code (history.back() is async and races fast taps); after an in-app return to the start
-  // screen it is reused by the next track.
-  const away = screen.name !== 'start';
+  // Browser and Android Back (QA F7): one history entry of our own while away from the start screen or while „O hre“
+  // is open, and a second one while a legal page is open on top of „O hre“. Back from a case goes to its track (asking
+  // first while the case is mid-play), back from a track goes to the start screen, back from a legal page goes to
+  // „O hre“ (focus on the button that opened it; the comment draft lives here, so it is kept), back from „O hre“
+  // closes it. Entries are never popped by code (history.back() is async and races fast taps); after an in-app
+  // return they are reused by the next screen.
+  const away = screen.name !== 'start' || aboutOpen;
   const pushed = useRef(false);
+  const legalPushed = useRef(false);
   useEffect(() => {
     if (away && !pushed.current) {
       history.pushState({ stopa: true }, '');
       pushed.current = true;
     }
   }, [away]);
+  /** Pushes the base entry and (for a legal page) the second one at once, in the click handler, so a fast Back never pops past them. */
+  const pushAway = (legal: boolean) => {
+    if (!pushed.current) {
+      history.pushState({ stopa: true }, '');
+      pushed.current = true;
+    }
+    if (legal && !legalPushed.current) {
+      history.pushState({ stopa: 'legal' }, '');
+      legalPushed.current = true;
+    }
+  };
   // Read through refs: the listener is registered once, so it never sees a stale screen (effects run after paint).
   const screenRef = useRef(screen);
   screenRef.current = screen;
   useEffect(() => {
     const onPop = () => {
-      pushed.current = false;
+      // The entry just popped is the topmost of ours: the legal one if it is still there, else the base one.
+      if (legalPushed.current) legalPushed.current = false;
+      else pushed.current = false;
       const cur = screenRef.current;
-      if (cur.name === 'case') {
+      const legalWas = legalOpenRef.current;
+      if (aboutOpenRef.current && legalWas) {
+        setLegalOpen(null);
+        focusLegalOpener(legalWas);
+      } else if (aboutOpenRef.current) {
+        setAboutOpen(false);
+        requestAnimationFrame(() => aboutBtn.current?.focus());
+      } else if (cur.name === 'case') {
         history.pushState({ stopa: true }, '');
         pushed.current = true;
         const back: Screen = { name: 'track', track: cur.track };
@@ -148,12 +176,14 @@ export function App() {
     setHelpOpen(false);
     setLegalOpen(null);
     setAboutOpen(true);
+    pushAway(false);
   };
   /** Opens a legal page, or (null) goes back to „O hre“ with focus on the button that opened the page. */
   const showLegal = (id: LegalPageId | null) => {
     const was = legalOpenRef.current;
     setLegalOpen(id);
-    if (id === null && was) requestAnimationFrame(() => document.querySelector<HTMLButtonElement>(`[data-legal-open="${was}"]`)?.focus());
+    if (id) pushAway(true);
+    if (id === null && was) focusLegalOpener(was);
   };
   // Escape closes the help screen (QA F9). Registered once and read through a ref, so it works right after opening.
   const helpOpenRef = useRef(helpOpen);
@@ -178,7 +208,7 @@ export function App() {
       const legalWas = legalOpenRef.current;
       if (aboutOpenRef.current && legalWas) {
         setLegalOpen(null);
-        requestAnimationFrame(() => document.querySelector<HTMLButtonElement>(`[data-legal-open="${legalWas}"]`)?.focus());
+        focusLegalOpener(legalWas);
         return;
       }
       if (aboutOpenRef.current) {

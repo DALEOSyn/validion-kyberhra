@@ -66,6 +66,13 @@ the pilot. The "Kto píše" answers are "Zo školy", "Z rodiny", "Odborná verej
 - Teachers do not describe an upset child in an issue. The form sends those details privately to the pilot
   coordinator. If an issue still suggests a child is at risk, lock it, add `skryt`, and tell Roman so the school can
   be contacted.
+- **Retention (stated in the privacy notice, content/legal.yaml, and docs/legal/DATA_SHEET.md; keep all three in
+  step).** A comment issue in the private repository is kept until it is handled and deleted at the latest 12 months
+  after it was received (Roman to confirm; marked `[DOPLNIŤ: …]` in the notice). One that a child seems to have
+  written, or that holds anything personal about a child, is deleted as soon as it is handled. An approved comment
+  without personal data may be exported into the public `docs/feedback/feedback.csv`; it is then in a public git
+  history and stays public after the private issue is deleted. E-mails: deleted once filed, at the latest 12 months
+  after the pilot.
 - **Comments sent from the game (private repo `validion-kyberhra-feedback`).** Roman reads them (Roman,
   2026-11-26). If one looks like a child wrote it, or it holds anything personal about a child: never publish or
   approve it, add `skryt`, tell Roman, and delete the issue once it is handled. The sender is anonymous, so nobody

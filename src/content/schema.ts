@@ -429,6 +429,8 @@ export const LegalPageSchema = z.strictObject({
 export const LegalFileSchema = z.strictObject({
   /** Heading of the block of page buttons at the end of „O hre“. */
   heading: text,
+  /** Shown on every page under `updated`: a line for a child who lands there (informal ty), e.g. how to get back. */
+  note: text,
   pages: z.array(LegalPageSchema).min(1),
 });
 

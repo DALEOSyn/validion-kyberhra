@@ -12,7 +12,11 @@ import { existsSync } from 'node:fs';
  */
 const port = Number(process.env['PW_PORT'] ?? 4173);
 const baseURL = `http://127.0.0.1:${port}/`;
-/** A second build with VITE_FEEDBACK_EMAIL set, for tests/e2e/comment-email.spec.ts (its own outDir and port). */
+/**
+ * A second build with VITE_FEEDBACK_EMAIL set, for tests/e2e/comment.spec.ts (its own outDir and port). It and the third
+ * build also set VITE_LEGAL_DRAFT_PREVIEW, so tests/e2e/legal.spec.ts can open the legal pages that the default build
+ * hides while content/legal.yaml has placeholders.
+ */
 export const EMAIL_PORT = Number(process.env['PW_EMAIL_PORT'] ?? port + 1);
 export const FEEDBACK_EMAIL = 'pripomienky@validion.example';
 /** A third build with VITE_FEEDBACK_ENDPOINT (and the address) set, for tests/e2e/comment-send.spec.ts; page.route mocks it. */
@@ -57,14 +61,14 @@ export default defineConfig({
     {
       command: `npx vite build --outDir dist-email && npx vite preview --outDir dist-email --port ${EMAIL_PORT} --strictPort --host 127.0.0.1`,
       url: `http://127.0.0.1:${EMAIL_PORT}/`,
-      env: { VITE_FEEDBACK_EMAIL: FEEDBACK_EMAIL },
+      env: { VITE_FEEDBACK_EMAIL: FEEDBACK_EMAIL, VITE_LEGAL_DRAFT_PREVIEW: '1' },
       reuseExistingServer: !process.env['CI'],
       timeout: 120_000,
     },
     {
       command: `npx vite build --outDir dist-send && npx vite preview --outDir dist-send --port ${SEND_PORT} --strictPort --host 127.0.0.1`,
       url: `http://127.0.0.1:${SEND_PORT}/`,
-      env: { VITE_FEEDBACK_EMAIL: FEEDBACK_EMAIL, VITE_FEEDBACK_ENDPOINT: FEEDBACK_ENDPOINT },
+      env: { VITE_FEEDBACK_EMAIL: FEEDBACK_EMAIL, VITE_FEEDBACK_ENDPOINT: FEEDBACK_ENDPOINT, VITE_LEGAL_DRAFT_PREVIEW: '1' },
       reuseExistingServer: !process.env['CI'],
       timeout: 120_000,
     },

@@ -976,7 +976,8 @@ ol {
   text-align: left;
   max-width: 100%;
 }
-.legal-updated {
+.legal-updated,
+.legal-note {
   margin: 0;
 }
 /* Comment box for adults on „O hre“ (src/ui/CommentBox.tsx). */

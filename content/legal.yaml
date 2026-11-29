@@ -7,11 +7,12 @@
 # src/config.ts the validator (and so the build) fails while any of them remains.
 # Drafted without a lawyer; VALIDION has it checked before v1.0.
 heading: Pre dospelých a školy
+note: Táto stránka je pre rodičov a učiteľov. Do hry sa vrátiš tlačidlom „Späť“ hore alebo dole.
 pages:
   - id: sukromie
     title: Zásady ochrany súkromia
     updated: "Posledná úprava: 29. novembra 2026"
-    intro: Táto stránka vysvetľuje, aké údaje hra spracúva. Hra je pre deti, preto o dieťati nezbiera nič.
+    intro: Táto stránka vysvetľuje, aké údaje hra spracúva. O dieťati hra nezbiera nič.
     sections:
       - id: prevadzkovatel
         heading: Kto zodpovedá za údaje
@@ -23,8 +24,8 @@ pages:
         heading: Čo zostáva v zariadení
         text:
           - Hra nemá účty a nepýta sa na meno ani na iné údaje o dieťati.
-          - Postup v hre (hviezdy, posledná trasa a nastavenie zvuku) sa ukladá len v úložisku prehliadača (localStorage) v tomto zariadení. Nikam sa neodosiela a VALIDION ho nevidí.
-          - Postup vymažete tlačidlom „Vymazať postup“ na stránke trasy alebo vymazaním údajov stránky v nastaveniach prehliadača.
+          - Postup v hre (hviezdy, uzavreté prípady, posledná trasa a nastavenie zvuku) sa ukladá len v úložisku prehliadača (localStorage) v tomto zariadení. Nikam sa neodosiela a VALIDION ho nevidí.
+          - Tlačidlo „Vymazať postup“ na stránke trasy vymaže hviezdy a uzavreté prípady na oboch trasách. Všetko vrátane nastavenia zvuku vymažete vymazaním údajov stránky v nastaveniach prehliadača.
           - Aby hra fungovala aj bez internetu, prehliadač si uloží jej súbory. Nie sú v nich žiadne údaje o dieťati.
           - Hra nepoužíva cookies, analytické nástroje, reklamu ani sledovanie.
       - id: pripomienky
@@ -34,9 +35,12 @@ pages:
             when_send: true
           - text: "Odošle sa len to, čo vyberiete a napíšete: kto píše, prípad, hodnotenie a text pripomienky. K tomu sa pridá verzia hry. Neodosiela sa postup, žiadne identifikátory, cookies ani údaje o zariadení."
             when_send: true
+          # Update this paragraph (and docs/legal/DATA_SHEET.md, docs/FEEDBACK.md) if the comment server moves to another host.
           - text: Pripomienka prejde cez službu Cloudflare (Cloudflare, Inc.), ktorá ju len posunie ďalej a neukladá ju. Uloží sa ako neverejný záznam v súkromnom repozitári na službe GitHub (GitHub, Inc.). Obe spoločnosti sídlia v USA, údaje sa preto spracúvajú aj mimo Európskej únie.
             when_send: true
           - text: "Záruky pri prenose do USA: [DOPLNIŤ: záruky prenosu do USA]."
+            when_send: true
+          - text: Cloudflare ako poskytovateľ siete pri spojení vidí IP adresu a bežné údaje o spojení, podobne ako GitHub Pages pri načítaní hry.
             when_send: true
           - text: Náš server IP adresu ani údaje o prehliadači (user agent) nezapisuje a neukladá. IP adresu použije len na obmedzenie počtu pripomienok z jedného miesta. V pamäti si na to drží iba jej jednosmerný odtlačok (hash).
             when_send: true
@@ -44,10 +48,16 @@ pages:
             when_send: true
           - text: Táto verzia hry neodosiela nič, ani pripomienky. Pripomienku z rámčeka „Pripomienka pre dospelých“ môžete skopírovať alebo poslať zo svojho e-mailu.
             when_send: false
-          - Ak nám pripomienku pošlete e-mailom, dostaneme aj vašu e-mailovú adresu. Po spracovaní e-mail vymažeme a pripomienku uložíme bez adresy.
-          - Pripomienky číta tím VALIDION. Pripomienku bez osobných údajov môžeme po kontrole zverejniť v prehľade pripomienok k hre. Pripomienku, ktorú zrejme napísalo dieťa alebo ktorá obsahuje niečo osobné o dieťati, nikdy nezverejníme a po vybavení ju vymažeme.
+          - Ak nám pripomienku pošlete e-mailom, dostaneme aj vašu e-mailovú adresu. Pripomienku po kontrole prepíšeme bez adresy do verejného záznamu v repozitári hry a e-mail vymažeme.
           - "Účel: zlepšovanie hry. Právny základ: [DOPLNIŤ: právny základ spracúvania]."
-          - "Pripomienky vymažeme 12 mesiacov od doručenia. [DOPLNIŤ: potvrdiť dobu uchovávania 12 mesiacov]"
+      - id: uchovavanie
+        heading: Ako dlho pripomienky uchovávame
+        text:
+          - text: "Odoslanú pripomienku uchovávame v súkromnom repozitári, kým ju nevybavíme, najdlhšie 12 mesiacov od doručenia. [DOPLNIŤ: potvrdiť dobu uchovávania 12 mesiacov]"
+            when_send: true
+          - "Pripomienky číta tím VALIDION. Pripomienku, ktorú zrejme napísalo dieťa alebo ktorá obsahuje niečo osobné o dieťati, nikdy nezverejníme a vymažeme ju hneď, ako ju vybavíme."
+          - "E-mail s pripomienkou vymažeme po prepísaní, najneskôr 12 mesiacov po skončení pilotu."
+          - Schválenú pripomienku bez osobných údajov môžeme zaradiť do verejného prehľadu pripomienok k hre. Ten je vo verejnom repozitári s históriou zmien, preto tam pripomienka zostane verejná aj po uplynutí tejto doby.
       - id: hosting
         heading: Webová stránka
         text:
@@ -57,7 +67,7 @@ pages:
         heading: Vaše práva
         text:
           - Podľa nariadenia GDPR máte právo na prístup k údajom, ich opravu, vymazanie a obmedzenie spracúvania a právo namietať.
-          - Pripomienky sú anonymné. Ak chcete svoju pripomienku vymazať, napíšte nám, kedy ste ju poslali a k akému prípadu bola.
+          - Pripomienka neobsahuje meno ani kontakt, ak ich sami nenapíšete do textu. Preto ju vieme nájsť len podľa textu, prípadu a času odoslania. Ak ju chcete vymazať, napíšte nám tieto údaje.
           - Ak si myslíte, že údaje spracúvame v rozpore so zákonom, môžete podať návrh na začatie konania na Úrade na ochranu osobných údajov Slovenskej republiky.
         address: Úrad na ochranu osobných údajov Slovenskej republiky, Hraničná 12, 820 07 Bratislava 27
       - id: kontakt
@@ -114,6 +124,12 @@ pages:
       - id: kontakt
         heading: Kontakt
         text:
-          - Ak vám v hre niečo prekáža v prístupnosti, napíšte nám. Na e-mail odpovieme a pokúsime sa to opraviť.
+          - Ak vám v hre niečo prekáža v prístupnosti, napíšte nám. Na e-mail odpovieme do 30 dní a pokúsime sa to opraviť.
           - "E-mail: [DOPLNIŤ: kontaktný e-mail]"
+          - "[DOPLNIŤ: potvrdiť lehotu odpovede 30 dní]"
+      - id: podnet
+        heading: Ak odpoveď nestačí
+        text:
+          - "Ak s našou odpoveďou nebudete spokojní, alebo neodpovieme včas, môžete podať podnet orgánu dohľadu. [DOPLNIŤ: potvrdiť orgán dohľadu nad prístupnosťou]"
+        address: Slovenská obchodná inšpekcia, Ústredný inšpektorát, Bajkalská 21/A, 827 99 Bratislava
           - Pripomienku môžete poslať aj cez rámček „Pripomienka pre dospelých“ na obrazovke „O hre“.

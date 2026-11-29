@@ -369,20 +369,24 @@ help_line: Ak ťa niečo trápi, zavolaj na Linku detskej istoty 116 111.
 
 Three pages for adults, in formal *vy* (DECISIONS 2026-11-26): `sukromie` (Zásady ochrany súkromia), `prevadzkovatel`
 (Prevádzkovateľ hry, the imprint) and `pristupnost` (Vyhlásenie o prístupnosti). „O hre“ ends with a block headed
-`heading` with one button per page; a page replaces „O hre“ on screen (`src/ui/Legal.tsx`), and „Späť na „O hre““ or
-Escape goes back to „O hre“ with focus on the button that opened it (a second Escape closes „O hre“). The pages are
+`heading` with one button per page; a page replaces „O hre“ on screen (`src/ui/Legal.tsx`), and „Späť na „O hre““
+(at the top and the bottom), Escape or browser/Android Back goes back to „O hre“ with focus on the button that
+opened it and the comment draft kept (a second Escape or Back closes „O hre“ and stays in the game). The pages are
 in the bundle like all content, so the service worker caches them and they work offline. Fields:
 
-- `heading`; `pages`: `{ id, title, updated, intro?, sections }`. `id` is one of the three above; the validator
+- `heading`; `note` (shown on every page under `updated`, for a child who lands there, informal *ty*); `pages`: `{ id, title, updated, intro?, sections }`. `id` is one of the three above; the validator
   (`legalIssues`) requires each exactly once. `title` is the page heading and the button label. `updated` is the
   date line under the heading (the accessibility statement's date).
 - `sections`: `{ id, heading, text, address? }`, ids unique within a page. `text` works as in about.yaml, including
   `{ text, when_send }`, so the privacy notice is true in builds with and without „Odoslať“; every section keeps a
   paragraph in both. `address` is plain text without a scheme, never a link.
-- **Placeholders.** A value VALIDION still has to supply is written `[DOPLNIŤ: what]`, e.g. `[DOPLNIŤ: IČO]`. They
-  show as written in the pilot. With `PILOT = false` in `src/config.ts`, `placeholderIssues` makes any `[DOPLNIŤ`
-  left in **any** content file a validation error, so `npm run validate`, `npm test` and the build fail until each
-  one is filled in.
+- **Placeholders.** A value VALIDION still has to supply is written `[DOPLNIŤ: what]`, e.g. `[DOPLNIŤ: IČO]`
+  (matched loosely by `PLACEHOLDER_RE` in `src/content/legal.ts`: `/\[\s*DOPLNI[TŤ]/iu`). While any placeholder
+  remains in legal.yaml, „O hre“ shows neither the block nor the pages (`legalVisible`), so the live pilot never
+  shows a half-filled notice. Only a build with `VITE_LEGAL_DRAFT_PREVIEW=1` shows them anyway; the e-mail and send
+  e2e builds set it, `pages.yml` never does (a unit test checks). With `PILOT = false` in `src/config.ts`,
+  `placeholderIssues` makes any placeholder left in **any** content file a validation error, so `npm run validate`,
+  `npm test` and the build fail until each one is filled in.
 
 Like about.yaml, legal.yaml may name real organisations (VALIDION, GitHub, Cloudflare, Úrad na ochranu osobných údajov
 SR) and real addresses: the domains, denylist and phone rules skip it. The gender and IBAN rules still apply, and the
