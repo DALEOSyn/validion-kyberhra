@@ -12,7 +12,7 @@ tracks:
     # Ranks are badges, not role nouns (GDD §7, Red Line 9). The label is „Lupa“, so it does not clash with the
     # completion badge „Odznak STOPA“ (QA review of the completion screen).
     rank_label: Lupa
-    rank_new: Nová lupa
+    rank_new: Máš novú lupu
     ranks:
       - { min_stars: 0, name: Papierová lupa }
       - { min_stars: 3, name: Bronzová lupa }
@@ -92,7 +92,7 @@ tracks:
       rules_title: Štyri pravidlá Ozveny
       if_it_happened: >-
         Toto sa môže stať komukoľvek. Ak sa ti niečo z toho už stalo, povedz to hneď dospelému, ktorému dôveruješ.
-        Ak ide o účet, zmeň heslo z iného zariadenia a odhlás všetky zariadenia.
+        Ak ide o účet, zmeň heslo z iného zariadenia a odhlás sa zo všetkých zariadení.
         Ak išlo o peniaze, rodič volá banke na číslo z karty alebo z aplikácie. Kontakty nájdeš pod tlačidlom Pomoc.
     cast:
       - id: sara

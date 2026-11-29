@@ -67,7 +67,7 @@ test('J1 "Drak zadarmo" plays from the start screen to the closed case file', as
   // the debrief comes in four short pages
   await expect(page.getByText('UZAVRETÉ')).toBeVisible();
   await expect(page.getByRole('img', { name: 'Hviezdy: 3 z 3' })).toBeVisible();
-  await expect(page.getByText('Nová lupa: Bronzová lupa.')).toBeVisible();
+  await expect(page.getByText('Máš novú lupu: Bronzová lupa.')).toBeVisible();
   await axe(page);
   await page.getByRole('button', { name: 'Ďalej: Stopy' }).click();
   await expect(page.getByText('Stopy v tomto prípade')).toBeVisible();
