@@ -5,7 +5,7 @@ import { parse } from 'yaml';
 import { aboutLines } from '../../src/content/about.ts';
 import { PILOT } from '../../src/config.ts';
 import { hasPlaceholder, legalVisible, PLACEHOLDER_RE } from '../../src/content/legal.ts';
-import { legalIssues, loadContent, PLACEHOLDER, placeholderIssues } from '../../scripts/lib/content.ts';
+import { addressIssue, legalIssues, loadContent, PLACEHOLDER, placeholderIssues } from '../../scripts/lib/content.ts';
 import { denyMatchers, fileRules, lintValue, parseDenylist } from '../../scripts/lib/redline.ts';
 import { LEGAL_PAGE_IDS, LegalFileSchema, type Legal } from '../../src/content/schema.ts';
 
@@ -68,7 +68,17 @@ describe('content/legal.yaml (adults’ pages from „O hre“)', () => {
     const imp = pageText('prevadzkovatel', false);
     for (const p of ['obchodné meno', 'sídlo', 'IČO', 'kontaktný e-mail']) expect(imp).toContain(`${PLACEHOLDER}: ${p}]`);
     const acc = pageText('pristupnost', false);
-    for (const t of ['WCAG 2.1', 'AA', 'axe-core', 'klávesnic', '320 px', '200 %', 'obmedzenie pohybu', 'Chromium', 'skutočných', 'do 30 dní', 'podnet', 'Slovenská obchodná inšpekcia']) expect(acc).toContain(t);
+    for (const t of ['WCAG 2.1', 'AA', 'axe-core', 'klávesnic', '320 px', '200 %', 'obmedzenie pohybu', 'Chromium', 'skutočných', 'do 30 dní', 'podnet']) expect(acc).toContain(t);
+    // the escalation body is not known yet: a placeholder, never a named body stated as fact
+    const podnet = page('pristupnost').sections.find((s) => s.id === 'podnet');
+    expect(podnet?.address).toBe('[DOPLNIŤ: orgán dohľadu, ak sa uplatňuje]');
+    expect(JSON.stringify(legal)).not.toMatch(/obchodn\p{L}* inšpekci/u);
+    expect(page('pristupnost').sections.find((s) => s.id === 'kontakt')?.text).toEqual([
+      'Ak vám v hre niečo prekáža v prístupnosti, napíšte nám. Na e-mail odpovieme do 30 dní a pokúsime sa to opraviť.',
+      'E-mail: [DOPLNIŤ: kontaktný e-mail]',
+      '[DOPLNIŤ: potvrdiť lehotu odpovede 30 dní]',
+      'Pripomienku môžete poslať aj cez rámček „Pripomienka pre dospelých“ na obrazovke „O hre“.',
+    ]);
     expect(legal?.note).toMatch(/pre rodičov a učiteľov/);
     expect(page('pristupnost').updated).toMatch(/2026/);
   });
@@ -101,7 +111,17 @@ describe('content/legal.yaml (adults’ pages from „O hre“)', () => {
     const withSections = (sections: Legal['pages'][number]['sections']): Legal => ({ ...legal, pages: [{ ...a, sections }, b, c] });
     expect(legalIssues(withSections([s0, s0])).join('\n')).toMatch(/section ids must be unique/);
     expect(legalIssues(withSections([{ ...s0, address: 'https://x.example/' }])).join('\n')).toMatch(/without a scheme/);
+    expect(legalIssues(withSections([{ ...s0, address: 'Bajkalská 1, Bratislava - Pripomienku môžete poslať' }])).join('\n')).toMatch(/holds " - "/);
+    expect(legalIssues(withSections([{ ...s0, address: 'Hraničná 12. Ďalšia veta' }])).join('\n')).toMatch(/sentence-ending/);
     expect(legalIssues(withSections([{ ...s0, text: [{ text: 'a', when_send: true }] }])).join('\n')).toMatch(/no paragraph in a build without/);
+  });
+});
+
+describe('addresses are one plain line', () => {
+  it('addressIssue accepts names, postal and web addresses, and refuses list items or sentences', () => {
+    for (const a of ['Úrad na ochranu osobných údajov Slovenskej republiky, Hraničná 12, 820 07 Bratislava 27', 'github.com/DALEOSyn/validion-kyberhra', 'Sídlo: [DOPLNIŤ: sídlo]', 'Bratislava-Ružinov'])
+      expect(addressIssue(a), a).toBeNull();
+    for (const a of ['Bajkalská 21/A - Pripomienku', 'Hraničná 12.', 'Hraničná 12. Ďalšia', 'Napíšte nám!', 'Prečo?']) expect(addressIssue(a), a).not.toBeNull();
   });
 });
 

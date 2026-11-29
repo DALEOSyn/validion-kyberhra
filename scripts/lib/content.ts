@@ -144,6 +144,16 @@ export function helpIssues(help: Help): string[] {
  * about.yaml rules: the closing help line names 116 111 (Red Line 8); section ids are unique; addresses are plain
  * text, so they carry no scheme (no links except the comment box's mailto:).
  */
+/**
+ * An address is one plain line (a name and a postal or web address). A " - " (a YAML list item swallowed by a
+ * mis-indented line) or sentence-ending punctuation means a paragraph ended up in the address. Pure, unit-tested.
+ */
+export function addressIssue(address: string): string | null {
+  if (/\s-\s/.test(address)) return 'holds " - " (a list item indented into the address?)';
+  if (/[.!?…](?:\s|$)/u.test(address)) return 'holds sentence-ending punctuation (a paragraph in the address?)';
+  return null;
+}
+
 export function aboutIssues(about: About): string[] {
   const out: string[] = [];
   if (!/116\s?111/.test(about.help_line)) out.push('about.yaml: help_line must name Linka detskej istoty 116 111 (Red Line 8)');
@@ -152,6 +162,8 @@ export function aboutIssues(about: About): string[] {
   if (about.sections.filter((s) => s.comment_box).length > 1) out.push('about.yaml: comment_box may be on one section only');
   for (const s of about.sections) {
     if (s.address && /^[a-z][a-z0-9+.-]*:/i.test(s.address)) out.push(`about.yaml: section ${s.id}: write the address without a scheme (plain text, never a link)`);
+    const aIssue = s.address ? addressIssue(s.address) : null;
+    if (aIssue) out.push(`about.yaml: section ${s.id}: address ${aIssue}`);
     if (s.address_note && !s.address) out.push(`about.yaml: section ${s.id}: address_note needs an address`);
     for (const send of [true, false]) {
       if (aboutLines(s.text, send).length === 0) out.push(`about.yaml: section ${s.id}: has no paragraph in a build ${send ? 'with' : 'without'} „Odoslať“`);
@@ -175,6 +187,8 @@ export function legalIssues(legal: Legal): string[] {
     if (new Set(ids).size !== ids.length) out.push(`legal.yaml: page ${p.id}: section ids must be unique`);
     for (const s of p.sections) {
       if (s.address && /^[a-z][a-z0-9+.-]*:/i.test(s.address)) out.push(`legal.yaml: ${p.id}.${s.id}: write the address without a scheme (plain text, never a link)`);
+      const aIssue = s.address ? addressIssue(s.address) : null;
+      if (aIssue) out.push(`legal.yaml: ${p.id}.${s.id}: address ${aIssue}`);
       for (const send of [true, false]) {
         if (aboutLines(s.text, send).length === 0) out.push(`legal.yaml: ${p.id}.${s.id}: has no paragraph in a build ${send ? 'with' : 'without'} „Odoslať“`);
       }

@@ -127,9 +127,9 @@ pages:
           - Ak vám v hre niečo prekáža v prístupnosti, napíšte nám. Na e-mail odpovieme do 30 dní a pokúsime sa to opraviť.
           - "E-mail: [DOPLNIŤ: kontaktný e-mail]"
           - "[DOPLNIŤ: potvrdiť lehotu odpovede 30 dní]"
+          - Pripomienku môžete poslať aj cez rámček „Pripomienka pre dospelých“ na obrazovke „O hre“.
       - id: podnet
         heading: Ak odpoveď nestačí
         text:
-          - "Ak s našou odpoveďou nebudete spokojní, alebo neodpovieme včas, môžete podať podnet orgánu dohľadu. [DOPLNIŤ: potvrdiť orgán dohľadu nad prístupnosťou]"
-        address: Slovenská obchodná inšpekcia, Ústredný inšpektorát, Bajkalská 21/A, 827 99 Bratislava
-          - Pripomienku môžete poslať aj cez rámček „Pripomienka pre dospelých“ na obrazovke „O hre“.
+          - Ak s našou odpoveďou nebudete spokojní, alebo neodpovieme včas, môžete podať podnet orgánu dohľadu.
+        address: "[DOPLNIŤ: orgán dohľadu, ak sa uplatňuje]"
