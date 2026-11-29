@@ -3,8 +3,8 @@
 # Real organisations (VALIDION, GitHub, Cloudflare, Úrad na ochranu osobných údajov SR) and real addresses may be named
 # here, as on „O hre“ (Red Line 1 exemption in scripts/lib/redline.ts). Gender, exclamation-mark and IBAN rules still
 # apply to every value. Addresses are plain text only, never links.
-# Values VALIDION still has to supply are written as [DOPLNIŤ: …]. They show in the pilot; with PILOT = false in
-# src/config.ts the validator (and so the build) fails while any of them remains.
+# Values VALIDION still has to supply are written as [DOPLNIŤ: …]. While any remains, the legal pages are hidden
+# (src/content/legal.ts legalVisible); with PILOT = false in src/config.ts the validator (and so the build) fails.
 # Drafted without a lawyer; VALIDION has it checked before v1.0.
 heading: Pre dospelých a školy
 note: Táto stránka je pre rodičov a učiteľov. Do hry sa vrátiš tlačidlom „Späť“ hore alebo dole.

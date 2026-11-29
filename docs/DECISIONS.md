@@ -19,5 +19,5 @@ Gates and producer decisions. A task that depends on an open gate is not started
 | 2026-11-29 | Human reviewers | Roman | A native Slovak reader and a school psychologist are ready. Review packs prepared by the producer; their findings go in as „Odborná recenzia“ issues. |
 
 ## Open gates
-- **G-v1.0** (Roman): remove the pilot label and `noindex`, after "Blokuje vydanie" feedback is closed.
+- **G-v1.0** (Roman): remove the pilot label and `noindex`. Conditions and steps: docs/RELEASE.md §1 and §5.
 - **Store release** (Roman): Microsoft Store, Google Play, App Store; not started.
