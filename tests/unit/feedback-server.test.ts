@@ -151,6 +151,10 @@ describe('server/feedback core: redaction', () => {
     expect(redact('Účet sk31 1200 0000 1987 4263 7541 je tu.')).toBe(`Účet ${REDACTED} je tu.`);
     expect(redact('IBAN Sk3112000000198742637541.')).toBe(`IBAN ${REDACTED}.`);
     expect(redact('Iný gb29 nwbk 6016 1331 9268 19 tu.')).toBe(`Iný ${REDACTED} tu.`);
+    // mixed case needs at least 10 digits (boundary pinned), and a word after the IBAN is never swallowed
+    expect(redact('Kód ab12 3456 78cd efg9 ok.')).toBe('Kód ab12 3456 78cd efg9 ok.');
+    expect(redact('Kód ab12 3456 78cd ef90 ok.')).toBe(`Kód ${REDACTED} ok.`);
+    expect(redact('Účet SK31 1200 0000 1987 4263 7541 JE tu.')).toBe(`Účet ${REDACTED} JE tu.`);
     expect(redact('Úloha J1 je ok12 hra je super dobra')).toBe('Úloha J1 je ok12 hra je super dobra');
     expect(redact('Účet ＳＫ３１ １２００ ００００ １９８７ ４２６３ ７５４１')).toBe(`Účet ${REDACTED}`);
     expect(redact('Píšte na ｊａｎａ＠ｓｋｏｌａ．ｅｘａｍｐｌｅ')).toBe(`Píšte na ${REDACTED}`);

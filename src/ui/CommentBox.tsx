@@ -59,8 +59,9 @@ export function CommentBox({
   const [local, setLocal] = useState<Status>('idle');
   const status: Status = sendState.status !== 'idle' ? sendState.status : local;
   const setStatus = (s: Status) => {
-    // A running send keeps its status (and the lock) until its answer arrives.
-    if (sendState.status !== 'sending') sendState.setStatus('idle');
+    // A running send keeps its status (and the lock) until its answer arrives. Read the live flag, not the
+    // status captured at render: a slow clipboard call may finish after „Odoslať“ (sceptic review).
+    if (!sendState.inFlight.current) sendState.setStatus('idle');
     setLocal(s);
   };
   const [hp, setHp] = useState('');
@@ -73,6 +74,14 @@ export function CommentBox({
   const [startOpen] = useState(() => !sameDraft(draft, EMPTY_DRAFT) || sendState.status !== 'idle');
   /** The status at mount: a reopened box shows the last outcome without moving focus or scrolling. */
   const shown = useRef<Status>(status);
+  // A live region that already holds text at mount is not read out: fill it one tick later, so an outcome that
+  // arrived while „O hre“ was closed is announced (QA review). Focus stays where it is.
+  const [announced, setAnnounced] = useState(() => shown.current === 'idle');
+  useEffect(() => {
+    if (announced) return;
+    const t = setTimeout(() => setAnnounced(true), 100);
+    return () => clearTimeout(t);
+  }, [announced]);
   const { role, rating, text } = draft;
 
   const comment: Comment | null = role ? { role, case: draft.case, rating, text } : null;
@@ -257,7 +266,7 @@ export function CommentBox({
         </button>
       </div>
       <p class="comment-status" id={STATUS_ID} ref={statusLine} role="status">
-        {status === 'idle' ? '' : TEXTS[status]}
+        {status === 'idle' || !announced ? '' : TEXTS[status]}
       </p>
       {status === 'copyFailed' && (
         <label class="comment-field">
