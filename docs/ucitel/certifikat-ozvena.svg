@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xml:lang="sk" lang="sk" width="210mm" height="297mm" viewBox="0 0 210 297" role="img" aria-labelledby="t d">
+  <title id="t">Certifikát Ozvena</title>
+  <desc id="d">Tlačový certifikát A4 pre trasu Ozvena s prázdnym riadkom na meno, štyrmi pravidlami a číslom Linky detskej istoty 116 111.</desc>
+  <style>
+    .serif { font-family: Georgia, 'Times New Roman', serif; }
+    .sans { font-family: 'Segoe UI', Arial, sans-serif; }
+    .navy { fill: #14213d; }
+    .amber { fill: #b86e00; }
+    .muted { fill: #55607a; }
+  </style>
+
+  <!-- paper and frame (light background, printer friendly) -->
+  <rect x="0" y="0" width="210" height="297" fill="#ffffff"/>
+  <rect x="10" y="10" width="190" height="277" fill="#ffffff" stroke="#14213d" stroke-width="2.4"/>
+  <rect x="10" y="10" width="190" height="9" fill="#14213d"/>
+  <text x="18" y="16.3" class="sans" fill="#f2a541" font-size="3.6" letter-spacing="0.8">SPIS UZAVRETÝ · ODVYSIELANÉ</text>
+  <circle cx="189" cy="14.5" r="1.8" fill="#f2a541"/>
+
+  <!-- waveform motif -->
+  <g transform="translate(105 42)" stroke="#14213d" stroke-width="1.4" stroke-linecap="round">
+    <line x1="-24" y1="-2" x2="-24" y2="2"/>
+    <line x1="-20" y1="-5" x2="-20" y2="5"/>
+    <line x1="-16" y1="-3" x2="-16" y2="3"/>
+    <line x1="-12" y1="-9" x2="-12" y2="9"/>
+    <line x1="-8" y1="-6" x2="-8" y2="6"/>
+    <line x1="-4" y1="-12" x2="-4" y2="12" stroke="#f2a541"/>
+    <line x1="0" y1="-8" x2="0" y2="8" stroke="#f2a541"/>
+    <line x1="4" y1="-12" x2="4" y2="12" stroke="#f2a541"/>
+    <line x1="8" y1="-6" x2="8" y2="6"/>
+    <line x1="12" y1="-9" x2="12" y2="9"/>
+    <line x1="16" y1="-3" x2="16" y2="3"/>
+    <line x1="20" y1="-5" x2="20" y2="5"/>
+    <line x1="24" y1="-2" x2="24" y2="2"/>
+  </g>
+
+  <text x="105" y="70" text-anchor="middle" class="sans muted" font-size="4" letter-spacing="0.8">LIPOVEC · INTERNETOVÉ PRÍPADY</text>
+  <text x="105" y="85" text-anchor="middle" class="serif navy" font-size="14" font-weight="bold">Ozvena</text>
+  <text x="105" y="95" text-anchor="middle" class="sans navy" font-size="5.6">Overovací stôl · Odznak „Odvysielané“</text>
+
+  <text x="105" y="110" text-anchor="middle" class="sans navy" font-size="4.6">Tento certifikát patrí</text>
+  <line x1="40" y1="124" x2="170" y2="124" stroke="#14213d" stroke-width="0.4"/>
+  <text x="105" y="129" text-anchor="middle" class="sans muted" font-size="3">meno sa píše rukou</text>
+  <text x="105" y="139" text-anchor="middle" class="sans navy" font-size="4.6">za prácu pri overovacom stole Ozveny.</text>
+
+  <!-- rules -->
+  <text x="105" y="153" text-anchor="middle" class="serif amber" font-size="5.2" font-weight="bold">Štyri pravidlá overovacieho stola</text>
+  <g class="sans navy" font-size="4.1">
+    <text x="24" y="164" class="amber" font-weight="bold">1</text>
+    <text x="31" y="164">Keď za ľahkú prácu chcú tvoj účet,</text>
+    <text x="31" y="169.5">tak odmietni a povedz to dospelému.</text>
+
+    <text x="24" y="179" class="amber" font-weight="bold">2</text>
+    <text x="31" y="179">Keď ponúkajú cheat mimo oficiálneho obchodu,</text>
+    <text x="31" y="184.5">tak ho nesťahuj ani nespúšťaj.</text>
+
+    <text x="24" y="194" class="amber" font-weight="bold">3</text>
+    <text x="31" y="194">Keď zmizne signál a príde nečakaná obnova hesla,</text>
+    <text x="31" y="199.5">tak s rodičom hneď volaj operátorovi.</text>
+
+    <text x="24" y="209" class="amber" font-weight="bold">4</text>
+    <text x="31" y="209">Keď známy píše z nového čísla o peniaze,</text>
+    <text x="31" y="214.5">tak mu zavolaj na staré číslo.</text>
+  </g>
+  <text x="105" y="225" text-anchor="middle" class="serif navy" font-size="4.6" font-style="italic">Spomaľ. Over si to inou cestou. Povedz to niekomu, komu dôveruješ.</text>
+
+  <!-- help box -->
+  <rect x="22" y="231" width="166" height="22" fill="#ffffff" stroke="#14213d" stroke-width="0.8"/>
+  <text x="105" y="240" text-anchor="middle" class="sans navy" font-size="3.9">Pri peniazoch, účtoch a vyhrážkach to rieš s dospelým, ktorému dôveruješ.</text>
+  <text x="105" y="248" text-anchor="middle" class="sans navy" font-size="5" font-weight="bold">Linka detskej istoty 116 111</text>
+
+  <!-- date and signature -->
+  <line x1="28" y1="266" x2="88" y2="266" stroke="#14213d" stroke-width="0.3"/>
+  <text x="58" y="270.5" text-anchor="middle" class="sans muted" font-size="3">dátum</text>
+  <line x1="122" y1="266" x2="182" y2="266" stroke="#14213d" stroke-width="0.3"/>
+  <text x="152" y="270.5" text-anchor="middle" class="sans muted" font-size="3">podpis učiteľa alebo učiteľky</text>
+
+  <text x="105" y="279" text-anchor="middle" class="sans muted" font-size="3.2">VALIDION · Lipovec je vymyslené mesto, všetky postavy a značky sú vymyslené.</text>
+</svg>

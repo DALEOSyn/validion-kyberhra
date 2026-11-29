@@ -1,0 +1,53 @@
+# Plán hodiny: Ozvena (7. až 9. ročník, 13–15 rokov)
+
+Jedna vyučovacia hodina, 45 minút. Priebeh zodpovedá návodu `../pilot/UCITEL.md`. Otázky na rozhovor sú v `OTAZKY.md`, certifikát v `CERTIFIKAT.md`.
+
+## Cieľ hodiny
+Žiaci pracujú za overovacím stolom školského podcastu Ozvena a overujú tipy, ktoré prídu do redakcie. Spoznajú podvody, s ktorými sa ľudia v ich veku naozaj stretávajú, a odnesú si štyri pravidlá a záverečnú vetu Sáry: „Spomaľ. Over si to inou cestou. Povedz to niekomu, komu dôveruješ.“
+
+## Ciele učenia (GDD §10)
+Po hodine žiaci vedia:
+- **LO-X1** zastaviť sa a overiť si správu cestou, ktorú sami otvoria alebo už poznajú, nie cestou, ktorú ponúka správa;
+- **LO-X2** povedať to dospelému, ktorému dôverujú, keď ide o peniaze, kódy, cudzích ľudí alebo stratu účtu;
+- **LO-X3** vymenovať prvé dva kroky „Ak sa to už stalo“;
+- **LO-X4** odlíšiť neutrálne detaily (logo, meno, fotka, hlas, počet sledovateľov, slušný tón) od skutočných stôp (čo správa chce, zhon, cesta, ktorou prišla);
+- **LO-T1** spoznať nábor na posielanie cudzích peňazí cez vlastný účet (anglicky money mule; „prácou“ je požičať svoj bankový účet), odmietnuť ho a poznať poradie krokov, ak už niekto súhlasil (T1 Ľahká brigáda);
+- **LO-T2** sťahovať hry a doplnky len z oficiálneho obchodu alebo od vývojára, nespúšťať stiahnuté cheaty a po krádeži hesiel obnoviť účty z čistého zariadenia, najprv e-mail (T2 Cheat zadarmo);
+- **LO-T3** pri náhlej dlhšej strate signálu to povedať rodičovi, ktorý hneď volá operátorovi; jednorazový kód nedať nikomu, ani „podpore“; obnovu účtu otvárať len vlastnou cestou; zverejňovať menej osobných údajov a radšej overovať prihlásenie v aplikácii než cez SMS (T3 Bez signálu);
+- **LO-T4** nebrať hlas ani fotku ako dôkaz; pri „novom čísle a peniazoch“ volať na staré číslo alebo niekomu, kto je s tým človekom; dohodnúť si rodinné heslo (T4 Nové číslo).
+
+## Príprava
+- Adresu hry dostanete od VALIDION. Otvorte ju na každom zariadení ešte pred hodinou. Po prvom načítaní hra spravidla beží aj bez internetu.
+- Zahrajte si sami prípad T1. Trvá asi 7 až 9 minút.
+- Rodičom pošlite vopred list `../pilot/RODICIA.md`.
+- Ak chcete rozdať certifikáty, vytlačte `certifikat-ozvena.svg` (pozri `CERTIFIKAT.md`).
+- Žiaci sa nikam neprihlasujú a nič o sebe nezadávajú.
+- **Citlivé miesto T1:** Kristián a Oto sú v príbehu terčom náboru, nie zločincami. Nerozprávajte o trestoch ani o veku trestnej zodpovednosti. Hra uvádza právnu vetu raz, v debriefe, spolu s ďalším krokom.
+
+## Priebeh (45 minút)
+| Čas | Čo robíte |
+| --- | --- |
+| 0–5 | Úvod: „Dnes si ukážeme, ako vyzerajú podvody, ktoré chodia aj ľuďom v našom veku, a čo vtedy urobiť.“ Ukážte tlačidlo „Pomoc“ a povedzte číslo Linky detskej istoty 116 111. Nestrašte. Podvod sa môže stať komukoľvek. |
+| 5–35 | Žiaci hrajú samostatne alebo vo dvojiciach, ideálne T1 a T2. Kto skončí skôr, hrá T3. Pomôžte, keď sa zaseknú, ale neprezrádzajte odpoveď. Poznačte si, kde sa zasekli a koľko minút trval prípad. |
+| 35–40 | Rozhovor: 1 až 2 otázky z `OTAZKY.md` k prípadom, ktoré hrala väčšina. Pravidlá napíšte na tabuľu. Pripomeňte: pri peniazoch, účtoch a vyhrážkach to riešiť s dospelým, ktorému dôverujú, a 116 111. |
+| 40–45 | Hlasovanie naslepo podľa `../pilot/UCITEL.md` („Bavilo vás to?“, „Bolo to zrozumiteľné?“). |
+
+Ak používate vstupný lístok `../pilot/LISTOK.md`: verzia A 5–8, hranie 8–35. Verziu B dajte o týždeň (3 minúty). Pri variante na dve hodiny ju dajte na začiatku hodiny 2 pred opakovaním a hranie skráťte na 27 minút.
+
+## Variant na dve hodiny
+Prípady trvajú v pilote 7 až 9 minút, preto sa všetky štyri do jednej hodiny nezmestia.
+- **Hodina 1:** úvod 5 min, T1 a T2 30 min, rozhovor 5 min, hlasovanie 5 min.
+- **Hodina 2 (najlepšie do týždňa):** 5 min opakovanie: žiaci doplnia konce pravidiel T1 a T2 z tabule. Potom 30 min T3, T4 a záverečná scéna „Odvysielané“. 5 min rozhovor, 5 min hlasovanie a certifikáty pre všetkých naraz.
+- Dobrovoľný nápad domov po T4: dohodnúť sa v rodine na rodinnom hesle. Nič sa neodovzdáva a v triede sa nezisťuje, kto to urobil.
+- Postup sa ukladá len v prehliadači daného zariadenia. Nech žiaci v druhej hodine sedia pri tom istom zariadení a medzi hodinami nemažte údaje prehliadača. Ďalší prípad sa odomkne, keď je predošlý dohraný.
+
+## Keď zlyhá technika
+- **Málo funkčných zariadení:** hrajte v dvojiciach alebo trojiciach.
+- **Hra sa nenačíta na žiadnom zariadení:** premietnite jeden prípad na tabuľu a hrajte ho spoločne. Možnosti A až D majú pevné poradie, trieda hlasuje zdvihnutím ruky.
+- **Bez projektora aj bez zariadení:** urobte rozhovor podľa `OTAZKY.md` a štyroch pravidiel z certifikátu. Hru presuňte na ďalšiu hodinu.
+- **Zariadenie zamrzne uprostred prípadu:** obnovte stránku. Prípad sa začne odznova, hotové prípady zostávajú.
+
+## Pomoc
+- V hre je na každej obrazovke tlačidlo „Pomoc“, ktoré otvorí obrazovku „Kde nájsť pomoc“.
+- **Linka detskej istoty 116 111.** Pri bezprostrednom ohrození volajte **112**.
+- Ak žiak povie niečo osobné, postupujte podľa časti „Ak dieťa povie niečo osobné“ v `../pilot/UCITEL.md`. Pri peniazoch, účtoch alebo ponuke práce informujte rodiča ešte v ten deň. Nepýtajte sa, čo sa komu už stalo.
