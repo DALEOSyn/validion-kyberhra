@@ -46,6 +46,7 @@ jobs:
       - run: npm test
       - run: npm run redline
       - run: npm run build
+      - run: npm run build:store
       - name: Feedback server typecheck (server/feedback)
         working-directory: server/feedback
         run: npm ci --ignore-scripts && npm run typecheck
@@ -70,6 +71,7 @@ jobs:
       - run: npm test
       - run: npm run redline
       - run: npm run build
+      - run: npm run build:store
 
   e2e:
     name: e2e play-through, axe, offline (Playwright, --trace off)

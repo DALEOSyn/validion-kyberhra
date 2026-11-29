@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'preact/hooks';
 import { feedbackEmail } from '../config.ts';
 import { CASE_OPTIONS, type Comment, commentActions, commentBody, commentSubject, type Draft, EMPTY_DRAFT, MAX_TEXT, ROLE_OPTIONS, sameDraft, TEXTS, WHOLE_GAME } from '../feedback/comment.ts';
 import { payload, sendComment } from '../feedback/send.ts';
+import { ParentalGate } from './ParentalGate.tsx';
 
 /**
  * The comment box on the „O hre“ screen (section with `comment_box: true` in content/about.yaml). „Kopírovať text“
@@ -15,11 +16,16 @@ import { payload, sendComment } from '../feedback/send.ts';
  * against a second POST from a fast double-click. Both live in App, so closing and reopening „O hre“ while a send is
  * running keeps the box locked and still shows the outcome when it arrives. After it is sent, the draft is cleared
  * only if it still equals what was sent.
+ *
+ * Store build (VITE_STORE=1, store/README.md): never „Odoslať“ (vite.config.ts drops the endpoint), and „Poslať
+ * e-mailom“ opens the mail app only after the parental gate (src/ui/ParentalGate.tsx), on every click.
  */
 
 /** Build-time address; null hides „Poslať e-mailom“. */
 const EMAIL = feedbackEmail(import.meta.env.VITE_FEEDBACK_EMAIL);
-/** Build-time endpoint (vite.config.ts `define`); null hides „Odoslať“ and drops the send code from the bundle. */
+/** Store build (VITE_STORE=1): the mailto: link opens only after the parental gate (src/ui/ParentalGate.tsx). */
+const STORE = __STORE__;
+/** Build-time endpoint (vite.config.ts `define`); null hides „Odoslať“ and drops the send code from the bundle. Always null in a store build. */
 const ENDPOINT: string | null = __FEEDBACK_ENDPOINT__;
 
 /** The mailto: URL for a comment (RFC 6068: line breaks as CRLF, everything percent-encoded). Pure, unit-tested. */
@@ -68,6 +74,10 @@ export function CommentBox({
   const fallback = useRef<HTMLTextAreaElement>(null);
   const copyButton = useRef<HTMLButtonElement>(null);
   const statusLine = useRef<HTMLParagraphElement>(null);
+  const mailLink = useRef<HTMLAnchorElement>(null);
+  /** Store build: whether the parental gate is open, and a one-shot pass for the click that follows a right answer. */
+  const [gate, setGate] = useState(false);
+  const gatePassed = useRef(false);
   /** App's flag, set synchronously on the first click, so a second click before the re-render cannot post again. */
   const inFlight = sendState.inFlight;
   // Open when a draft is kept from before, or a send is running or has an outcome to show.
@@ -129,7 +139,27 @@ export function CommentBox({
     if (problem) {
       e.preventDefault();
       if (!keepSent()) setStatus(problem);
-    } else setStatus('mailOpened');
+      return;
+    }
+    // Store build: every click goes through the gate; the pass is used up by the one click it lets through.
+    if (STORE && !gatePassed.current) {
+      e.preventDefault();
+      setGate(true);
+      return;
+    }
+    gatePassed.current = false;
+    setStatus('mailOpened');
+  };
+  const gatePass = () => {
+    setGate(false);
+    gatePassed.current = true;
+    // Still inside the adult's click on „Pokračovať“, so the mail app may open.
+    mailLink.current?.click();
+    mailLink.current?.focus();
+  };
+  const gateCancel = () => {
+    setGate(false);
+    requestAnimationFrame(() => mailLink.current?.focus());
   };
   const send = async () => {
     if (inFlight.current || sending) return;
@@ -254,7 +284,7 @@ export function CommentBox({
           </button>
         )}
         {mailTo && (
-          <a class={sendTo ? 'btn alt' : 'btn'} data-comment-mail href={mailtoUrl(mailTo, commentSubject(version), body)} onClick={onMail}>
+          <a ref={mailLink} class={sendTo ? 'btn alt' : 'btn'} data-comment-mail href={mailtoUrl(mailTo, commentSubject(version), body)} onClick={onMail}>
             {TEXTS.mail}
           </a>
         )}
@@ -278,6 +308,7 @@ export function CommentBox({
         </label>
       )}
       </details>
+      {STORE && gate && <ParentalGate onPass={gatePass} onCancel={gateCancel} />}
     </div>
   );
 }

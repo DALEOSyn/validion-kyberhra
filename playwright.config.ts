@@ -22,6 +22,11 @@ export const FEEDBACK_EMAIL = 'pripomienky@validion.example';
 /** A third build with VITE_FEEDBACK_ENDPOINT (and the address) set, for tests/e2e/comment-send.spec.ts; page.route mocks it. */
 export const SEND_PORT = Number(process.env['PW_SEND_PORT'] ?? port + 2);
 export const FEEDBACK_ENDPOINT = 'https://feedback.validion.example/api/feedback';
+/**
+ * A fourth build, the store flavour (`vite build --mode store`, VITE_STORE=1), for tests/e2e/store.spec.ts. It sets the
+ * endpoint and the address too, to show that a store build drops the endpoint; scripts/store-check.ts checks it first.
+ */
+export const STORE_PORT = Number(process.env['PW_STORE_PORT'] ?? port + 3);
 
 const engines: Record<'chromium' | 'webkit' | 'firefox', BrowserType> = { chromium, webkit, firefox };
 const allProjects: (Project & { name: string; engine: keyof typeof engines })[] = [
@@ -78,6 +83,13 @@ export default defineConfig({
     {
       command: `npx vite build --outDir dist-send && npx vite preview --outDir dist-send --port ${SEND_PORT} --strictPort --host 127.0.0.1`,
       url: `http://127.0.0.1:${SEND_PORT}/`,
+      env: { VITE_FEEDBACK_EMAIL: FEEDBACK_EMAIL, VITE_FEEDBACK_ENDPOINT: FEEDBACK_ENDPOINT, VITE_LEGAL_DRAFT_PREVIEW: '1' },
+      reuseExistingServer: !process.env['CI'],
+      timeout: 120_000,
+    },
+    {
+      command: `npx vite build --mode store --outDir dist-store-e2e && npx tsx scripts/store-check.ts dist-store-e2e && npx vite preview --outDir dist-store-e2e --port ${STORE_PORT} --strictPort --host 127.0.0.1`,
+      url: `http://127.0.0.1:${STORE_PORT}/`,
       env: { VITE_FEEDBACK_EMAIL: FEEDBACK_EMAIL, VITE_FEEDBACK_ENDPOINT: FEEDBACK_ENDPOINT, VITE_LEGAL_DRAFT_PREVIEW: '1' },
       reuseExistingServer: !process.env['CI'],
       timeout: 120_000,

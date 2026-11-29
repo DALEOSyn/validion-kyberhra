@@ -20,6 +20,7 @@ Requires Node 22.
 npm ci
 npm run dev         # local dev server
 npm run build       # production build in dist/ (validates content first)
+npm run build:store # app-store flavour in dist-store/: no „Odoslať“, parental gate before the mailto: (store/README.md)
 npm run typecheck   # TypeScript, strict
 npm run lint        # ESLint
 npm test            # Vitest: content schema + cross-references, scoring, progress, red-line rules

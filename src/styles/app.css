@@ -1098,6 +1098,40 @@ a.btn {
   flex-direction: column;
   gap: 8px;
 }
+/* The parental gate (store builds only, src/ui/ParentalGate.tsx): a calm modal card, same look as the leave dialog. */
+.gate {
+  background: var(--surface);
+  color: var(--ink);
+  border: 3px solid var(--accent);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  width: min(30rem, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  overflow: auto;
+}
+.gate[open] {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.gate::backdrop {
+  background: rgb(0 0 0 / 0.45);
+}
+.gate-title {
+  font-family: var(--f-display);
+  font-weight: 800;
+  font-size: 1.2rem;
+  margin: 0;
+}
+.gate-task {
+  font-weight: 700;
+}
+.gate input {
+  font: inherit;
+  min-height: 44px;
+  padding: 6px 10px;
+  max-width: 10rem;
+}
 .leave-title {
   font-family: var(--f-display);
   font-weight: 800;

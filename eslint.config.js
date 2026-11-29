@@ -16,7 +16,7 @@ const SRC_SYNTAX = [
 ];
 
 export default tseslint.config(
-  { ignores: ['dist/', 'dist-email/', 'dist-send/', 'node_modules/', 'playwright-report/', 'test-results/', 'server/feedback/dist/', 'server/feedback/node_modules/', 'server/feedback/.wrangler/'] },
+  { ignores: ['dist/', 'dist-email/', 'dist-send/', 'dist-store/', 'dist-store-e2e/', 'node_modules/', 'playwright-report/', 'test-results/', 'server/feedback/dist/', 'server/feedback/node_modules/', 'server/feedback/.wrangler/'] },
   js.configs.recommended,
   ...tseslint.configs.recommended,
   {

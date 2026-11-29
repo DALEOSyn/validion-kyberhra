@@ -5,7 +5,7 @@ import { readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { join, relative, resolve } from 'node:path';
 import { loadContent } from './scripts/lib/content.ts';
 import { serviceWorkerSource } from './scripts/lib/sw.ts';
-import { connectSrc, feedbackEmail, feedbackEndpoint, withNoindex } from './src/config.ts';
+import { buildEndpoint, connectSrc, feedbackEmail, storeBuild, withNoindex } from './src/config.ts';
 
 const pkg = JSON.parse(readFileSync(resolve(import.meta.dirname, 'package.json'), 'utf8')) as { version: string };
 
@@ -120,14 +120,24 @@ export default defineConfig(({ mode }) => {
   feedbackEmail(env.VITE_FEEDBACK_EMAIL);
   // VITE_FEEDBACK_ENDPOINT (optional) turns on „Odoslať“ and adds only its origin to connect-src. Unset: the build is
   // as before (the send code is a dead branch and is dropped from the bundle). A malformed value fails the build.
-  const endpoint = feedbackEndpoint(env.VITE_FEEDBACK_ENDPOINT);
+  // VITE_STORE=1 (`npm run build:store`, store/README.md) is the app-store flavour: never „Odoslať“ (the endpoint is
+  // dropped even when VITE_FEEDBACK_ENDPOINT is set, so connect-src stays 'self'), and a parental gate before the
+  // mailto: link. scripts/store-check.ts then checks the built files for the feedback host.
+  const store = storeBuild(env.VITE_STORE);
+  const endpoint = buildEndpoint(env.VITE_FEEDBACK_ENDPOINT, store);
+  if (store && env.VITE_FEEDBACK_ENDPOINT?.trim()) console.warn('vite.config.ts: store build, VITE_FEEDBACK_ENDPOINT is ignored (no „Odoslať“ in store builds).');
   // VITE_LEGAL_DRAFT_PREVIEW=1 (e2e builds only, never in pages.yml) shows the legal pages of „O hre“ even while
   // content/legal.yaml still has [DOPLNIŤ placeholders; without it they stay hidden until every one is filled in.
   const legalPreview = env.VITE_LEGAL_DRAFT_PREVIEW === '1';
   return {
     base: './',
-    /** The version from package.json (pilot label), the comment endpoint or null, and the legal-draft preview flag (src/vite-env.d.ts). */
-    define: { __APP_VERSION__: JSON.stringify(pkg.version), __FEEDBACK_ENDPOINT__: JSON.stringify(endpoint), __LEGAL_DRAFT_PREVIEW__: JSON.stringify(legalPreview) },
+    /** The version from package.json (pilot label), the comment endpoint or null, the legal-draft preview and store flags (src/vite-env.d.ts). */
+    define: {
+      __APP_VERSION__: JSON.stringify(pkg.version),
+      __FEEDBACK_ENDPOINT__: JSON.stringify(endpoint),
+      __LEGAL_DRAFT_PREVIEW__: JSON.stringify(legalPreview),
+      __STORE__: JSON.stringify(store),
+    },
     plugins: [preact(), contentPlugin(), serviceWorkerPlugin(), cspPlugin(endpoint), noindexPlugin()],
     build: { target: 'es2022', sourcemap: false, assetsInlineLimit: 0 },
   };
