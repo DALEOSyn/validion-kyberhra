@@ -4,17 +4,17 @@
  * comments and keys are never checked.
  *
  * 1. domains   Any domain or URL whose top-level domain is not .example, .test or .invalid (Red Lines 1, 3).
- *              Not checked in sources.yaml, help.yaml and about.yaml, where real organisations are named on purpose.
+ *              Not checked in sources.yaml, help.yaml, about.yaml and legal.yaml, where real organisations are named on purpose.
  * 2. denylist  Real brand names from scripts/redline-denylist.txt (Red Line 1). Same exemption.
  * 3. gender    Gendered forms about the player (Red Line 9): "(a)" or "/a" endings, "hráč", and second-person
  *              past or adjective forms such as "klikol si", "ak si klikla", "si pripravený". A heuristic:
  *              it catches the common shapes, not every one. Reviewers still read for tone.
  * 4. exclaim   Exclamation marks in teaching text (Red Line 5): hints, decoys, why, consequence, later, calm,
  *              lock-up feedback, recall feedback, the whole debrief and a track's `completion` block. All of
- *              about.yaml is teaching text too.
+ *              about.yaml and legal.yaml is checked too.
  * 5. phone     An unmasked phone-like number: 9 or more digits in one run of digits, spaces, dashes or slashes, with
  *              an optional "+" (Red Line 3). Mask digits with x or • ("0900 xxx xxx"). Not checked in sources.yaml,
- *              help.yaml and about.yaml, where real help lines are listed on purpose.
+ *              help.yaml, about.yaml and legal.yaml, where real help lines and addresses are listed on purpose.
  * 6. iban      An IBAN whose check digits pass mod-97 (Red Line 3: IBANs must fail the checksum). Checked everywhere.
  */
 
@@ -26,11 +26,12 @@ export interface Hit {
 
 /**
  * Top-level files of content/ that may name real organisations, domains and help-line numbers (Red Line 1: the help
- * screen, the sources list and the „O hre“ screen). Every other rule (gender, exclaim, iban) still applies there.
+ * screen, the sources list, the „O hre“ screen and its legal pages for adults, which must name the controller, the
+ * processors and the supervisory authority). Every other rule (gender, exclaim, iban) still applies there.
  */
-export const REAL_NAMES_FILES = ['sources.yaml', 'help.yaml', 'about.yaml'] as const;
-/** Files whose every value is player-facing explanation, so the exclamation-mark rule applies to all of it. */
-export const ALL_TEACHING_FILES = ['about.yaml'] as const;
+export const REAL_NAMES_FILES = ['sources.yaml', 'help.yaml', 'about.yaml', 'legal.yaml'] as const;
+/** Files whose every value is explanation shown in the game, so the exclamation-mark rule applies to all of it. */
+export const ALL_TEACHING_FILES = ['about.yaml', 'legal.yaml'] as const;
 
 export interface FileRules {
   realNamesAllowed: boolean;

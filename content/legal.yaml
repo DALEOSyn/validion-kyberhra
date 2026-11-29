@@ -1,0 +1,119 @@
+# Pages for adults, opened from „O hre“ (privacy notice, imprint, accessibility statement). Docs: docs/CONTENT_SCHEMA.md §11c.
+# Formal vy: these texts are addressed to adults, not to the player (docs/DECISIONS.md, 2026-11-26).
+# Real organisations (VALIDION, GitHub, Cloudflare, Úrad na ochranu osobných údajov SR) and real addresses may be named
+# here, as on „O hre“ (Red Line 1 exemption in scripts/lib/redline.ts). Gender, exclamation-mark and IBAN rules still
+# apply to every value. Addresses are plain text only, never links.
+# Values VALIDION still has to supply are written as [DOPLNIŤ: …]. They show in the pilot; with PILOT = false in
+# src/config.ts the validator (and so the build) fails while any of them remains.
+# Drafted without a lawyer; VALIDION has it checked before v1.0.
+heading: Pre dospelých a školy
+pages:
+  - id: sukromie
+    title: Zásady ochrany súkromia
+    updated: "Posledná úprava: 29. novembra 2026"
+    intro: Táto stránka vysvetľuje, aké údaje hra spracúva. Hra je pre deti, preto o dieťati nezbiera nič.
+    sections:
+      - id: prevadzkovatel
+        heading: Kto zodpovedá za údaje
+        text:
+          - "Prevádzkovateľom je VALIDION: [DOPLNIŤ: obchodné meno], IČO [DOPLNIŤ: IČO]."
+          - "Kontakt vo veciach ochrany osobných údajov: [DOPLNIŤ: kontaktný e-mail]."
+        address: "[DOPLNIŤ: sídlo]"
+      - id: v-zariadeni
+        heading: Čo zostáva v zariadení
+        text:
+          - Hra nemá účty a nepýta sa na meno ani na iné údaje o dieťati.
+          - Postup v hre (hviezdy, posledná trasa a nastavenie zvuku) sa ukladá len v úložisku prehliadača (localStorage) v tomto zariadení. Nikam sa neodosiela a VALIDION ho nevidí.
+          - Postup vymažete tlačidlom „Vymazať postup“ na stránke trasy alebo vymazaním údajov stránky v nastaveniach prehliadača.
+          - Aby hra fungovala aj bez internetu, prehliadač si uloží jej súbory. Nie sú v nich žiadne údaje o dieťati.
+          - Hra nepoužíva cookies, analytické nástroje, reklamu ani sledovanie.
+      - id: pripomienky
+        heading: Pripomienky od dospelých
+        text:
+          - text: Hra o dieťati neodosiela nič. Jediné, čo môže odoslať, je pripomienka, ktorú dospelý napíše do rámčeka „Pripomienka pre dospelých“ a sám odošle tlačidlom „Odoslať“.
+            when_send: true
+          - text: "Odošle sa len to, čo vyberiete a napíšete: kto píše, prípad, hodnotenie a text pripomienky. K tomu sa pridá verzia hry. Neodosiela sa postup, žiadne identifikátory, cookies ani údaje o zariadení."
+            when_send: true
+          - text: Pripomienka prejde cez službu Cloudflare (Cloudflare, Inc.), ktorá ju len posunie ďalej a neukladá ju. Uloží sa ako neverejný záznam v súkromnom repozitári na službe GitHub (GitHub, Inc.). Obe spoločnosti sídlia v USA, údaje sa preto spracúvajú aj mimo Európskej únie.
+            when_send: true
+          - text: "Záruky pri prenose do USA: [DOPLNIŤ: záruky prenosu do USA]."
+            when_send: true
+          - text: Náš server IP adresu ani údaje o prehliadači (user agent) nezapisuje a neukladá. IP adresu použije len na obmedzenie počtu pripomienok z jedného miesta. V pamäti si na to drží iba jej jednosmerný odtlačok (hash).
+            when_send: true
+          - text: Server pred uložením nahradí e-mailové adresy, telefónne čísla, odkazy a čísla účtov v texte slovom „[odstránené]“. Napriek tomu, prosím, nepíšte do pripomienky mená detí ani iné osobné údaje.
+            when_send: true
+          - text: Táto verzia hry neodosiela nič, ani pripomienky. Pripomienku z rámčeka „Pripomienka pre dospelých“ môžete skopírovať alebo poslať zo svojho e-mailu.
+            when_send: false
+          - Ak nám pripomienku pošlete e-mailom, dostaneme aj vašu e-mailovú adresu. Po spracovaní e-mail vymažeme a pripomienku uložíme bez adresy.
+          - Pripomienky číta tím VALIDION. Pripomienku bez osobných údajov môžeme po kontrole zverejniť v prehľade pripomienok k hre. Pripomienku, ktorú zrejme napísalo dieťa alebo ktorá obsahuje niečo osobné o dieťati, nikdy nezverejníme a po vybavení ju vymažeme.
+          - "Účel: zlepšovanie hry. Právny základ: [DOPLNIŤ: právny základ spracúvania]."
+          - "Pripomienky vymažeme 12 mesiacov od doručenia. [DOPLNIŤ: potvrdiť dobu uchovávania 12 mesiacov]"
+      - id: hosting
+        heading: Webová stránka
+        text:
+          - Hra je uložená na službe GitHub Pages (GitHub, Inc., USA). Ako pri každej webovej stránke, služba pri načítaní hry vidí bežné údaje o spojení, napríklad IP adresu a typ prehliadača.
+          - VALIDION tieto údaje od služby nedostáva a nepoužíva ich.
+      - id: prava
+        heading: Vaše práva
+        text:
+          - Podľa nariadenia GDPR máte právo na prístup k údajom, ich opravu, vymazanie a obmedzenie spracúvania a právo namietať.
+          - Pripomienky sú anonymné. Ak chcete svoju pripomienku vymazať, napíšte nám, kedy ste ju poslali a k akému prípadu bola.
+          - Ak si myslíte, že údaje spracúvame v rozpore so zákonom, môžete podať návrh na začatie konania na Úrade na ochranu osobných údajov Slovenskej republiky.
+        address: Úrad na ochranu osobných údajov Slovenskej republiky, Hraničná 12, 820 07 Bratislava 27
+      - id: kontakt
+        heading: Kontakt
+        text:
+          - "Otázky k ochrane súkromia posielajte na [DOPLNIŤ: kontaktný e-mail]."
+
+  - id: prevadzkovatel
+    title: Prevádzkovateľ hry
+    updated: "Posledná úprava: 29. novembra 2026"
+    sections:
+      - id: vydavatel
+        heading: Kto hru vydáva
+        text:
+          - Hru vydáva VALIDION ako súčasť programu zvyšovania povedomia o kybernetickej bezpečnosti.
+          - "Obchodné meno: [DOPLNIŤ: obchodné meno]"
+          - "IČO: [DOPLNIŤ: IČO]"
+        address: "Sídlo: [DOPLNIŤ: sídlo]"
+      - id: kontakt
+        heading: Kontakt
+        text:
+          - "E-mail: [DOPLNIŤ: kontaktný e-mail]"
+          - Pripomienky k hre môžete poslať aj cez rámček „Pripomienka pre dospelých“ na obrazovke „O hre“.
+      - id: hra
+        heading: O obsahu
+        text:
+          - Hra je bezplatná a nemá reklamu.
+          - Všetky aplikácie, hry, firmy, mená a adresy v prípadoch sú vymyslené. Skutočné organizácie sa spomínajú len na obrazovke „Pomoc“, na obrazovke „O hre“ a na týchto stránkach.
+          - Kód hry má licenciu MIT. Texty hry majú licenciu CC BY-SA 4.0. Zdrojový kód je na tejto adrese.
+        address: github.com/DALEOSyn/validion-kyberhra
+
+  - id: pristupnost
+    title: Vyhlásenie o prístupnosti
+    updated: "Dátum vyhlásenia: 29. novembra 2026"
+    intro: VALIDION chce, aby hru mohol hrať každý, aj s pomocou klávesnice, čítačky obrazovky alebo zväčšenia.
+    sections:
+      - id: stav
+        heading: Stav súladu
+        text:
+          - Cieľom je súlad s normou WCAG 2.1 na úrovni AA.
+          - Hra je s ňou čiastočne v súlade. Automatické testy prechádzajú, ale kontroly na skutočných zariadeniach ešte nie sú hotové.
+      - id: testy
+        heading: Čo testujeme
+        text:
+          - Pri každej zmene automatické testy kontrolujú obrazovky hry nástrojom axe-core podľa WCAG 2.1 A a AA.
+          - Automatické testy overujú ovládanie klávesnicou a to, kam sa po zatvorení obrazovky vráti zameranie.
+          - Pri ručných kontrolách sme overili zalomenie obsahu pri šírke 320 px, zväčšenie na 200 % a obmedzenie pohybu. Časť z toho kontrolujú aj automatické testy.
+          - Ak máte v systéme zapnuté obmedzenie pohybu, hra vypne animácie.
+      - id: medzery
+        heading: Známe nedostatky
+        text:
+          - Automatické testy zatiaľ bežia len v prehliadači Chromium. Safari a Firefox sme zatiaľ automaticky netestovali.
+          - Kontroly na skutočných telefónoch a tabletoch a s čítačkami obrazovky ešte len pripravujeme.
+      - id: kontakt
+        heading: Kontakt
+        text:
+          - Ak vám v hre niečo prekáža v prístupnosti, napíšte nám. Na e-mail odpovieme a pokúsime sa to opraviť.
+          - "E-mail: [DOPLNIŤ: kontaktný e-mail]"
+          - Pripomienku môžete poslať aj cez rámček „Pripomienka pre dospelých“ na obrazovke „O hre“.

@@ -963,6 +963,22 @@ ol {
   font-weight: 800;
   overflow-wrap: anywhere;
 }
+/* Buttons to the adults' pages (content/legal.yaml) at the end of „O hre“. */
+.legal-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.legal-links .btn {
+  text-align: left;
+  max-width: 100%;
+}
+.legal-updated {
+  margin: 0;
+}
 /* Comment box for adults on „O hre“ (src/ui/CommentBox.tsx). */
 .comment-box {
   display: flex;

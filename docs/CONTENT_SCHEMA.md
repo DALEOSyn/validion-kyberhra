@@ -16,8 +16,9 @@ content/
   cases/junior/<id>.yaml       one file per case; file name = id
   cases/teen/<id>.yaml
   sources.yaml                 owned by fraud-researcher; every case cites ids from here
-  help.yaml                    "Kde nájsť pomoc" (real organisations may be named only here, in sources.yaml and about.yaml)
+  help.yaml                    "Kde nájsť pomoc" (real organisations may be named only here, in sources.yaml, about.yaml and legal.yaml)
   about.yaml                   "O hre": what the game is, privacy, feedback for adults, help line (pilot build)
+  legal.yaml                   pages for adults from "O hre": privacy notice, imprint, accessibility statement (§11c)
 ```
 
 To add a case: write `content/cases/<track>/<id>.yaml`, then add the id to `cases:` of that track in `tracks.yaml`
@@ -364,6 +365,31 @@ sections:
 help_line: Ak ťa niečo trápi, zavolaj na Linku detskej istoty 116 111.
 ```
 
+## 11c. legal.yaml: pages for adults from „O hre“
+
+Three pages for adults, in formal *vy* (DECISIONS 2026-11-26): `sukromie` (Zásady ochrany súkromia), `prevadzkovatel`
+(Prevádzkovateľ hry, the imprint) and `pristupnost` (Vyhlásenie o prístupnosti). „O hre“ ends with a block headed
+`heading` with one button per page; a page replaces „O hre“ on screen (`src/ui/Legal.tsx`), and „Späť na „O hre““ or
+Escape goes back to „O hre“ with focus on the button that opened it (a second Escape closes „O hre“). The pages are
+in the bundle like all content, so the service worker caches them and they work offline. Fields:
+
+- `heading`; `pages`: `{ id, title, updated, intro?, sections }`. `id` is one of the three above; the validator
+  (`legalIssues`) requires each exactly once. `title` is the page heading and the button label. `updated` is the
+  date line under the heading (the accessibility statement's date).
+- `sections`: `{ id, heading, text, address? }`, ids unique within a page. `text` works as in about.yaml, including
+  `{ text, when_send }`, so the privacy notice is true in builds with and without „Odoslať“; every section keeps a
+  paragraph in both. `address` is plain text without a scheme, never a link.
+- **Placeholders.** A value VALIDION still has to supply is written `[DOPLNIŤ: what]`, e.g. `[DOPLNIŤ: IČO]`. They
+  show as written in the pilot. With `PILOT = false` in `src/config.ts`, `placeholderIssues` makes any `[DOPLNIŤ`
+  left in **any** content file a validation error, so `npm run validate`, `npm test` and the build fail until each
+  one is filled in.
+
+Like about.yaml, legal.yaml may name real organisations (VALIDION, GitHub, Cloudflare, Úrad na ochranu osobných údajov
+SR) and real addresses: the domains, denylist and phone rules skip it. The gender and IBAN rules still apply, and the
+exclamation-mark rule applies to every value. Drafted without a lawyer: VALIDION has the texts checked before v1.0.
+A one-page summary for school data protection officers is `docs/legal/DATA_SHEET.md`; keep it in step with the
+privacy page.
+
 ## 12. Complete example: J1
 
 `content/cases/junior/j1-drak-zadarmo.yaml` is the complete, valid reference for a junior case (one artefact,
@@ -454,11 +480,11 @@ Reads every YAML value in `content/` (comments and keys are ignored). Rules live
 
 | Rule | Where | Catches | Fix |
 |---|---|---|---|
-| domains | all files except top-level `sources.yaml`, `help.yaml`, `about.yaml` | any domain, e-mail host or URL whose TLD is not `.example`/`.test`/`.invalid` (also `GDD.md`, `@name.desk`) | use a reserved TLD, or write handles with `_` |
+| domains | all files except top-level `sources.yaml`, `help.yaml`, `about.yaml`, `legal.yaml` | any domain, e-mail host or URL whose TLD is not `.example`/`.test`/`.invalid` (also `GDD.md`, `@name.desk`) | use a reserved TLD, or write handles with `_` |
 | denylist | same | real brands in `scripts/redline-denylist.txt`; case-insensitive, diacritics ignored; names of 5+ letters also in Slovak forms (`Robloxe`, `Slovenskej sporiteľne`) | use a fictional brand from the cast/world; add new real names to the denylist |
 | gender | everywhere (not source titles) | `(a)`, `/a` endings; `hráč`; `ak si klikol`, `ak si to už poslal`, `keď si už heslo zadal`, `dobre si to zvládla`, `a klikol si`, `klikla si`, `si pripravený`, `buď opatrný`, `zostaň pokojná` | present tense, imperative, infinitive, noun phrase |
-| exclaim | teaching text: `hint`, `decoy`, `why`, `consequence`, `later`, `calm`, `correct`, `wrong_order_hint`, `feedback`, the whole `debrief`, a track's `completion` block, all of `about.yaml` | `!` | a full stop |
-| phone | all files except top-level `sources.yaml`, `help.yaml`, `about.yaml` | an unmasked phone-like number: 9+ digits in one run of digits, spaces, `-`, `/`, optional `+` | mask digits: `0900 xxx xxx`, `+421 9•• ••• •12` |
+| exclaim | teaching text: `hint`, `decoy`, `why`, `consequence`, `later`, `calm`, `correct`, `wrong_order_hint`, `feedback`, the whole `debrief`, a track's `completion` block, all of `about.yaml` and `legal.yaml` | `!` | a full stop |
+| phone | all files except top-level `sources.yaml`, `help.yaml`, `about.yaml`, `legal.yaml` | an unmasked phone-like number: 9+ digits in one run of digits, spaces, `-`, `/`, optional `+` | mask digits: `0900 xxx xxx`, `+421 9•• ••• •12` |
 | iban | everywhere | an IBAN that passes the mod-97 check | use check digits that fail it, e.g. `SK00 …` |
 
 The gender rule is a heuristic: it misses unusual shapes and may, rarely, flag a third-person sentence. Rephrase rather

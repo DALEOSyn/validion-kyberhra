@@ -397,6 +397,41 @@ export const AboutFileSchema = z.strictObject({
   help_line: text,
 });
 
+// ---------- legal.yaml ----------
+
+/** The three adult-facing pages opened from „O hre“ (each must be present exactly once; validator). */
+export const LEGAL_PAGE_IDS = ['sukromie', 'prevadzkovatel', 'pristupnost'] as const;
+
+export const LegalSectionSchema = z.strictObject({
+  id,
+  heading: text,
+  /** Short paragraphs, plain text; `{ text, when_send }` as in about.yaml, so the privacy text is true in every build. */
+  text: z.array(z.union([text, AboutLineSchema])).min(1),
+  /** A postal or web address shown as plain text only (never a link), written without a scheme. */
+  address: text.optional(),
+});
+
+export const LegalPageSchema = z.strictObject({
+  id: z.enum(LEGAL_PAGE_IDS),
+  /** Page heading, also the label of its button on „O hre“. */
+  title: text,
+  /** Shown under the heading, e.g. „Posledná úprava: 29. novembra 2026“. */
+  updated: text,
+  intro: text.optional(),
+  sections: z.array(LegalSectionSchema).min(1),
+});
+
+/**
+ * Adult-facing legal pages (privacy notice, imprint, accessibility statement), in formal *vy*. Real names allowed
+ * here (Red Line 1 exemption, like about.yaml). `[DOPLNIŤ: …]` marks a value VALIDION still has to supply; the
+ * validator refuses any of them once PILOT is false (scripts/lib/content.ts placeholderIssues).
+ */
+export const LegalFileSchema = z.strictObject({
+  /** Heading of the block of page buttons at the end of „O hre“. */
+  heading: text,
+  pages: z.array(LegalPageSchema).min(1),
+});
+
 export type Avatar = z.output<typeof AvatarSchema>;
 export type CastMember = z.output<typeof CastMemberSchema>;
 export type Rank = z.output<typeof RankSchema>;
@@ -425,6 +460,10 @@ export type Help = z.output<typeof HelpFileSchema>;
 export type AboutSection = z.output<typeof AboutSectionSchema>;
 export type AboutLine = AboutSection['text'][number];
 export type About = z.output<typeof AboutFileSchema>;
+export type LegalPageId = (typeof LEGAL_PAGE_IDS)[number];
+export type LegalSection = z.output<typeof LegalSectionSchema>;
+export type LegalPage = z.output<typeof LegalPageSchema>;
+export type Legal = z.output<typeof LegalFileSchema>;
 
 /** What the build ships to the browser (virtual:content). */
 export interface GameContent {
@@ -432,4 +471,5 @@ export interface GameContent {
   cases: Record<string, Case>;
   help: Help;
   about: About;
+  legal: Legal;
 }

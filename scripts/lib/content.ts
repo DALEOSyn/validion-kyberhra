@@ -6,17 +6,22 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { basename, join, relative } from 'node:path';
 import { parse } from 'yaml';
 import { aboutLines } from '../../src/content/about.ts';
+import { PILOT } from '../../src/config.ts';
+import { strings } from './redline.ts';
 import type { z } from 'zod';
 import {
   AboutFileSchema,
   CaseSchema,
   HelpFileSchema,
+  LEGAL_PAGE_IDS,
+  LegalFileSchema,
   SourcesFileSchema,
   TracksFileSchema,
   type About,
   type Case,
   type GameContent,
   type Help,
+  type Legal,
   type Source,
   type Track,
 } from '../../src/content/schema.ts';
@@ -154,6 +159,46 @@ export function aboutIssues(about: About): string[] {
   return out;
 }
 
+/**
+ * legal.yaml rules: each of the three pages (LEGAL_PAGE_IDS) exactly once; section ids unique within a page;
+ * addresses plain text without a scheme; every section keeps a paragraph in builds with and without „Odoslať“.
+ */
+export function legalIssues(legal: Legal): string[] {
+  const out: string[] = [];
+  for (const pid of LEGAL_PAGE_IDS) {
+    const n = legal.pages.filter((p) => p.id === pid).length;
+    if (n !== 1) out.push(`legal.yaml: page ${pid} must be listed exactly once (found ${n})`);
+  }
+  for (const p of legal.pages) {
+    const ids = p.sections.map((s) => s.id);
+    if (new Set(ids).size !== ids.length) out.push(`legal.yaml: page ${p.id}: section ids must be unique`);
+    for (const s of p.sections) {
+      if (s.address && /^[a-z][a-z0-9+.-]*:/i.test(s.address)) out.push(`legal.yaml: ${p.id}.${s.id}: write the address without a scheme (plain text, never a link)`);
+      for (const send of [true, false]) {
+        if (aboutLines(s.text, send).length === 0) out.push(`legal.yaml: ${p.id}.${s.id}: has no paragraph in a build ${send ? 'with' : 'without'} „Odoslať“`);
+      }
+    }
+  }
+  return out;
+}
+
+/** The marker of a value VALIDION still has to supply, e.g. `[DOPLNIŤ: IČO]`. */
+export const PLACEHOLDER = '[DOPLNIŤ';
+
+/**
+ * Release guard: once PILOT is false (v1.0), no content value may still hold a `[DOPLNIŤ: …]` placeholder, so the
+ * build fails instead of shipping an imprint or privacy notice with blanks. In the pilot they are allowed (and
+ * visible). `file` names the file in the message. Pure, unit-tested.
+ */
+export function placeholderIssues(file: string, value: unknown, pilot: boolean): string[] {
+  if (pilot) return [];
+  const out: string[] = [];
+  for (const [path, t] of strings(value)) {
+    if (t.includes(PLACEHOLDER)) out.push(`${file}: ${path.join('.')}: placeholder "${t.slice(t.indexOf(PLACEHOLDER)).split(']')[0]}]" must be filled in before a release with PILOT = false`);
+  }
+  return out;
+}
+
 export function trackIssues(t: Track): string[] {
   const out: string[] = [];
   if (!t.ranks.some((r) => r.min_stars === 0)) out.push(`track ${t.id}: one rank needs min_stars: 0`);
@@ -191,7 +236,8 @@ export function completionIssues(t: Track, cases: Record<string, Case>): string[
   return out;
 }
 
-export function loadContent(root: string): LoadResult {
+/** `pilot` defaults to src/config.ts PILOT; with false, `[DOPLNIŤ` placeholders are errors (placeholderIssues). */
+export function loadContent(root: string, pilot: boolean = PILOT): LoadResult {
   const errors: string[] = [];
   const files: string[] = [];
   const tracksFile = parseFile(TracksFileSchema, join(root, 'tracks.yaml'), root, errors, files);
@@ -201,6 +247,8 @@ export function loadContent(root: string): LoadResult {
   if (help) errors.push(...helpIssues(help));
   const about: About | null = parseFile(AboutFileSchema, join(root, 'about.yaml'), root, errors, files);
   if (about) errors.push(...aboutIssues(about));
+  const legal: Legal | null = parseFile(LegalFileSchema, join(root, 'legal.yaml'), root, errors, files);
+  if (legal) errors.push(...legalIssues(legal));
   const sources = sourcesFile?.sources ?? [];
   const sourceMap = new Map(sources.map((s) => [s.id, s]));
   if (sourceMap.size !== sources.length) errors.push('sources.yaml: source ids must be unique');
@@ -238,6 +286,10 @@ export function loadContent(root: string): LoadResult {
     if (!tracks.some((t) => t.cases.includes(c.id))) errors.push(`case ${c.id}: not listed in tracks.yaml under track ${c.track}`);
   }
 
-  const ok = errors.length === 0 && tracksFile && help && about;
-  return { content: ok ? { tracks, cases, help, about } : null, sources, errors, files };
+  const checked: [string, unknown][] = [['tracks.yaml', tracksFile], ['sources.yaml', sourcesFile], ['help.yaml', help], ['about.yaml', about], ['legal.yaml', legal]];
+  for (const c of Object.values(cases)) checked.push([`cases/${c.track}/${c.id}.yaml`, c]);
+  for (const [file, value] of checked) errors.push(...placeholderIssues(file, value, pilot));
+
+  const ok = errors.length === 0 && tracksFile && help && about && legal;
+  return { content: ok ? { tracks, cases, help, about, legal } : null, sources, errors, files };
 }
