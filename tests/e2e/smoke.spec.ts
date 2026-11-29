@@ -2,6 +2,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { resolve } from 'node:path';
 import { loadContent } from '../../scripts/lib/content.ts';
 import { axe, playBestPath } from './play.ts';
+import { startOwnServer } from './own-server.ts';
 
 const consoleErrors = new WeakMap<Page, string[]>();
 
@@ -313,19 +314,28 @@ test('reset progress asks first, then clears stars', async ({ page }) => {
   expect(stored?.lastTrack).toBe('junior');
 });
 
-test('works offline after the first load', async ({ page, context }) => {
-  await page.goto('./');
-  await page.evaluate(async () => {
-    await navigator.serviceWorker.ready;
-  });
-  await page.reload();
-  await expect.poll(() => page.evaluate(() => !!navigator.serviceWorker.controller)).toBe(true);
-  await context.setOffline(true);
-  await page.reload();
-  await expect(page.getByRole('heading', { name: 'Vyber si trasu' })).toBeVisible();
-  await page.locator('[data-track="junior"]').click();
-  await expect(page.locator('[data-case="j1-drak-zadarmo"]')).toBeVisible();
-  await context.setOffline(false);
+test('works offline after the first load', async ({ page, context, browserName }) => {
+  // The game is served by this test's own server, which is stopped once the service worker is in control: the network
+  // is really gone, in every engine (see own-server.ts for why WebKit cannot use setOffline here).
+  const own = await startOwnServer('dist');
+  try {
+    await page.goto(own.url);
+    await page.evaluate(async () => {
+      await navigator.serviceWorker.ready;
+    });
+    await page.reload();
+    await expect.poll(() => page.evaluate(() => !!navigator.serviceWorker.controller)).toBe(true);
+    await own.stop();
+    // Chromium and Firefox also report the device as offline, as a phone in airplane mode does.
+    if (browserName !== 'webkit') await context.setOffline(true);
+    await page.reload();
+    await expect(page.getByRole('heading', { name: 'Vyber si trasu' })).toBeVisible();
+    await page.locator('[data-track="junior"]').click();
+    await expect(page.locator('[data-case="j1-drak-zadarmo"]')).toBeVisible();
+    await context.setOffline(false);
+  } finally {
+    await own.stop();
+  }
 });
 
 // Every case's best path, data-driven from content/ (sceptic 13e).

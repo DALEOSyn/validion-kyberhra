@@ -3,6 +3,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { resolve } from 'node:path';
 import { loadContent } from '../../scripts/lib/content.ts';
 import { EMAIL_PORT, SEND_PORT } from '../../playwright.config.ts';
+import { startOwnServer } from './own-server.ts';
 
 /**
  * The adults' pages from content/legal.yaml (src/ui/Legal.tsx), opened from „O hre“: each page opens with its heading
@@ -148,19 +149,27 @@ test.describe('preview build (e-mail build with VITE_LEGAL_DRAFT_PREVIEW)', () =
     await expect(page.locator('[data-screen="legal"]')).toHaveCount(0);
   });
 
-  test('the pages work offline after the first load', async ({ page, context }) => {
-    await page.goto('./');
-    await page.evaluate(async () => {
-      await navigator.serviceWorker.ready;
-    });
-    await page.reload();
-    await expect.poll(() => page.evaluate(() => !!navigator.serviceWorker.controller)).toBe(true);
-    await context.setOffline(true);
-    await page.reload();
-    await page.getByRole('button', { name: 'O hre' }).click();
-    await page.locator('[data-legal-open="prevadzkovatel"]').click();
-    await expect(page.getByRole('heading', { name: 'Prevádzkovateľ hry', level: 2 })).toBeFocused();
-    await context.setOffline(false);
+  test('the pages work offline after the first load', async ({ page, context, browserName }) => {
+    // The e-mail build is served by this test's own server, stopped once the service worker is in control (see
+    // own-server.ts for why WebKit cannot use setOffline here).
+    const own = await startOwnServer('dist-email');
+    try {
+      await page.goto(own.url);
+      await page.evaluate(async () => {
+        await navigator.serviceWorker.ready;
+      });
+      await page.reload();
+      await expect.poll(() => page.evaluate(() => !!navigator.serviceWorker.controller)).toBe(true);
+      await own.stop();
+      if (browserName !== 'webkit') await context.setOffline(true);
+      await page.reload();
+      await page.getByRole('button', { name: 'O hre' }).click();
+      await page.locator('[data-legal-open="prevadzkovatel"]').click();
+      await expect(page.getByRole('heading', { name: 'Prevádzkovateľ hry', level: 2 })).toBeFocused();
+      await context.setOffline(false);
+    } finally {
+      await own.stop();
+    }
   });
 
 });

@@ -27,8 +27,10 @@ const engines: Record<'chromium' | 'webkit' | 'firefox', BrowserType> = { chromi
 const allProjects: (Project & { name: string; engine: keyof typeof engines })[] = [
   { name: 'desktop', engine: 'chromium', use: { ...devices['Desktop Chrome'], viewport: { width: 1920, height: 1080 } } },
   { name: 'phone-360', engine: 'chromium', use: { ...devices['Desktop Chrome'], viewport: { width: 360, height: 740 }, hasTouch: true } },
-  { name: 'desktop-safari', engine: 'webkit', use: { ...devices['Desktop Safari'], viewport: { width: 1440, height: 900 } } },
-  { name: 'iphone', engine: 'webkit', use: { ...devices['iPhone 15'] } },
+  // WebKit runs the same steps about three times slower than Chromium on the CI runner (CI job 141450233769: a best
+  // path 7 to 9 s against 2.4 s, the completion test 16 to 18 s on iphone against 5 s), so it gets twice the time.
+  { name: 'desktop-safari', engine: 'webkit', timeout: 60_000, use: { ...devices['Desktop Safari'], viewport: { width: 1440, height: 900 } } },
+  { name: 'iphone', engine: 'webkit', timeout: 60_000, use: { ...devices['iPhone 15'] } },
   { name: 'desktop-firefox', engine: 'firefox', use: { ...devices['Desktop Firefox'], viewport: { width: 1440, height: 900 } } },
 ];
 const installed = (e: keyof typeof engines): boolean => {
@@ -48,6 +50,14 @@ export default defineConfig({
   fullyParallel: true,
   forbidOnly: !!process.env['CI'],
   retries: process.env['CI'] ? 1 : 0,
+  /**
+   * Two workers in CI (PW_WORKERS overrides). The self-hosted runner is a 4-core Surface Pro 7; with the default four
+   * workers and three engines, whole groups of pages stopped answering at the same moment (CI job 141450233769: four
+   * desktop-safari tests hung together twice, then iphone and desktop-firefox tests together, each 30 s on a click
+   * "waiting for element to be visible, enabled and stable", a focus moved in requestAnimationFrame, or a locator that
+   * never resolved), while the same tests passed in 2 to 9 s in other projects and on retries.
+   */
+  workers: process.env['PW_WORKERS'] ? Number(process.env['PW_WORKERS']) : process.env['CI'] ? 2 : undefined,
   reporter: 'list',
   use: { baseURL, trace: 'off' },
   projects,

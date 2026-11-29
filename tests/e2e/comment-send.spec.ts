@@ -152,8 +152,18 @@ test('a comment whose JSON is over 2 KB is not sent, and the too-long message sh
     return route.abort();
   });
   const box = await openAndFill(page);
-  // 500 characters that JSON writes as 6 bytes each (\u0001): within the textarea's limit, over the server's 2 KB
-  await box.getByRole('textbox', { name: 'Pripomienka' }).fill('a' + '\u0001'.repeat(499));
+  // 500 characters that JSON writes as 6 bytes each (\u0001): within the textarea's limit, over the server's 2 KB.
+  // Set as the textarea's value plus an input event, as a paste would leave it: Playwright's fill() types through the
+  // engine's text input, and Firefox drops control characters there, so the field got only „a“, which was small
+  // enough to send (CI job 141450233769, desktop-firefox). The value is checked before „Odoslať“, so a field that
+  // lost characters fails here and not later as a wrong status.
+  const long = 'a' + '\u0001'.repeat(499);
+  const area = box.getByRole('textbox', { name: 'Pripomienka' });
+  await area.evaluate((el, v) => {
+    (el as HTMLTextAreaElement).value = v;
+    el.dispatchEvent(new Event('input', { bubbles: true }));
+  }, long);
+  await expect(area).toHaveValue(long);
   await box.getByRole('button', { name: 'Odoslať' }).click();
   await expect(box.getByRole('status')).toHaveText('Pripomienka je na odoslanie príliš dlhá. Skráťte ju, prosím, alebo text skopírujte tlačidlom „Kopírovať text“.');
   expect(posted).toBe(false);
