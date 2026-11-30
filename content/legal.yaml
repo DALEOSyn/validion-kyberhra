@@ -38,7 +38,7 @@ pages:
           # Update this paragraph (and docs/legal/DATA_SHEET.md, docs/FEEDBACK.md) if the comment server moves to another host.
           - text: Pripomienka prejde cez službu Cloudflare (Cloudflare, Inc.), ktorá ju len posunie ďalej a neukladá ju. Uloží sa ako neverejný záznam v súkromnom repozitári na službe GitHub (GitHub, Inc.). Obe spoločnosti sídlia v USA, údaje sa preto spracúvajú aj mimo Európskej únie.
             when_send: true
-          - text: "Záruky pri prenose do USA: obe spoločnosti sú zapojené do rámca ochrany údajov medzi EÚ a USA (EU-U.S. Data Privacy Framework)."
+          - text: "Záruky pri prenose do USA: obe spoločnosti uvádzajú, že sú certifikované v rámci ochrany údajov medzi EÚ a USA (EU-U.S. Data Privacy Framework)."
             when_send: true
           - text: Cloudflare ako poskytovateľ siete pri spojení vidí IP adresu a bežné údaje o spojení, podobne ako GitHub Pages pri načítaní hry.
             when_send: true
@@ -132,4 +132,4 @@ pages:
         heading: Ak odpoveď nestačí
         text:
           - Ak s našou odpoveďou nebudete spokojní, alebo neodpovieme včas, napíšte nám znova na DPO@daleosynergy.eu.
-          - Pre túto hru nie je určený osobitný orgán dohľadu nad prístupnosťou. Ak sa to zmení, uvedieme ho tu.
+          - Hra je bezplatná a nič nepredáva. Preto pre ňu nie je určený osobitný orgán dohľadu nad prístupnosťou. Ak sa to zmení, uvedieme ho tu.

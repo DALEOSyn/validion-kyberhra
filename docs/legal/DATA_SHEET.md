@@ -31,7 +31,7 @@ vymazať tlačidlom „Vymazať postup“ alebo použiť súkromné okno prehlia
   500 znakov a verzia hry. Nič o dieťati ani o zariadení.
 - Cesta: prehliadač → server pre pripomienky na službe Cloudflare Workers (Cloudflare, Inc., USA), ktorý ju len
   posunie ďalej a neukladá → neverejný záznam (issue) v súkromnom repozitári na službe GitHub (GitHub, Inc., USA).
-  Údaje sa teda spracúvajú aj mimo EÚ. Záruky prenosu: rámec ochrany údajov medzi EÚ a USA (EU-U.S. Data Privacy Framework). Cloudflare ako
+  Údaje sa teda spracúvajú aj mimo EÚ. Záruky prenosu: rámec ochrany údajov medzi EÚ a USA (EU-U.S. Data Privacy Framework), podľa vlastných vyhlásení oboch spoločností; pred verziou 1.0 overiť na dataprivacyframework.gov/list. Cloudflare ako
   poskytovateľ siete pri spojení vidí IP adresu a bežné údaje o spojení, podobne ako GitHub Pages pri načítaní hry.
 - Server nezapisuje ani neukladá IP adresu ani údaje o prehliadači (user agent). Na obmedzenie počtu pripomienok
   si v pamäti drží len jednosmerný odtlačok (hash) IP adresy s náhodnou soľou. Workers Logs a Logpush sú vypnuté.
