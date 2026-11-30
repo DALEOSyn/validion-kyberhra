@@ -181,7 +181,7 @@ build, the kids categories and Slovak texts.
 4. **Microsoft Store route:** host the store build at its own path for PWABuilder, or wait for a bundled route.
 5. **Privacy policy URL** for the consoles: the legal pages live inside the game; the stores need a public URL. A
    static page on hra.validion.sk with the store variant of „Zásady ochrany súkromia“ (no „Odoslať“ paragraphs) is
-   the simplest; to be made once VALIDION has filled the `[DOPLNIŤ` values.
+   the simplest; the `[DOPLNIŤ` values are filled in (2026-11-30).
 6. **Pilot texts.** Store uploads only after v1.0 (`PILOT = false`), so the store app never shows „Pilotná verzia“.
    content/about.yaml still has the line „Toto je pilotná verzia. Hru ešte vylepšujeme.“ as plain content; it has to
    go in the v1.0 switch (docs/RELEASE.md) before any store build is packaged.

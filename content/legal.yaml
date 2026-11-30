@@ -18,7 +18,7 @@ pages:
         heading: Kto zodpovedá za údaje
         text:
           - "Prevádzkovateľom je DALEO Synergy s. r. o., IČO 48209040. Táto spoločnosť prevádzkuje značku VALIDION, kým VALIDION nebude zapísaný v obchodnom registri."
-          - "Kontakt vo veciach ochrany osobných údajov: [DOPLNIŤ: kontaktný e-mail]."
+          - "Kontakt vo veciach ochrany osobných údajov: DPO@daleosynergy.eu."
         address: "Galvaniho 15/A, 821 04 Bratislava-Ružinov"
       - id: v-zariadeni
         heading: Čo zostáva v zariadení
@@ -38,7 +38,7 @@ pages:
           # Update this paragraph (and docs/legal/DATA_SHEET.md, docs/FEEDBACK.md) if the comment server moves to another host.
           - text: Pripomienka prejde cez službu Cloudflare (Cloudflare, Inc.), ktorá ju len posunie ďalej a neukladá ju. Uloží sa ako neverejný záznam v súkromnom repozitári na službe GitHub (GitHub, Inc.). Obe spoločnosti sídlia v USA, údaje sa preto spracúvajú aj mimo Európskej únie.
             when_send: true
-          - text: "Záruky pri prenose do USA: [DOPLNIŤ: záruky prenosu do USA]."
+          - text: "Záruky pri prenose do USA: obe spoločnosti sú zapojené do rámca ochrany údajov medzi EÚ a USA (EU-U.S. Data Privacy Framework)."
             when_send: true
           - text: Cloudflare ako poskytovateľ siete pri spojení vidí IP adresu a bežné údaje o spojení, podobne ako GitHub Pages pri načítaní hry.
             when_send: true
@@ -49,11 +49,11 @@ pages:
           - text: Táto verzia hry neodosiela nič, ani pripomienky. Pripomienku z rámčeka „Pripomienka pre dospelých“ môžete skopírovať alebo poslať zo svojho e-mailu.
             when_send: false
           - Ak nám pripomienku pošlete e-mailom, dostaneme aj vašu e-mailovú adresu. Pripomienku po kontrole prepíšeme bez adresy do verejného záznamu v repozitári hry a e-mail vymažeme.
-          - "Účel: zlepšovanie hry. Právny základ: [DOPLNIŤ: právny základ spracúvania]."
+          - "Účel: zlepšovanie hry. Právny základ: oprávnený záujem prevádzkovateľa zlepšovať hru (čl. 6 ods. 1 písm. f) GDPR)."
       - id: uchovavanie
         heading: Ako dlho pripomienky uchovávame
         text:
-          - text: "Odoslanú pripomienku uchovávame v súkromnom repozitári, kým ju nevybavíme, najdlhšie 12 mesiacov od doručenia. [DOPLNIŤ: potvrdiť dobu uchovávania 12 mesiacov]"
+          - text: "Odoslanú pripomienku uchovávame v súkromnom repozitári, kým ju nevybavíme, najdlhšie 12 mesiacov od doručenia."
             when_send: true
           - "Pripomienky číta tím VALIDION. Pripomienku, ktorú zrejme napísalo dieťa alebo ktorá obsahuje niečo osobné o dieťati, nikdy nezverejníme a vymažeme ju hneď, ako ju vybavíme."
           - "E-mail s pripomienkou vymažeme po prepísaní, najneskôr 12 mesiacov po skončení pilotu."
@@ -73,7 +73,7 @@ pages:
       - id: kontakt
         heading: Kontakt
         text:
-          - "Otázky k ochrane súkromia posielajte na [DOPLNIŤ: kontaktný e-mail]."
+          - "Otázky k ochrane súkromia posielajte na DPO@daleosynergy.eu."
 
   - id: prevadzkovatel
     title: Prevádzkovateľ hry
@@ -90,7 +90,7 @@ pages:
       - id: kontakt
         heading: Kontakt
         text:
-          - "E-mail: [DOPLNIŤ: kontaktný e-mail]"
+          - "E-mail: DPO@daleosynergy.eu"
           - Pripomienky k hre môžete poslať aj cez rámček „Pripomienka pre dospelých“ na obrazovke „O hre“.
       - id: hra
         heading: O obsahu
@@ -120,17 +120,16 @@ pages:
       - id: medzery
         heading: Známe nedostatky
         text:
-          - Automatické testy zatiaľ bežia len v prehliadači Chromium. Safari a Firefox sme zatiaľ automaticky netestovali.
+          - Automatické testy bežia v prehliadačoch Chromium, WebKit (jadro Safari) a Firefox.
           - Kontroly na skutočných telefónoch a tabletoch a s čítačkami obrazovky ešte len pripravujeme.
       - id: kontakt
         heading: Kontakt
         text:
           - Ak vám v hre niečo prekáža v prístupnosti, napíšte nám. Na e-mail odpovieme do 30 dní a pokúsime sa to opraviť.
-          - "E-mail: [DOPLNIŤ: kontaktný e-mail]"
-          - "[DOPLNIŤ: potvrdiť lehotu odpovede 30 dní]"
+          - "E-mail: DPO@daleosynergy.eu"
           - Pripomienku môžete poslať aj cez rámček „Pripomienka pre dospelých“ na obrazovke „O hre“.
       - id: podnet
         heading: Ak odpoveď nestačí
         text:
-          - Ak s našou odpoveďou nebudete spokojní, alebo neodpovieme včas, môžete podať podnet orgánu dohľadu.
-        address: "[DOPLNIŤ: orgán dohľadu, ak sa uplatňuje]"
+          - Ak s našou odpoveďou nebudete spokojní, alebo neodpovieme včas, napíšte nám znova na DPO@daleosynergy.eu.
+          - Pre túto hru nie je určený osobitný orgán dohľadu nad prístupnosťou. Ak sa to zmení, uvedieme ho tu.

@@ -5,7 +5,7 @@ import { parse } from 'yaml';
 import { aboutLines } from '../../src/content/about.ts';
 import { PILOT } from '../../src/config.ts';
 import { hasPlaceholder, legalVisible, PLACEHOLDER_RE } from '../../src/content/legal.ts';
-import { addressIssue, legalIssues, loadContent, PLACEHOLDER, placeholderIssues } from '../../scripts/lib/content.ts';
+import { addressIssue, legalIssues, loadContent, placeholderIssues } from '../../scripts/lib/content.ts';
 import { denyMatchers, fileRules, lintValue, parseDenylist } from '../../scripts/lib/redline.ts';
 import { LEGAL_PAGE_IDS, LegalFileSchema, type Legal } from '../../src/content/schema.ts';
 
@@ -50,7 +50,9 @@ describe('content/legal.yaml (adults’ pages from „O hre“)', () => {
     }
     expect(page('sukromie').intro).toBe('Táto stránka vysvetľuje, aké údaje hra spracúva. O dieťati hra nezbiera nič.');
     expect(send).toMatch(/kým ju nevybavíme, najdlhšie 12 mesiacov od doručenia/);
-    expect(send).toContain(`${PLACEHOLDER}: potvrdiť dobu uchovávania 12 mesiacov]`);
+    expect(send).not.toMatch(/DOPLNI/i);
+    expect(send).toMatch(/EU-U\.S\. Data Privacy Framework/);
+    expect(send).toMatch(/čl\. 6 ods\. 1 písm\. f\) GDPR/);
     expect(send).toMatch(/Cloudflare ako poskytovateľ siete pri spojení vidí IP adresu/);
     expect(send).toMatch(/„Odoslať“/);
     expect(send).toMatch(/kto píše, prípad, hodnotenie a text pripomienky/);
@@ -68,17 +70,17 @@ describe('content/legal.yaml (adults’ pages from „O hre“)', () => {
     const imp = pageText('prevadzkovatel', false);
     // operator until VALIDION is registered (Roman, 2026-11-30)
     for (const t of ['Obchodné meno: DALEO Synergy s. r. o.', 'IČO: 48209040', 'Sídlo: Galvaniho 15/A, 821 04 Bratislava-Ružinov', 'prevádzkuje spoločnosť']) expect(imp).toContain(t);
-    expect(imp).toContain(`${PLACEHOLDER}: kontaktný e-mail]`);
+    expect(imp).toContain('E-mail: DPO@daleosynergy.eu');
     const acc = pageText('pristupnost', false);
-    for (const t of ['WCAG 2.1', 'AA', 'axe-core', 'klávesnic', '320 px', '200 %', 'obmedzenie pohybu', 'Chromium', 'skutočných', 'do 30 dní', 'podnet']) expect(acc).toContain(t);
-    // the escalation body is not known yet: a placeholder, never a named body stated as fact
+    for (const t of ['WCAG 2.1', 'AA', 'axe-core', 'klávesnic', '320 px', '200 %', 'obmedzenie pohybu', 'Chromium', 'skutočných', 'do 30 dní', 'WebKit', 'Firefox']) expect(acc).toContain(t);
+    // no supervisory body applies to this game (Roman, 2026-11-30): say so, never name a body as fact
     const podnet = page('pristupnost').sections.find((s) => s.id === 'podnet');
-    expect(podnet?.address).toBe('[DOPLNIŤ: orgán dohľadu, ak sa uplatňuje]');
+    expect(podnet?.address).toBeUndefined();
+    expect(podnet?.text.join(' ')).toMatch(/nie je určený osobitný orgán dohľadu/);
     expect(JSON.stringify(legal)).not.toMatch(/obchodn\p{L}* inšpekci/u);
     expect(page('pristupnost').sections.find((s) => s.id === 'kontakt')?.text).toEqual([
       'Ak vám v hre niečo prekáža v prístupnosti, napíšte nám. Na e-mail odpovieme do 30 dní a pokúsime sa to opraviť.',
-      'E-mail: [DOPLNIŤ: kontaktný e-mail]',
-      '[DOPLNIŤ: potvrdiť lehotu odpovede 30 dní]',
+      'E-mail: DPO@daleosynergy.eu',
       'Pripomienku môžete poslať aj cez rámček „Pripomienka pre dospelých“ na obrazovke „O hre“.',
     ]);
     expect(legal?.note).toMatch(/pre rodičov a učiteľov/);
@@ -138,8 +140,9 @@ describe('placeholders hide the legal pages in the live game', () => {
     expect(legalVisible({ a: '[DOPLNIŤ: IČO]' }, false)).toBe(false);
     expect(legalVisible({ a: '[DOPLNIŤ: IČO]' }, true)).toBe(true);
     expect(legalVisible({ a: 'IČO 12345678' }, false)).toBe(true);
-    // today's legal.yaml still has placeholders, so the default build shows no legal pages (e2e checks it too)
-    expect(legalVisible(legal, false)).toBe(false);
+    // every placeholder is filled in (Roman, 2026-11-30), so the default build shows the legal pages (e2e checks it too)
+    expect(hasPlaceholder(legal)).toBe(false);
+    expect(legalVisible(legal, false)).toBe(true);
   });
   it('the deploy workflow never sets the preview flag', () => {
     expect(readFileSync(resolve(ROOT, '.github/workflows/pages.yml'), 'utf8')).not.toMatch(/LEGAL_DRAFT_PREVIEW/);
@@ -158,12 +161,10 @@ describe('release guard: no [DOPLNIŤ placeholders once PILOT is false', () => {
     expect(placeholderIssues('about.yaml', { a: 'x [ doplnit: kontakt]' }, false)).toEqual(['about.yaml: a: placeholder "[ doplnit: kontakt]" must be filled in before a release with PILOT = false']);
   });
 
-  it('loadContent refuses the content (and so the build) with PILOT false while placeholders remain', () => {
+  it('loadContent accepts the content with PILOT false now that every placeholder is filled in', () => {
     const strict = loadContent(CONTENT, false);
-    expect(strict.content).toBeNull();
-    expect(strict.errors.length).toBeGreaterThan(0);
-    expect(strict.errors.every((e) => e.includes('[DOPLNIŤ'))).toBe(true);
-    expect(strict.errors.some((e) => e.includes('placeholder "[DOPLNIŤ: kontaktný e-mail]"'))).toBe(true);
+    expect(strict.errors).toEqual([]);
+    expect(strict.content).not.toBeNull();
   });
 
   it('the default follows src/config.ts PILOT', () => {

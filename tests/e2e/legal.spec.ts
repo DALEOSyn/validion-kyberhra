@@ -8,9 +8,9 @@ import { startOwnServer } from './own-server.ts';
 /**
  * The adults' pages from content/legal.yaml (src/ui/Legal.tsx), opened from „O hre“: each page opens with its heading
  * focused, has no links, passes axe, and goes back to „O hre“ with focus on the button that opened it, by button or
- * by Escape or browser Back. They are part of the bundle, so they work offline too. While content/legal.yaml still has
- * [DOPLNIŤ placeholders the default build hides them entirely; the e-mail and send builds set VITE_LEGAL_DRAFT_PREVIEW
- * (playwright.config.ts), so the pages are tested there.
+ * by Escape or browser Back. They are part of the bundle, so they work offline too. While content/legal.yaml has a
+ * [DOPLNIŤ placeholder the default build hides them; the e-mail and send builds set VITE_LEGAL_DRAFT_PREVIEW
+ * (playwright.config.ts), so the pages are tested there either way.
  */
 
 const legal = loadContent(resolve(import.meta.dirname, '../../content')).content?.legal;
@@ -45,12 +45,12 @@ async function openAbout(page: Page) {
   await expect(page.getByRole('heading', { name: legal?.heading ?? '' })).toBeVisible();
 }
 
-test('default build: no legal block or page while placeholders remain', async ({ page }) => {
+test('default build: the legal block and every page show, with no placeholder left', async ({ page }) => {
   await page.goto('./');
   await page.getByRole('button', { name: 'O hre' }).click();
   await expect(page.getByRole('heading', { name: 'O hre', level: 2 })).toBeFocused();
-  await expect(page.locator('[data-about="pravne"]')).toHaveCount(0);
-  await expect(page.locator('[data-legal-open]')).toHaveCount(0);
+  await expect(page.locator('[data-about="pravne"]')).toHaveCount(1);
+  await expect(page.locator('[data-legal-open]')).toHaveCount(PAGES.length);
   await expect(page.locator('main')).not.toContainText('DOPLNI');
 });
 

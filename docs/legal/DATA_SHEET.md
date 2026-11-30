@@ -1,15 +1,15 @@
 # Hra „Lipovec · internetové prípady“: údaje v skratke pre zodpovednú osobu školy
 
 > **Návrh bez právnej kontroly.** Tento list pripravil vývojový tím bez právnika. VALIDION ho dá skontrolovať pred
-> vydaním verzie 1.0. Hodnoty v tvare `[DOPLNIŤ: …]` ešte doplní VALIDION. Znenie pre verejnosť je v hre:
+> vydaním verzie 1.0. Hodnoty doplnil Roman 30. 11. 2026. Znenie pre verejnosť je v hre:
 > „O hre“ → „Zásady ochrany súkromia“ (`content/legal.yaml`). Pri zmene upravte oba texty.
 
 Stav k 29. novembru 2026, pilotná verzia 0.2.0.
 
 ## Prevádzkovateľ
 
-VALIDION, [DOPLNIŤ: obchodné meno], IČO [DOPLNIŤ: IČO], [DOPLNIŤ: sídlo].
-Kontakt vo veciach ochrany osobných údajov: [DOPLNIŤ: kontaktný e-mail].
+DALEO Synergy s. r. o., IČO 48209040, Galvaniho 15/A, 821 04 Bratislava-Ružinov. Spoločnosť prevádzkuje značku VALIDION, kým VALIDION nebude zapísaný v obchodnom registri.
+Kontakt vo veciach ochrany osobných údajov: DPO@daleosynergy.eu.
 
 ## Čo hra o dieťati spracúva
 
@@ -31,19 +31,19 @@ vymazať tlačidlom „Vymazať postup“ alebo použiť súkromné okno prehlia
   500 znakov a verzia hry. Nič o dieťati ani o zariadení.
 - Cesta: prehliadač → server pre pripomienky na službe Cloudflare Workers (Cloudflare, Inc., USA), ktorý ju len
   posunie ďalej a neukladá → neverejný záznam (issue) v súkromnom repozitári na službe GitHub (GitHub, Inc., USA).
-  Údaje sa teda spracúvajú aj mimo EÚ. Záruky prenosu: [DOPLNIŤ: záruky prenosu do USA]. Cloudflare ako
+  Údaje sa teda spracúvajú aj mimo EÚ. Záruky prenosu: rámec ochrany údajov medzi EÚ a USA (EU-U.S. Data Privacy Framework). Cloudflare ako
   poskytovateľ siete pri spojení vidí IP adresu a bežné údaje o spojení, podobne ako GitHub Pages pri načítaní hry.
 - Server nezapisuje ani neukladá IP adresu ani údaje o prehliadači (user agent). Na obmedzenie počtu pripomienok
   si v pamäti drží len jednosmerný odtlačok (hash) IP adresy s náhodnou soľou. Workers Logs a Logpush sú vypnuté.
 - Server pred uložením nahradí e-mailové adresy, telefónne čísla, odkazy a čísla účtov textom „[odstránené]“.
 - Pripomienky číta poverená osoba z tímu VALIDION.
 - Doba uchovávania v súkromnom repozitári: kým sa pripomienka nevybaví, najdlhšie 12 mesiacov od doručenia.
-  [DOPLNIŤ: potvrdiť dobu uchovávania 12 mesiacov] Pripomienka, ktorú zrejme napísalo dieťa alebo ktorá obsahuje
+  Pripomienka, ktorú zrejme napísalo dieťa alebo ktorá obsahuje
   niečo osobné o dieťati, sa nezverejní a vymaže sa hneď po vybavení.
 - Schválená pripomienka bez osobných údajov sa môže exportovať do verejného súboru `docs/feedback/feedback.csv` vo
   verejnom repozitári hry. Ten má verejnú históriu zmien, preto tam pripomienka zostane verejná aj po uplynutí doby
   uchovávania.
-- Účel: zlepšovanie hry. Právny základ: [DOPLNIŤ: právny základ spracúvania].
+- Účel: zlepšovanie hry. Právny základ: oprávnený záujem prevádzkovateľa zlepšovať hru (čl. 6 ods. 1 písm. f) GDPR).
 - Pripomienku možno namiesto odoslania aj skopírovať alebo poslať vlastným e-mailom. Pri e-maile VALIDION dostane
   adresu odosielateľa. Pripomienka sa po kontrole prepíše bez adresy do verejného záznamu (issue) v repozitári hry a
   e-mail sa vymaže, najneskôr 12 mesiacov po skončení pilotu.

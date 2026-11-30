@@ -237,7 +237,7 @@ shot that requests another origin or shows a help-contact name, a phone number o
 | Website / marketing URL | `https://hra.validion.sk/` |
 | Support URL (App Store, required) | `https://hra.validion.sk/` or a support page there |
 | Privacy policy URL (all three, required) | to be made: a public page with the store variant of „Zásady ochrany súkromia“ (README open question 5) |
-| Support e-mail (Google Play: public) | VALIDION's contact e-mail from content/legal.yaml (still `[DOPLNIŤ`) |
+| Support e-mail (Google Play: public) | DPO@daleosynergy.eu (content/legal.yaml), or a support address Roman names |
 | Developer / publisher, copyright | VALIDION's legal name as verified on each account; `© 2026 <obchodné meno>` |
 | Trader details (EU DSA, Google Play and App Store) | VALIDION's address, IČO, e-mail and phone, entered in the consoles only |
 
