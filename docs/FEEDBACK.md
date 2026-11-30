@@ -68,7 +68,7 @@ the pilot. The "Kto píše" answers are "Zo školy", "Z rodiny", "Odborná verej
   be contacted.
 - **Retention (stated in the privacy notice, content/legal.yaml, and docs/legal/DATA_SHEET.md; keep all three in
   step).** A comment issue in the private repository is kept until it is handled and deleted at the latest 12 months
-  after it was received (Roman to confirm; marked `[DOPLNIŤ: …]` in the notice). One that a child seems to have
+  after it was received (Roman confirmed 2026-11-30). One that a child seems to have
   written, or that holds anything personal about a child, is deleted as soon as it is handled. An approved comment
   without personal data may be exported into the public `docs/feedback/feedback.csv`; it is then in a public git
   history and stays public after the private issue is deleted. E-mails: deleted once filed, at the latest 12 months
