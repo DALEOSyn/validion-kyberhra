@@ -17,7 +17,7 @@ report never counts on its own. Record each one in docs/DECISIONS.md under G-v1.
    `posudenie-psycholog.docx`).
 5. The grooming card's warning signs cite a source, or are cut (STATUS, MVP review cycle).
 6. Real-device check by a person: Safari on a Mac, an iPhone, an Android phone, Firefox, and a classroom projector.
-7. Every `[DOPLNIŤ: …]` value in `content/legal.yaml` is filled in (done 2026-11-30), the imprint shows the business-register entry, DPF status is checked on dataprivacyframework.gov/list, and a lawyer or DPO has read the privacy
+7. Every `[DOPLNIŤ: …]` value in `content/legal.yaml` is filled in (done 2026-11-30) (business-register entry added 2026-11-30), DPF status is checked on dataprivacyframework.gov/list, and a lawyer or DPO has read the privacy
    notice. While any placeholder remains, the legal pages stay hidden and a `PILOT = false` build fails on purpose.
 8. hra.validion.sk is live over HTTPS (docs/HOSTING.md steps 1 to 5 done).
 9. A named owner for upkeep (weekly feedback, quarterly help-contact check, security updates).

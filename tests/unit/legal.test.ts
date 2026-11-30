@@ -70,7 +70,7 @@ describe('content/legal.yaml (adults’ pages from „O hre“)', () => {
   it('the imprint and the accessibility statement carry what they must', () => {
     const imp = pageText('prevadzkovatel', false);
     // operator until VALIDION is registered (Roman, 2026-11-30)
-    for (const t of ['Obchodné meno: DALEO Synergy s. r. o.', 'IČO: 48209040', 'Sídlo: Galvaniho 15/A, 821 04 Bratislava-Ružinov', 'prevádzkuje spoločnosť']) expect(imp).toContain(t);
+    for (const t of ['Obchodné meno: DALEO Synergy s. r. o.', 'IČO: 48209040', 'Sídlo: Galvaniho 15/A, 821 04 Bratislava-Ružinov', 'prevádzkuje spoločnosť', 'vložka č. 105006/B']) expect(imp).toContain(t);
     expect(imp).toContain('E-mail: DPO@daleosynergy.eu');
     const acc = pageText('pristupnost', false);
     for (const t of ['WCAG 2.1', 'AA', 'axe-core', 'klávesnic', '320 px', '200 %', 'obmedzenie pohybu', 'Chromium', 'skutočných', 'do 30 dní', 'WebKit', 'Firefox']) expect(acc).toContain(t);

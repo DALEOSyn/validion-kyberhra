@@ -8,7 +8,7 @@ Stav k 30. novembru 2026, pilotná verzia 0.2.0.
 
 ## Prevádzkovateľ
 
-DALEO Synergy s. r. o., IČO 48209040, Galvaniho 15/A, 821 04 Bratislava-Ružinov. Spoločnosť prevádzkuje značku VALIDION, kým VALIDION nebude zapísaný v obchodnom registri.
+DALEO Synergy s. r. o., IČO 48209040, Galvaniho 15/A, 821 04 Bratislava-Ružinov, zapísaná v Obchodnom registri Mestského súdu Bratislava III, oddiel Sro, vložka č. 105006/B. Spoločnosť prevádzkuje značku VALIDION, kým VALIDION nebude zapísaný v obchodnom registri.
 Kontakt vo veciach ochrany osobných údajov: DPO@daleosynergy.eu.
 
 ## Čo hra o dieťati spracúva
