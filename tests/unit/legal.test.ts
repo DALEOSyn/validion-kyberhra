@@ -66,7 +66,9 @@ describe('content/legal.yaml (adults’ pages from „O hre“)', () => {
 
   it('the imprint and the accessibility statement carry what they must', () => {
     const imp = pageText('prevadzkovatel', false);
-    for (const p of ['obchodné meno', 'sídlo', 'IČO', 'kontaktný e-mail']) expect(imp).toContain(`${PLACEHOLDER}: ${p}]`);
+    // operator until VALIDION is registered (Roman, 2026-11-30)
+    for (const t of ['Obchodné meno: DALEO Synergy s. r. o.', 'IČO: 48209040', 'Sídlo: Galvaniho 15/A, 821 04 Bratislava-Ružinov', 'prevádzkuje spoločnosť']) expect(imp).toContain(t);
+    expect(imp).toContain(`${PLACEHOLDER}: kontaktný e-mail]`);
     const acc = pageText('pristupnost', false);
     for (const t of ['WCAG 2.1', 'AA', 'axe-core', 'klávesnic', '320 px', '200 %', 'obmedzenie pohybu', 'Chromium', 'skutočných', 'do 30 dní', 'podnet']) expect(acc).toContain(t);
     // the escalation body is not known yet: a placeholder, never a named body stated as fact
@@ -161,7 +163,7 @@ describe('release guard: no [DOPLNIŤ placeholders once PILOT is false', () => {
     expect(strict.content).toBeNull();
     expect(strict.errors.length).toBeGreaterThan(0);
     expect(strict.errors.every((e) => e.includes('[DOPLNIŤ'))).toBe(true);
-    expect(strict.errors.some((e) => e.startsWith('legal.yaml: pages.1.sections.0.text.2: placeholder "[DOPLNIŤ: IČO]"'))).toBe(true);
+    expect(strict.errors.some((e) => e.includes('placeholder "[DOPLNIŤ: kontaktný e-mail]"'))).toBe(true);
   });
 
   it('the default follows src/config.ts PILOT', () => {

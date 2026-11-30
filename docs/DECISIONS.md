@@ -17,6 +17,7 @@ Gates and producer decisions. A task that depends on an open gate is not started
 | 2026-11-29 | Web address | Roman | **`hra.validion.sk`** (subdomain; the VALIDION site at validion.sk is untouched). Still GitHub Pages; steps for DNS, Pages and the comment server in docs/HOSTING.md. Replaces the 2026-11-26 "domain will be provided" row. |
 | 2026-11-29 | v1.0 launch date | Roman | **As soon as possible**: as soon as the G-v1.0 conditions are met, not tied to a calendar date. |
 | 2026-11-29 | Human reviewers | Roman | A native Slovak reader and a school psychologist are ready. Review packs prepared by the producer; their findings go in as „Odborná recenzia“ issues. |
+| 2026-11-30 | Operator of the game | Roman | VALIDION is not yet registered; the brand is operated by DALEO Synergy s. r. o. (IČO 48209040, Galvaniho 15/A, 821 04 Bratislava-Ružinov) until VALIDION registers. content/legal.yaml names DALEO Synergy as operator and publisher; when VALIDION registers, replace the name, IČO, DIČ and address there and in tests/unit/legal.test.ts. Still open in legal.yaml: contact e-mail, legal basis, US-transfer safeguard, 12-month retention, 30-day reply, accessibility supervisory body. |
 
 ## Open gates
 - **G-v1.0** (Roman): remove the pilot label and `noindex`. Conditions and steps: docs/RELEASE.md §1 and §5.

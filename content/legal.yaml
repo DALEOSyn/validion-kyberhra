@@ -17,9 +17,9 @@ pages:
       - id: prevadzkovatel
         heading: Kto zodpovedá za údaje
         text:
-          - "Prevádzkovateľom je VALIDION: [DOPLNIŤ: obchodné meno], IČO [DOPLNIŤ: IČO]."
+          - "Prevádzkovateľom je DALEO Synergy s. r. o., IČO 48209040. Táto spoločnosť prevádzkuje značku VALIDION, kým VALIDION nebude zapísaný v obchodnom registri."
           - "Kontakt vo veciach ochrany osobných údajov: [DOPLNIŤ: kontaktný e-mail]."
-        address: "[DOPLNIŤ: sídlo]"
+        address: "Galvaniho 15/A, 821 04 Bratislava-Ružinov"
       - id: v-zariadeni
         heading: Čo zostáva v zariadení
         text:
@@ -82,10 +82,11 @@ pages:
       - id: vydavatel
         heading: Kto hru vydáva
         text:
-          - Hru vydáva VALIDION ako súčasť programu zvyšovania povedomia o kybernetickej bezpečnosti.
-          - "Obchodné meno: [DOPLNIŤ: obchodné meno]"
-          - "IČO: [DOPLNIŤ: IČO]"
-        address: "Sídlo: [DOPLNIŤ: sídlo]"
+          - Hru vydáva VALIDION ako súčasť programu zvyšovania povedomia o kybernetickej bezpečnosti. Značku VALIDION zatiaľ prevádzkuje spoločnosť uvedená nižšie.
+          - "Obchodné meno: DALEO Synergy s. r. o."
+          - "IČO: 48209040"
+          - "DIČ: 2120093316, IČ DPH: SK2120093316"
+        address: "Sídlo: Galvaniho 15/A, 821 04 Bratislava-Ružinov"
       - id: kontakt
         heading: Kontakt
         text:
