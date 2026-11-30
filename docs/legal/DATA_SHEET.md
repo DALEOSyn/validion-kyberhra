@@ -4,7 +4,7 @@
 > vydaním verzie 1.0. Hodnoty doplnil Roman 30. 11. 2026. Znenie pre verejnosť je v hre:
 > „O hre“ → „Zásady ochrany súkromia“ (`content/legal.yaml`). Pri zmene upravte oba texty.
 
-Stav k 29. novembru 2026, pilotná verzia 0.2.0.
+Stav k 30. novembru 2026, pilotná verzia 0.2.0.
 
 ## Prevádzkovateľ
 

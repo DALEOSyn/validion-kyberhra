@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { readFileSync } from 'node:fs';
-import { resolve } from 'node:path';
+import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join, resolve } from 'node:path';
 import { parse } from 'yaml';
 import { aboutLines } from '../../src/content/about.ts';
 import { PILOT } from '../../src/config.ts';
@@ -159,6 +160,21 @@ describe('release guard: no [DOPLNIŤ placeholders once PILOT is false', () => {
     expect(out[1]).toMatch(/^legal\.yaml: b\.1\.c: placeholder "\[DOPLNIŤ: e-mail\]"/);
     expect(placeholderIssues('legal.yaml', { a: 'Doplniť neskôr', b: 'IČO 12345678' }, false)).toEqual([]);
     expect(placeholderIssues('about.yaml', { a: 'x [ doplnit: kontakt]' }, false)).toEqual(['about.yaml: a: placeholder "[ doplnit: kontakt]" must be filled in before a release with PILOT = false']);
+  });
+
+  it('loadContent refuses a copy of the content with one placeholder put back, only when PILOT is false', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'legal-guard-'));
+    try {
+      cpSync(CONTENT, dir, { recursive: true });
+      const f = join(dir, 'legal.yaml');
+      writeFileSync(f, readFileSync(f, 'utf8').replace('IČO: 48209040', 'IČO: [DOPLNIŤ: IČO]'));
+      expect(loadContent(dir, true).errors).toEqual([]);
+      const strict = loadContent(dir, false);
+      expect(strict.content).toBeNull();
+      expect(strict.errors.some((e) => e.includes('placeholder "[DOPLNIŤ: IČO]"'))).toBe(true);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
   });
 
   it('loadContent accepts the content with PILOT false now that every placeholder is filled in', () => {

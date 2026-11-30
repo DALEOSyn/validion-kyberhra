@@ -11,7 +11,7 @@ note: Táto stránka je pre rodičov a učiteľov. Do hry sa vrátiš tlačidlom
 pages:
   - id: sukromie
     title: Zásady ochrany súkromia
-    updated: "Posledná úprava: 29. novembra 2026"
+    updated: "Posledná úprava: 30. novembra 2026"
     intro: Táto stránka vysvetľuje, aké údaje hra spracúva. O dieťati hra nezbiera nič.
     sections:
       - id: prevadzkovatel
@@ -77,7 +77,7 @@ pages:
 
   - id: prevadzkovatel
     title: Prevádzkovateľ hry
-    updated: "Posledná úprava: 29. novembra 2026"
+    updated: "Posledná úprava: 30. novembra 2026"
     sections:
       - id: vydavatel
         heading: Kto hru vydáva
@@ -102,7 +102,7 @@ pages:
 
   - id: pristupnost
     title: Vyhlásenie o prístupnosti
-    updated: "Dátum vyhlásenia: 29. novembra 2026"
+    updated: "Dátum vyhlásenia: 30. novembra 2026"
     intro: VALIDION chce, aby hru mohol hrať každý, aj s pomocou klávesnice, čítačky obrazovky alebo zväčšenia.
     sections:
       - id: stav
@@ -117,10 +117,10 @@ pages:
           - Automatické testy overujú ovládanie klávesnicou a to, kam sa po zatvorení obrazovky vráti zameranie.
           - Pri ručných kontrolách sme overili zalomenie obsahu pri šírke 320 px, zväčšenie na 200 % a obmedzenie pohybu. Časť z toho kontrolujú aj automatické testy.
           - Ak máte v systéme zapnuté obmedzenie pohybu, hra vypne animácie.
+          - Automatické testy bežia v prehliadačoch Chromium, WebKit (jadro Safari) a Firefox.
       - id: medzery
         heading: Známe nedostatky
         text:
-          - Automatické testy bežia v prehliadačoch Chromium, WebKit (jadro Safari) a Firefox.
           - Kontroly na skutočných telefónoch a tabletoch a s čítačkami obrazovky ešte len pripravujeme.
       - id: kontakt
         heading: Kontakt
