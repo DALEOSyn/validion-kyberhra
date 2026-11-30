@@ -6,17 +6,23 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { basename, join, relative } from 'node:path';
 import { parse } from 'yaml';
 import { aboutLines } from '../../src/content/about.ts';
+import { PILOT } from '../../src/config.ts';
+import { PLACEHOLDER_RE } from '../../src/content/legal.ts';
+import { strings } from './redline.ts';
 import type { z } from 'zod';
 import {
   AboutFileSchema,
   CaseSchema,
   HelpFileSchema,
+  LEGAL_PAGE_IDS,
+  LegalFileSchema,
   SourcesFileSchema,
   TracksFileSchema,
   type About,
   type Case,
   type GameContent,
   type Help,
+  type Legal,
   type Source,
   type Track,
 } from '../../src/content/schema.ts';
@@ -138,6 +144,16 @@ export function helpIssues(help: Help): string[] {
  * about.yaml rules: the closing help line names 116 111 (Red Line 8); section ids are unique; addresses are plain
  * text, so they carry no scheme (no links except the comment box's mailto:).
  */
+/**
+ * An address is one plain line (a name and a postal or web address). A " - " (a YAML list item swallowed by a
+ * mis-indented line) or sentence-ending punctuation means a paragraph ended up in the address. Pure, unit-tested.
+ */
+export function addressIssue(address: string): string | null {
+  if (/\s-\s/.test(address)) return 'holds " - " (a list item indented into the address?)';
+  if (/[.!?…](?:\s|$)/u.test(address)) return 'holds sentence-ending punctuation (a paragraph in the address?)';
+  return null;
+}
+
 export function aboutIssues(about: About): string[] {
   const out: string[] = [];
   if (!/116\s?111/.test(about.help_line)) out.push('about.yaml: help_line must name Linka detskej istoty 116 111 (Red Line 8)');
@@ -146,10 +162,55 @@ export function aboutIssues(about: About): string[] {
   if (about.sections.filter((s) => s.comment_box).length > 1) out.push('about.yaml: comment_box may be on one section only');
   for (const s of about.sections) {
     if (s.address && /^[a-z][a-z0-9+.-]*:/i.test(s.address)) out.push(`about.yaml: section ${s.id}: write the address without a scheme (plain text, never a link)`);
+    const aIssue = s.address ? addressIssue(s.address) : null;
+    if (aIssue) out.push(`about.yaml: section ${s.id}: address ${aIssue}`);
     if (s.address_note && !s.address) out.push(`about.yaml: section ${s.id}: address_note needs an address`);
     for (const send of [true, false]) {
       if (aboutLines(s.text, send).length === 0) out.push(`about.yaml: section ${s.id}: has no paragraph in a build ${send ? 'with' : 'without'} „Odoslať“`);
     }
+  }
+  return out;
+}
+
+/**
+ * legal.yaml rules: each of the three pages (LEGAL_PAGE_IDS) exactly once; section ids unique within a page;
+ * addresses plain text without a scheme; every section keeps a paragraph in builds with and without „Odoslať“.
+ */
+export function legalIssues(legal: Legal): string[] {
+  const out: string[] = [];
+  for (const pid of LEGAL_PAGE_IDS) {
+    const n = legal.pages.filter((p) => p.id === pid).length;
+    if (n !== 1) out.push(`legal.yaml: page ${pid} must be listed exactly once (found ${n})`);
+  }
+  for (const p of legal.pages) {
+    const ids = p.sections.map((s) => s.id);
+    if (new Set(ids).size !== ids.length) out.push(`legal.yaml: page ${p.id}: section ids must be unique`);
+    for (const s of p.sections) {
+      if (s.address && /^[a-z][a-z0-9+.-]*:/i.test(s.address)) out.push(`legal.yaml: ${p.id}.${s.id}: write the address without a scheme (plain text, never a link)`);
+      const aIssue = s.address ? addressIssue(s.address) : null;
+      if (aIssue) out.push(`legal.yaml: ${p.id}.${s.id}: address ${aIssue}`);
+      for (const send of [true, false]) {
+        if (aboutLines(s.text, send).length === 0) out.push(`legal.yaml: ${p.id}.${s.id}: has no paragraph in a build ${send ? 'with' : 'without'} „Odoslať“`);
+      }
+    }
+  }
+  return out;
+}
+
+/** The marker of a value VALIDION still has to supply, e.g. `[DOPLNIŤ: IČO]` (matched by PLACEHOLDER_RE). */
+export const PLACEHOLDER = '[DOPLNIŤ';
+
+/**
+ * Release guard: once PILOT is false (v1.0), no content value may still hold a `[DOPLNIŤ: …]` placeholder, so the
+ * build fails instead of shipping an imprint or privacy notice with blanks. In the pilot they are allowed (and
+ * visible). `file` names the file in the message. Pure, unit-tested.
+ */
+export function placeholderIssues(file: string, value: unknown, pilot: boolean): string[] {
+  if (pilot) return [];
+  const out: string[] = [];
+  for (const [path, t] of strings(value)) {
+    const m = PLACEHOLDER_RE.exec(t);
+    if (m) out.push(`${file}: ${path.join('.')}: placeholder "${t.slice(m.index).split(']')[0]}]" must be filled in before a release with PILOT = false`);
   }
   return out;
 }
@@ -165,7 +226,34 @@ export function trackIssues(t: Track): string[] {
   return out;
 }
 
-export function loadContent(root: string): LoadResult {
+/**
+ * A track's completion block (GDD §7) against its cases: the completion screen lists each case's `debrief.rule`, so a
+ * rule must not be written again in the block or in an arc scene (one source of truth). The duplication check is an
+ * exact match only (case and whitespace ignored): a reworded rule is not caught, so reviewers still read for it. The
+ * „Ak sa to už stalo“ pointer names a trusted adult with the exact phrase „dospelému, ktorému dôveruješ“ (Red Line 8).
+ */
+export function completionIssues(t: Track, cases: Record<string, Case>): string[] {
+  const out: string[] = [];
+  const done = t.completion;
+  const norm = (x: string) => x.replace(/\s+/g, ' ').trim().toLowerCase();
+  const blockText = norm([done.stamp, done.badge, done.badge_note ?? '', done.done, done.card, done.rules_title, done.if_it_happened].join(' '));
+  const trackCases = t.cases.map((x) => cases[x]).filter((x): x is Case => !!x);
+  for (const c of trackCases) {
+    const rule = norm(c.debrief.rule);
+    if (blockText.includes(rule)) out.push(`track ${t.id}: completion repeats the rule of ${c.id}; the completion screen lists it already`);
+    for (const other of trackCases) {
+      const scene = other.arc_scene;
+      if (!scene) continue;
+      const sceneText = norm([scene.stamp, scene.closing ?? '', ...scene.lines.map((l) => l.text)].join(' '));
+      if (sceneText.includes(rule)) out.push(`case ${other.id}: arc_scene repeats the rule of ${c.id}; the completion screen lists it`);
+    }
+  }
+  if (!/dospelému, ktorému dôveruješ/.test(done.if_it_happened)) out.push(`track ${t.id}: completion.if_it_happened must name a trusted adult („dospelému, ktorému dôveruješ“) (Red Line 8)`);
+  return out;
+}
+
+/** `pilot` defaults to src/config.ts PILOT; with false, `[DOPLNIŤ` placeholders are errors (placeholderIssues). */
+export function loadContent(root: string, pilot: boolean = PILOT): LoadResult {
   const errors: string[] = [];
   const files: string[] = [];
   const tracksFile = parseFile(TracksFileSchema, join(root, 'tracks.yaml'), root, errors, files);
@@ -175,6 +263,8 @@ export function loadContent(root: string): LoadResult {
   if (help) errors.push(...helpIssues(help));
   const about: About | null = parseFile(AboutFileSchema, join(root, 'about.yaml'), root, errors, files);
   if (about) errors.push(...aboutIssues(about));
+  const legal: Legal | null = parseFile(LegalFileSchema, join(root, 'legal.yaml'), root, errors, files);
+  if (legal) errors.push(...legalIssues(legal));
   const sources = sourcesFile?.sources ?? [];
   const sourceMap = new Map(sources.map((s) => [s.id, s]));
   if (sourceMap.size !== sources.length) errors.push('sources.yaml: source ids must be unique');
@@ -207,10 +297,15 @@ export function loadContent(root: string): LoadResult {
       else if (c.number !== i + 1) errors.push(`case ${cid}: number is ${c.number} but it is case ${i + 1} in tracks.yaml`);
     });
   }
+  for (const t of tracks) errors.push(...completionIssues(t, cases));
   for (const c of Object.values(cases)) {
     if (!tracks.some((t) => t.cases.includes(c.id))) errors.push(`case ${c.id}: not listed in tracks.yaml under track ${c.track}`);
   }
 
-  const ok = errors.length === 0 && tracksFile && help && about;
-  return { content: ok ? { tracks, cases, help, about } : null, sources, errors, files };
+  const checked: [string, unknown][] = [['tracks.yaml', tracksFile], ['sources.yaml', sourcesFile], ['help.yaml', help], ['about.yaml', about], ['legal.yaml', legal]];
+  for (const c of Object.values(cases)) checked.push([`cases/${c.track}/${c.id}.yaml`, c]);
+  for (const [file, value] of checked) errors.push(...placeholderIssues(file, value, pilot));
+
+  const ok = errors.length === 0 && tracksFile && help && about && legal;
+  return { content: ok ? { tracks, cases, help, about, legal } : null, sources, errors, files };
 }

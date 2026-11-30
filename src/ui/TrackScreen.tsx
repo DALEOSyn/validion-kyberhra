@@ -1,6 +1,6 @@
 import { useRef, useState } from 'preact/hooks';
 import type { Case, Track } from '../content/schema.ts';
-import { isUnlocked, trackStars, type Progress } from '../engine/progress.ts';
+import { isTrackComplete, isUnlocked, trackStars, type Progress } from '../engine/progress.ts';
 import { maxStars, rankFor } from '../engine/scoring.ts';
 import { StageHeading, Stars } from './Heading.tsx';
 
@@ -9,17 +9,20 @@ interface Props {
   cases: Record<string, Case>;
   progress: Progress;
   onOpen: (caseId: string) => void;
+  /** Opens the completion screen (shown only when every case is closed). */
+  onCompletion: () => void;
   onReset: () => void;
   onBack: () => void;
 }
 
-export function TrackScreen({ track, cases, progress, onOpen, onReset, onBack }: Props) {
+export function TrackScreen({ track, cases, progress, onOpen, onCompletion, onReset, onBack }: Props) {
   const [confirm, setConfirm] = useState(false);
   const [resetMsg, setResetMsg] = useState('');
   const resetBtn = useRef<HTMLButtonElement>(null);
   const total = trackStars(progress, track);
   const rank = rankFor(track.ranks, total);
   const planned = Math.max(track.planned_cases ?? 0, track.cases.length);
+  const complete = isTrackComplete(progress, track);
   return (
     <section class="screen">
       <StageHeading>{track.tagline}</StageHeading>
@@ -29,6 +32,16 @@ export function TrackScreen({ track, cases, progress, onOpen, onReset, onBack }:
       <p class="rank">
         {track.rank_label}: {rank.name} · hviezdy spolu: {total}
       </p>
+      {complete && (
+        <div class="track-done" data-testid="track-done">
+          <p>
+            <b>{track.completion.badge}</b> · {track.completion.done}
+          </p>
+          <button type="button" class="btn" onClick={onCompletion}>
+            {track.completion.button}
+          </button>
+        </div>
+      )}
       <ul class="cases">
         {Array.from({ length: planned }, (_, i) => {
           const id = track.cases[i];

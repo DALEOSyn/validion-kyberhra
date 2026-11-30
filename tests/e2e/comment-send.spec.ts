@@ -1,4 +1,5 @@
 import { expect, test, type Page, type Request as PwRequest } from '@playwright/test';
+import { prepareClipboard, readClipboard } from './clipboard.ts';
 import AxeBuilder from '@axe-core/playwright';
 import { FEEDBACK_ENDPOINT, SEND_PORT } from '../../playwright.config.ts';
 
@@ -18,7 +19,7 @@ async function axe(page: Page) {
 }
 
 const errors = new WeakMap<Page, string[]>();
-test.beforeEach(async ({ page, context }) => {
+test.beforeEach(async ({ page, context, browserName }) => {
   const errs: string[] = [];
   errors.set(page, errs);
   page.on('console', (m) => {
@@ -30,7 +31,7 @@ test.beforeEach(async ({ page, context }) => {
     const url = new URL(req.url());
     if (!['127.0.0.1', 'localhost'].includes(url.hostname) && url.origin !== ENDPOINT_ORIGIN && !url.protocol.startsWith('data')) errs.push(`external request: ${req.url()}`);
   });
-  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await prepareClipboard(context, page, browserName);
 });
 test.afterEach(async ({ page }) => {
   expect(errors.get(page) ?? []).toEqual([]);
@@ -151,14 +152,24 @@ test('a comment whose JSON is over 2 KB is not sent, and the too-long message sh
     return route.abort();
   });
   const box = await openAndFill(page);
-  // 500 characters that JSON writes as 6 bytes each (\u0001): within the textarea's limit, over the server's 2 KB
-  await box.getByRole('textbox', { name: 'Pripomienka' }).fill('a' + '\u0001'.repeat(499));
+  // 500 characters that JSON writes as 6 bytes each (\u0001): within the textarea's limit, over the server's 2 KB.
+  // Set as the textarea's value plus an input event, as a paste would leave it: Playwright's fill() types through the
+  // engine's text input, and Firefox drops control characters there, so the field got only „a“, which was small
+  // enough to send (CI job 141450233769, desktop-firefox). The value is checked before „Odoslať“, so a field that
+  // lost characters fails here and not later as a wrong status.
+  const long = 'a' + '\u0001'.repeat(499);
+  const area = box.getByRole('textbox', { name: 'Pripomienka' });
+  await area.evaluate((el, v) => {
+    (el as HTMLTextAreaElement).value = v;
+    el.dispatchEvent(new Event('input', { bubbles: true }));
+  }, long);
+  await expect(area).toHaveValue(long);
   await box.getByRole('button', { name: 'Odoslať' }).click();
   await expect(box.getByRole('status')).toHaveText('Pripomienka je na odoslanie príliš dlhá. Skráťte ju, prosím, alebo text skopírujte tlačidlom „Kopírovať text“.');
   expect(posted).toBe(false);
 });
 
-test('when sending fails, the text stays and „Kopírovať text“ is the way on', async ({ page }) => {
+test('when sending fails, the text stays and „Kopírovať text“ is the way on', async ({ page, browserName }) => {
   await page.route(FEEDBACK_ENDPOINT, (route) =>
     route.fulfill({ status: 500, headers: { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': 'Content-Type' }, body: '{"ok":false}' }),
   );
@@ -172,7 +183,7 @@ test('when sending fails, the text stays and „Kopírovať text“ is the way o
   await axe(page);
   await page.keyboard.press('Enter');
   await expect(box.getByRole('status')).toHaveText('Text je skopírovaný. Môžete ho vložiť do e-mailu alebo do formulára.');
-  expect(await page.evaluate(() => navigator.clipboard.readText())).toContain('### Pripomienka\n\nDeti pochopili pravidlo.');
+  expect(await readClipboard(page, browserName)).toContain('### Pripomienka\n\nDeti pochopili pravidlo.');
 });
 
 test('offline, nothing is sent and „Kopírovať text“ is offered', async ({ page, context }) => {

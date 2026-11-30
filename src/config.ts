@@ -63,3 +63,23 @@ export function feedbackEndpoint(raw: string | undefined): string | null {
 export function connectSrc(endpoint: string | null): string {
   return endpoint ? `'self' ${new URL(endpoint).origin}` : "'self'";
 }
+
+/**
+ * The app-store flavour, from the build-time env VITE_STORE (`npm run build:store`, store/README.md). "1": a store
+ * build (no „Odoslať“, no feedback endpoint in the bundle, a parental gate before anything outside the game). Unset,
+ * empty or "0": the web build. Anything else throws, so a typo fails the build. Pure, unit-tested.
+ */
+export function storeBuild(raw: string | undefined): boolean {
+  const v = (raw ?? '').trim();
+  if (v === '' || v === '0') return false;
+  if (v === '1') return true;
+  throw new Error(`VITE_STORE must be "1" or unset: "${v}"`);
+}
+
+/**
+ * The comment endpoint a build may use: none in a store build, whatever VITE_FEEDBACK_ENDPOINT says (a repository
+ * variable set for the web build must not leak into a store build). Pure, unit-tested.
+ */
+export function buildEndpoint(raw: string | undefined, store: boolean): string | null {
+  return store ? null : feedbackEndpoint(raw);
+}

@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import type { Case, CastMember, Decision, DialogueLine, Option, Recall, Track } from '../content/schema.ts';
 import { clueIds, emptyLockUp, firstStage, inProgress, nextAllowed, nextStage, shuffledOrder, tapLockUp, type Stage } from '../engine/flow.ts';
 import { bestOptionId, computeStars, emptyRun, maxDecoysFor, maxStars, rankFor, ruleMet, ruleLabel, type CaseRun } from '../engine/scoring.ts';
-import { recordCase, trackStars, type Progress } from '../engine/progress.ts';
+import { isTrackComplete, recordCase, trackStars, type Progress } from '../engine/progress.ts';
 import { Avatar } from './Avatar.tsx';
 import { Evidence, type TapResult } from './Evidence.tsx';
 import { StageHeading, Stars } from './Heading.tsx';
@@ -375,7 +375,7 @@ const DEBRIEF_PAGES = ['Pravidlo', 'Stopy', 'Ak sa to už stalo', 'Stopa v príb
  * The closed case file, in four short pages (PSYCHOLOGY C3, GDD §4.7): the rule, the clues, "Ak sa to už stalo"
  * and the story clue with the star checklist. Stars are already saved when the first page appears.
  */
-function DebriefStep(props: { c: Case; track: Track; run: CaseRun; info: DebriefInfo; help: Help; nextCase: Case | null; startPage?: number; onScene: () => void; onNext: () => void; onAgain: () => void; onList: () => void }) {
+function DebriefStep(props: { c: Case; track: Track; run: CaseRun; info: DebriefInfo; help: Help; nextCase: Case | null; startPage?: number; onScene: () => void; onNext: () => void; onAgain: () => void; onList: () => void; onComplete?: (() => void) | undefined }) {
   const { c, track, run, info, help, nextCase } = props;
   const [page, setPage] = useState(props.startPage ?? 0);
   const d = c.debrief;
@@ -410,7 +410,7 @@ function DebriefStep(props: { c: Case; track: Track; run: CaseRun; info: Debrief
           </div>
           {info.rankAfter !== info.rankBefore && (
             <p class="rank" role="status">
-              Nový {track.rank_label.toLowerCase()}: {info.rankAfter}.
+              {track.rank_new ?? `Nový ${track.rank_label.toLowerCase()}`}: {info.rankAfter}.
             </p>
           )}
           {!best && <p class="calm">{d.calm}</p>}
@@ -506,12 +506,17 @@ function DebriefStep(props: { c: Case; track: Track; run: CaseRun; info: Debrief
               {c.arc_scene.button}
             </button>
           )}
+          {!c.arc_scene && props.onComplete && (
+            <button type="button" class="btn" onClick={props.onComplete}>
+              {track.completion.button}
+            </button>
+          )}
           {nextCase && (
-            <button type="button" class={c.arc_scene ? 'btn alt' : 'btn'} onClick={props.onNext}>
+            <button type="button" class={c.arc_scene || props.onComplete ? 'btn alt' : 'btn'} onClick={props.onNext}>
               Ďalší prípad: {nextCase.title}
             </button>
           )}
-          <button type="button" class={nextCase || c.arc_scene ? 'btn alt' : 'btn'} onClick={props.onAgain}>
+          <button type="button" class={nextCase || c.arc_scene || props.onComplete ? 'btn alt' : 'btn'} onClick={props.onAgain}>
             Hrať znova
           </button>
           <button type="button" class="btn alt" onClick={props.onList}>
@@ -534,6 +539,8 @@ export interface CaseViewProps {
   onNextCase: () => void;
   onAgain: () => void;
   onList: () => void;
+  /** Opens the track's completion screen; offered after the arc scene once every case of the track is closed. */
+  onComplete?: () => void;
   /** Set while rendering: true when leaving now would lose an unfinished run (QA F7). */
   busyRef?: { current: boolean };
 }
@@ -547,6 +554,10 @@ export function CaseView(props: CaseViewProps) {
   const [info, setInfo] = useState<DebriefInfo | null>(null);
   const [debriefPage, setDebriefPage] = useState(0);
   const { busyRef } = props;
+  // Offered only on the track's last case, once every case is closed (GDD §7): replaying an earlier case of a
+  // completed track ends as usual.
+  const isLast = track.cases[track.cases.length - 1] === c.id;
+  const onComplete = props.onComplete && isLast && isTrackComplete(props.progress, track) ? props.onComplete : undefined;
   if (busyRef) busyRef.current = inProgress(stage);
   useEffect(
     () => () => {
@@ -626,7 +637,7 @@ export function CaseView(props: CaseViewProps) {
       return <LockUpStep c={c} run={run} setRun={setRun} onDone={() => advance()} />;
     case 'debrief':
       return info ? (
-        <DebriefStep c={c} track={track} run={run} info={info} help={props.help} nextCase={props.nextCase} startPage={debriefPage} onScene={() => { setDebriefPage(3); setStage('arc-scene'); }} onNext={props.onNextCase} onAgain={props.onAgain} onList={props.onList} />
+        <DebriefStep c={c} track={track} run={run} info={info} help={props.help} nextCase={props.nextCase} startPage={debriefPage} onScene={() => { setDebriefPage(3); setStage('arc-scene'); }} onNext={props.onNextCase} onAgain={props.onAgain} onList={props.onList} onComplete={onComplete} />
       ) : null;
     case 'arc-scene':
       return c.arc_scene ? (
@@ -635,7 +646,12 @@ export function CaseView(props: CaseViewProps) {
           <Dialogue lines={c.arc_scene.lines} cast={track.cast} />
           {c.arc_scene.closing && <p class="note">{c.arc_scene.closing}</p>}
           <div class="row">
-            <button type="button" class="btn" onClick={props.onList}>
+            {onComplete && (
+              <button type="button" class="btn" onClick={onComplete}>
+                {track.completion.button}
+              </button>
+            )}
+            <button type="button" class={onComplete ? 'btn alt' : 'btn'} onClick={props.onList}>
               Späť na prípady
             </button>
             <button type="button" class="btn alt" onClick={() => setStage('debrief')}>

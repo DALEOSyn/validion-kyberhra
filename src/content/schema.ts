@@ -32,6 +32,30 @@ export const RankSchema = z.strictObject({
   name: text,
 });
 
+/**
+ * The completion screen of a track (GDD §7): shown after the arc scene of the last case and reopenable from the track
+ * screen once every case is closed. The rules are not written here: the screen lists each case's `debrief.rule`, so
+ * they are never duplicated.
+ */
+export const CompletionSchema = z.strictObject({
+  /** Heading of the completion screen, e.g. „Spis uzavretý. Odvysielané.“ */
+  stamp: text,
+  /** The badge for finishing every case, any stars (GDD §7), e.g. „Odznak STOPA“. */
+  badge: text,
+  /** One calm line under the badge, e.g. that any stars are enough. */
+  badge_note: text.optional(),
+  /** Short line on the track screen once the track is done, e.g. „Všetky štyri prípady sú uzavreté.“ */
+  done: text,
+  /** The final card. */
+  card: text,
+  /** Heading above the list of the cases' rules. */
+  rules_title: text,
+  /** A short „Ak sa to už stalo“ pointer: tell a trusted adult, one fixing step, where help is. */
+  if_it_happened: text,
+  /** Button on the arc scene and on the track screen that opens the completion screen. */
+  button: text.default('Záverečná karta a odznak'),
+});
+
 export const TrackSchema = z.strictObject({
   id: z.enum(['junior', 'teen']),
   title: text,
@@ -42,10 +66,13 @@ export const TrackSchema = z.strictObject({
   placeholder: z.boolean().default(false),
   planned_cases: z.number().int().min(1).max(12).optional(),
   rank_label: text.default('Hodnosť'),
+  /** The debrief line when the rank changes, e.g. „Máš novú lupu“. Default: „Nový “ + rank_label in lower case. */
+  rank_new: text.optional(),
   ranks: z.array(RankSchema).min(1),
   cast: z.array(CastMemberSchema).min(1),
   cases: z.array(id).min(1),
   footer: text.optional(),
+  completion: CompletionSchema,
 });
 
 export const TracksFileSchema = z.strictObject({
@@ -370,9 +397,47 @@ export const AboutFileSchema = z.strictObject({
   help_line: text,
 });
 
+// ---------- legal.yaml ----------
+
+/** The three adult-facing pages opened from „O hre“ (each must be present exactly once; validator). */
+export const LEGAL_PAGE_IDS = ['sukromie', 'prevadzkovatel', 'pristupnost'] as const;
+
+export const LegalSectionSchema = z.strictObject({
+  id,
+  heading: text,
+  /** Short paragraphs, plain text; `{ text, when_send }` as in about.yaml, so the privacy text is true in every build. */
+  text: z.array(z.union([text, AboutLineSchema])).min(1),
+  /** A postal or web address shown as plain text only (never a link), written without a scheme. */
+  address: text.optional(),
+});
+
+export const LegalPageSchema = z.strictObject({
+  id: z.enum(LEGAL_PAGE_IDS),
+  /** Page heading, also the label of its button on „O hre“. */
+  title: text,
+  /** Shown under the heading, e.g. „Posledná úprava: 29. novembra 2026“. */
+  updated: text,
+  intro: text.optional(),
+  sections: z.array(LegalSectionSchema).min(1),
+});
+
+/**
+ * Adult-facing legal pages (privacy notice, imprint, accessibility statement), in formal *vy*. Real names allowed
+ * here (Red Line 1 exemption, like about.yaml). `[DOPLNIŤ: …]` marks a value VALIDION still has to supply; the
+ * validator refuses any of them once PILOT is false (scripts/lib/content.ts placeholderIssues).
+ */
+export const LegalFileSchema = z.strictObject({
+  /** Heading of the block of page buttons at the end of „O hre“. */
+  heading: text,
+  /** Shown on every page under `updated`: a line for a child who lands there (informal ty), e.g. how to get back. */
+  note: text,
+  pages: z.array(LegalPageSchema).min(1),
+});
+
 export type Avatar = z.output<typeof AvatarSchema>;
 export type CastMember = z.output<typeof CastMemberSchema>;
 export type Rank = z.output<typeof RankSchema>;
+export type Completion = z.output<typeof CompletionSchema>;
 export type Track = z.output<typeof TrackSchema>;
 export type TrackId = Track['id'];
 export type Segment = SegmentData;
@@ -397,6 +462,10 @@ export type Help = z.output<typeof HelpFileSchema>;
 export type AboutSection = z.output<typeof AboutSectionSchema>;
 export type AboutLine = AboutSection['text'][number];
 export type About = z.output<typeof AboutFileSchema>;
+export type LegalPageId = (typeof LEGAL_PAGE_IDS)[number];
+export type LegalSection = z.output<typeof LegalSectionSchema>;
+export type LegalPage = z.output<typeof LegalPageSchema>;
+export type Legal = z.output<typeof LegalFileSchema>;
 
 /** What the build ships to the browser (virtual:content). */
 export interface GameContent {
@@ -404,4 +473,5 @@ export interface GameContent {
   cases: Record<string, Case>;
   help: Help;
   about: About;
+  legal: Legal;
 }

@@ -93,7 +93,7 @@ Examples (native check pending):
 - From case 2 on, one piece of evidence reuses an earlier trick in a new channel (a code request now arrives by voice call), so the habit is not tied to one look.
 - The final case of each track mixes all four rules. The end screen lists the four rules and no score.
 - Worked example first: the first clue of case 1 is shown and explained, then the player finds the next one alone.
-- Teacher guide: a 5-minute recall quiz one week later (the post-check below), which is the real spacing.
+- Teacher guide: a 3-minute recall quiz one week later (the post-check below), which is the real spacing.
 
 **Pre/post check (5 questions).** Anonymous. Use paper with a class tally, or in-game with **no storage**: the answers show a class-level summary only if the teacher enters tallies, and nothing is saved per child, no name, no device ID. Use the same items before and one week after the lesson, and shuffle the option order.
 1. *Príde správa: „Máš výhru, prihlás sa tu.“ Čo urobíš?* (open the link / log in through the game or app itself ✔ / send it to friends)

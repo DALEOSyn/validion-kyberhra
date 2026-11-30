@@ -14,7 +14,10 @@ Gates and producer decisions. A task that depends on an open gate is not started
 | 2026-11-26 | Comments from within the game | Roman | Adults' comments are sent directly from the game („Odoslať“) to a small feedback endpoint on Cloudflare Workers (Roman, 2026-11-26) that does not store them itself but files them as private GitHub issues in `DALEOSyn/validion-kyberhra-feedback`. Cloudflare (passes them through) and GitHub (stores them) are US services; the box says so to the adult. Copy and e-mail stay as fallbacks. Red Line 7 in CLAUDE.md narrowed accordingly (only the typed comment, never anything about the child). Hosting: Cloudflare Worker (Roman chose it 2026-11-26). |
 | 2026-11-26 | Formal *vy* in adult-facing texts | Producer note (interpretation, not an exception) | Red Line 9 governs how the game speaks to the player. Texts addressed to adults (the comment box, the „Pre dospelých“ section of „O hre“, the adults' address note) are not addressed to the player, so they use formal *vy*. Everything the child reads keeps informal *ty*. |
 | 2026-11-26 | Who reads comments sent from the game | Roman | Roman reads them. A comment that looks like a child wrote it, or holds anything personal about a child, is never published or approved: `skryt`, then deleted once handled (steps in `docs/FEEDBACK.md`). This met the precondition for switching on „Odoslať“ (learning-psychologist). |
+| 2026-11-29 | Web address | Roman | **`hra.validion.sk`** (subdomain; the VALIDION site at validion.sk is untouched). Still GitHub Pages; steps for DNS, Pages and the comment server in docs/HOSTING.md. Replaces the 2026-11-26 "domain will be provided" row. |
+| 2026-11-29 | v1.0 launch date | Roman | **As soon as possible**: as soon as the G-v1.0 conditions are met, not tied to a calendar date. |
+| 2026-11-29 | Human reviewers | Roman | A native Slovak reader and a school psychologist are ready. Review packs prepared by the producer; their findings go in as „Odborná recenzia“ issues. |
 
 ## Open gates
-- **G-v1.0** (Roman): remove the pilot label and `noindex`, after "Blokuje vydanie" feedback is closed.
+- **G-v1.0** (Roman): remove the pilot label and `noindex`. Conditions and steps: docs/RELEASE.md §1 and §5.
 - **Store release** (Roman): Microsoft Store, Google Play, App Store; not started.

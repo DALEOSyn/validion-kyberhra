@@ -23,7 +23,7 @@ sections:
         when_send: false
       - Nepýta sa ťa na meno ani na nič iné o tebe.
       - Postup sa ukladá len v tomto prehliadači na tomto zariadení.
-      - Postup vymažeš tlačidlom „Vymazať postup“ dole na stránke trasy. Zmažú sa hviezdy na oboch trasách aj nastavenie zvuku.
+      - Postup vymažeš tlačidlom „Vymazať postup“ dole na stránke trasy. Zmažú sa hviezdy a uzavreté prípady na oboch trasách. Nastavenie zvuku zostane.
   - id: pripomienky
     heading: "Pre dospelých: pripomienky a chyby"
     text:

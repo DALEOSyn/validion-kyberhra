@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { content } from './content/content.ts';
-import type { TrackId } from './content/schema.ts';
+import type { LegalPageId, TrackId } from './content/schema.ts';
 import { clearProgress, isUnlocked, loadProgress, saveProgress, trackStars, type Progress } from './engine/progress.ts';
 import { rankFor } from './engine/scoring.ts';
 import { pilotLabel } from './config.ts';
@@ -8,6 +8,7 @@ import { type Draft, EMPTY_DRAFT } from './feedback/comment.ts';
 import { AboutScreen } from './ui/About.tsx';
 import type { SendStatus } from './ui/CommentBox.tsx';
 import { CaseView } from './ui/CaseView.tsx';
+import { CompletionScreen } from './ui/CompletionScreen.tsx';
 import { HelpScreen } from './ui/Help.tsx';
 import { StartScreen } from './ui/StartScreen.tsx';
 import { TrackScreen } from './ui/TrackScreen.tsx';
@@ -16,7 +17,16 @@ import { setSound } from './ui/sound.ts';
 /** Neutral game title on the start screen; each track keeps its own name and look inside it. */
 export const START_TITLE = 'Lipovec · internetové prípady';
 
-type Screen = { name: 'start' } | { name: 'track'; track: TrackId } | { name: 'case'; track: TrackId; caseId: string; play: number };
+type Screen =
+  | { name: 'start' }
+  | { name: 'track'; track: TrackId }
+  | { name: 'case'; track: TrackId; caseId: string; play: number }
+  | { name: 'completion'; track: TrackId };
+
+/** After a legal page closes, focus goes back to the „O hre“ button that opened it. */
+function focusLegalOpener(id: LegalPageId) {
+  requestAnimationFrame(() => document.querySelector<HTMLButtonElement>(`[data-legal-open="${id}"]`)?.focus());
+}
 
 export function App() {
   const [progress, setProgress] = useState<Progress>(() => loadProgress());
@@ -24,6 +34,8 @@ export function App() {
   const [helpOpen, setHelpOpen] = useState(false);
   /** „O hre“ (pilot build): opened from the start screen only, closed like help (button, Escape). */
   const [aboutOpen, setAboutOpen] = useState(false);
+  /** A page for adults (content/legal.yaml) opened from „O hre“; back or Escape returns to „O hre“ and its button. */
+  const [legalOpen, setLegalOpen] = useState<LegalPageId | null>(null);
   /** The comment box draft: in memory only (never stored), kept when „O hre“ closes so no typed text is lost. */
   const [draft, setDraft] = useState<Draft>(EMPTY_DRAFT);
   /** The comment box send state, next to the draft and also in memory only: closing „O hre“ mid-send keeps the lock and the outcome. */
@@ -47,34 +59,62 @@ export function App() {
     document.title = track ? `${track.title} · ${START_TITLE}` : START_TITLE;
   }, [theme, track]);
 
-  // Browser and Android Back (QA F7): one history entry of our own while away from the start screen. Back from a case
-  // goes to its track (asking first while the case is mid-play), back from a track goes to the start screen. The
-  // entry is never popped by code (history.back() is async and races fast taps); after an in-app return to the start
-  // screen it is reused by the next track.
-  const away = screen.name !== 'start';
+  // Browser and Android Back (QA F7): one history entry of our own while away from the start screen or while „O hre“
+  // is open, and a second one while a legal page is open on top of „O hre“. Back from a case goes to its track (asking
+  // first while the case is mid-play), back from a track goes to the start screen, back from a legal page goes to
+  // „O hre“ (focus on the button that opened it; the comment draft lives here, so it is kept), back from „O hre“
+  // closes it. Entries are never popped by code (history.back() is async and races fast taps); after an in-app
+  // return they are reused by the next screen.
+  const away = screen.name !== 'start' || aboutOpen;
   const pushed = useRef(false);
+  const legalPushed = useRef(false);
   useEffect(() => {
     if (away && !pushed.current) {
       history.pushState({ stopa: true }, '');
       pushed.current = true;
     }
   }, [away]);
+  /** Pushes the base entry and (for a legal page) the second one at once, in the click handler, so a fast Back never pops past them. */
+  const pushAway = (legal: boolean) => {
+    if (!pushed.current) {
+      history.pushState({ stopa: true }, '');
+      pushed.current = true;
+    }
+    if (legal && !legalPushed.current) {
+      history.pushState({ stopa: 'legal' }, '');
+      legalPushed.current = true;
+    }
+  };
   // Read through refs: the listener is registered once, so it never sees a stale screen (effects run after paint).
   const screenRef = useRef(screen);
   screenRef.current = screen;
   useEffect(() => {
     const onPop = () => {
-      pushed.current = false;
+      // The entry just popped is the topmost of ours: the legal one if it is still there, else the base one.
+      if (legalPushed.current) legalPushed.current = false;
+      else pushed.current = false;
       const cur = screenRef.current;
-      if (cur.name === 'case') {
+      const legalWas = legalOpenRef.current;
+      if (aboutOpenRef.current && legalWas) {
+        setLegalOpen(null);
+        focusLegalOpener(legalWas);
+      } else if (aboutOpenRef.current) {
+        setAboutOpen(false);
+        requestAnimationFrame(() => aboutBtn.current?.focus());
+      } else if (cur.name === 'case') {
         history.pushState({ stopa: true }, '');
         pushed.current = true;
         const back: Screen = { name: 'track', track: cur.track };
         if (busyRef.current) setLeaveTo(back);
         else setScreen(back);
+      } else if (cur.name === 'completion') {
+        history.pushState({ stopa: true }, '');
+        pushed.current = true;
+        setScreen({ name: 'track', track: cur.track });
       } else if (cur.name === 'track') {
         setHelpOpen(false);
         setAboutOpen(false);
+        setLegalOpen(null);
         setScreen({ name: 'start' });
       }
     };
@@ -124,31 +164,54 @@ export function App() {
   };
   const openHelp = () => {
     setAboutOpen(false);
+    setLegalOpen(null);
     setHelpOpen(true);
   };
   const closeAbout = () => {
     setAboutOpen(false);
+    setLegalOpen(null);
     requestAnimationFrame(() => aboutBtn.current?.focus());
   };
   const openAbout = () => {
     setHelpOpen(false);
+    setLegalOpen(null);
     setAboutOpen(true);
+    pushAway(false);
+  };
+  /** Opens a legal page, or (null) goes back to „O hre“ with focus on the button that opened the page. */
+  const showLegal = (id: LegalPageId | null) => {
+    const was = legalOpenRef.current;
+    setLegalOpen(id);
+    if (id) pushAway(true);
+    if (id === null && was) focusLegalOpener(was);
   };
   // Escape closes the help screen (QA F9). Registered once and read through a ref, so it works right after opening.
   const helpOpenRef = useRef(helpOpen);
   helpOpenRef.current = helpOpen;
   const aboutOpenRef = useRef(aboutOpen);
   aboutOpenRef.current = aboutOpen;
+  const legalOpenRef = useRef(legalOpen);
+  legalOpenRef.current = legalOpen;
   // Escape in the leave-case dialog means "Zostať v prípade" (QA F17).
   const leaveOpenRef = useRef(false);
   leaveOpenRef.current = leaveTo !== null;
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== 'Escape') return;
+      // While the parental gate is open (store build), Escape belongs to it alone, even when focus has left the
+      // dialog (e.g. to the page body): it closes the gate, never „O hre“ behind it (QA N1).
+      if (document.querySelector('dialog[data-gate][open]')) return;
       if (leaveOpenRef.current) {
         e.preventDefault();
         setLeaveTo(null);
         requestAnimationFrame(() => homeBtn.current?.focus());
+        return;
+      }
+      // On a legal page, Escape goes back one level, to „O hre“.
+      const legalWas = legalOpenRef.current;
+      if (aboutOpenRef.current && legalWas) {
+        setLegalOpen(null);
+        focusLegalOpener(legalWas);
         return;
       }
       if (aboutOpenRef.current) {
@@ -177,6 +240,7 @@ export function App() {
         cases={content.cases}
         progress={progress}
         onOpen={(caseId) => setScreen({ name: 'case', track: track.id, caseId, play: Date.now() })}
+        onCompletion={() => setScreen({ name: 'completion', track: track.id })}
         onReset={() => update({ ...clearProgress(), sound: progress.sound, lastTrack: progress.lastTrack })}
         onBack={() => setScreen({ name: 'start' })}
       />
@@ -198,16 +262,30 @@ export function App() {
           onNextCase={() => nextId && setScreen({ name: 'case', track: track.id, caseId: nextId, play: Date.now() })}
           onAgain={() => setScreen({ ...screen, play: Date.now() })}
           onList={() => setScreen({ name: 'track', track: track.id })}
+          onComplete={() => setScreen({ name: 'completion', track: track.id })}
           busyRef={busyRef}
         />
       );
     }
+  } else if (track && screen.name === 'completion') {
+    view = <CompletionScreen track={track} cases={content.cases} help={content.help} onList={() => setScreen({ name: 'track', track: track.id })} />;
   }
 
-  // Case and help screens get a page-level h1 for screen-reader navigation (QA F18); the start and track screens
+  // Case, completion and help screens get a page-level h1 for screen-reader navigation (QA F18); the start and track screens
   // show their own visible h1.
   const caseTitle = screen.name === 'case' ? content.cases[screen.caseId]?.title : undefined;
-  const pageH1 = helpOpen ? 'Pomoc' : aboutOpen ? 'O hre' : track && caseTitle ? `${track.title}: ${caseTitle}` : null;
+  const legalTitle = aboutOpen && legalOpen ? content.legal.pages.find((p) => p.id === legalOpen)?.title : undefined;
+  const pageH1 = helpOpen
+    ? 'Pomoc'
+    : legalTitle
+      ? `O hre: ${legalTitle}`
+      : aboutOpen
+        ? 'O hre'
+        : track && caseTitle
+          ? `${track.title}: ${caseTitle}`
+          : track && screen.name === 'completion'
+            ? `${track.title}: ${track.completion.badge}`
+            : null;
   /** While the leave-case dialog is open, everything else is inert, so the dialog is truly modal (QA F17). */
   const modal = leaveTo !== null;
 
@@ -266,7 +344,7 @@ export function App() {
         <div inert={modal}>
           {pageH1 && <h1 class="sr-only">{pageH1}</h1>}
           {helpOpen && <HelpScreen help={content.help} onClose={closeHelp} />}
-          {aboutOpen && !helpOpen && <AboutScreen about={content.about} onClose={closeAbout} draft={draft} onDraft={setDraft} send={{ status: sendStatus, setStatus: setSendStatus, inFlight: sendInFlight }} />}
+          {aboutOpen && !helpOpen && <AboutScreen about={content.about} legal={content.legal} legalOpen={legalOpen} onLegal={showLegal} onClose={closeAbout} draft={draft} onDraft={setDraft} send={{ status: sendStatus, setStatus: setSendStatus, inFlight: sendInFlight }} />}
           <div hidden={helpOpen || aboutOpen}>{view}</div>
         </div>
       </main>

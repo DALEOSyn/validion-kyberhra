@@ -854,6 +854,80 @@ ol {
   color: var(--ink);
 }
 
+/* track completion */
+.track-done {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  border: 2px solid var(--star-on);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+  background: var(--surface);
+}
+.track-done p {
+  margin: 0;
+  flex: 1 1 14em;
+}
+.badge-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  border: 2px solid var(--star-on);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  background: var(--surface);
+}
+.badge-card svg {
+  flex: 0 0 64px;
+}
+.badge-card .ribbon {
+  fill: var(--btn-bg);
+}
+.badge-card .medal {
+  fill: var(--star-on);
+}
+.badge-card .mark {
+  fill: var(--surface);
+}
+.badge-card .mark-line {
+  fill: none;
+  stroke: var(--surface);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.badge-card .mark-line.thick {
+  stroke-width: 4;
+}
+.done-line {
+  margin: 0;
+  font-weight: 700;
+}
+.badge-card p {
+  margin: 4px 0 0;
+}
+.badge-name {
+  font-family: var(--f-display);
+  font-weight: 800;
+  font-size: 1.3rem;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.done-rules {
+  gap: 10px;
+}
+.done-rules li {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.done-rules .rule {
+  font-size: 1.05rem;
+}
+.completion h3 {
+  margin: 0;
+}
+
 /* help */
 .help-entries {
   list-style: none;
@@ -888,6 +962,23 @@ ol {
 .about-address {
   font-weight: 800;
   overflow-wrap: anywhere;
+}
+/* Buttons to the adults' pages (content/legal.yaml) at the end of „O hre“. */
+.legal-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.legal-links .btn {
+  text-align: left;
+  max-width: 100%;
+}
+.legal-updated,
+.legal-note {
+  margin: 0;
 }
 /* Comment box for adults on „O hre“ (src/ui/CommentBox.tsx). */
 .comment-box {
@@ -1006,6 +1097,40 @@ a.btn {
   display: flex;
   flex-direction: column;
   gap: 8px;
+}
+/* The parental gate (store builds only, src/ui/ParentalGate.tsx): a calm modal card, same look as the leave dialog. */
+.gate {
+  background: var(--surface);
+  color: var(--ink);
+  border: 3px solid var(--accent);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  width: min(30rem, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  overflow: auto;
+}
+.gate[open] {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.gate::backdrop {
+  background: rgb(0 0 0 / 0.45);
+}
+.gate-title {
+  font-family: var(--f-display);
+  font-weight: 800;
+  font-size: 1.2rem;
+  margin: 0;
+}
+.gate-task {
+  font-weight: 700;
+}
+.gate input {
+  font: inherit;
+  min-height: 44px;
+  padding: 6px 10px;
+  max-width: 10rem;
 }
 .leave-title {
   font-family: var(--f-display);

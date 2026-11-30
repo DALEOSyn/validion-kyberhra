@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'preact/hooks';
 import { feedbackEmail } from '../config.ts';
 import { CASE_OPTIONS, type Comment, commentActions, commentBody, commentSubject, type Draft, EMPTY_DRAFT, MAX_TEXT, ROLE_OPTIONS, sameDraft, TEXTS, WHOLE_GAME } from '../feedback/comment.ts';
 import { payload, sendComment } from '../feedback/send.ts';
+import { ParentalGate } from './ParentalGate.tsx';
 
 /**
  * The comment box on the „O hre“ screen (section with `comment_box: true` in content/about.yaml). „Kopírovať text“
@@ -15,11 +16,17 @@ import { payload, sendComment } from '../feedback/send.ts';
  * against a second POST from a fast double-click. Both live in App, so closing and reopening „O hre“ while a send is
  * running keeps the box locked and still shows the outcome when it arrives. After it is sent, the draft is cleared
  * only if it still equals what was sent.
+ *
+ * Store build (VITE_STORE=1, store/README.md): never „Odoslať“ (vite.config.ts drops the endpoint), and „Poslať
+ * e-mailom“ is a button, not a link: it opens the parental gate (src/ui/ParentalGate.tsx) on every click, and only a
+ * right answer opens the mail app with location.assign with a mailtoUrl. No mailto: href is ever in the page.
  */
 
 /** Build-time address; null hides „Poslať e-mailom“. */
 const EMAIL = feedbackEmail(import.meta.env.VITE_FEEDBACK_EMAIL);
-/** Build-time endpoint (vite.config.ts `define`); null hides „Odoslať“ and drops the send code from the bundle. */
+/** Store build (VITE_STORE=1): no mailto: href at all; the mail app opens only after the parental gate (src/ui/ParentalGate.tsx). */
+const STORE = __STORE__;
+/** Build-time endpoint (vite.config.ts `define`); null hides „Odoslať“ and drops the send code from the bundle. Always null in a store build. */
 const ENDPOINT: string | null = __FEEDBACK_ENDPOINT__;
 
 /** The mailto: URL for a comment (RFC 6068: line breaks as CRLF, everything percent-encoded). Pure, unit-tested. */
@@ -68,6 +75,9 @@ export function CommentBox({
   const fallback = useRef<HTMLTextAreaElement>(null);
   const copyButton = useRef<HTMLButtonElement>(null);
   const statusLine = useRef<HTMLParagraphElement>(null);
+  const mailButton = useRef<HTMLButtonElement>(null);
+  /** Store build: whether the parental gate is open. */
+  const [gate, setGate] = useState(false);
   /** App's flag, set synchronously on the first click, so a second click before the re-render cannot post again. */
   const inFlight = sendState.inFlight;
   // Open when a draft is kept from before, or a send is running or has an outcome to show.
@@ -116,6 +126,9 @@ export function CommentBox({
     if (problem && keepSent()) return;
     if (problem) return setStatus(problem);
     try {
+      // writeText must stay the first await in this handler: Safari and Firefox allow it only while the click's user
+      // activation lasts, and an await before it would lose that. The e2e stub for WebKit/Firefox
+      // (tests/e2e/clipboard.ts) ignores activation and would hide such a bug, so tests/unit/comment.test.ts checks it.
       await navigator.clipboard.writeText(body);
       setStatus('copied');
     } catch {
@@ -127,6 +140,30 @@ export function CommentBox({
       e.preventDefault();
       if (!keepSent()) setStatus(problem);
     } else setStatus('mailOpened');
+  };
+  /**
+   * Store build: „Poslať e-mailom“ is a <button>, so there is no mailto: href that a middle-click, context menu,
+   * long-press or drag could open past the gate. Every click opens the gate; only a right answer opens the mail app.
+   */
+  const onMailStore = () => {
+    if (problem) {
+      if (!keepSent()) setStatus(problem);
+      return;
+    }
+    setGate(true);
+  };
+  const gatePass = () => {
+    setGate(false);
+    if (!mailTo) return;
+    setStatus('mailOpened');
+    // Still inside the adult's click on „Pokračovať“, so the mail app may open. The one navigation in the game
+    // (eslint allows only location.assign with a mailtoUrl argument, in this file).
+    location.assign(mailtoUrl(mailTo, commentSubject(version), body));
+    requestAnimationFrame(() => mailButton.current?.focus());
+  };
+  const gateCancel = () => {
+    setGate(false);
+    requestAnimationFrame(() => mailButton.current?.focus());
   };
   const send = async () => {
     if (inFlight.current || sending) return;
@@ -250,11 +287,16 @@ export function CommentBox({
             {TEXTS.send}
           </button>
         )}
-        {mailTo && (
-          <a class={sendTo ? 'btn alt' : 'btn'} data-comment-mail href={mailtoUrl(mailTo, commentSubject(version), body)} onClick={onMail}>
-            {TEXTS.mail}
-          </a>
-        )}
+        {mailTo &&
+          (STORE ? (
+            <button type="button" ref={mailButton} class="btn" data-comment-mail onClick={onMailStore}>
+              {TEXTS.mail}
+            </button>
+          ) : (
+            <a class={sendTo ? 'btn alt' : 'btn'} data-comment-mail href={mailtoUrl(mailTo, commentSubject(version), body)} onClick={onMail}>
+              {TEXTS.mail}
+            </a>
+          ))}
         <button
           type="button"
           ref={copyButton}
@@ -275,6 +317,7 @@ export function CommentBox({
         </label>
       )}
       </details>
+      {STORE && gate && <ParentalGate onPass={gatePass} onCancel={gateCancel} />}
     </div>
   );
 }

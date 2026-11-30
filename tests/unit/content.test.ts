@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { resolve } from 'node:path';
 import { aboutLines } from '../../src/content/about.ts';
-import { aboutIssues, caseIssues, helpIssues, loadContent, trackIssues } from '../../scripts/lib/content.ts';
-import { AboutFileSchema, CaseSchema, HelpEntrySchema, RecallSchema } from '../../src/content/schema.ts';
+import { aboutIssues, caseIssues, completionIssues, helpIssues, loadContent, trackIssues } from '../../scripts/lib/content.ts';
+import { AboutFileSchema, CaseSchema, HelpEntrySchema, RecallSchema, TrackSchema } from '../../src/content/schema.ts';
 
 const CONTENT = resolve(import.meta.dirname, '../../content');
 const res = loadContent(CONTENT);
@@ -213,5 +213,46 @@ describe('about.yaml („O hre“)', () => {
     const first = about.sections[0];
     if (!first) throw new Error('about empty');
     expect(aboutIssues({ ...about, sections: [{ ...first, text: [{ text: 'a', when_send: true }] }] }).join('\n')).toMatch(/no paragraph in a build without/);
+  });
+});
+
+describe('track completion (GDD §7)', () => {
+  const tracks = res.content?.tracks ?? [];
+  const cases = res.content?.cases ?? {};
+
+  it('both tracks have a completion block with the GDD badge', () => {
+    const badges = Object.fromEntries(tracks.map((t) => [t.id, t.completion.badge]));
+    expect(badges).toEqual({ junior: 'Odznak STOPA', teen: 'Odznak „Odvysielané“' });
+    for (const t of tracks) {
+      expect(completionIssues(t, cases)).toEqual([]);
+      expect(t.completion.if_it_happened).toMatch(/dospelému, ktorému dôveruješ/);
+    }
+  });
+
+  it('the schema needs a completion block and rejects unknown keys in it', () => {
+    const junior = tracks.find((t) => t.id === 'junior');
+    if (!junior) throw new Error('fixtures missing');
+    const raw = JSON.parse(JSON.stringify(junior)) as Record<string, unknown>;
+    expect(TrackSchema.safeParse(raw).success).toBe(true);
+    expect(TrackSchema.safeParse({ ...raw, completion: { ...junior.completion, extra: 1 } }).success).toBe(false);
+    expect(TrackSchema.safeParse({ ...raw, completion: { ...junior.completion, badge: '' } }).success).toBe(false);
+    delete raw['completion'];
+    expect(TrackSchema.safeParse(raw).success).toBe(false);
+  });
+
+  it('the rules live only in the debriefs: arc scenes and completion blocks do not repeat them', () => {
+    const junior = tracks.find((t) => t.id === 'junior');
+    const j4 = cases['j4-kriciaca-obrazovka'];
+    const j1 = cases['j1-drak-zadarmo'];
+    if (!junior || !j4?.arc_scene || !j1) throw new Error('fixtures missing');
+    const dupScene = { ...cases, [j4.id]: { ...j4, arc_scene: { ...j4.arc_scene, closing: `Pravidlo: ${j1.debrief.rule}` } } };
+    expect(completionIssues(junior, dupScene).join('\n')).toMatch(/arc_scene repeats the rule of j1-drak-zadarmo/);
+    const dupCard = { ...junior, completion: { ...junior.completion, card: j1.debrief.rule } };
+    expect(completionIssues(dupCard, cases).join('\n')).toMatch(/completion repeats the rule/);
+    const noAdult = { ...junior, completion: { ...junior.completion, if_it_happened: 'Zmeň heslo.' } };
+    expect(completionIssues(noAdult, cases).join('\n')).toMatch(/trusted adult/);
+    // „dospelý“ alone is not enough: the pointer names the trusted adult in full
+    const vague = { ...junior, completion: { ...junior.completion, if_it_happened: 'Povedz to dospelým.' } };
+    expect(completionIssues(vague, cases).join('\n')).toMatch(/trusted adult/);
   });
 });

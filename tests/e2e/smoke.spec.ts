@@ -1,14 +1,8 @@
 import { expect, test, type Page } from '@playwright/test';
-import AxeBuilder from '@axe-core/playwright';
 import { resolve } from 'node:path';
 import { loadContent } from '../../scripts/lib/content.ts';
-
-async function axe(page: Page) {
-  // Let the stamp and clue animations finish, so contrast is measured on the final colours.
-  await page.waitForFunction(() => document.getAnimations().every((a) => a.playState !== 'running'));
-  const r = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
-  expect(r.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`)).toEqual([]);
-}
+import { axe, playBestPath } from './play.ts';
+import { startOwnServer } from './own-server.ts';
 
 const consoleErrors = new WeakMap<Page, string[]>();
 
@@ -74,7 +68,7 @@ test('J1 "Drak zadarmo" plays from the start screen to the closed case file', as
   // the debrief comes in four short pages
   await expect(page.getByText('UZAVRETÉ')).toBeVisible();
   await expect(page.getByRole('img', { name: 'Hviezdy: 3 z 3' })).toBeVisible();
-  await expect(page.getByText('Nový odznak: Bronzová lupa.')).toBeVisible();
+  await expect(page.getByText('Máš novú lupu: Bronzová lupa.')).toBeVisible();
   await axe(page);
   await page.getByRole('button', { name: 'Ďalej: Stopy' }).click();
   await expect(page.getByText('Stopy v tomto prípade')).toBeVisible();
@@ -147,6 +141,18 @@ test('„O hre“ opens from the start screen and closes by keyboard like help',
 
   // "Späť do hry" by keyboard does the same
   await page.keyboard.press('Enter');
+  // the heading has focus at once, so focusing the back button next is not undone by a late heading focus
+  // (read once, no waiting: a retrying assertion would hide the old late-focus race)
+  expect(await page.evaluate(() => `${document.activeElement?.tagName} ${document.activeElement?.textContent}`)).toBe('H2 O hre');
+  // and still has it after a frame and a task, when a late (post-paint) focus call would have run
+  expect(
+    await page.evaluate(
+      () =>
+        new Promise<string>((done) =>
+          requestAnimationFrame(() => setTimeout(() => done(`${document.activeElement?.tagName} ${document.activeElement?.textContent}`), 0)),
+        ),
+    ),
+  ).toBe('H2 O hre');
   const back = page.getByRole('button', { name: 'Späť do hry' });
   await back.focus();
   await page.keyboard.press('Enter');
@@ -308,19 +314,28 @@ test('reset progress asks first, then clears stars', async ({ page }) => {
   expect(stored?.lastTrack).toBe('junior');
 });
 
-test('works offline after the first load', async ({ page, context }) => {
-  await page.goto('./');
-  await page.evaluate(async () => {
-    await navigator.serviceWorker.ready;
-  });
-  await page.reload();
-  await expect.poll(() => page.evaluate(() => !!navigator.serviceWorker.controller)).toBe(true);
-  await context.setOffline(true);
-  await page.reload();
-  await expect(page.getByRole('heading', { name: 'Vyber si trasu' })).toBeVisible();
-  await page.locator('[data-track="junior"]').click();
-  await expect(page.locator('[data-case="j1-drak-zadarmo"]')).toBeVisible();
-  await context.setOffline(false);
+test('works offline after the first load', async ({ page, context, browserName }) => {
+  // The game is served by this test's own server, which is stopped once the service worker is in control: the network
+  // is really gone, in every engine (see own-server.ts for why WebKit cannot use setOffline here).
+  const own = await startOwnServer('dist');
+  try {
+    await page.goto(own.url);
+    await page.evaluate(async () => {
+      await navigator.serviceWorker.ready;
+    });
+    await page.reload();
+    await expect.poll(() => page.evaluate(() => !!navigator.serviceWorker.controller)).toBe(true);
+    await own.stop();
+    // Chromium and Firefox also report the device as offline, as a phone in airplane mode does.
+    if (browserName !== 'webkit') await context.setOffline(true);
+    await page.reload();
+    await expect(page.getByRole('heading', { name: 'Vyber si trasu' })).toBeVisible();
+    await page.locator('[data-track="junior"]').click();
+    await expect(page.locator('[data-case="j1-drak-zadarmo"]')).toBeVisible();
+    await context.setOffline(false);
+  } finally {
+    await own.stop();
+  }
 });
 
 // Every case's best path, data-driven from content/ (sceptic 13e).
@@ -337,44 +352,24 @@ for (const t of loaded.content?.tracks ?? []) {
       await page.goto('./');
       await page.locator(`[data-track="${t.id}"]`).click();
       await page.locator(`[data-case="${c.id}"]`).click();
-      const btn = page.locator('section.screen > .btn, section.screen > .row > .btn, .scan-bar .row > .btn').first();
-
-      if (c.recall) {
-        const right = c.recall.options.find((o) => o.correct);
-        await page.locator(`[data-recall="${right?.id}"]`).click();
-        await page.getByRole('button', { name: c.recall.button, exact: true }).click();
-      }
-      await page.getByRole('button', { name: c.intro.button, exact: true }).click();
-      for (const ev of c.evidence) for (const l of ev.lines) for (const sg of l.segments) if (sg.clue && !c.scan.pre_found.includes(sg.clue.id)) await page.locator(`[data-clue="${sg.clue.id}"]`).click();
-      await page.getByRole('button', { name: c.scan.button, exact: true }).click();
-
-      const best = c.decision.options.find((o) => o.outcome === 'best');
-      await page.locator(`[data-option="${best?.id}"]`).click();
-      await expect(page.locator('.result.best')).toBeVisible();
-      await btn.click();
-      if (c.verify) {
-        const vb = c.verify.options.find((o) => o.outcome === 'best');
-        await page.locator(`[data-option="${vb?.id}"]`).click();
-        await expect(page.locator('.result.best')).toBeVisible();
-        await btn.click();
-      }
-      if (c.trust_or_trap) {
-        const tt = c.trust_or_trap;
-        for (const item of tt.items) {
-          await page.getByRole('button', { name: item.answer === 'trust' ? tt.trust_label : tt.trap_label, exact: true }).click();
-          await expect(page.locator('.tip')).toContainText('Správne.');
-          await btn.click();
-        }
-      }
-      if (c.lock_up) {
-        for (const st of c.lock_up.steps) await page.locator(`[data-card="${st.id}"]`).click();
-        await page.getByRole('button', { name: 'Uzavrieť prípad' }).click();
-      }
-      await expect(page.getByRole('img', { name: `Hviezdy: ${c.stars.length} z ${c.stars.length}` })).toBeVisible();
+      await playBestPath(page, c);
       await expect(page.getByText(c.debrief.rule)).toBeVisible();
       for (const next of ['Stopy', 'Ak sa to už stalo', 'Stopa v príbehu']) await page.getByRole('button', { name: `Ďalej: ${next}` }).click();
       await expect(page.getByText(c.debrief.story_clue.title)).toBeVisible();
       await axe(page);
+      // replay of a completed track: only the last case offers the completion screen (after its arc scene)
+      const toCompletion = page.getByRole('button', { name: t.completion.button, exact: true });
+      const isLast = t.cases[t.cases.length - 1] === c.id;
+      if (c.arc_scene) {
+        await expect(toCompletion).toHaveCount(0);
+        await page.getByRole('button', { name: c.arc_scene.button, exact: true }).click();
+        await expect(page.getByRole('heading', { name: c.arc_scene.stamp })).toBeFocused();
+      }
+      await expect(toCompletion).toHaveCount(isLast ? 1 : 0);
+      if (isLast) {
+        await toCompletion.click();
+        await expect(page.getByRole('heading', { name: t.completion.stamp, level: 2 })).toBeFocused();
+      }
     });
   }
 }

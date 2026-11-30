@@ -1,5 +1,5 @@
 # T4 · Nové číslo (docs/CASE_SPECS.md T4; threats A6.2 "new number" + A6.3 cloned voice; A5.1 named in the quick round).
-# End of the teen arc: arc scene "Odvysielané" after the debrief.
+# End of the teen arc: arc scene "Odvysielané" after the debrief, then the completion screen (tracks.yaml `completion`).
 # Claims stay inside docs/SOURCES.md T4a/T4b. Never teach that a fake voice can be heard by ear.
 # Folded per spec: `otheracc` (money to someone else's account) has no confirmed source, so the money request is one
 # clue `hurry` ("urgent request for money"); the IBAN line is plain. "A ocinovi to nehovor" is plain (secrecy unsourced).
@@ -209,9 +209,10 @@ debrief:
     title: "Do spisu: 4"
     text: Hlas v hlasovke bol poskladaný z epizód Ozveny.
 
+# The four rules and the final card are on the completion screen (tracks.yaml `completion`), not repeated here.
 arc_scene:
   button: Záver príbehu
-  stamp: Spis uzavretý. Odvysielané.
+  stamp: Záver príbehu · Kto je Dax?
   lines:
     - speaker: matej
       text: Daxova fotka v spätnom vyhľadávaní obrázkov. Tá istá tvár, štyri profily, štyri mená.
@@ -221,13 +222,10 @@ arc_scene:
       text: Spis odovzdáme polícii. Spolu s rodičmi. To je ich práca, nie naša.
     - speaker: sara
       text: Dax nie je skutočný človek. Je to maska. Za ňou je skupina ľudí ďaleko odtiaľto. Stačí im, keď sa ponáhľame.
+    - speaker: matej
+      text: Červené svetlo svieti. Epizóda 5 „Požičané ja“ ide do éteru.
     - speaker: sara
-      text: Spomaľ. Over si to inou cestou. Povedz to niekomu.
-  closing: >-
-    Štyri pravidlá Ozveny. Keď za ľahkú prácu chcú tvoj účet, tak odmietni a povedz to dospelému.
-    Keď ponúkajú cheat mimo oficiálneho obchodu, tak ho nesťahuj ani nespúšťaj.
-    Keď zmizne signál a príde nečakaná obnova hesla, tak s rodičom hneď volaj operátorovi.
-    Keď známy píše z nového čísla o peniaze, tak mu zavolaj na staré číslo.
+      text: Spomaľ. Over si to inou cestou. Povedz to niekomu, komu dôveruješ.
 
 stars:
   - type: clues

@@ -6,7 +6,7 @@ workers_dev = true
 preview_urls = false
 
 [vars]
-ALLOWED_ORIGINS = "https://daleosyn.github.io"
+ALLOWED_ORIGINS = "https://daleosyn.github.io,https://hra.validion.sk"
 FEEDBACK_REPO = "DALEOSyn/validion-kyberhra-feedback"
 DAILY_CAP = "200"
 

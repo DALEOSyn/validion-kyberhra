@@ -11,6 +11,7 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
+    "build:store": "vite build --mode store --outDir dist-store && tsx scripts/store-check.ts dist-store",
     "preview": "vite preview --port 4173 --strictPort",
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
@@ -19,7 +20,7 @@
     "feedback:export": "tsx scripts/feedback-export.ts",
     "validate": "tsx scripts/validate-content.ts",
     "e2e": "playwright test --trace off",
-    "check": "npm run typecheck && npm run lint && npm test && npm run redline && npm run build"
+    "check": "npm run typecheck && npm run lint && npm test && npm run redline && npm run build && npm run build:store"
   },
   "overrides": {
     "playwright-core": "1.63.0"

@@ -1,13 +1,18 @@
-import { useEffect, useRef } from 'preact/hooks';
+import { useLayoutEffect, useRef } from 'preact/hooks';
 import type { ComponentChildren } from 'preact';
 
 /**
  * The stamp heading of a screen. It takes focus when the screen appears, so keyboard and screen-reader users
  * start reading at the top of the new screen.
+ *
+ * useLayoutEffect, not useEffect: Preact runs useEffect after the next paint (rAF + setTimeout), so a fast keyboard
+ * user (or a test) could Tab to, or focus, a button on the new screen and then have focus pulled back to the heading,
+ * and the following Enter did nothing. That was the phone-360 flake of smoke.spec.ts („O hre“ … like help). A layout
+ * effect focuses the heading in the same commit that shows the screen, before any later input is handled.
  */
 export function StageHeading({ children, focus = true }: { children: ComponentChildren; focus?: boolean }) {
   const ref = useRef<HTMLHeadingElement>(null);
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!focus) return;
     ref.current?.focus({ preventScroll: true });
     if (typeof window.scrollTo === 'function') window.scrollTo(0, 0);
