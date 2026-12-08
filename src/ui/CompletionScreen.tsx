@@ -1,11 +1,11 @@
-import type { Case, Help, Track } from '../content/schema.ts';
+import type { Help, Track, TrackItem } from '../content/schema.ts';
 import { trackRules } from '../engine/progress.ts';
 import { StageHeading } from './Heading.tsx';
 import { HelpLine } from './Help.tsx';
 
 interface Props {
   track: Track;
-  cases: Record<string, Case>;
+  cases: Record<string, TrackItem>;
   help: Help;
   onList: () => void;
 }
@@ -23,13 +23,18 @@ export function CompletionScreen({ track, cases, help, onList }: Props) {
       <StageHeading>{done.stamp}</StageHeading>
       <p class="done-line">{done.done}</p>
       <div class="badge-card">
-        <svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true" data-badge={track.theme === 'teen' ? 'mic' : 'lens'}>
+        <svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true" data-badge={track.theme === 'teen' ? 'mic' : track.theme === 'telefon' ? 'phone' : 'lens'}>
           <path class="ribbon" d="M20 4 L32 22 L44 4 Z" />
           <circle class="medal" cx="32" cy="38" r="22" />
           {track.theme === 'teen' ? (
             <>
               <rect class="mark" x="27" y="25" width="10" height="16" rx="5" />
               <path class="mark-line" d="M23 36 a9 9 0 0 0 18 0 M32 45 L32 51 M27 51 L37 51" />
+            </>
+          ) : track.theme === 'telefon' ? (
+            <>
+              <rect class="mark-line" x="24" y="24" width="16" height="27" rx="3" />
+              <path class="mark-line" d="M30 46 L34 46" />
             </>
           ) : (
             <>
@@ -50,7 +55,7 @@ export function CompletionScreen({ track, cases, help, onList }: Props) {
           {rules.map((r) => (
             <li key={r.id} data-rule={r.id}>
               <span class="muted small">
-                Prípad č. {r.number}: {r.title}
+                {track.item_label} č. {r.number}: {r.title}
                 <span class="sr-only">. </span>
               </span>
               <span class="rule">{r.rule}</span>
@@ -64,9 +69,10 @@ export function CompletionScreen({ track, cases, help, onList }: Props) {
       </section>
       <div class="row">
         <button type="button" class="btn" onClick={onList}>
-          Späť na prípady
+          {track.kind === 'episodes' ? 'Späť na diely' : 'Späť na prípady'}
         </button>
       </div>
+      {track.refrain && <p class="refrain">{track.refrain}</p>}
       <HelpLine help={help} />
     </section>
   );

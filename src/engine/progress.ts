@@ -2,7 +2,8 @@
  * Progress: best stars per case and closed cases, per track. Lives in localStorage only (Red Line 7),
  * behind a versioned key. Every storage call is wrapped: private mode or a full disk must never break play.
  */
-import type { Case, Track, TrackId } from '../content/schema.ts';
+import { TRACK_IDS } from '../content/ids.ts';
+import type { Track, TrackId, TrackItem } from '../content/schema.ts';
 
 export const STORAGE_KEY = 'stopa.progress.v1';
 const VERSION = 1;
@@ -54,7 +55,8 @@ export function parseProgress(raw: string | null): Progress {
         out.cases[id] = { stars, closed: cp['closed'] === true };
       }
     }
-    if (d['lastTrack'] === 'junior' || d['lastTrack'] === 'teen') out.lastTrack = d['lastTrack'];
+    const last = d['lastTrack'];
+    if (typeof last === 'string' && (TRACK_IDS as readonly string[]).includes(last)) out.lastTrack = last as TrackId;
     out.sound = d['sound'] === true;
     return out;
   } catch {
@@ -118,10 +120,15 @@ export function isTrackComplete(p: Progress, track: Track): boolean {
   return track.cases.every((id) => p.cases[id]?.closed === true);
 }
 
-/** The cases of a track in order, with their rules (each case's `debrief.rule`, never written twice). */
-export function trackRules(track: Track, cases: Record<string, Case>): { id: string; number: number; title: string; rule: string }[] {
+/** The rule of a case (`debrief.rule`) or of an episode (`rule`). */
+export function itemRule(item: TrackItem): string {
+  return 'debrief' in item ? item.debrief.rule : item.rule;
+}
+
+/** The cases or episodes of a track in order, with their rules (each written once, in its own file). */
+export function trackRules(track: Track, items: Record<string, TrackItem>): { id: string; number: number; title: string; rule: string }[] {
   return track.cases
-    .map((id) => cases[id])
-    .filter((c): c is Case => !!c)
-    .map((c) => ({ id: c.id, number: c.number, title: c.title, rule: c.debrief.rule }));
+    .map((id) => items[id])
+    .filter((c): c is TrackItem => !!c)
+    .map((c) => ({ id: c.id, number: c.number, title: c.title, rule: itemRule(c) }));
 }

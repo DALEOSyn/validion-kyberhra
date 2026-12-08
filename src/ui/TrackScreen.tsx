@@ -1,12 +1,12 @@
 import { useRef, useState } from 'preact/hooks';
-import type { Case, Track } from '../content/schema.ts';
+import type { Track, TrackItem } from '../content/schema.ts';
 import { isTrackComplete, isUnlocked, trackStars, type Progress } from '../engine/progress.ts';
 import { maxStars, rankFor } from '../engine/scoring.ts';
 import { StageHeading, Stars } from './Heading.tsx';
 
 interface Props {
   track: Track;
-  cases: Record<string, Case>;
+  cases: Record<string, TrackItem>;
   progress: Progress;
   onOpen: (caseId: string) => void;
   /** Opens the completion screen (shown only when every case is closed). */
@@ -50,7 +50,9 @@ export function TrackScreen({ track, cases, progress, onOpen, onCompletion, onRe
             return (
               <li key={`planned-${i}`}>
                 <button type="button" class="case-card locked" aria-disabled="true">
-                  <span class="name">Prípad č. {i + 1}</span>
+                  <span class="name">
+                    {track.item_label} č. {i + 1}
+                  </span>
                   <span class="status">Pribudne v ďalšej verzii.</span>
                 </button>
               </li>
@@ -63,15 +65,15 @@ export function TrackScreen({ track, cases, progress, onOpen, onCompletion, onRe
               {/* Locked cases stay focusable (aria-disabled), so keyboard users hear why they are locked (QA F12). */}
               <button type="button" class={`case-card${open ? '' : ' locked'}`} aria-disabled={!open} data-case={id} onClick={() => open && onOpen(id)}>
                 <span class="name">
-                  Prípad č. {c.number}: {c.title}
+                  {track.item_label} č. {c.number}: {c.title}
                 </span>
                 <span>{c.summary}</span>
                 {cp?.closed ? (
                   <span class="status">
-                    Uzavretý · <Stars count={cp.stars} max={maxStars(c)} />
+                    {track.kind === 'episodes' ? 'Pozretý' : 'Uzavretý'} · <Stars count={cp.stars} max={maxStars(c)} />
                   </span>
                 ) : (
-                  <span class="status">{open ? 'Otvorený spis' : 'Zamknutý. Najprv uzavri predchádzajúci prípad.'}</span>
+                  <span class="status">{open ? (track.kind === 'episodes' ? 'Pripravený' : 'Otvorený spis') : track.kind === 'episodes' ? 'Zamknutý. Najprv pozri predchádzajúci diel.' : 'Zamknutý. Najprv uzavri predchádzajúci prípad.'}</span>
                 )}
               </button>
             </li>
@@ -88,7 +90,7 @@ export function TrackScreen({ track, cases, progress, onOpen, onCompletion, onRe
           </button>
         ) : (
           <>
-            <span>Naozaj vymazať všetky hviezdy na oboch trasách?</span>
+            <span>Naozaj vymazať všetky hviezdy na všetkých trasách?</span>
             <button
               type="button"
               class="btn danger"

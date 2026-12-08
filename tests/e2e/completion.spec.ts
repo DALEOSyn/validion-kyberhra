@@ -28,7 +28,8 @@ async function noHorizontalScroll(page: Page) {
   expect(w.scroll).toBeLessThanOrEqual(w.client);
 }
 
-for (const t of loaded.content?.tracks ?? []) {
+// Detective tracks only; the episodes track has its own spec (episodes.spec.ts).
+for (const t of (loaded.content?.tracks ?? []).filter((x) => x.kind === 'cases')) {
   const cases = loaded.content?.cases ?? {};
   const lastId = t.cases[t.cases.length - 1];
   const last = lastId ? cases[lastId] : undefined;

@@ -44,7 +44,8 @@ export function fileRules(relPath: string): FileRules {
   const top = !p.includes('/');
   return {
     realNamesAllowed: top && (REAL_NAMES_FILES as readonly string[]).includes(p),
-    allTeaching: top && (ALL_TEACHING_FILES as readonly string[]).includes(p),
+    // Episodes are the parents teaching from start to end, so every value is teaching text (Red Line 5).
+    allTeaching: (top && (ALL_TEACHING_FILES as readonly string[]).includes(p)) || p.startsWith('episodes/'),
   };
 }
 
@@ -137,7 +138,7 @@ export function genderIssues(text: string): string[] {
   return GENDER_RULES.filter(([re]) => re.test(text)).map(([, what]) => `${what}: use present tense, an imperative or a noun phrase`);
 }
 
-const TEACHING_KEYS = new Set(['hint', 'decoy', 'why', 'consequence', 'later', 'calm', 'correct', 'wrong_order_hint', 'debrief', 'feedback', 'completion']);
+const TEACHING_KEYS = new Set(['hint', 'decoy', 'why', 'consequence', 'later', 'calm', 'correct', 'wrong_order_hint', 'debrief', 'feedback', 'completion', 'refrain']);
 
 /** True when a value at this path is teaching text (no exclamation marks). */
 export function isTeachingPath(path: (string | number)[]): boolean {

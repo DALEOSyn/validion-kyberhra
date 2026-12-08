@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { resolve } from 'node:path';
 import { loadContent } from '../../scripts/lib/content.ts';
-import { computeStars, decoyCount, defaultMaxDecoys, emptyRun, rankFor, ruleLabel } from '../../src/engine/scoring.ts';
-import { clueIds, emptyLockUp, firstStage, inProgress, nextAllowed, nextStage, shuffledOrder, stagesFor, tapLockUp } from '../../src/engine/flow.ts';
+import { computeStars, decoyCount, defaultMaxDecoys, emptyRun, episodeStars, maxStars, rankFor, ruleLabel } from '../../src/engine/scoring.ts';
+import { clueIds, emptyLockUp, firstStage, inProgress, nextAllowed, nextEpisodeStage, nextStage, shuffledOrder, stagesFor, tapLockUp, type EpisodeStage } from '../../src/engine/flow.ts';
 
 const content = loadContent(resolve(import.meta.dirname, '../../content')).content;
 const j1 = content?.cases['j1-drak-zadarmo'];
@@ -141,5 +141,29 @@ describe('recall stage', () => {
     expect(inProgress('recall')).toBe(false);
     expect(inProgress('scan')).toBe(true);
     expect(inProgress('debrief')).toBe(false);
+  });
+});
+
+describe('episodes („Môj prvý telefón“)', () => {
+  const e = loadContent(resolve(import.meta.dirname, '../../content')).content?.episodes['d1-prvy-telefon'];
+  if (!e) throw new Error('fixture missing');
+
+  it('one star per right answer, max = number of questions', () => {
+    const right = e.quiz.questions.map((q) => q.options.find((o) => o.correct)?.id ?? null);
+    expect(episodeStars(e, right)).toBe(e.quiz.questions.length);
+    expect(episodeStars(e, e.quiz.questions.map(() => null))).toBe(0);
+    expect(episodeStars(e, [right[0] ?? null, 'nope', null, null])).toBe(1);
+    expect(maxStars(e)).toBe(e.quiz.questions.length);
+  });
+
+  it('stages go through every scene, then every question, then the end', () => {
+    let st: EpisodeStage = { kind: 'scene', i: 0 };
+    const seen: string[] = [];
+    for (let n = 0; n < 20 && st.kind !== 'end'; n++) {
+      seen.push(`${st.kind}${st.i}`);
+      st = nextEpisodeStage(e, st);
+    }
+    expect(seen).toEqual([...e.scenes.map((_, i) => `scene${i}`), ...e.quiz.questions.map((_, i) => `quiz${i}`)]);
+    expect(nextEpisodeStage(e, { kind: 'end' })).toEqual({ kind: 'end' });
   });
 });

@@ -120,3 +120,54 @@ tracks:
       - t2-cheat-zadarmo
       - t3-bez-signalu
       - t4-nove-cislo
+
+  # „Môj prvý telefón“ (Roman, 2026-12-08): family episodes from VALIDION's scripts, adapted to the Red Lines
+  # (docs/epizody/PRVY-TELEFON.md lists every change). Dialogue scenes and a quiz, no evidence scan.
+  # Schema: docs/CONTENT_SCHEMA.md §14.
+  - id: telefon
+    kind: episodes
+    item_label: Diel
+    title: Môj prvý telefón
+    tagline: Tomáš a jeho prvý telefón
+    age: odporúčame od 11 rokov, aj spolu s rodičom
+    theme: telefon
+    intro: >-
+      Tomáš dostal na narodeniny prvý telefón. Mama a otec mu ukazujú, ako ho používať bezpečne.
+      Pozri si diel a potom si to vyskúšaj v kvíze.
+    planned_cases: 2
+    refrain: Keď váhaš, zastav sa a poraď sa s nami. V bezpečí si vtedy, keď sa nebojíš opýtať.
+    rank_label: Štít
+    rank_new: Máš nový štít
+    ranks:
+      - { min_stars: 0, name: Papierový štít }
+      - { min_stars: 3, name: Bronzový štít }
+      - { min_stars: 5, name: Strieborný štít }
+      - { min_stars: 8, name: Zlatý štít }
+    footer: Tomáš, jeho rodina, hra Kryptoria aj všetky mená v správach sú vymyslené.
+    completion:
+      stamp: Môj prvý telefón · Oba diely pozreté
+      badge: Odznak Bezpečný telefón
+      badge_note: Na odznak stačí pozrieť oba diely. Na počte hviezd nezáleží.
+      done: Oba diely sú pozreté.
+      card: >-
+        Tomáš už vie, ako si chrániť telefón aj účty. Porozprávaj sa o pravidlách doma.
+        Ďalšie diely pribudnú.
+      rules_title: Pravidlá z dielov
+      if_it_happened: >-
+        Toto sa môže stať komukoľvek. Ak sa ti niečo z toho už stalo, povedz to dospelému, ktorému dôveruješ.
+        Spolu zmeňte PIN alebo heslo. Kontakty nájdeš pod tlačidlom Pomoc.
+      button: Záverečná karta a odznak
+    cast:
+      - id: tomas
+        name: Tomáš
+        role: 11 rokov
+        avatar: { kind: person, skin: "#f0c7a8", hair: "#6b4226", hair_style: short, band: "#3d4650" }
+      - id: mama
+        name: Mama
+        avatar: { kind: person, skin: "#ecc29e", hair: "#6b4226", hair_style: bun }
+      - id: otec
+        name: Otec
+        avatar: { kind: person, skin: "#e2b896", hair: "#5a3a22", hair_style: short }
+    cases:
+      - d1-prvy-telefon
+      - d2-heslo-tajny-kluc
