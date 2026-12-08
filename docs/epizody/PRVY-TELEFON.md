@@ -95,7 +95,7 @@ Spätná väzba: Na darček ani na pomoc s hrou nikto tvoje heslo nepotrebuje.
 - B) Zdvihnem a poviem svoje meno, nech vie, kto som.
 - C) Nedvíham, ale napíšem mu správu a zistím, kto to je.
 
-Spätná väzba: Neznáme číslo nemusíš dvíhať ani mu volať späť. Keď váhaš, povedz to dospelému, ktorému dôveruješ.
+Spätná väzba: Neznáme číslo nemusíš dvíhať ani mu písať či volať späť. Keď váhaš, povedz to dospelému, ktorému dôveruješ.
 
 **4. Príde ti správa, že vyhrávaš telefón. Stačí ťuknúť na odkaz. Čo urobíš?**
 - A) Hneď ťuknem na odkaz, aby mi výhra neušla.
@@ -104,7 +104,7 @@ Spätná väzba: Neznáme číslo nemusíš dvíhať ani mu volať späť. Keď 
 
 Spätná väzba: Výhra bez súťaže je častý trik. Odkaz neotváraj a správu ukáž dospelému.
 
-**Pravidlo dielu:** Keď niekto chce tvoj PIN alebo heslo, tak ho nedaj a ukáž to dospelému.
+**Pravidlo dielu:** Keď niekto chce PIN či heslo, tak ho nedaj a povedz dospelému.
 
 **Ak sa to už stalo:**
 - Toto sa môže stať komukoľvek. Nie je to hanba.
@@ -132,7 +132,7 @@ Spätná väzba: Výhra bez súťaže je častý trik. Odkaz neotváraj a správ
 *Tomáš ukazuje rodičom svoje účty a rozmýšľa, aké heslá používa.*
 
 - **Tomáš:** A čo keď dám rovnaké heslo do Kryptorie, do e-mailu aj všade inde? Aspoň si ho zapamätám.
-- **Otec:** To nie je dobrý nápad. Keď niekto zistí tvoje heslo do Kryptorie, skúsi ho aj na tvoj e-mail.
+- **Otec:** To nie je dobrý nápad. Keď niekto zistí tvoje heslo do Kryptorie, môže ho skúsiť aj na tvoj e-mail.
 - **Mama:** A cez e-mail si vie obnoviť heslá aj k ďalším účtom.
 - **Tomáš:** Takže jedno prezradené heslo ohrozí aj ostatné účty?
 - **Otec:** Presne. Preto má každý účet iné heslo. Keď ich bude veľa, pomôžeme ti uložiť ich do aplikácie na heslá.
@@ -148,7 +148,7 @@ Spätná väzba: Výhra bez súťaže je častý trik. Odkaz neotváraj a správ
 - **Tomáš:** Mami, pozri. Vyhral som kryštály. Len im musím poslať heslo.
 - **Mama:** Počkaj. Toto vyzerá ako podvod. Niekto sa vydáva za správcu hry, aby od teba dostal heslo.
 - **Tomáš:** Ale čo ak mi naozaj chcú dať odmenu?
-- **Otec:** Podvodníci často sľubujú darčeky. Chcú ťa poponáhľať, aby nebol čas rozmýšľať.
+- **Otec:** Podvodníci často sľubujú darčeky, aby ťa nalákali.
 - **Mama:** Heslo nikdy nikomu neposielaj a nezadávaj ho cez odkaz zo správy.
 - **Tomáš:** Takže si mám najprv overiť, či je správa pravdivá?
 - **Otec:** Presne. Otvor si hru priamo v aplikácii, nie cez odkaz zo správy. A keď váhaš, ukáž nám ju.
@@ -212,7 +212,7 @@ Spätná väzba: Toto sa môže stať komukoľvek. Čím skôr to povieš, tým 
 **Pravidlo dielu:** Keď vytváraš heslo, tak vymysli dlhú vetu, pre každý účet inú.
 
 **Ak sa to už stalo:**
-- Toto sa môže stať komukoľvek. Nepanikár.
+- Toto sa môže stať komukoľvek. Dá sa to napraviť.
 - Povedz to dospelému, ktorému dôveruješ, čo najskôr. Spolu heslo zmeníte a skontrolujete účet.
 - Ak máš rovnaké heslo aj inde, zmeňte ho aj tam.
 
@@ -228,6 +228,7 @@ Spätná väzba: Toto sa môže stať komukoľvek. Čím skôr to povieš, tým 
 | Cudzím neodpisovať, správy ukázať dospelému | `sk-nks-prvy-smartfon-2025` |
 | Číslo len ľuďom, ktorých poznáš | `sk-skcert-rodicovska-kontrola-2018`, `sk-zodpovedne-osobne-udaje` |
 | „Neznáme číslo nemusíš dvíhať“ | žiadny zdroj; ponechané len ako mäkká rada rodičov („nemusíš“), nie ako tvrdenie o podvode |
+| Linka detskej istoty 116 111, zadarmo | `eu-youreurope-emergency-faq-sk` |
 | Výhra cez odkaz zo správy | `eu-bik-ie-scams-young-2026`, `sk-skcert-online-games-2020` |
 | Falošný správca hry chce heslo; skutočný ho nepýta | `sk-skcert-online-games-2020`, `eu-bik-gaming-teachers`, `eu-esas-ai-scams-factsheet-sk` |
 | Heslo ako veta aspoň 12 znakov, pre každý účet iné, aplikácia na heslá | `sk-skcert-passwords-2018`, `sk-csirt-passwords-infographic-2024` |

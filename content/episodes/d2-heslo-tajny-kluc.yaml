@@ -32,7 +32,7 @@ scenes:
     setting: Tomáš ukazuje rodičom svoje účty a rozmýšľa, aké heslá používa.
     lines:
       - { speaker: tomas, text: "A čo keď dám rovnaké heslo do Kryptorie, do e-mailu aj všade inde? Aspoň si ho zapamätám." }
-      - { speaker: otec, text: "To nie je dobrý nápad. Keď niekto zistí tvoje heslo do Kryptorie, skúsi ho aj na tvoj e-mail." }
+      - { speaker: otec, text: "To nie je dobrý nápad. Keď niekto zistí tvoje heslo do Kryptorie, môže ho skúsiť aj na tvoj e-mail." }
       - { speaker: mama, text: "A cez e-mail si vie obnoviť heslá aj k ďalším účtom." }
       - { speaker: tomas, text: "Takže jedno prezradené heslo ohrozí aj ostatné účty?" }
       - { speaker: otec, text: "Presne. Preto má každý účet iné heslo. Keď ich bude veľa, pomôžeme ti uložiť ich do aplikácie na heslá." }
@@ -51,7 +51,7 @@ scenes:
       - { speaker: tomas, text: "Mami, pozri. Vyhral som kryštály. Len im musím poslať heslo." }
       - { speaker: mama, text: "Počkaj. Toto vyzerá ako podvod. Niekto sa vydáva za správcu hry, aby od teba dostal heslo." }
       - { speaker: tomas, text: "Ale čo ak mi naozaj chcú dať odmenu?" }
-      - { speaker: otec, text: "Podvodníci často sľubujú darčeky. Chcú ťa poponáhľať, aby nebol čas rozmýšľať." }
+      - { speaker: otec, text: "Podvodníci často sľubujú darčeky, aby ťa nalákali." }
       - { speaker: mama, text: "Heslo nikdy nikomu neposielaj a nezadávaj ho cez odkaz zo správy." }
       - { speaker: tomas, text: "Takže si mám najprv overiť, či je správa pravdivá?" }
       - { speaker: otec, text: "Presne. Otvor si hru priamo v aplikácii, nie cez odkaz zo správy. A keď váhaš, ukáž nám ju." }
@@ -107,6 +107,6 @@ quiz:
 
 rule: Keď vytváraš heslo, tak vymysli dlhú vetu, pre každý účet inú.
 if_it_happened:
-  - Toto sa môže stať komukoľvek. Nepanikár.
+  - Toto sa môže stať komukoľvek. Dá sa to napraviť.
   - Povedz to dospelému, ktorému dôveruješ, čo najskôr. Spolu heslo zmeníte a skontrolujete účet.
   - Ak máš rovnaké heslo aj inde, zmeňte ho aj tam.

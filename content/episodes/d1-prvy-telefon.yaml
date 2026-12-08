@@ -13,6 +13,7 @@ sources:
   - eu-bik-gaming-teachers
   - eu-bik-ie-scams-young-2026
   - sk-zodpovedne-osobne-udaje
+  - eu-youreurope-emergency-faq-sk
 risk: [stranger]
 
 scenes:
@@ -91,7 +92,7 @@ quiz:
         - { id: ignore, text: "Nemusím dvíhať. Ak zdvihnem, nič o sebe nepoviem, zložím a poviem to dospelému.", correct: true, tells_adult: true }
         - { id: talk, text: "Zdvihnem a poviem svoje meno, nech vie, kto som." }
         - { id: text-back, text: "Nedvíham, ale napíšem mu správu a zistím, kto to je." }
-      feedback: Neznáme číslo nemusíš dvíhať ani mu volať späť. Keď váhaš, povedz to dospelému, ktorému dôveruješ.
+      feedback: Neznáme číslo nemusíš dvíhať ani mu písať či volať späť. Keď váhaš, povedz to dospelému, ktorému dôveruješ.
     - question: Príde ti správa, že vyhrávaš telefón. Stačí ťuknúť na odkaz. Čo urobíš?
       options:
         - { id: tap, text: "Hneď ťuknem na odkaz, aby mi výhra neušla." }
@@ -99,7 +100,7 @@ quiz:
         - { id: form, text: "Ťuknem na odkaz a napíšem tam meno a adresu, aby mi výhru poslali." }
       feedback: Výhra bez súťaže je častý trik. Odkaz neotváraj a správu ukáž dospelému.
 
-rule: Keď niekto chce tvoj PIN alebo heslo, tak ho nedaj a ukáž to dospelému.
+rule: Keď niekto chce PIN či heslo, tak ho nedaj a povedz dospelému.
 if_it_happened:
   - Toto sa môže stať komukoľvek. Nie je to hanba.
   - Keď už niekto pozná tvoj PIN alebo heslo, povedz to dospelému, ktorému dôveruješ. Spolu ho hneď zmeníte.
