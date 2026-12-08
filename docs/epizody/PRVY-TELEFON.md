@@ -8,7 +8,9 @@ Postavy: **Tomáš** (11 rokov, prvý telefón), **Mama**, **Otec**. Tomáš hov
 
 Záverečná veta rodičov, rovnaká vo všetkých dieloch:
 
-> „Keď váhaš, zastav sa a poraď sa s nami. V bezpečí si vtedy, keď sa nebojíš opýtať.“
+> „Keď váhaš, zastav sa a poraď sa s nami alebo s iným dospelým, ktorému dôveruješ. Opýtať sa je vždy dobrý krok.“
+
+(Originál: „Keď si nie si istý, zastav sa a poraď sa s nami. V bezpečí si vtedy, keď sa nebojíš opýtať.“ Zmena čaká na Romanovo potvrdenie, pozri bod 14 nižšie.)
 
 ---
 
@@ -32,9 +34,9 @@ Záverečná veta rodičov, rovnaká vo všetkých dieloch:
 
 - **Mama:** Keď telefón prvýkrát zapneš, nastavíme mu PIN. Vieš, čo to je?
 - **Tomáš:** To je to číslo, ktorým odomykám telefón?
-- **Mama:** Presne. A toto číslo nikomu neprezrádzaj.
+- **Mama:** Presne. Poznáme ho len my. Nikomu inému ho neprezrádzaj.
 - **Tomáš:** Ani najlepšiemu kamarátovi?
-- **Otec:** Ani jemu. S tvojím PIN-om by niekto mohol čítať tvoje správy a pozerať tvoje fotky. Aj to, čo vidieť nechceš.
+- **Otec:** Ani jemu. S tvojím PIN-om by niekto mohol čítať tvoje správy a pozerať tvoje fotky.
 - **Mama:** PIN je ako kľúč od nášho bytu. Ten tiež nedávame hocikomu.
 - **Tomáš:** Jasné. PIN si nechám pre seba.
 
@@ -53,54 +55,63 @@ Záverečná veta rodičov, rovnaká vo všetkých dieloch:
 - **Tomáš:** Ale číslo potrebujem, aby mi kamaráti mohli zavolať.
 - **Mama:** To je pravda. Daj ho rodine a kamarátom, ktorých poznáš. Ale nezverejňuj ho na internete a neposielaj ho cudzím.
 - **Tomáš:** A čo keď mi zavolá niekto, koho nepoznám?
-- **Mama:** Neznáme číslo nemusíš dvíhať. Ak je to dôležité, ten človek sa ozve nám.
+- **Mama:** Neznáme číslo nemusíš dvíhať. Ak je to dôležité, ozve sa znova alebo napíše. Správu si pozrieme spolu.
+- **Tomáš:** A keď mi príde správa, že som vyhral telefón?
+- **Otec:** Na odkaz neťukaj. Výhra bez súťaže je častý trik. Ukáž nám tú správu.
+
+### Scéna 5: Cudzí píše správu
+
 - **Tomáš:** A keď mi cudzí napíše správu?
 - **Otec:** Neodpisuj mu. Nezačínaj si s ním písať a nikdy mu neposielaj fotky ani osobné údaje.
 - **Mama:** Každú správu od niekoho, koho nepoznáš, nám radšej ukáž. Spolu sa pozrieme, či je v poriadku.
 - **Tomáš:** A keď mi ten človek napíše, že mi chce dať darček alebo prekvapenie?
 - **Otec:** Aj to môže byť trik, ako získať tvoju dôveru. Hneď to ukáž nám.
 - **Mama:** Tvoje číslo, adresa a názov školy sú osobné údaje. Tie si chráň.
-- **Tomáš:** Už rozumiem. Neznáme čísla nedvíham, cudzím neodpisujem a ich správy ukážem vám.
+- **Tomáš:** Už rozumiem. Neznáme čísla dvíhať nemusím, cudzím neodpisujem a ich správy ukážem vám.
 - **Otec:** Výborne. A nikdy sa neboj prísť za nami, aj keď sa ti niečo zdá len trochu zvláštne.
-- **Mama:** A keď nás práve nie je kde nájsť, zavolaj na Linku detskej istoty 116 111. Je zadarmo.
-
-### Ak sa to už stalo
-
-Keď už niekto pozná tvoj PIN alebo heslo, nie je to hanba. Toto sa môže stať komukoľvek. Povedz to rodičom a spolu ho hneď zmeníte.
+- **Mama:** Keď práve nie sme pri tebe, povedz to babke, učiteľke alebo inému dospelému, ktorému dôveruješ.
+- **Otec:** Alebo zavolaj na Linku detskej istoty 116 111. Je to zadarmo.
 
 ### Kvíz: Bezpečnostný detektív (1. diel)
 
-Správna odpoveď je označená ✔. Spätná väzba sa ukáže po výbere.
+Správna odpoveď je označená ✔.
 
 **1. Kamarát sa ťa opýta na tvoj PIN. Čo urobíš?**
-- a) Poviem mu ho, veď je to môj kamarát.
-- b) Napíšem mu ho do správy.
-- c) ✔ Neprezradím mu ho. PIN je moje tajomstvo.
+- A) Poviem mu ho, veď je to môj kamarát.
+- B) Poviem mu ho, ak sľúbi, že ho nikomu nepovie.
+- C) ✔ Neprezradím mu ho. PIN je moje tajomstvo.
 
 Spätná väzba: PIN je ako kľúč od bytu. Nedávaš ho ani najlepšiemu kamarátovi.
 
 **2. Neznámy človek od teba chce heslo do hry. Čo urobíš?**
-- a) Pošlem mu ho, ale najprv zistím, načo ho potrebuje.
-- b) Dám mu ho, ak mi sľúbi darček a herné mince.
-- c) ✔ Nedám mu ho a správu ukážem rodičom.
+- A) Pošlem mu ho, ale najprv zistím, načo ho potrebuje.
+- B) Dám mu ho, ak mi sľúbi darček a herné mince.
+- C) ✔ Nedám mu ho a správu ukážem dospelému, ktorému dôverujem.
 
 Spätná väzba: Na darček ani na pomoc s hrou nikto tvoje heslo nepotrebuje.
 
 **3. Volá ti neznáme číslo. Čo urobíš?**
-- a) ✔ Nedvíham. Ak to zdvihnem omylom, nič o sebe nepoviem a zložím.
-- b) Zdvihnem a porozprávam sa s cudzím človekom.
-- c) Nedvíham, ale napíšem mu správu a zistím, kto to je.
+- A) ✔ Nemusím dvíhať. Ak zdvihnem, nič o sebe nepoviem, zložím a poviem to dospelému.
+- B) Zdvihnem a poviem svoje meno, nech vie, kto som.
+- C) Nedvíham, ale napíšem mu správu a zistím, kto to je.
 
-Spätná väzba: Cudziemu číslu nemusíš odpísať ani zavolať späť. Ak je to dôležité, ozve sa rodičom.
+Spätná väzba: Neznáme číslo nemusíš dvíhať ani mu volať späť. Keď váhaš, povedz to dospelému, ktorému dôveruješ.
 
 **4. Príde ti správa, že vyhrávaš telefón. Stačí ťuknúť na odkaz. Čo urobíš?**
-- a) Hneď ťuknem na odkaz, aby mi výhra neušla.
-- b) ✔ Neťuknem a správu ukážem rodičom.
-- c) Ťuknem na odkaz a napíšem tam meno a adresu, aby mi výhru poslali.
+- A) Hneď ťuknem na odkaz, aby mi výhra neušla.
+- B) ✔ Neťuknem a správu ukážem dospelému, ktorému dôverujem.
+- C) Ťuknem na odkaz a napíšem tam meno a adresu, aby mi výhru poslali.
 
-Spätná väzba: Výhra, o ktorú sa nikto neprihlásil, je častý trik. Odkaz neotváraj a správu ukáž dospelému.
+Spätná väzba: Výhra bez súťaže je častý trik. Odkaz neotváraj a správu ukáž dospelému.
 
-> „Keď váhaš, zastav sa a poraď sa s nami. V bezpečí si vtedy, keď sa nebojíš opýtať.“
+**Pravidlo dielu:** Keď niekto chce tvoj PIN alebo heslo, tak ho nedaj a ukáž to dospelému.
+
+**Ak sa to už stalo:**
+- Toto sa môže stať komukoľvek. Nie je to hanba.
+- Keď už niekto pozná tvoj PIN alebo heslo, povedz to dospelému, ktorému dôveruješ. Spolu ho hneď zmeníte.
+- Ak si s cudzím už píšeš alebo má tvoje fotky či adresu, prestaň odpisovať a nič nemaž. Ukáž to dospelému, ktorému dôveruješ, alebo zavolaj na 116 111.
+
+> „Keď váhaš, zastav sa a poraď sa s nami alebo s iným dospelým, ktorému dôveruješ. Opýtať sa je vždy dobrý krok.“
 
 ---
 
@@ -124,20 +135,20 @@ Spätná väzba: Výhra, o ktorú sa nikto neprihlásil, je častý trik. Odkaz 
 - **Otec:** To nie je dobrý nápad. Keď niekto zistí tvoje heslo do Kryptorie, skúsi ho aj na tvoj e-mail.
 - **Mama:** A cez e-mail si vie obnoviť heslá aj k ďalším účtom.
 - **Tomáš:** Takže jedno prezradené heslo ohrozí aj ostatné účty?
-- **Otec:** Presne. Preto má každý dôležitý účet iné heslo. Keď ich bude veľa, pomôžeme ti uložiť ich do správcu hesiel.
+- **Otec:** Presne. Preto má každý účet iné heslo. Keď ich bude veľa, pomôžeme ti uložiť ich do aplikácie na heslá.
 
 ### Scéna 3: Pozor, niekto chce tvoje heslo
 
 *Počas hry príde Tomášovi správa.*
 
-> **Neznáma správa**
-> Používateľ: Kryptoria_Admin2026
-> „Ahoj. Vyhrávaš 5 000 kryštálov. Pošli nám meno a heslo k účtu a odmena je tvoja.“
+> **Kryptoria · správa od Kryptoria_Admin2026** (neznámy používateľ)
+> Ahoj. Vyhrávaš 5 000 kryštálov.
+> Pošli nám meno a heslo k účtu a odmena je tvoja.
 
 - **Tomáš:** Mami, pozri. Vyhral som kryštály. Len im musím poslať heslo.
 - **Mama:** Počkaj. Toto vyzerá ako podvod. Niekto sa vydáva za správcu hry, aby od teba dostal heslo.
 - **Tomáš:** Ale čo ak mi naozaj chcú dať odmenu?
-- **Otec:** Podvodníci často sľubujú darčeky alebo hrozia zablokovaním účtu. Chcú zhon, aby nebol čas rozmýšľať.
+- **Otec:** Podvodníci často sľubujú darčeky. Chcú ťa poponáhľať, aby nebol čas rozmýšľať.
 - **Mama:** Heslo nikdy nikomu neposielaj a nezadávaj ho cez odkaz zo správy.
 - **Tomáš:** Takže si mám najprv overiť, či je správa pravdivá?
 - **Otec:** Presne. Otvor si hru priamo v aplikácii, nie cez odkaz zo správy. A keď váhaš, ukáž nám ju.
@@ -159,7 +170,7 @@ Spätná väzba: Výhra, o ktorú sa nikto neprihlásil, je častý trik. Odkaz 
 
 - **Tomáš:** A čo ak niekto predsa len zistí moje heslo?
 - **Mama:** Nepanikár a hneď nám to povedz.
-- **Otec:** Spolu heslo zmeníme, odhlásime neznáme zariadenia a skontrolujeme účet.
+- **Otec:** Spolu heslo zmeníme a pozrieme sa, či v účte nie je prihlásené cudzie zariadenie.
 - **Tomáš:** A nebudete sa na mňa hnevať?
 - **Mama:** Vôbec nie. Toto sa môže stať komukoľvek. Dôležité je povedať nám to čo najskôr.
 - **Otec:** Tak čo, zopakujeme si pravidlá?
@@ -168,50 +179,60 @@ Spätná väzba: Výhra, o ktorú sa nikto neprihlásil, je častý trik. Odkaz 
 
 ### Kvíz: Bezpečnostný detektív (2. diel)
 
+Správna odpoveď je označená ✔.
+
 **1. Správca hry ti napíše, že potrebuje tvoje heslo, aby skontroloval tvoj profil. Čo urobíš?**
-- a) Heslo mu pošlem, veď je to správca hry.
-- b) ✔ Heslo mu neprezradím a správu ukážem rodičom.
-- c) Heslo mu pošlem, ale potom si ho zmením.
+- A) Heslo mu pošlem, veď je to správca hry.
+- B) ✔ Heslo mu neprezradím a správu ukážem dospelému, ktorému dôverujem.
+- C) Heslo mu pošlem, ale potom si ho zmením.
 
 Spätná väzba: Skutočný správca hry tvoje heslo nikdy nepotrebuje.
 
 **2. Ktoré heslo je najbezpečnejšie?**
-- a) Tomas2015
-- b) 87654321
-- c) ✔ MojaMackaSpiNaSkrini3x
+- A) Tomas2015
+- B) 87654321
+- C) ✔ MojaMackaSpiNaSkrini3x
 
-Spätná väzba: Dlhá veta sa ťažko háda a ľahko pamätá. Meno s rokom a rad čísel sa skúšajú ako prvé.
+Spätná väzba: Dlhá veta sa ťažko háda a ľahko pamätá. Meno s rokom a rad čísel sa skúšajú ako prvé. Túto vetu nepoužívaj. Tvoja má byť iná.
 
 **3. Prišla ti správa, že vyhrávaš hernú odmenu, ale heslo musíš zadať cez odkaz. Čo urobíš?**
-- a) Ťuknem na odkaz a zadám heslo.
-- b) ✔ Spolu s rodičmi si to overím priamo v hre, nie cez odkaz.
-- c) Pošlem odkaz kamarátovi, nech vyhrá aj on.
+- A) Ťuknem na odkaz a zadám heslo.
+- B) ✔ S dospelým, ktorému dôverujem, si to overím priamo v hre, nie cez odkaz.
+- C) Pošlem odkaz kamarátovi, nech vyhrá aj on.
 
 Spätná väzba: Hru otvor priamo v aplikácii, nie cez odkaz zo správy. Odkaz neposielaj ďalej, aby sa nenachytali ani kamaráti.
 
 **4. Heslo omylom niekomu prezradíš. Čo urobíš?**
-- a) Počkám, či sa niečo stane.
-- b) ✔ Poviem to rodičom a spolu heslo zmeníme.
-- c) Nikomu nič nepoviem.
+- A) Počkám, či sa niečo stane.
+- B) ✔ Poviem to dospelému, ktorému dôverujem, a spolu heslo zmeníme.
+- C) Nikomu nič nepoviem.
 
 Spätná väzba: Toto sa môže stať komukoľvek. Čím skôr to povieš, tým ľahšie sa účet ochráni.
 
-> „Keď váhaš, zastav sa a poraď sa s nami. V bezpečí si vtedy, keď sa nebojíš opýtať.“
+**Pravidlo dielu:** Keď vytváraš heslo, tak vymysli dlhú vetu, pre každý účet inú.
+
+**Ak sa to už stalo:**
+- Toto sa môže stať komukoľvek. Nepanikár.
+- Povedz to dospelému, ktorému dôveruješ, čo najskôr. Spolu heslo zmeníte a skontrolujete účet.
+- Ak máš rovnaké heslo aj inde, zmeňte ho aj tam.
+
+> „Keď váhaš, zastav sa a poraď sa s nami alebo s iným dospelým, ktorému dôveruješ. Opýtať sa je vždy dobrý krok.“
 
 ---
 
-## Zdroje (návrh pre fraud-researcher)
+## Zdroje (overil fraud-researcher, 2026-12-08)
 
-| Pravidlo | Zdroj v `content/sources.yaml` | Stav |
-|---|---|---|
-| Heslo nikomu, ani kamarátom; nepísať ho cez správu v hre | `sk-skcert-online-games-2020`, `sk-zodpovedne-osobne-udaje` | potvrdiť |
-| Pre každý účet iné heslo; správca hesiel | `sk-skcert-passwords-2018`, `sk-csirt-passwords-infographic-2024` | potvrdiť |
-| Heslo ako veta, aspoň 12 znakov | `sk-skcert-passwords-2018` | potvrdiť |
-| Sľub odmeny za heslo („VIP, darček za heslo“) | zdroj so záznamom „players may offer to grant VIP status…“ (riadok 105 v sources.yaml) | potvrdiť id |
-| Prezradené heslo: zmeniť, odhlásiť zariadenia, skontrolovať účet | `sk-skcert-hacked-accounts-2018` | odhlásenie zariadení nemá v tomto zdroji oporu; doplniť zdroj alebo vetu zjemniť |
-| PIN telefónu nikomu | chýba zdroj pre deti; NBS zdroj hovorí o PIN ku karte | **treba nájsť** |
-| Neznáme číslo nemusíš dvíhať; cudzím neodpisovať | chýba | **treba nájsť** (rada rodičov, nie podvodný vzor) |
-| Výhra cez odkaz zo správy | `sk-skcert-online-games-2020` a EU zdroj o „free game credits or prizes“ | potvrdiť |
+| Pravidlo | Zdroj v `content/sources.yaml` |
+|---|---|
+| PIN / kód telefónu nikomu, ani kamarátovi | `sk-skcert-tipy-deti-2018`, `sk-skcert-rodicovska-kontrola-2018`, `sk-zodpovedne-osobne-udaje` (heslá ani kamarátom) |
+| Cudzím neodpisovať, správy ukázať dospelému | `sk-nks-prvy-smartfon-2025` |
+| Číslo len ľuďom, ktorých poznáš | `sk-skcert-rodicovska-kontrola-2018`, `sk-zodpovedne-osobne-udaje` |
+| „Neznáme číslo nemusíš dvíhať“ | žiadny zdroj; ponechané len ako mäkká rada rodičov („nemusíš“), nie ako tvrdenie o podvode |
+| Výhra cez odkaz zo správy | `eu-bik-ie-scams-young-2026`, `sk-skcert-online-games-2020` |
+| Falošný správca hry chce heslo; skutočný ho nepýta | `sk-skcert-online-games-2020`, `eu-bik-gaming-teachers`, `eu-esas-ai-scams-factsheet-sk` |
+| Heslo ako veta aspoň 12 znakov, pre každý účet iné, aplikácia na heslá | `sk-skcert-passwords-2018`, `sk-csirt-passwords-infographic-2024` |
+| Nie meno, dátum, „12345“ | `sk-csirt-passwords-infographic-2024` |
+| Prezradené heslo: zmeniť (aj inde), cudzie zariadenie v účte | `sk-zodpovedne-osobne-udaje`, `sk-skcert-hacked-accounts-2018`, `sk-skcert-nova-vlna-2025` |
 
 ## Zmeny oproti originálu
 
@@ -227,7 +248,9 @@ Spätná väzba: Toto sa môže stať komukoľvek. Čím skôr to povieš, tým 
 10. **Kvíz:** ku každej otázke pribudla krátka spätná väzba; správna odpoveď nie je vždy na rovnakom mieste.
 11. **„Ťuknúť“ namiesto „kliknúť“:** na telefóne.
 12. **Repliky smerom k Tomášovi bez rodu:** hráč ich číta, akoby boli preňho („Vyhrávaš“ namiesto „Vyhral si“, „Chcú zhon, aby nebol čas rozmýšľať“ namiesto „aby si konal rýchlo a nerozmýšľal“, „Otvor si hru priamo v aplikácii“ namiesto „sám“). Tomáš o sebe hovorí v mužskom rode ďalej.
-13. **Pravidlo dielu** (pre záverečnú kartu): 1. diel „Keď niekto chce tvoj PIN, heslo alebo číslo, tak ich nedávaj a správu ukáž rodičom.“, 2. diel „Keď niekto chce tvoje heslo, tak ho nedávaj. Každý účet má vlastné dlhé heslo.“
+13. **Pravidlo dielu** (pôvodná verzia, po recenzii zmenená, aktuálne znenie je pri každom dieli vyššie) (pre záverečnú kartu): 1. diel „Keď niekto chce tvoj PIN, heslo alebo číslo, tak ich nedávaj a správu ukáž rodičom.“, 2. diel „Keď niekto chce tvoje heslo, tak ho nedávaj. Každý účet má vlastné dlhé heslo.“
+
+14. **Po recenziách (2026-12-08):** texty, ktoré oslovujú hráča (kvíz, „Ak sa to už stalo“, záverečná veta), hovoria „dospelému, ktorému dôveruješ“ namiesto „rodičom“, aby nevylúčili deti bez rodičov doma; postavy rodičov môžu ďalej hovoriť „nám“. Záverečná veta: „…poraď sa s nami alebo s iným dospelým, ktorému dôveruješ. Opýtať sa je vždy dobrý krok.“ (druhá veta originálu môže znieť, že dieťa, ktoré sa bojí opýtať, nie je v bezpečí). 1. diel: scéna 4 rozdelená na „Neznáme číslo“ a „Cudzí píše správu“, pribudla replika o výhre cez odkaz (kvíz sa na ňu pýta), PIN poznajú rodičia („Poznáme ho len my“), vypustené „Aj to, čo vidieť nechceš“, ďalší krok pre dieťa, ktoré si s cudzím už píše. 2. diel: „aplikácia na heslá“ namiesto „správca hesiel“ (aby sa nepletol so „správcom hry“), vypustené nepodložené „hrozia zablokovaním účtu“, „pozrieme sa, či v účte nie je prihlásené cudzie zariadenie“, ukážkové heslo s vetou „Túto vetu nepoužívaj“. Zdroje doplnil fraud-researcher.
 
 ## Obrázky
 

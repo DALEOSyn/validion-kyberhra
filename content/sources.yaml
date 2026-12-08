@@ -334,7 +334,51 @@ sources:
     region: SK
     tier: 2
     used_for: [J3]
-    notes: "Opened 2026-11-25. 'Heslo má mať aspoň 12 až 16 znakov.'; 'Nepoužívajte slová, ktoré možno nájsť v slovníkoch.'; 'Pre každý z vašich online účtov použite iné heslo.'; 'Zvážte použitie aplikácie - správcu hesiel'; 'Vždy, keď je to možné, povoľte pre svoje účty dvojfaktorové overenie (overenie napríklad cez SMS, či e-mail).' Credits a commercial password-manager vendor as its source ('Zdroj: NordPass'): tier 2 host, vendor content. Its 'no dictionary words' line CONFLICTS with SK-CERT's passphrase advice: the game follows SK-CERT (a long sentence of words) and does not quote this line."
+    notes: "Opened 2026-11-25. 'Heslo má mať aspoň 12 až 16 znakov.'; 'Nepoužívajte slová, ktoré možno nájsť v slovníkoch.'; 'Pre každý z vašich online účtov použite iné heslo.'; 'Zvážte použitie aplikácie - správcu hesiel'; 'Vždy, keď je to možné, povoľte pre svoje účty dvojfaktorové overenie (overenie napríklad cez SMS, či e-mail).' Credits a commercial password-manager vendor as its source ('Zdroj: NordPass'): tier 2 host, vendor content. Its 'no dictionary words' line CONFLICTS with SK-CERT's passphrase advice: the game follows SK-CERT (a long sentence of words) and does not quote this line. Re-opened 2026-12-08 (D2 fact check): 'Vyhnite sa osobným informáciám v hesle.'; 'Vyhnite sa vzorom ako „12345“ alebo „qwerty“.'; a first name appears in its list of most common Slovak passwords. Dates of birth are NOT named."
+
+  - id: sk-skcert-rodicovska-kontrola-2018
+    publisher: SK-CERT (NBÚ)
+    title: "Rodičovská kontrola (Rady a návody: Žiaci a študenti)"
+    url: https://www.sk-cert.sk/sk/rady-a-navody/ziaci-a-studenti/rodicovska-kontrola/index.html
+    published: "2018-01-10"
+    accessed: 2026-12-08
+    region: SK
+    tier: 2
+    used_for: [D1]
+    notes: "Opened 2026-12-08. OLDER (2018), Slovak, for parents of children with phones (adapted from a US NCSA text). 'Použite silný prístupový kód na uzamknutie telefónu.'; 'Poskytnite svoje telefónne číslo len ľuďom, ktorých poznáte a ktorým dôverujete.'; 'Neposkytujte telefónne čísla ostatných osôb bez ich súhlasu.'; calls can be blocked by caller ID, all or single numbers; be careful meeting someone known only from text messages. Does NOT say 'do not tell the lock code to friends', 'do not answer unknown numbers' or 'show messages to parents'."
+
+  - id: sk-skcert-tipy-deti-2018
+    publisher: SK-CERT (NBÚ)
+    title: "Tipy pre deti a mládež (Rady a návody: Žiaci a študenti)"
+    url: https://www.sk-cert.sk/sk/rady-a-navody/ziaci-a-studenti/tipy-pre-deti-a-mladez/index.html
+    published: "2018-01-10"
+    accessed: 2026-12-08
+    region: SK
+    tier: 2
+    used_for: [D1]
+    notes: "Opened 2026-12-08. OLDER (2018), Slovak, aimed at children and teens. 'Na uzamknutie zariadení použite silné heslo, prístupové kódy alebo dotykové funkcie ID.'; think before posting where you live, go to school or spend free time; links, emails and online ads 'sú často spôsobom, akým zlí ľudia získajú prístup k vašim osobným informáciám'; 'Ak to pôsobí zvláštne aj keď poznáte zdroj, je najlepšie odstrániť to.'; 'opýtajte sa svojich rodičov' (about what a business does with your data). Nothing on strangers writing or calling, or on prizes."
+
+  - id: sk-nks-prvy-smartfon-2025
+    publisher: NKS Večerná škola (Národné koordinačné stredisko), talk by PhDr. Jarmila Tomková (psychologist, ViaSua o. z.)
+    title: "Prvý smartfón - ako na to?"
+    url: https://bezpecnyinternet.nks.gov.sk/wp-content/uploads/2025/10/Tomkova-J._Prvy-smartfon_29.9.2025.pdf
+    published: 2025-09-29
+    accessed: 2026-12-08
+    region: SK
+    tier: 3
+    used_for: [D1]
+    notes: "Opened 2026-12-08 (tool served a stored copy dated 2026-11-03). Slides for parents hosted on the state Safer Internet Centre site; author is an external psychologist, so treat as tier 3 host / expert content. Sample child agreement: 'Nepíšem si na internete s niekým, koho nepoznám off-line'; 'porozprávam sa o tom s rodičmi' (when something online upsets the child); 'budem ochraňovať osobné údaje'; 'Prístupové heslá mám uložené v zalepenej obálke u rodičov.' Nothing on the phone PIN, unknown calls or sharing the phone number."
+
+  - id: cz-policie-prvni-mobil
+    publisher: "Policie ČR web archive (archiv.policie.gov.cz); publisher not named, sources listed: policie.cz, bezpecnyinternet.cz and a mobile operator's school programme"
+    title: "První mobil – Příručka pro rodiče"
+    url: https://archiv.policie.gov.cz/soubor/prvni-mobil-publikace-pdf.aspx
+    published: n/d
+    accessed: 2026-12-08
+    region: CZ
+    tier: 4
+    used_for: [D1]
+    notes: "Opened 2026-12-08 (stored copy dated 2026-12-05). SUPPORTING ONLY (publisher unclear, operator co-produced, Czech). 'PIN je bezpečnostní číselný kód'; set a PIN that cannot be easily guessed, no repeated or sequential digits; 'Nikomu nesdílejte kódy, které vám přišly přes SMS.'; 'Vysvětlete dětem, že by neměly telefon půjčovat cizím lidem. Kamarádům také ne.' (lending the phone, NOT telling the PIN). Nothing on unknown calls or replying to strangers."
 
   - id: sk-csirt-ms-2026-06
     publisher: CSIRT.SK

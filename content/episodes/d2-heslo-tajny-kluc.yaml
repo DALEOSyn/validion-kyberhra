@@ -11,7 +11,11 @@ sources:
   - sk-skcert-online-games-2020
   - sk-skcert-hacked-accounts-2018
   - eu-bik-gaming-teachers
+  - eu-bik-ie-scams-young-2026
+  - eu-esas-ai-scams-factsheet-sk
   - sk-csirt-passwords-infographic-2024
+  - sk-skcert-nova-vlna-2025
+  - sk-zodpovedne-osobne-udaje
 risk: [stranger]
 
 scenes:
@@ -31,7 +35,7 @@ scenes:
       - { speaker: otec, text: "To nie je dobrý nápad. Keď niekto zistí tvoje heslo do Kryptorie, skúsi ho aj na tvoj e-mail." }
       - { speaker: mama, text: "A cez e-mail si vie obnoviť heslá aj k ďalším účtom." }
       - { speaker: tomas, text: "Takže jedno prezradené heslo ohrozí aj ostatné účty?" }
-      - { speaker: otec, text: "Presne. Preto má každý dôležitý účet iné heslo. Keď ich bude veľa, pomôžeme ti uložiť ich do správcu hesiel." }
+      - { speaker: otec, text: "Presne. Preto má každý účet iné heslo. Keď ich bude veľa, pomôžeme ti uložiť ich do aplikácie na heslá." }
 
   - title: Pozor, niekto chce tvoje heslo
     setting: Počas hry príde Tomášovi správa.
@@ -47,7 +51,7 @@ scenes:
       - { speaker: tomas, text: "Mami, pozri. Vyhral som kryštály. Len im musím poslať heslo." }
       - { speaker: mama, text: "Počkaj. Toto vyzerá ako podvod. Niekto sa vydáva za správcu hry, aby od teba dostal heslo." }
       - { speaker: tomas, text: "Ale čo ak mi naozaj chcú dať odmenu?" }
-      - { speaker: otec, text: "Podvodníci často sľubujú darčeky alebo hrozia zablokovaním účtu. Chcú zhon, aby nebol čas rozmýšľať." }
+      - { speaker: otec, text: "Podvodníci často sľubujú darčeky. Chcú ťa poponáhľať, aby nebol čas rozmýšľať." }
       - { speaker: mama, text: "Heslo nikdy nikomu neposielaj a nezadávaj ho cez odkaz zo správy." }
       - { speaker: tomas, text: "Takže si mám najprv overiť, či je správa pravdivá?" }
       - { speaker: otec, text: "Presne. Otvor si hru priamo v aplikácii, nie cez odkaz zo správy. A keď váhaš, ukáž nám ju." }
@@ -67,7 +71,7 @@ scenes:
     lines:
       - { speaker: tomas, text: "A čo ak niekto predsa len zistí moje heslo?" }
       - { speaker: mama, text: "Nepanikár a hneď nám to povedz." }
-      - { speaker: otec, text: "Spolu heslo zmeníme, odhlásime neznáme zariadenia a skontrolujeme účet." }
+      - { speaker: otec, text: "Spolu heslo zmeníme a pozrieme sa, či v účte nie je prihlásené cudzie zariadenie." }
       - { speaker: tomas, text: "A nebudete sa na mňa hnevať?" }
       - { speaker: mama, text: "Vôbec nie. Toto sa môže stať komukoľvek. Dôležité je povedať nám to čo najskôr." }
       - { speaker: otec, text: "Tak čo, zopakujeme si pravidlá?" }
@@ -79,7 +83,7 @@ quiz:
     - question: Správca hry ti napíše, že potrebuje tvoje heslo, aby skontroloval tvoj profil. Čo urobíš?
       options:
         - { id: send, text: "Heslo mu pošlem, veď je to správca hry." }
-        - { id: show, text: "Heslo mu neprezradím a správu ukážem rodičom.", correct: true, tells_adult: true }
+        - { id: show, text: "Heslo mu neprezradím a správu ukážem dospelému, ktorému dôverujem.", correct: true, tells_adult: true }
         - { id: send-change, text: "Heslo mu pošlem, ale potom si ho zmením." }
       feedback: Skutočný správca hry tvoje heslo nikdy nepotrebuje.
     - question: Ktoré heslo je najbezpečnejšie?
@@ -87,22 +91,22 @@ quiz:
         - { id: name-year, text: "Tomas2015" }
         - { id: digits, text: "87654321" }
         - { id: sentence, text: "MojaMackaSpiNaSkrini3x", correct: true }
-      feedback: Dlhá veta sa ťažko háda a ľahko pamätá. Meno s rokom a rad čísel sa skúšajú ako prvé.
+      feedback: Dlhá veta sa ťažko háda a ľahko pamätá. Meno s rokom a rad čísel sa skúšajú ako prvé. Túto vetu nepoužívaj. Tvoja má byť iná.
     - question: Prišla ti správa, že vyhrávaš hernú odmenu, ale heslo musíš zadať cez odkaz. Čo urobíš?
       options:
         - { id: tap, text: "Ťuknem na odkaz a zadám heslo." }
-        - { id: check, text: "Spolu s rodičmi si to overím priamo v hre, nie cez odkaz.", correct: true, tells_adult: true }
+        - { id: check, text: "S dospelým, ktorému dôverujem, si to overím priamo v hre, nie cez odkaz.", correct: true, tells_adult: true }
         - { id: forward, text: "Pošlem odkaz kamarátovi, nech vyhrá aj on." }
       feedback: Hru otvor priamo v aplikácii, nie cez odkaz zo správy. Odkaz neposielaj ďalej, aby sa nenachytali ani kamaráti.
     - question: Heslo omylom niekomu prezradíš. Čo urobíš?
       options:
         - { id: wait, text: "Počkám, či sa niečo stane." }
-        - { id: tell, text: "Poviem to rodičom a spolu heslo zmeníme.", correct: true, tells_adult: true }
+        - { id: tell, text: "Poviem to dospelému, ktorému dôverujem, a spolu heslo zmeníme.", correct: true, tells_adult: true }
         - { id: hide, text: "Nikomu nič nepoviem." }
       feedback: Toto sa môže stať komukoľvek. Čím skôr to povieš, tým ľahšie sa účet ochráni.
 
-rule: Keď niekto chce tvoje heslo, tak ho nedávaj. Každý účet má vlastné dlhé heslo.
+rule: Keď vytváraš heslo, tak vymysli dlhú vetu, pre každý účet inú.
 if_it_happened:
   - Toto sa môže stať komukoľvek. Nepanikár.
-  - Povedz to rodičom čo najskôr. Spolu heslo zmeníte a skontrolujete účet.
+  - Povedz to dospelému, ktorému dôveruješ, čo najskôr. Spolu heslo zmeníte a skontrolujete účet.
   - Ak máš rovnaké heslo aj inde, zmeňte ho aj tam.

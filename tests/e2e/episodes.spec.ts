@@ -58,7 +58,7 @@ test('the start screen offers the third track with its own theme', async ({ page
   const card = page.locator('[data-track="telefon"]');
   await expect(card).toHaveAttribute('data-theme', 'telefon');
   await expect(card).toContainText(track.title);
-  await expect(card).toContainText(`Uzavreté: 0/${track.cases.length}`);
+  await expect(card).toContainText(`Pozreté: 0/${track.cases.length}`);
   await card.click();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'telefon');
   await expect(page.locator(`[data-case="${track.cases[1]}"]`)).toHaveAttribute('aria-disabled', 'true');

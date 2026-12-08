@@ -265,7 +265,7 @@ describe('„Môj prvý telefón“ episodes', () => {
   it('the track lists both episodes in order, with the refrain', () => {
     expect(telefon?.kind).toBe('episodes');
     expect(telefon?.cases).toEqual(['d1-prvy-telefon', 'd2-heslo-tajny-kluc']);
-    expect(telefon?.refrain).toMatch(/^Keď váhaš, zastav sa a poraď sa s nami\./);
+    expect(telefon?.refrain).toMatch(/^Keď váhaš, zastav sa a poraď sa s nami alebo s iným dospelým, ktorému dôveruješ\./);
     expect(Object.keys(episodes).sort()).toEqual(['d1-prvy-telefon', 'd2-heslo-tajny-kluc']);
   });
 

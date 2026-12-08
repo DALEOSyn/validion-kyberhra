@@ -1339,3 +1339,16 @@ a.btn {
   font-weight: 700;
   margin: 0 0 4px;
 }
+.quiz-mark {
+  margin-left: auto;
+  font-weight: 800;
+  font-size: 0.9rem;
+  white-space: nowrap;
+  color: var(--ink);
+}
+.choice.right .quiz-mark {
+  color: var(--good);
+}
+.choice.wrong .quiz-mark {
+  color: var(--bad);
+}

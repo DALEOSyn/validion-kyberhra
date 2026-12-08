@@ -108,7 +108,9 @@ export function EpisodeView(props: Props) {
     const ok = picked !== null && picked === right?.id;
     const pick = (id: string) => {
       if (picked !== null) return;
-      setAnswers(answers.map((a, i) => (i === stage.i ? id : a)));
+      const at = stage.i;
+      // Functional update: two taps in one frame can never replace the first answer (sceptic 8).
+      setAnswers((prev) => (prev[at] != null ? prev : prev.map((a, i) => (i === at ? id : a))));
       beep(id === right?.id ? 880 : 300, 0.12);
       requestAnimationFrame(() => nextRef.current?.focus());
     };
@@ -134,6 +136,9 @@ export function EpisodeView(props: Props) {
                 {LETTERS[i]}
               </span>
               <span>{o.text}</span>
+              {/* Not by colour alone (WCAG 1.4.1, QA 3): a visible mark on the right answer and on a wrong pick. */}
+              {picked !== null && o.correct && <span class="quiz-mark">✓ Správna odpoveď</span>}
+              {picked === o.id && !o.correct && <span class="quiz-mark">✗ Tvoja odpoveď</span>}
             </button>
           ))}
         </div>

@@ -301,7 +301,9 @@ export function App() {
 
   // Case, completion and help screens get a page-level h1 for screen-reader navigation (QA F18); the start and track screens
   // show their own visible h1.
-  const caseTitle = screen.name === 'case' ? (content.cases[screen.caseId] ?? content.episodes[screen.caseId])?.title : undefined;
+  const caseItem = screen.name === 'case' ? (content.cases[screen.caseId] ?? content.episodes[screen.caseId]) : undefined;
+  // „Môj prvý telefón: Môj prvý telefón“ reads oddly: when an item shares the track's title, name it by number (QA 2).
+  const caseTitle = caseItem && track && caseItem.title === track.title ? `${track.item_label} ${caseItem.number}` : caseItem?.title;
   const legalTitle = aboutOpen && legalOpen ? content.legal.pages.find((p) => p.id === legalOpen)?.title : undefined;
   const pageH1 = helpOpen
     ? 'Pomoc'
