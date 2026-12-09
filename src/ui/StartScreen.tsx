@@ -22,7 +22,7 @@ export function StartScreen({ title, tracks, progress, onPick, pilot = null }: {
               <span class="small track-age">{t.age}</span>
               <span>{t.tagline}</span>
               <span class="small track-progress">
-                Uzavreté: {closed}/{total}
+                {t.kind === 'episodes' ? 'Pozreté' : 'Uzavreté'}: {closed}/{total}
               </span>
             </button>
           );

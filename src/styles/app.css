@@ -292,6 +292,11 @@ p {
   border-color: var(--desk);
   box-shadow: 0 3px 0 var(--desk-edge);
 }
+.track-card.track-telefon {
+  background: var(--paper);
+  border-color: var(--desk);
+  box-shadow: 0 3px 0 var(--desk-edge);
+}
 .track-card.track-teen {
   background: var(--paper);
   border-color: var(--paper-line);
@@ -1289,4 +1294,61 @@ a.btn {
 }
 .comment-box fieldset.comment-fields {
   gap: 10px;
+}
+
+/* „Môj prvý telefón“: episode scenes and quiz */
+.scene-setting {
+  font-style: italic;
+  color: var(--muted);
+  margin: 0 0 8px;
+}
+.episode-artefact {
+  background: var(--surface);
+  border: 2px solid var(--paper-line);
+  border-radius: var(--radius);
+  padding: 10px 14px;
+  margin: 0 0 12px;
+  max-width: 32rem;
+}
+.episode-artefact .artefact-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-weight: 800;
+  border-bottom: 1px solid var(--paper-line);
+  padding-bottom: 4px;
+  margin-bottom: 6px;
+}
+.episode-artefact .artefact-head .meta {
+  font-weight: 400;
+  color: var(--muted);
+}
+.episode-artefact p {
+  margin: 4px 0;
+}
+.refrain {
+  background: var(--note-bg);
+  color: var(--note-ink);
+  border-radius: var(--radius);
+  padding: 12px 16px;
+  font-weight: 700;
+  margin: 12px 0;
+}
+.quiz-count {
+  color: var(--muted);
+  font-weight: 700;
+  margin: 0 0 4px;
+}
+.quiz-mark {
+  margin-left: auto;
+  font-weight: 800;
+  font-size: 0.9rem;
+  white-space: nowrap;
+  color: var(--ink);
+}
+.choice.right .quiz-mark {
+  color: var(--good);
+}
+.choice.wrong .quiz-mark {
+  color: var(--bad);
 }

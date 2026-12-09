@@ -57,7 +57,7 @@ sources:
     accessed: 2026-11-25
     region: EU
     tier: 1
-    used_for: [J2, T4]
+    used_for: [J2, T4, D2]
     notes: "Slovak edition, re-opened 2026-11-25. Verbatim: 'Naliehavá žiadosť o peniaze alebo osobné informácie, a to aj od niekoho, kto predstiera, že je rodinným príslušníkom'; 'Zavolajte alebo napíšte svojej rodine a priateľom pomocou známeho čísla prostredníctvom dôveryhodného kanála'; 'Dohodnite sa so svojou rodinou na „bezpečnom slove“'; 'Dávajte si pozor na „klonovaniu hlasu“' (the factsheet adds that AI speech can sound very natural); 'Toto sa nazýva „Deepfake“.'; 'Reklama obsahuje fotografiu celebrity a odporúčania, ktoré sú často falošné.'; 'Legitímne spoločnosti nikdy nebudú žiadať o vaše PIN kódy, heslá, prihlasovacie údaje k internetovému bankovníctvu'. If caught ('Čo robiť, keď ste sa stali obeťou podvodu'): stop transactions and contact, 'Okamžite informujte svoju banku alebo finančnú spoločnosť', change passwords on all devices. Aimed at adults."
 
   - id: eu-esas-crypto-factsheet-sk
@@ -90,7 +90,7 @@ sources:
     accessed: 2026-11-23
     region: EU
     tier: 1
-    used_for: [HELP]
+    used_for: [HELP, D1]
     notes: "REUSED (opened 2026-11-23). 112 works across the EU (no cost stated); '116 111 – linka detskej istoty'; the 116 numbers are free European help numbers."
 
   - id: eu-bik-gaming-teachers
@@ -101,7 +101,7 @@ sources:
     accessed: 2026-11-25
     region: EU
     tier: 1
-    used_for: [J1, T2]
+    used_for: [J1, T2, D1, D2]
     notes: "Opened 2026-11-25. 'Some players may try to deceive others with promises of virtual items, cheats, or prizes'; 'players may offer to grant VIP status or gift free items to a child in exchange for their account password'; 'Once a scammer has the password, they are able to lock the child out of their account'; 'Players may be targeted by scams and frauds that offer fake in-game items or currency in exchange for real money'; cheating with 'hacks or custom programs' risks being 'permanently banned from the game and losing their account'. Does NOT mention phishing pages, malware, mods or two-factor login."
 
   - id: eu-bik-ie-scams-young-2026
@@ -112,7 +112,7 @@ sources:
     accessed: 2026-11-25
     region: EU
     tier: 1
-    used_for: [J1, T1, T4]
+    used_for: [J1, T1, T4, D1, D2]
     notes: "Opened 2026-11-25. EU portal, Irish-authored: its reporting route (Irish police) is NOT for Slovak players. 'links that offer free game credits or prizes'; 'offers of exclusive items - such as gaming skins or limited-edition merchandise'; criminals 'recruit teens to receive and transfer stolen money, usually in exchange for a cut of the money or a flashy gift'; many young people 'may not fully understand that this activity... is illegal'; investment scams 'frequently use social media ads or influencers to create a sense of credibility and urgency'; fraudsters can create 'deepfake videos, cloned voices' (not tied to young people). Advice: 'Stop, Think, Check'; if a child falls for a scam, 'Reassure them. They are not in trouble.'; contact the bank if financial details were shared, reset passwords, turn on two-factor authentication. The only EU source found that names skins. Re-checked 2026-11-25 (fact check): parents' steps include 'Report the scam on the relevant platform.' and 'Gather any details: screenshots, emails, account names.'; NO advice on blocking, warning friends, or what to do once a child is already a money mule."
 
   - id: eu-bik-sic-slovakia
@@ -223,7 +223,7 @@ sources:
     accessed: 2026-11-25
     region: SK
     tier: 2
-    used_for: [J1, J3, T2]
+    used_for: [J1, J3, T2, D1, D2]
     notes: "Opened 2026-11-25. OLDER (2020), English page. 'Do not respond to private messages or messages in a game chat that prompt you to provide your login'; 'Do not share your game account login information with anyone'; 'Do not click on suspicious attachments and links in emails' (phishing emails carry malicious code); 'Use complex and hard-to-guess passwords'; 'If you have different game accounts, use a different password for each one'; 'Set up two-factor authentication to log into your account (avoid SMS authentication if possible)'; 'Buy games and game content only in official stores of game platforms or through trusted websites'; fake websites 'that offer cheaper games or premium content' steal personal and payment data; use in-game report and block tools. Does NOT mention skins, free currency, cheats-as-malware, mods or account-recovery steps. The core Slovak source for J1."
 
   - id: sk-skcert-passwords-2018
@@ -234,7 +234,7 @@ sources:
     accessed: 2026-11-25
     region: SK
     tier: 2
-    used_for: [J3]
+    used_for: [J3, D2]
     notes: "Opened 2026-11-25. OLDER (2018) but consistent with current practice. 'A strong password is a sentence that is at least 12 characters long'; 'Focus on positive sentences or phrases that you like to think about and are easy to remember'; 'On many sites, you can even use spaces!'; 'Having separate passwords for every account helps to thwart cybercriminals'; a password manager is an option; for key accounts (email, banking, social media) enable 'the strongest authentication tools available, such as biometrics, security keys or a unique one-time code through an app on your mobile device'. No SMS or push methods; no breach-check advice. Footer date 2026-11-19 is site-wide."
 
   - id: sk-skcert-hacked-accounts-2018
@@ -245,7 +245,7 @@ sources:
     accessed: 2026-11-25
     region: SK
     tier: 2
-    used_for: [J2, J3, T2, T3]
+    used_for: [J2, J3, T2, T3, D2]
     notes: "Opened 2026-11-25. OLDER (2018). Signs: posts you never made; 'A friend, family member or colleague reports getting e-mail from you that you never sent'; data lost via breach, malware or a lost device. Do: notify contacts; scan for malware; 'Change passwords to all accounts that have been compromised and other key accounts as soon as possible'; if locked out, contact the service provider and follow its account-recovery steps. No 2FA step, no report step."
 
   - id: sk-skcert-whatsapp-vote-2026
@@ -267,7 +267,7 @@ sources:
     accessed: 2026-11-25
     region: SK
     tier: 2
-    used_for: [J2]
+    used_for: [J2, D2]
     notes: "Re-opened 2026-11-25. 'obeti príde správa od známeho s prosbou o hlasovanie'; the attacker copies the contact list and 'na všetky kontakty obete začnú šíriť tú istú správu'; scanning a code links the account to the attacker's device. After: unlink all devices, warn contacts ('aby v žiadnom prípade neotvárali linku'), change shared passwords, call the bank if card data were shared, police if ID photos were shared."
 
   - id: sk-skcert-fakeapps-2018
@@ -333,8 +333,52 @@ sources:
     accessed: 2026-11-25
     region: SK
     tier: 2
-    used_for: [J3]
-    notes: "Opened 2026-11-25. 'Heslo má mať aspoň 12 až 16 znakov.'; 'Nepoužívajte slová, ktoré možno nájsť v slovníkoch.'; 'Pre každý z vašich online účtov použite iné heslo.'; 'Zvážte použitie aplikácie - správcu hesiel'; 'Vždy, keď je to možné, povoľte pre svoje účty dvojfaktorové overenie (overenie napríklad cez SMS, či e-mail).' Credits a commercial password-manager vendor as its source ('Zdroj: NordPass'): tier 2 host, vendor content. Its 'no dictionary words' line CONFLICTS with SK-CERT's passphrase advice: the game follows SK-CERT (a long sentence of words) and does not quote this line."
+    used_for: [J3, D2]
+    notes: "Opened 2026-11-25. 'Heslo má mať aspoň 12 až 16 znakov.'; 'Nepoužívajte slová, ktoré možno nájsť v slovníkoch.'; 'Pre každý z vašich online účtov použite iné heslo.'; 'Zvážte použitie aplikácie - správcu hesiel'; 'Vždy, keď je to možné, povoľte pre svoje účty dvojfaktorové overenie (overenie napríklad cez SMS, či e-mail).' Credits a commercial password-manager vendor as its source ('Zdroj: NordPass'): tier 2 host, vendor content. Its 'no dictionary words' line CONFLICTS with SK-CERT's passphrase advice: the game follows SK-CERT (a long sentence of words) and does not quote this line. Re-opened 2026-12-08 (D2 fact check): 'Vyhnite sa osobným informáciám v hesle.'; 'Vyhnite sa vzorom ako „12345“ alebo „qwerty“.'; a first name appears in its list of most common Slovak passwords. Dates of birth are NOT named."
+
+  - id: sk-skcert-rodicovska-kontrola-2018
+    publisher: SK-CERT (NBÚ)
+    title: "Rodičovská kontrola (Rady a návody: Žiaci a študenti)"
+    url: https://www.sk-cert.sk/sk/rady-a-navody/ziaci-a-studenti/rodicovska-kontrola/index.html
+    published: "2018-01-10"
+    accessed: 2026-12-08
+    region: SK
+    tier: 2
+    used_for: [D1]
+    notes: "Opened 2026-12-08. OLDER (2018), Slovak, for parents of children with phones (adapted from a US NCSA text). 'Použite silný prístupový kód na uzamknutie telefónu.'; 'Poskytnite svoje telefónne číslo len ľuďom, ktorých poznáte a ktorým dôverujete.'; 'Neposkytujte telefónne čísla ostatných osôb bez ich súhlasu.'; calls can be blocked by caller ID, all or single numbers; be careful meeting someone known only from text messages. Does NOT say 'do not tell the lock code to friends', 'do not answer unknown numbers' or 'show messages to parents'."
+
+  - id: sk-skcert-tipy-deti-2018
+    publisher: SK-CERT (NBÚ)
+    title: "Tipy pre deti a mládež (Rady a návody: Žiaci a študenti)"
+    url: https://www.sk-cert.sk/sk/rady-a-navody/ziaci-a-studenti/tipy-pre-deti-a-mladez/index.html
+    published: "2018-01-10"
+    accessed: 2026-12-08
+    region: SK
+    tier: 2
+    used_for: [D1]
+    notes: "Opened 2026-12-08. OLDER (2018), Slovak, aimed at children and teens. 'Na uzamknutie zariadení použite silné heslo, prístupové kódy alebo dotykové funkcie ID.'; think before posting where you live, go to school or spend free time; links, emails and online ads 'sú často spôsobom, akým zlí ľudia získajú prístup k vašim osobným informáciám'; 'Ak to pôsobí zvláštne aj keď poznáte zdroj, je najlepšie odstrániť to.'; 'opýtajte sa svojich rodičov' (about what a business does with your data). Nothing on strangers writing or calling, or on prizes."
+
+  - id: sk-nks-prvy-smartfon-2025
+    publisher: NKS Večerná škola (Národné koordinačné stredisko), talk by PhDr. Jarmila Tomková (psychologist, ViaSua o. z.)
+    title: "Prvý smartfón - ako na to?"
+    url: https://bezpecnyinternet.nks.gov.sk/wp-content/uploads/2025/10/Tomkova-J._Prvy-smartfon_29.9.2025.pdf
+    published: 2025-09-29
+    accessed: 2026-12-08
+    region: SK
+    tier: 3
+    used_for: [D1]
+    notes: "Opened 2026-12-08 (tool served a stored copy dated 2026-11-03). Slides for parents hosted on the state Safer Internet Centre site; author is an external psychologist, so treat as tier 3 host / expert content. Sample child agreement: 'Nepíšem si na internete s niekým, koho nepoznám off-line'; 'porozprávam sa o tom s rodičmi' (when something online upsets the child); 'budem ochraňovať osobné údaje'; 'Prístupové heslá mám uložené v zalepenej obálke u rodičov.' Nothing on the phone PIN, unknown calls or sharing the phone number."
+
+  - id: cz-policie-prvni-mobil
+    publisher: "Policie ČR web archive (archiv.policie.gov.cz); publisher not named, sources listed: policie.cz, bezpecnyinternet.cz and a mobile operator's school programme"
+    title: "První mobil – Příručka pro rodiče"
+    url: https://archiv.policie.gov.cz/soubor/prvni-mobil-publikace-pdf.aspx
+    published: n/d
+    accessed: 2026-12-08
+    region: CZ
+    tier: 4
+    used_for: []  # supporting background for D1 (PIN not even to friends); not cited, tier 4 non-SK
+    notes: "Opened 2026-12-08 (stored copy dated 2026-12-05). SUPPORTING ONLY (publisher unclear, operator co-produced, Czech). 'PIN je bezpečnostní číselný kód'; set a PIN that cannot be easily guessed, no repeated or sequential digits; 'Nikomu nesdílejte kódy, které vám přišly přes SMS.'; 'Vysvětlete dětem, že by neměly telefon půjčovat cizím lidem. Kamarádům také ne.' (lending the phone, NOT telling the PIN). Nothing on unknown calls or replying to strangers."
 
   - id: sk-csirt-ms-2026-06
     publisher: CSIRT.SK
@@ -610,7 +654,7 @@ sources:
     accessed: 2026-11-25
     region: SK
     tier: 4
-    used_for: [J3]
+    used_for: [J3, D1, D2]
     notes: "Opened 2026-11-25. UNDATED and partly OUTDATED. 'nepoužívajte jedno heslo na všetky stránky a služby na internete'; 'Svoje heslá nikdy neprezrádzajte nikomu inému' (incl. friends); 'Ak máte pocit, že sa niekto dostal k vášmu heslu, radšej si ho zmeňte'; keep evidence. Its 'at least 7 characters' rule is OUTDATED: never teach it (SK-CERT: a sentence of 12+ characters). No two-step login for general accounts."
 
   - id: sk-eset-kb-fake-virus-android

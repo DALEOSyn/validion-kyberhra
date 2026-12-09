@@ -117,3 +117,33 @@
   --f-display: 'Nunito', system-ui, sans-serif;
   color-scheme: light;
 }
+
+/*
+ * „Môj prvý telefón“: a warm living room in the evening. Starts from the junior tokens (:root) and changes the desk,
+ * the accent and the buttons. Text colours keep at least 4.5:1 on --paper and --surface.
+ */
+[data-theme='telefon'] {
+  --desk: #9fb8cf;
+  --desk-dot-1: rgba(40, 70, 100, 0.18);
+  --desk-dot-2: rgba(255, 255, 255, 0.18);
+  --desk-edge: #5f7d99;
+  --paper: #fffdf7;
+  --paper-2: #eef3f8;
+  --paper-line: #d6e0ea;
+  --surface-alt: #f1f5f9;
+  --accent: #2b5d8c;
+  --note-bg: #fde9c8;
+  --note-ink: #1f2330;
+  --note-tilt: 0deg;
+  --btn-bg: #2b5d8c;
+  --btn-ink: #ffffff;
+  --btn-shadow: #1c3f61;
+  --btn-alt-bg: #eef3f8;
+  --btn-alt-ink: #1f2330;
+  --btn-alt-shadow: #c3d0dd;
+  --focus: #1f2330;
+  --dashed: #8a9cb0;
+  --foot-bg: rgba(255, 253, 247, 0.92);
+  --f-display: 'Baloo 2', 'Nunito', system-ui, sans-serif;
+  color-scheme: light;
+}

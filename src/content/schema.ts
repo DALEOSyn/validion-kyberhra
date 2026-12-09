@@ -5,6 +5,9 @@
  * normalised JSON to the browser. Runtime code imports only the *types* from this file, never Zod.
  */
 import { z } from 'zod';
+import { TRACK_IDS } from './ids.ts';
+
+export { TRACK_IDS };
 
 const id = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, 'ids are lowercase kebab-case (a-z, 0-9, -)');
 const text = z.string().trim().min(1);
@@ -56,12 +59,23 @@ export const CompletionSchema = z.strictObject({
   button: text.default('Záverečná karta a odznak'),
 });
 
+
 export const TrackSchema = z.strictObject({
-  id: z.enum(['junior', 'teen']),
+  id: z.enum(TRACK_IDS),
   title: text,
   tagline: text,
   age: text,
-  theme: z.enum(['junior', 'teen']),
+  theme: z.enum(TRACK_IDS),
+  /**
+   * `cases` (default): detective cases in content/cases/<track>/. `episodes`: family episodes in
+   * content/episodes/ („Môj prvý telefón“: dialogue scenes and a quiz, docs/CONTENT_SCHEMA.md §14). The ids of either
+   * are listed under `cases`.
+   */
+  kind: z.enum(['cases', 'episodes']).default('cases'),
+  /** What one item of the track is called on cards and in the top bar: „Prípad“, „Diel“. */
+  item_label: text.default('Prípad'),
+  /** Episodes only: the parents' line that closes every episode, the same in each. */
+  refrain: text.optional(),
   intro: text,
   placeholder: z.boolean().default(false),
   planned_cases: z.number().int().min(1).max(12).optional(),
@@ -306,6 +320,64 @@ export const CaseSchema = z.strictObject({
   stars: z.array(StarRuleSchema).min(1).max(3),
 }).refine((c) => c.trust_or_trap || c.lock_up, 'a case needs a drill: trust_or_trap, lock_up or both');
 
+// ---------- episodes/<id>.yaml („Môj prvý telefón“) ----------
+
+/**
+ * A short artefact inside an episode scene, e.g. the message Tomáš gets during a game. Shown, not scanned: no clues
+ * or decoys (the episodes teach by talking it through; the detective tracks do the scanning).
+ */
+export const EpisodeArtefactSchema = z.strictObject({
+  kind: z.enum(['chat', 'sms', 'email', 'popup']),
+  header: text,
+  meta: text.optional(),
+  aria_label: text,
+  lines: z.array(text).min(1).max(4),
+});
+
+export const EpisodeSceneSchema = z.strictObject({
+  /** Scene title, e.g. „PIN je moje tajomstvo“. */
+  title: text,
+  /** One stage direction in italics, e.g. „Tomáš sa prihlasuje do hry.“ */
+  setting: text.optional(),
+  /** Shown before the dialogue. */
+  artefact: EpisodeArtefactSchema.optional(),
+  lines: z.array(DialogueLineSchema).min(1),
+});
+
+export const QuizQuestionSchema = z
+  .strictObject({
+    question: text,
+    options: z.array(z.strictObject({ id, text, correct: z.boolean().default(false), tells_adult: z.boolean().optional() })).min(2).max(4),
+    /** Shown after any answer: why the right answer is right, in one or two calm sentences. */
+    feedback: text,
+  })
+  .refine((q) => q.options.filter((o) => o.correct).length === 1, 'exactly one quiz option has correct: true')
+  .refine((q) => new Set(q.options.map((o) => o.id)).size === q.options.length, 'quiz option ids must be unique');
+
+export const EpisodeSchema = z.strictObject({
+  id,
+  track: z.literal('telefon'),
+  number: z.number().int().min(1),
+  title: text,
+  /** One line on the episode card. */
+  summary: text,
+  /** Ids from content/sources.yaml. At least one (Red Line 6). */
+  sources: z.array(id).min(1),
+  /** As for cases (Red Line 8): when any is given, a correct quiz option must have `tells_adult: true`. */
+  risk: z.array(z.enum(['money', 'threat', 'stranger'])),
+  scenes: z.array(EpisodeSceneSchema).min(1).max(8),
+  quiz: z.strictObject({
+    title: text.default('Kvíz: Bezpečnostný detektív'),
+    /** One star for each question answered right at the first try (progress keeps at most 4 stars per item). */
+    questions: z.array(QuizQuestionSchema).min(2).max(4),
+    button: text.default('Ďalšia otázka'),
+  }),
+  /** The episode's rule in one sentence, listed on the track's completion screen. */
+  rule: text,
+  /** „Ak sa to už stalo“: calm steps, with a trusted adult (Red Line 4). */
+  if_it_happened: z.array(text).min(1).max(4),
+});
+
 // ---------- sources.yaml, help.yaml ----------
 
 /**
@@ -456,6 +528,12 @@ export type Recall = z.output<typeof RecallSchema>;
 export type Scene = z.output<typeof SceneSchema>;
 export type StarRule = z.output<typeof StarRuleSchema>;
 export type Case = z.output<typeof CaseSchema>;
+export type EpisodeArtefact = z.output<typeof EpisodeArtefactSchema>;
+export type EpisodeScene = z.output<typeof EpisodeSceneSchema>;
+export type QuizQuestion = z.output<typeof QuizQuestionSchema>;
+export type Episode = z.output<typeof EpisodeSchema>;
+/** One item of a track: a detective case or a family episode. */
+export type TrackItem = Case | Episode;
 export type Source = z.output<typeof SourceSchema>;
 export type HelpEntry = z.output<typeof HelpEntrySchema>;
 export type Help = z.output<typeof HelpFileSchema>;
@@ -471,6 +549,7 @@ export type Legal = z.output<typeof LegalFileSchema>;
 export interface GameContent {
   tracks: Track[];
   cases: Record<string, Case>;
+  episodes: Record<string, Episode>;
   help: Help;
   about: About;
   legal: Legal;

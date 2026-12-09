@@ -1,5 +1,5 @@
 /** The order of a case's stages. Optional stages (verify, lock_up) are skipped when the case has none. */
-import type { Case } from '../content/schema.ts';
+import type { Case, Episode } from '../content/schema.ts';
 
 export type Stage = 'recall' | 'intro' | 'scan' | 'decision' | 'decision-result' | 'verify' | 'verify-result' | 'trust-or-trap' | 'lock-up' | 'debrief' | 'arc-scene';
 
@@ -97,4 +97,14 @@ export function tapLockUp(l: LockUpData, st: LockUpState, id: string): [LockUpSt
     return [{ ...st, placed, slotErrors: 0 }, { kind: 'placed', done: placed.length === l.steps.length }];
   }
   return [{ ...st, errors: st.errors + 1, slotErrors: st.slotErrors + 1 }, { kind: 'early', hint: step.hint ?? l.wrong_order_hint }];
+}
+
+/** Where the player is in an episode: a scene, a quiz question, or the end. */
+export type EpisodeStage = { kind: 'scene'; i: number } | { kind: 'quiz'; i: number } | { kind: 'end' };
+
+/** The stage after `st`: scenes in order, then the questions, then the end. Pure, unit-tested. */
+export function nextEpisodeStage(e: Episode, st: EpisodeStage): EpisodeStage {
+  if (st.kind === 'scene') return st.i + 1 < e.scenes.length ? { kind: 'scene', i: st.i + 1 } : { kind: 'quiz', i: 0 };
+  if (st.kind === 'quiz') return st.i + 1 < e.quiz.questions.length ? { kind: 'quiz', i: st.i + 1 } : { kind: 'end' };
+  return st;
 }

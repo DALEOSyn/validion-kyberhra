@@ -1,5 +1,5 @@
 /** Pure scoring rules: stars per case, rank per track. */
-import type { Case, Rank, StarRule } from '../content/schema.ts';
+import type { Case, Episode, Rank, StarRule, TrackItem } from '../content/schema.ts';
 
 /** What the player did in one play of a case. */
 export interface CaseRun {
@@ -68,8 +68,13 @@ export function computeStars(c: Case, run: CaseRun): number {
   return c.stars.filter((r) => ruleMet(c, r, run)).length;
 }
 
-export function maxStars(c: Case): number {
-  return c.stars.length;
+export function maxStars(c: TrackItem): number {
+  return 'stars' in c ? c.stars.length : c.quiz.questions.length;
+}
+
+/** Episode stars: one for each quiz question answered right at the first (only) try. */
+export function episodeStars(e: Episode, answers: (string | null)[]): number {
+  return e.quiz.questions.reduce((n, q, i) => n + (q.options.find((o) => o.correct)?.id === answers[i] ? 1 : 0), 0);
 }
 
 /** The highest rank whose min_stars the total reaches. Ranks are listed with rising min_stars. */

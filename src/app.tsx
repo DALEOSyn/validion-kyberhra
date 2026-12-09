@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { content } from './content/content.ts';
-import type { LegalPageId, TrackId } from './content/schema.ts';
+import type { LegalPageId, TrackId, TrackItem } from './content/schema.ts';
 import { clearProgress, isUnlocked, loadProgress, saveProgress, trackStars, type Progress } from './engine/progress.ts';
 import { rankFor } from './engine/scoring.ts';
 import { pilotLabel } from './config.ts';
@@ -9,6 +9,7 @@ import { AboutScreen } from './ui/About.tsx';
 import type { SendStatus } from './ui/CommentBox.tsx';
 import { CaseView } from './ui/CaseView.tsx';
 import { CompletionScreen } from './ui/CompletionScreen.tsx';
+import { EpisodeView } from './ui/EpisodeView.tsx';
 import { HelpScreen } from './ui/Help.tsx';
 import { StartScreen } from './ui/StartScreen.tsx';
 import { TrackScreen } from './ui/TrackScreen.tsx';
@@ -22,6 +23,11 @@ type Screen =
   | { name: 'track'; track: TrackId }
   | { name: 'case'; track: TrackId; caseId: string; play: number }
   | { name: 'completion'; track: TrackId };
+
+/** The cases or the episodes, by the kind of track. */
+function itemsFor(kind: 'cases' | 'episodes'): Record<string, TrackItem> {
+  return kind === 'episodes' ? content.episodes : content.cases;
+}
 
 /** After a legal page closes, focus goes back to the „O hre“ button that opened it. */
 function focusLegalOpener(id: LegalPageId) {
@@ -237,7 +243,7 @@ export function App() {
     view = (
       <TrackScreen
         track={track}
-        cases={content.cases}
+        cases={itemsFor(track.kind)}
         progress={progress}
         onOpen={(caseId) => setScreen({ name: 'case', track: track.id, caseId, play: Date.now() })}
         onCompletion={() => setScreen({ name: 'completion', track: track.id })}
@@ -245,6 +251,28 @@ export function App() {
         onBack={() => setScreen({ name: 'start' })}
       />
     );
+  } else if (track && screen.name === 'case' && track.kind === 'episodes') {
+    const e = content.episodes[screen.caseId];
+    const nextId = track.cases[caseIndex + 1];
+    const next = nextId && isUnlocked(progress, track, nextId) ? content.episodes[nextId] : undefined;
+    if (e) {
+      view = (
+        <EpisodeView
+          key={screen.play}
+          e={e}
+          track={track}
+          progress={progress}
+          help={content.help}
+          nextEpisode={next ?? null}
+          onProgress={update}
+          onNext={() => nextId && setScreen({ name: 'case', track: track.id, caseId: nextId, play: Date.now() })}
+          onAgain={() => setScreen({ ...screen, play: Date.now() })}
+          onList={() => setScreen({ name: 'track', track: track.id })}
+          onComplete={() => setScreen({ name: 'completion', track: track.id })}
+          busyRef={busyRef}
+        />
+      );
+    }
   } else if (track && screen.name === 'case') {
     const c = content.cases[screen.caseId];
     const nextId = track.cases[caseIndex + 1];
@@ -268,12 +296,14 @@ export function App() {
       );
     }
   } else if (track && screen.name === 'completion') {
-    view = <CompletionScreen track={track} cases={content.cases} help={content.help} onList={() => setScreen({ name: 'track', track: track.id })} />;
+    view = <CompletionScreen track={track} cases={itemsFor(track.kind)} help={content.help} onList={() => setScreen({ name: 'track', track: track.id })} />;
   }
 
   // Case, completion and help screens get a page-level h1 for screen-reader navigation (QA F18); the start and track screens
   // show their own visible h1.
-  const caseTitle = screen.name === 'case' ? content.cases[screen.caseId]?.title : undefined;
+  const caseItem = screen.name === 'case' ? (content.cases[screen.caseId] ?? content.episodes[screen.caseId]) : undefined;
+  // „Môj prvý telefón: Môj prvý telefón“ reads oddly: when an item shares the track's title, name it by number (QA 2).
+  const caseTitle = caseItem && track && caseItem.title === track.title ? `${track.item_label} ${caseItem.number}` : caseItem?.title;
   const legalTitle = aboutOpen && legalOpen ? content.legal.pages.find((p) => p.id === legalOpen)?.title : undefined;
   const pageH1 = helpOpen
     ? 'Pomoc'
@@ -300,7 +330,7 @@ export function App() {
           )}
           {track && screen.name === 'case' && (
             <span class="chip">
-              Prípad <b>{caseIndex + 1}</b> z {Math.max(track.planned_cases ?? 0, track.cases.length)}
+              {track.item_label} <b>{caseIndex + 1}</b> z {Math.max(track.planned_cases ?? 0, track.cases.length)}
             </span>
           )}
           {track && rank && (
@@ -328,12 +358,12 @@ export function App() {
         {leaveTo && (
           <div class="leave" role="alertdialog" aria-modal="true" aria-labelledby="leave-h" aria-describedby="leave-d">
             <p id="leave-h" class="leave-title">
-              Odísť z prípadu?
+              {track?.kind === 'episodes' ? 'Odísť z kvízu?' : 'Odísť z prípadu?'}
             </p>
-            <p id="leave-d">Rozohraný prípad sa neuloží. Hviezdy sa ukladajú až v spise.</p>
+            <p id="leave-d">{track?.kind === 'episodes' ? 'Odpovede z kvízu sa neuložia. Hviezdy sa ukladajú až na konci dielu.' : 'Rozohraný prípad sa neuloží. Hviezdy sa ukladajú až v spise.'}</p>
             <div class="row">
               <button type="button" class="btn" ref={stayBtn} onClick={stay}>
-                Zostať v prípade
+                {track?.kind === 'episodes' ? 'Zostať v kvíze' : 'Zostať v prípade'}
               </button>
               <button type="button" class="btn alt" onClick={confirmLeave}>
                 Odísť

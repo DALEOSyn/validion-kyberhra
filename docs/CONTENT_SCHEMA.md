@@ -495,3 +495,32 @@ The gender rule is a heuristic: it misses unusual shapes and may, rarely, flag a
 than argue with it; reviewers still read for tone. Known false positive: a third-person „… a zmenila si heslo“ after
 „a“; rewrite as „… a zmení si heslo“ or name the person again. In-world artefacts are linted too: a scammer's message must not
 gender the player either.
+
+
+## 14. Episodes („Môj prvý telefón“, `content/episodes/<id>.yaml`)
+
+A track with `kind: episodes` lists episode ids under `cases` and plays them with `src/ui/EpisodeView.tsx` instead of
+the case flow: every scene in order („Ďalšia scéna“, „Predchádzajúca scéna“), then the quiz, then the end card
+(stars, the rule, „Ak sa to už stalo“, the track's `refrain`, the help line). The track also sets `item_label`
+(„Diel“, used on cards, the top bar and the completion screen) and `refrain` (required for an episodes track,
+refused on a cases track).
+
+| Field | Meaning |
+|---|---|
+| `id`, `number`, `title`, `summary` | As for a case. `number` matches the position in tracks.yaml; the file is `<id>.yaml`. |
+| `track` | `telefon` (the only episodes track). |
+| `sources` | Ids from sources.yaml; at least one Slovak or EU source of tier 1–3 (Red Line 6). |
+| `risk` | As for a case. When set, a **correct** quiz option needs `tells_adult: true` (Red Line 8). |
+| `scenes[]` | `title`, optional `setting` (one stage direction, shown in italics), optional `artefact`, `lines` of `{ speaker, text }` from the track's cast. 1–8 scenes. |
+| `scenes[].artefact` | A message shown above the dialogue, not scanned: `kind` (chat, sms, email, popup), `header`, optional `meta`, `aria_label`, 1–4 plain `lines`. |
+| `quiz` | `title` (default „Kvíz: Bezpečnostný detektív“), `button`, 2–4 `questions`. |
+| `quiz.questions[]` | `question`, 2–4 `options` (`id`, `text`, exactly one `correct: true`, optional `tells_adult`), `feedback` shown after any answer. One try per question; the right answer is shown after a wrong one. |
+| `rule` | One sentence, „Keď…, tak…“ where it fits. Listed on the completion screen; not repeated in the completion block. |
+| `if_it_happened` | 1–4 calm steps with a trusted adult (Red Line 4). |
+
+Stars: one per question answered right, saved at the end card (progress keeps at most 4 per item, so a quiz has at
+most 4 questions). Leaving during the quiz asks first („Odísť z kvízu?“); leaving during the scenes does not.
+
+Red-line linter: every value of an episode file is teaching text, so the exclamation-mark rule applies to all of it
+(`fileRules`). The gender rule applies too: Tomáš may speak about himself in the masculine („Vyhral som“), but lines
+*to* him are written without gendered forms, because the player reads them as addressed to themselves.

@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { resolve } from 'node:path';
 import { aboutLines } from '../../src/content/about.ts';
-import { aboutIssues, caseIssues, completionIssues, helpIssues, loadContent, trackIssues } from '../../scripts/lib/content.ts';
-import { AboutFileSchema, CaseSchema, HelpEntrySchema, RecallSchema, TrackSchema } from '../../src/content/schema.ts';
+import { aboutIssues, caseIssues, completionIssues, episodeIssues, helpIssues, loadContent, trackIssues } from '../../scripts/lib/content.ts';
+import { AboutFileSchema, CaseSchema, EpisodeSchema, HelpEntrySchema, QuizQuestionSchema, RecallSchema, TrackSchema } from '../../src/content/schema.ts';
 
 const CONTENT = resolve(import.meta.dirname, '../../content');
 const res = loadContent(CONTENT);
@@ -13,9 +13,9 @@ describe('content/', () => {
     expect(res.content).not.toBeNull();
   });
 
-  it('has both tracks, each with at least one case', () => {
+  it('has the three tracks, each with at least one case or episode', () => {
     const ids = res.content?.tracks.map((t) => t.id);
-    expect(ids).toEqual(['junior', 'teen']);
+    expect(ids).toEqual(['junior', 'teen', 'telefon']);
     for (const t of res.content?.tracks ?? []) expect(t.cases.length).toBeGreaterThan(0);
   });
 
@@ -220,11 +220,11 @@ describe('track completion (GDD §7)', () => {
   const tracks = res.content?.tracks ?? [];
   const cases = res.content?.cases ?? {};
 
-  it('both tracks have a completion block with the GDD badge', () => {
+  it('every track has a completion block with its badge', () => {
     const badges = Object.fromEntries(tracks.map((t) => [t.id, t.completion.badge]));
-    expect(badges).toEqual({ junior: 'Odznak STOPA', teen: 'Odznak „Odvysielané“' });
+    expect(badges).toEqual({ junior: 'Odznak STOPA', teen: 'Odznak „Odvysielané“', telefon: 'Odznak Bezpečný telefón' });
     for (const t of tracks) {
-      expect(completionIssues(t, cases)).toEqual([]);
+      expect(completionIssues(t, t.kind === 'episodes' ? (res.content?.episodes ?? {}) : cases)).toEqual([]);
       expect(t.completion.if_it_happened).toMatch(/dospelému, ktorému dôveruješ/);
     }
   });
@@ -254,5 +254,56 @@ describe('track completion (GDD §7)', () => {
     // „dospelý“ alone is not enough: the pointer names the trusted adult in full
     const vague = { ...junior, completion: { ...junior.completion, if_it_happened: 'Povedz to dospelým.' } };
     expect(completionIssues(vague, cases).join('\n')).toMatch(/trusted adult/);
+  });
+});
+
+describe('„Môj prvý telefón“ episodes', () => {
+  const episodes = res.content?.episodes ?? {};
+  const telefon = res.content?.tracks.find((t) => t.id === 'telefon');
+  const sourceMap = new Map(res.sources.map((s) => [s.id, s]));
+
+  it('the track lists both episodes in order, with the refrain', () => {
+    expect(telefon?.kind).toBe('episodes');
+    expect(telefon?.cases).toEqual(['d1-prvy-telefon', 'd2-heslo-tajny-kluc']);
+    expect(telefon?.refrain).toMatch(/^Keď váhaš, zastav sa a poraď sa s nami alebo s iným dospelým, ktorému dôveruješ\./);
+    expect(Object.keys(episodes).sort()).toEqual(['d1-prvy-telefon', 'd2-heslo-tajny-kluc']);
+  });
+
+  it('every episode has scenes, a quiz with one right answer per question, a rule and „Ak sa to už stalo“', () => {
+    for (const e of Object.values(episodes)) {
+      expect(e.scenes.length).toBeGreaterThan(0);
+      for (const q of e.quiz.questions) expect(q.options.filter((o) => o.correct)).toHaveLength(1);
+      expect(e.rule.length).toBeGreaterThan(0);
+      expect(e.if_it_happened.length).toBeGreaterThan(0);
+      expect(episodeIssues(e, telefon, sourceMap)).toEqual([]);
+    }
+  });
+
+  it('no real game names in the episodes (Red Line 1)', () => {
+    const text = JSON.stringify(episodes).toLowerCase();
+    expect(text).not.toMatch(/roblox|robux/);
+  });
+
+  it('the validator wants a correct option that tells an adult when risk is set (Red Line 8)', () => {
+    const d2 = episodes['d2-heslo-tajny-kluc'];
+    if (!d2 || !telefon) throw new Error('fixtures missing');
+    const noAdult = { ...d2, quiz: { ...d2.quiz, questions: d2.quiz.questions.map((q) => ({ ...q, options: q.options.map((o) => ({ ...o, tells_adult: false })) })) } };
+    expect(episodeIssues(noAdult, telefon, sourceMap).join('\n')).toMatch(/tells_adult/);
+    expect(episodeIssues({ ...d2, sources: ['nope'] }, telefon, sourceMap).join('\n')).toMatch(/not in sources.yaml/);
+    expect(episodeIssues({ ...d2, scenes: [{ title: 'x', lines: [{ speaker: 'mira', text: 'y' }] }] }, telefon, sourceMap).join('\n')).toMatch(/speaker "mira"/);
+  });
+
+  it('the schema refuses a quiz question with two right answers and an episode on another track', () => {
+    expect(QuizQuestionSchema.safeParse({ question: 'q', feedback: 'f', options: [{ id: 'a', text: 'a', correct: true }, { id: 'b', text: 'b', correct: true }] }).success).toBe(false);
+    const d1 = episodes['d1-prvy-telefon'];
+    expect(EpisodeSchema.safeParse({ ...d1, track: 'junior' }).success).toBe(false);
+  });
+
+  it('an episodes track needs a refrain; a cases track may not have one', () => {
+    if (!telefon) throw new Error('fixtures missing');
+    expect(trackIssues({ ...telefon, refrain: undefined }).join('\n')).toMatch(/refrain/);
+    const junior = res.content?.tracks.find((t) => t.id === 'junior');
+    if (!junior) throw new Error('fixtures missing');
+    expect(trackIssues({ ...junior, refrain: 'x' }).join('\n')).toMatch(/refrain is for episodes tracks only/);
   });
 });

@@ -1,0 +1,107 @@
+# „Môj prvý telefón“, 1. diel (VALIDION script, Roman 2026-12-08), adapted: docs/epizody/PRVY-TELEFON.md.
+# Schema: docs/CONTENT_SCHEMA.md §14. Every value is teaching text: no exclamation marks (Red Line 5).
+id: d1-prvy-telefon
+track: telefon
+number: 1
+title: Môj prvý telefón
+summary: Tomáš dostal prvý telefón. Rodičia mu ukážu tri pravidlá.
+sources:
+  - sk-skcert-tipy-deti-2018
+  - sk-skcert-rodicovska-kontrola-2018
+  - sk-nks-prvy-smartfon-2025
+  - sk-skcert-online-games-2020
+  - eu-bik-gaming-teachers
+  - eu-bik-ie-scams-young-2026
+  - sk-zodpovedne-osobne-udaje
+  - eu-youreurope-emergency-faq-sk
+risk: [stranger]
+
+scenes:
+  - title: Najlepší narodeninový darček
+    lines:
+      - { speaker: tomas, text: "Jéj. To je fakt môj? Ja mám vlastný telefón? Ďakujem, to je najlepší darček." }
+      - { speaker: mama, text: "Áno, je tvoj. Tak čo, čo všetko s ním budeš robiť?" }
+      - { speaker: tomas, text: "Budem si písať s kamarátmi, hrať hry a pozerať videá." }
+      - { speaker: otec, text: "Presne tak. A vieš, čo je na telefóne ešte super?" }
+      - { speaker: tomas, text: "Čo?" }
+      - { speaker: otec, text: "Môžeš nám zavolať, keď nás potrebuješ. Alebo babke a dedkovi. Aj keď nie sme spolu, počujeme sa." }
+      - { speaker: mama, text: "Môžeš fotiť, nakrúcať videá, počúvať hudbu a učiť sa nové veci. Telefón je skvelý pomocník. Ale pamätaj si jednu vec." }
+      - { speaker: tomas, text: "Akú?" }
+      - { speaker: mama, text: "Telefón treba vedieť používať bezpečne. Na internete nie je každý tým, za koho sa vydáva." }
+      - { speaker: tomas, text: "Ako to myslíš?" }
+      - { speaker: otec, text: "Poď, ukážeme ti tri dôležité pravidlá pre každého, kto má vlastný telefón." }
+
+  - title: PIN je moje tajomstvo
+    lines:
+      - { speaker: mama, text: "Keď telefón prvýkrát zapneš, nastavíme mu PIN. Vieš, čo to je?" }
+      - { speaker: tomas, text: "To je to číslo, ktorým odomykám telefón?" }
+      - { speaker: mama, text: "Presne. Poznáme ho len my. Nikomu inému ho neprezrádzaj." }
+      - { speaker: tomas, text: "Ani najlepšiemu kamarátovi?" }
+      - { speaker: otec, text: "Ani jemu. S tvojím PIN-om by niekto mohol čítať tvoje správy a pozerať tvoje fotky." }
+      - { speaker: mama, text: "PIN je ako kľúč od nášho bytu. Ten tiež nedávame hocikomu." }
+      - { speaker: tomas, text: "Jasné. PIN si nechám pre seba." }
+
+  - title: Heslo je ako tajný kľúč
+    lines:
+      - { speaker: otec, text: "Druhá vec sú heslá. Do hry, aplikácie alebo účtu sa často prihlasuješ heslom." }
+      - { speaker: tomas, text: "To poznám. Bez neho sa do hry nedostanem." }
+      - { speaker: mama, text: "Správne. Heslo chráni tvoj účet. Nikomu ho neposielaj, ani keď ti sľúbi darček alebo herné mince." }
+      - { speaker: tomas, text: "A čo keď mi niekto napíše, že je z hry a potrebuje heslo, aby mi pridal bonus?" }
+      - { speaker: otec, text: "To je podvod. Na darček ani na pomoc s hrou nikto tvoje heslo nepotrebuje. Heslo patrí iba tebe." }
+      - { speaker: tomas, text: "Takže žiadne heslá kamarátom ani cudzím ľuďom." }
+
+  - title: Telefónne číslo nie je pre každého
+    lines:
+      - { speaker: mama, text: "Tretie pravidlo: chráň si svoje telefónne číslo." }
+      - { speaker: tomas, text: "Ale číslo potrebujem, aby mi kamaráti mohli zavolať." }
+      - { speaker: mama, text: "To je pravda. Daj ho rodine a kamarátom, ktorých poznáš. Ale nezverejňuj ho na internete a neposielaj ho cudzím." }
+      - { speaker: tomas, text: "A čo keď mi zavolá niekto, koho nepoznám?" }
+      - { speaker: mama, text: "Neznáme číslo nemusíš dvíhať. Ak je to dôležité, ozve sa znova alebo napíše. Správu si pozrieme spolu." }
+      - { speaker: tomas, text: "A keď mi príde správa, že som vyhral telefón?" }
+      - { speaker: otec, text: "Na odkaz neťukaj. Výhra bez súťaže je častý trik. Ukáž nám tú správu." }
+
+  - title: Cudzí píše správu
+    lines:
+      - { speaker: tomas, text: "A keď mi cudzí napíše správu?" }
+      - { speaker: otec, text: "Neodpisuj mu. Nezačínaj si s ním písať a nikdy mu neposielaj fotky ani osobné údaje." }
+      - { speaker: mama, text: "Každú správu od niekoho, koho nepoznáš, nám radšej ukáž. Spolu sa pozrieme, či je v poriadku." }
+      - { speaker: tomas, text: "A keď mi ten človek napíše, že mi chce dať darček alebo prekvapenie?" }
+      - { speaker: otec, text: "Aj to môže byť trik, ako získať tvoju dôveru. Hneď to ukáž nám." }
+      - { speaker: mama, text: "Tvoje číslo, adresa a názov školy sú osobné údaje. Tie si chráň." }
+      - { speaker: tomas, text: "Už rozumiem. Neznáme čísla dvíhať nemusím, cudzím neodpisujem a ich správy ukážem vám." }
+      - { speaker: otec, text: "Výborne. A nikdy sa neboj prísť za nami, aj keď sa ti niečo zdá len trochu zvláštne." }
+      - { speaker: mama, text: "Keď práve nie sme pri tebe, povedz to babke, učiteľke alebo inému dospelému, ktorému dôveruješ." }
+      - { speaker: otec, text: "Alebo zavolaj na Linku detskej istoty 116 111. Je to zadarmo." }
+
+quiz:
+  questions:
+    - question: Kamarát sa ťa opýta na tvoj PIN. Čo urobíš?
+      options:
+        - { id: tell, text: "Poviem mu ho, veď je to môj kamarát." }
+        - { id: promise, text: "Poviem mu ho, ak sľúbi, že ho nikomu nepovie." }
+        - { id: keep, text: "Neprezradím mu ho. PIN je moje tajomstvo.", correct: true }
+      feedback: PIN je ako kľúč od bytu. Nedávaš ho ani najlepšiemu kamarátovi.
+    - question: Neznámy človek od teba chce heslo do hry. Čo urobíš?
+      options:
+        - { id: ask-why, text: "Pošlem mu ho, ale najprv zistím, načo ho potrebuje." }
+        - { id: gift, text: "Dám mu ho, ak mi sľúbi darček a herné mince." }
+        - { id: refuse, text: "Nedám mu ho a správu ukážem dospelému, ktorému dôverujem.", correct: true, tells_adult: true }
+      feedback: Na darček ani na pomoc s hrou nikto tvoje heslo nepotrebuje.
+    - question: Volá ti neznáme číslo. Čo urobíš?
+      options:
+        - { id: ignore, text: "Nemusím dvíhať. Ak zdvihnem, nič o sebe nepoviem, zložím a poviem to dospelému.", correct: true, tells_adult: true }
+        - { id: talk, text: "Zdvihnem a poviem svoje meno, nech vie, kto som." }
+        - { id: text-back, text: "Nedvíham, ale napíšem mu správu a zistím, kto to je." }
+      feedback: Neznáme číslo nemusíš dvíhať ani mu písať či volať späť. Keď váhaš, povedz to dospelému, ktorému dôveruješ.
+    - question: Príde ti správa, že vyhrávaš telefón. Stačí ťuknúť na odkaz. Čo urobíš?
+      options:
+        - { id: tap, text: "Hneď ťuknem na odkaz, aby mi výhra neušla." }
+        - { id: show, text: "Neťuknem a správu ukážem dospelému, ktorému dôverujem.", correct: true, tells_adult: true }
+        - { id: form, text: "Ťuknem na odkaz a napíšem tam meno a adresu, aby mi výhru poslali." }
+      feedback: Výhra bez súťaže je častý trik. Odkaz neotváraj a správu ukáž dospelému.
+
+rule: Keď niekto chce PIN či heslo, tak ho nedaj a povedz dospelému.
+if_it_happened:
+  - Toto sa môže stať komukoľvek. Nie je to hanba.
+  - Keď už niekto pozná tvoj PIN alebo heslo, povedz to dospelému, ktorému dôveruješ. Spolu ho hneď zmeníte.
+  - Ak si s cudzím už píšeš alebo má tvoje fotky či adresu, prestaň odpisovať a nič nemaž. Ukáž to dospelému, ktorému dôveruješ, alebo zavolaj na 116 111.

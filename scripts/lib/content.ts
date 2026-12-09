@@ -13,6 +13,7 @@ import type { z } from 'zod';
 import {
   AboutFileSchema,
   CaseSchema,
+  EpisodeSchema,
   HelpFileSchema,
   LEGAL_PAGE_IDS,
   LegalFileSchema,
@@ -20,12 +21,15 @@ import {
   TracksFileSchema,
   type About,
   type Case,
+  type Episode,
   type GameContent,
   type Help,
   type Legal,
   type Source,
   type Track,
+  type TrackItem,
 } from '../../src/content/schema.ts';
+import { itemRule } from '../../src/engine/progress.ts';
 
 export interface LoadResult {
   content: GameContent | null;
@@ -109,6 +113,23 @@ export function isPrimarySource(s: Source): boolean {
   const regionOk = s.region === undefined || ['SK', 'EU'].includes(s.region.toUpperCase());
   const tierOk = s.tier === undefined || s.tier <= 3;
   return regionOk && tierOk;
+}
+
+/** Cross-references of one episode („Môj prvý telefón“). Pure, unit-tested. */
+export function episodeIssues(e: Episode, track: Track | undefined, sources: Map<string, Source>): string[] {
+  const out: string[] = [];
+  const where = `episode ${e.id}`;
+  if (!track) out.push(`${where}: track "${e.track}" is not in tracks.yaml`);
+  else if (track.kind !== 'episodes') out.push(`${where}: track ${track.id} is not an episodes track (kind: episodes)`);
+  for (const s of e.sources) if (!sources.has(s)) out.push(`${where}: source "${s}" is not in sources.yaml`);
+  const cited = e.sources.map((s) => sources.get(s)).filter((s): s is Source => !!s);
+  if (cited.length > 0 && !cited.some(isPrimarySource)) out.push(`${where}: cite at least one Slovak or EU source of tier 1-3 (Red Line 6)`);
+  const cast = new Set(track?.cast.map((m) => m.id) ?? []);
+  for (const sc of e.scenes) for (const l of sc.lines) if (track && !cast.has(l.speaker)) out.push(`${where}: speaker "${l.speaker}" is not in the cast of track ${e.track}`);
+  if (e.risk.length > 0 && !e.quiz.questions.some((q) => q.options.some((o) => o.correct && o.tells_adult))) {
+    out.push(`${where}: risk (${e.risk.join(', ')}) needs a correct quiz option with tells_adult: true (Red Line 8)`);
+  }
+  return out;
 }
 
 const digits = (s: string | undefined) => (s ?? '').replace(/\D/g, '');
@@ -223,6 +244,8 @@ export function trackIssues(t: Track): string[] {
   if (new Set(t.cast.map((m) => m.id)).size !== t.cast.length) out.push(`track ${t.id}: cast ids must be unique`);
   if (new Set(t.cases).size !== t.cases.length) out.push(`track ${t.id}: case ids must be unique`);
   if (t.planned_cases !== undefined && t.planned_cases < t.cases.length) out.push(`track ${t.id}: planned_cases is less than the listed cases`);
+  if (t.kind === 'episodes' && !t.refrain) out.push(`track ${t.id}: an episodes track needs its refrain (the parents' closing line)`);
+  if (t.kind === 'cases' && t.refrain) out.push(`track ${t.id}: refrain is for episodes tracks only`);
   return out;
 }
 
@@ -232,17 +255,17 @@ export function trackIssues(t: Track): string[] {
  * exact match only (case and whitespace ignored): a reworded rule is not caught, so reviewers still read for it. The
  * „Ak sa to už stalo“ pointer names a trusted adult with the exact phrase „dospelému, ktorému dôveruješ“ (Red Line 8).
  */
-export function completionIssues(t: Track, cases: Record<string, Case>): string[] {
+export function completionIssues(t: Track, cases: Record<string, TrackItem>): string[] {
   const out: string[] = [];
   const done = t.completion;
   const norm = (x: string) => x.replace(/\s+/g, ' ').trim().toLowerCase();
   const blockText = norm([done.stamp, done.badge, done.badge_note ?? '', done.done, done.card, done.rules_title, done.if_it_happened].join(' '));
-  const trackCases = t.cases.map((x) => cases[x]).filter((x): x is Case => !!x);
+  const trackCases = t.cases.map((x) => cases[x]).filter((x): x is TrackItem => !!x);
   for (const c of trackCases) {
-    const rule = norm(c.debrief.rule);
+    const rule = norm(itemRule(c));
     if (blockText.includes(rule)) out.push(`track ${t.id}: completion repeats the rule of ${c.id}; the completion screen lists it already`);
     for (const other of trackCases) {
-      const scene = other.arc_scene;
+      const scene = 'arc_scene' in other ? other.arc_scene : undefined;
       if (!scene) continue;
       const sceneText = norm([scene.stamp, scene.closing ?? '', ...scene.lines.map((l) => l.text)].join(' '));
       if (sceneText.includes(rule)) out.push(`case ${other.id}: arc_scene repeats the rule of ${c.id}; the completion screen lists it`);
@@ -290,22 +313,41 @@ export function loadContent(root: string, pilot: boolean = PILOT): LoadResult {
     }
   }
 
+  const episodes: Record<string, Episode> = {};
+  const episodesDir = join(root, 'episodes');
+  const episodeFiles = existsSync(episodesDir) ? readdirSync(episodesDir).filter((n) => n.endsWith('.yaml')).sort() : [];
+  for (const f of episodeFiles) {
+    const path = join(episodesDir, f);
+    const e = parseFile(EpisodeSchema, path, root, errors, files);
+    if (!e) continue;
+    const rel = relative(root, path);
+    if (basename(f, '.yaml') !== e.id) errors.push(`${rel}: file name must be <id>.yaml (id is "${e.id}")`);
+    if (episodes[e.id] || cases[e.id]) errors.push(`${rel}: id "${e.id}" is used twice`);
+    episodes[e.id] = e;
+    errors.push(...episodeIssues(e, tracks.find((t) => t.id === e.track), sourceMap));
+  }
+
   for (const t of tracks) {
     t.cases.forEach((cid, i) => {
-      const c = cases[cid];
-      if (!c) errors.push(`track ${t.id}: case "${cid}" has no file cases/${t.id}/${cid}.yaml`);
-      else if (c.number !== i + 1) errors.push(`case ${cid}: number is ${c.number} but it is case ${i + 1} in tracks.yaml`);
+      const c = t.kind === 'episodes' ? episodes[cid] : cases[cid];
+      const file = t.kind === 'episodes' ? `episodes/${cid}.yaml` : `cases/${t.id}/${cid}.yaml`;
+      if (!c) errors.push(`track ${t.id}: "${cid}" has no file ${file}`);
+      else if (c.number !== i + 1) errors.push(`${t.kind === 'episodes' ? 'episode' : 'case'} ${cid}: number is ${c.number} but it is number ${i + 1} in tracks.yaml`);
     });
   }
-  for (const t of tracks) errors.push(...completionIssues(t, cases));
+  for (const t of tracks) errors.push(...completionIssues(t, t.kind === 'episodes' ? episodes : cases));
   for (const c of Object.values(cases)) {
-    if (!tracks.some((t) => t.cases.includes(c.id))) errors.push(`case ${c.id}: not listed in tracks.yaml under track ${c.track}`);
+    if (!tracks.some((t) => t.kind === 'cases' && t.cases.includes(c.id))) errors.push(`case ${c.id}: not listed in tracks.yaml under track ${c.track}`);
+  }
+  for (const e of Object.values(episodes)) {
+    if (!tracks.some((t) => t.kind === 'episodes' && t.cases.includes(e.id))) errors.push(`episode ${e.id}: not listed in tracks.yaml under track ${e.track}`);
   }
 
   const checked: [string, unknown][] = [['tracks.yaml', tracksFile], ['sources.yaml', sourcesFile], ['help.yaml', help], ['about.yaml', about], ['legal.yaml', legal]];
   for (const c of Object.values(cases)) checked.push([`cases/${c.track}/${c.id}.yaml`, c]);
+  for (const e of Object.values(episodes)) checked.push([`episodes/${e.id}.yaml`, e]);
   for (const [file, value] of checked) errors.push(...placeholderIssues(file, value, pilot));
 
   const ok = errors.length === 0 && tracksFile && help && about && legal;
-  return { content: ok ? { tracks, cases, help, about, legal } : null, sources, errors, files };
+  return { content: ok ? { tracks, cases, episodes, help, about, legal } : null, sources, errors, files };
 }
