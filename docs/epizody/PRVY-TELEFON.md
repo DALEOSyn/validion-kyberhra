@@ -10,7 +10,7 @@ Záverečná veta rodičov, rovnaká vo všetkých dieloch:
 
 > „Keď váhaš, zastav sa a poraď sa s nami alebo s iným dospelým, ktorému dôveruješ. Opýtať sa je vždy dobrý krok.“
 
-(Originál: „Keď si nie si istý, zastav sa a poraď sa s nami. V bezpečí si vtedy, keď sa nebojíš opýtať.“ Zmena čaká na Romanovo potvrdenie, pozri bod 14 nižšie.)
+(Originál: „Keď si nie si istý, zastav sa a poraď sa s nami. V bezpečí si vtedy, keď sa nebojíš opýtať.“ Roman zmenu potvrdil 2026-12-08, pozri bod 14 nižšie.)
 
 ---
 
