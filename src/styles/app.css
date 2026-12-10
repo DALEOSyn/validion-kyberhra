@@ -1365,7 +1365,7 @@ a.btn {
   margin-bottom: 12px;
 }
 .beat-body > .chat,
-.beat-body > div:not(.phone) {
+.beat-body > div:not(.phone-frame) {
   flex: 1 1 13rem;
   min-width: 0;
 }
@@ -1386,7 +1386,7 @@ a.btn {
   margin: 8px 0 0;
 }
 
-.phone {
+.phone-frame {
   flex: 0 0 auto;
   width: 14rem;
   max-width: 100%;
@@ -1594,7 +1594,7 @@ a.btn {
   min-height: 44px;
   cursor: pointer;
 }
-.pw-tile:disabled {
+.pw-tile[aria-disabled='true'] {
   opacity: 0.35;
   cursor: default;
 }
@@ -1666,7 +1666,7 @@ a.btn {
   padding: 12px;
   margin: 12px 0;
 }
-.phone-panel .phone {
+.phone-panel .phone-frame {
   width: 9.5rem;
 }
 .phone-panel .phone-screen {
@@ -1739,10 +1739,18 @@ a.btn {
   }
 }
 @media (forced-colors: active) {
-  .phone,
+  .phone-frame,
   .pv,
   .pin-tries li,
   .pw-meter span {
     border: 1px solid CanvasText;
   }
+}
+.episode .quiz-mark {
+  white-space: normal;
+}
+.clue-list {
+  background: var(--surface-alt);
+  border-radius: var(--radius);
+  padding: 8px 12px 8px 2em;
 }

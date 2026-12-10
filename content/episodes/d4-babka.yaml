@@ -17,6 +17,7 @@ sources:
   - sk-csirt-passwords-infographic-2024
   - sk-skcert-passwords-2018
   - sk-nks-prvy-smartfon-2025
+  - cz-policie-prvni-mobil
 risk: [stranger]
 
 beats:
@@ -46,7 +47,7 @@ beats:
           - { id: easy, text: "Daj si 1234, ten je dobrý." }
           - { id: random, text: "Daj si čísla bez súvisu a nikomu ich nehovor.", correct: true }
           - { id: birthday, text: "Daj si dátum narodenín, ten nezabudneš." }
-        feedback: Rad čísel a dátum narodenín sa skúšajú ako prvé. PIN bez súvisu pozná len ten, kto ho má.
+        feedback: Rad čísel a dátum narodenín sa dajú ľahko uhádnuť. PIN bez súvisu pozná len ten, kto ho má.
       - question: A heslá? Môžem mať jedno na všetko? Nechce sa mi ich pamätať.
         options:
           - { id: one, text: "Áno, jedno heslo stačí." }
@@ -72,8 +73,9 @@ beats:
         - Babi, tu Kubo. Mám nové číslo. Prišiel ti kód v SMS, pošli mi ho, prosím. Súrne.
     lines:
       - { speaker: babka, text: "Kubko, ty si mi písal? Že máš nové číslo?" }
-      - { speaker: kubo, text: "Babi, sedím vedľa teba. A jem tvoje rezne." }
+      - { speaker: kubo, text: "Babka, sedím vedľa teba. A jem tvoje rezne." }
       - { speaker: babka, text: "Aha. A chceš odo mňa nejaký kód." }
+      - { speaker: babka, text: "Počkaj. Ty mi predsa hovoríš babka, nie babi." }
 
   - type: choice
     title: Kód pre falošného Kuba
@@ -93,7 +95,7 @@ beats:
           - { speaker: babka, text: "Poslala som ho. A teraz mi nejdú správy." }
           - { speaker: otec, text: "Niekto sa dostal do babkinho účtu. Nič sa nebojte, opravíme to spolu." }
           - { speaker: mama, text: "Kód z SMS je ako kľúč od účtu. Ten nedávame nikomu." }
-        calm: Toto sa môže stať komukoľvek. Hneď to povedzte dospelému a spolu účet zabezpečte.
+        calm: Toto sa môže stať komukoľvek. Hneď to povedzte rodičom a spolu účet zabezpečte.
       - id: reply
         text: Odpíš mu a opýtaj sa, či je to naozaj on.
         outcome: bad
@@ -115,7 +117,7 @@ beats:
         result:
           - { speaker: mama, text: "Ukáž. Kód z SMS je ako kľúč od účtu. Nikomu ho nedávame." }
           - { speaker: babka, text: "Ani vnukovi?" }
-          - { speaker: kubo, text: "Ani mne, babi. Pravý Kubo ho nikdy nepýta." }
+          - { speaker: kubo, text: "Ani mne, babka. Pravý Kubo ho nikdy nepýta." }
           - { speaker: babka, text: "Tak toto číslo zablokujem. Ukáž mi, kde sa to robí." }
 
   - type: scene
@@ -127,9 +129,9 @@ beats:
       - { speaker: babka, text: "Kubko, a teraz ma nauč posielať jednorožce." }
       - { speaker: ema, text: "To naučím ja." }
 
-rule: Keď niekto pýta kód z SMS, tak ho nedaj, ani keď píše ako rodina, a over si to inak.
+rule: Keď niekto pýta kód z SMS, tak ho nedaj, ani rodine.
 if_it_happened:
   - Toto sa môže stať komukoľvek. Nie je to hanba.
-  - Keď už kód niekto má, povedz to hneď dospelému, ktorému dôveruješ. Spolu zabezpečte účet a zmeňte heslo.
+  - Keď už kód niekto má, povedz to hneď dospelému, ktorému dôveruješ. Spolu odhláste cudzie zariadenie, zapnite overenie v dvoch krokoch a varujte známych.
   - Keď píše niekto z rodiny z nového čísla, zavolaj mu na staré, uložené číslo.
-reward: { item: Babka v bezpečí, wallpaper: hviezdy }
+reward: { item: Ochrana babkinho účtu, wallpaper: hviezdy }

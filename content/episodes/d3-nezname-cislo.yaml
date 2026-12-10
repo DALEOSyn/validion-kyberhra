@@ -17,6 +17,8 @@ sources:
   - sk-skcert-whatsapp-vote-2026
   - sk-skcert-nova-vlna-2025
   - eu-youreurope-emergency-faq-sk
+  - sk-minv-pk-podvod-leaflet
+  - sk-skcert-smishing-2021
 risk: [stranger]
 
 beats:
@@ -31,6 +33,7 @@ beats:
       lines:
         - 5 nových upozornení
     lines:
+      - { speaker: kubo, text: "Heslo do Kryptorie je dlhá veta. Tú neuhádneš, Ema." }
       - { speaker: ema, text: "Kubo, nudím sa." }
       - { speaker: kubo, text: "Môžeš sa nudiť potichu?" }
       - { speaker: ema, text: "Tvoj telefón sa nenudí. Stále pípa." }
@@ -57,9 +60,9 @@ beats:
         answer: trap
         why: Kód z SMS je ako kľúč od účtu. Nikomu ho neposielaj.
       - source: SMS · neznáme číslo
-        text: "Tvoj účet v Kryptorii bude zrušený. Prihlás sa tu: kryptoria-ucet.example"
+        text: "Tvoj účet v Kryptorii treba ešte dnes overiť. Prihlás sa tu: kryptoria-ucet.example"
         answer: trap
-        why: Strašia zrušením a posielajú odkaz. Hru otvor priamo v aplikácii, nie cez odkaz.
+        why: Súri a posiela odkaz na prihlásenie. Neťukaj. Hru otvor priamo v aplikácii.
 
   - type: scene
     title: Zvoní telefón
@@ -79,19 +82,19 @@ beats:
     question: Čo Kubo urobí?
     options:
       - id: talk
-        text: Zdvihnem a poviem, ako sa volám a že rodičia nie sú doma.
+        text: Zdvihnem a poviem, ako sa volám.
         outcome: bad
         result:
-          - { speaker: kubo, text: "Pýtal sa, kde bývame. Skoro som mu to povedal." }
-          - { speaker: ema, text: "Kubo, to bolo čudné." }
-          - { speaker: kubo, text: "Hneď volám mame." }
+          - { speaker: kubo, text: "Vraj som vyhral. Chcel moje celé meno a mamino číslo." }
+          - { speaker: ema, text: "Výhra cez telefón? To je čudné." }
+          - { speaker: kubo, text: "Zložil som. Hneď volám mame." }
         calm: Toto sa môže stať komukoľvek. Zavolaj dospelému, ktorému dôveruješ, a povedz, čo sa stalo.
       - id: call-back
         text: Nezdvihnem, ale potom mu zavolám späť a zistím, kto to je.
         outcome: ok
         result:
-          - { speaker: ema, text: "A čo keď je to niekto zlý?" }
-          - { speaker: kubo, text: "Máš pravdu. Cudziemu volať nemusím." }
+          - { speaker: ema, text: "A načo? Keď je to dôležité, ozve sa." }
+          - { speaker: kubo, text: "Pravda. Cudziemu volať nemusím." }
         calm: Neznáme číslo nemusíš dvíhať ani mu volať späť. Keď je to dôležité, ozve sa znova alebo napíše.
       - id: ring
         text: Nechám zvoniť a zavolám mame na jej uložené číslo.
@@ -118,9 +121,10 @@ beats:
       - { speaker: kubo, text: "Nový telefón. Ale veď už jeden mám." }
       - { speaker: otec, text: "Ja by som bral. Môj je starší ako Ema." }
       - { speaker: mama, text: "Výhra bez súťaže je pasca. Na odkaz neťukáme a číslo zablokujeme." }
+      - { speaker: mama, text: "Aj to neznáme číslo zablokujeme. Ste v bezpečí." }
       - { speaker: otec, text: "A keby ti cudzí písal alebo sľuboval darčeky, hneď to ukáž nám. Alebo volaj 116 111." }
 
-rule: Keď príde výhra cez odkaz alebo volá neznáme číslo, tak neťukaj, nemusíš dvíhať a povedz to dospelému.
+rule: Keď píše alebo volá neznáme číslo, tak nič neťukaj a ukáž to dospelému.
 if_it_happened:
   - Toto sa môže stať komukoľvek. Nie je to hanba.
   - Keď už niečo o sebe cudziemu prezradíš, povedz to hneď dospelému, ktorému dôveruješ.

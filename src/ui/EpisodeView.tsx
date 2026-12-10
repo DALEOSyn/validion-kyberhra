@@ -148,7 +148,12 @@ function CluesStep({ b, onDone }: BeatProps<CluesBeat>) {
   const [tip, setTip] = useState<{ text: string; flag: boolean }>({ text: b.prompt, flag: false });
   const total = b.evidence.lines.reduce((n, l) => n + l.segments.filter((s) => s.clue).length, 0);
   const allIds = b.evidence.lines.flatMap((l) => l.segments.flatMap((s) => (s.clue ? [s.clue.id] : [])));
+  const hints = b.evidence.lines.flatMap((l) => l.segments.flatMap((s) => (s.clue ? [s.clue.hint] : [])));
   const onTap = (key: string, r: TapResult) => {
+    if (revealed) {
+      if (r.kind === 'clue') setTip({ text: r.hint, flag: true });
+      return;
+    }
     if (r.kind === 'clue') {
       if (!found.includes(r.id)) {
         setFound([...found, r.id]);
@@ -174,6 +179,13 @@ function CluesStep({ b, onDone }: BeatProps<CluesBeat>) {
       <p class={`tip${tip.flag ? ' flag' : ''}`} aria-live="polite">
         {tip.text}
       </p>
+      {revealed && (
+        <ul class="clue-list" aria-label="Všetky stopy">
+          {hints.map((h, k) => (
+            <li key={k}>{h}</li>
+          ))}
+        </ul>
+      )}
       <div class="row">
         {enough || revealed ? (
           <button type="button" class="btn" onClick={() => onDone(!revealed && enough && decoys.length <= beatMaxDecoys(b))}>
@@ -185,7 +197,7 @@ function CluesStep({ b, onDone }: BeatProps<CluesBeat>) {
             class="btn alt"
             onClick={() => {
               setRevealed(true);
-              setTip({ text: 'Všetky stopy sú teraz označené. Prečítaj si ich a pokračuj.', flag: false });
+              setTip({ text: 'Všetky stopy sú označené a vypísané pod správou.', flag: false });
             }}
           >
             Ukáž mi stopy
@@ -269,6 +281,7 @@ function SwipeStep({ b, wallpaper, onDone }: BeatProps<SwipeBeat>) {
 /** PIN game: pick a PIN, then the guesser tries codes on the lock screen. A weak PIN opens; pick again. */
 function PinStep({ b, cast, wallpaper, onDone }: BeatProps<PinBeat>) {
   const [first, setFirst] = useState<string | null>(null);
+  const [tried, setTried] = useState<string[]>([]);
   const [pick, setPick] = useState<string | null>(null);
   const [shownTries, setShownTries] = useState(0);
   const nextRef = useRef<HTMLButtonElement>(null);
@@ -277,15 +290,19 @@ function PinStep({ b, cast, wallpaper, onDone }: BeatProps<PinBeat>) {
   const attempt = opt ? pinAttempt(b.guesses, opt.code) : null;
   const guesser = cast.find((c) => c.id === b.guesser)?.name ?? b.guesser;
   const finished = !!attempt && shownTries >= attempt.tries.length;
+  // Reveals the guesses one by one. Depends only on the pick and the count: the attempt is derived from the pick here.
   useEffect(() => {
-    if (!attempt || finished) return;
+    const o = b.options.find((x) => x.id === pick);
+    if (!o) return;
+    const n = pinAttempt(b.guesses, o.code).tries.length;
+    if (shownTries >= n) return;
     if (reducedMotion()) {
-      setShownTries(attempt.tries.length);
+      setShownTries(n);
       return;
     }
-    const t = setTimeout(() => setShownTries((n) => n + 1), 550);
+    const t = setTimeout(() => setShownTries((k) => k + 1), 550);
     return () => clearTimeout(t);
-  }, [pick, shownTries]);
+  }, [b, pick, shownTries]);
   useEffect(() => {
     if (finished) {
       beep(attempt?.opened ? 300 : 880, 0.15);
@@ -317,11 +334,12 @@ function PinStep({ b, cast, wallpaper, onDone }: BeatProps<PinBeat>) {
           {finished && <Dialogue lines={attempt.opened ? b.weak_result : b.strong_result} cast={cast} />}
         </div>
         <p class="sr-only" aria-live="polite">
-          {finished ? (attempt.opened ? `${guesser} telefón odomkla.` : `${guesser} telefón neodomkla.`) : ''}
+          {finished ? (attempt.opened ? 'Telefón je odomknutý.' : 'Telefón zostal zamknutý.') : ''}
         </p>
         {finished && (
           <>
             <p class={`calm${attempt.opened ? ' retry' : ''}`}>
+              {attempt.opened && 'Toto sa môže stať komukoľvek. '}
               <b>{opt.code}:</b> {opt.why}
             </p>
             <button
@@ -349,25 +367,32 @@ function PinStep({ b, cast, wallpaper, onDone }: BeatProps<PinBeat>) {
       {b.prompt.length > 0 && <Dialogue lines={b.prompt} cast={cast} />}
       <p class="question">{b.question}</p>
       <div class="choices pin-options">
-        {b.options.map((o, i) => (
-          <button
-            key={o.id}
-            type="button"
-            class="choice"
-            data-pin={o.id}
-            ref={i === 0 ? firstOptRef : undefined}
-            onClick={() => {
-              if (first === null) setFirst(o.id);
-              setPick(o.id);
-              setShownTries(0);
-            }}
-          >
-            <span class="k" aria-hidden="true">
-              {LETTERS[i]}
-            </span>
-            <span>{o.label}</span>
-          </button>
-        ))}
+        {b.options.map((o, i) => {
+          const done = tried.includes(o.id);
+          return (
+            <button
+              key={o.id}
+              type="button"
+              class={`choice${done ? ' wrong' : ''}`}
+              data-pin={o.id}
+              aria-disabled={done}
+              ref={i === b.options.findIndex((x) => !tried.includes(x.id)) ? firstOptRef : undefined}
+              onClick={() => {
+                if (done) return;
+                if (first === null) setFirst(o.id);
+                setTried((t) => [...t, o.id]);
+                setPick(o.id);
+                setShownTries(0);
+              }}
+            >
+              <span class="k" aria-hidden="true">
+                {LETTERS[i]}
+              </span>
+              <span>{o.label}</span>
+              {done && <span class="quiz-mark">✗ Už vyskúšané</span>}
+            </button>
+          );
+        })}
       </div>
     </>
   );
@@ -381,6 +406,9 @@ function PasswordStep({ b, cast, onDone }: BeatProps<PasswordBeat>) {
   const [checks, setChecks] = useState<PasswordCheck[]>([]);
   const [msg, setMsg] = useState('');
   const doneRef = useRef<HTMLButtonElement>(null);
+  const tilesRef = useRef<HTMLDivElement>(null);
+  /** After a word goes back or the password is cleared, focus the first free tile (WCAG 2.4.3). */
+  const focusTiles = () => requestAnimationFrame(() => tilesRef.current?.querySelector<HTMLButtonElement>('button[aria-disabled="false"]')?.focus());
   const strongCheck = checks.find((c) => c.kind === 'strong');
   const level = passwordLevel(b.tiles, picked, b.min_words);
   const word = (id: string) => b.tiles.find((t) => t.id === id)?.text ?? '';
@@ -394,8 +422,13 @@ function PasswordStep({ b, cast, onDone }: BeatProps<PasswordBeat>) {
   if (strongCheck) {
     return (
       <>
-        <p class="pw-built done" aria-label={`Heslo: ${picked.map(word).join('')}`}>
-          {picked.map(word).join('')}
+        <p class="pw-built done">
+          {picked.map((id, k) => (
+            <span key={id}>
+              {k > 0 && <wbr />}
+              {word(id)}
+            </span>
+          ))}
         </p>
         <p class="calm" role="status">
           {msg}
@@ -412,11 +445,15 @@ function PasswordStep({ b, cast, onDone }: BeatProps<PasswordBeat>) {
       <Setting text={b.setting} />
       {b.prompt.length > 0 && <Dialogue lines={b.prompt} cast={cast} />}
       <p class="question">Ťukaj na slová v poradí, v akom ich chceš mať v hesle. Ťuknutím na slovo v hesle ho vrátiš.</p>
-      <div class="pw-tiles" role="group" aria-label="Slová na výber">
+      <div class="pw-tiles" role="group" aria-label="Slová na výber" ref={tilesRef}>
         {b.tiles.map((t) => {
           const on = picked.includes(t.id);
           return (
-            <button key={t.id} type="button" class="pw-tile" data-tile={t.id} aria-pressed={on} disabled={on} onClick={() => setPicked([...picked, t.id])}>
+            <button key={t.id} type="button" class="pw-tile" data-tile={t.id} aria-pressed={on} aria-disabled={on} onClick={() => {
+                if (on) return;
+                setPicked([...picked, t.id]);
+                setMsg('');
+              }}>
               {t.text}
             </button>
           );
@@ -427,7 +464,11 @@ function PasswordStep({ b, cast, onDone }: BeatProps<PasswordBeat>) {
           <span class="muted">Zatiaľ prázdne</span>
         ) : (
           picked.map((id) => (
-            <button key={id} type="button" class="pw-word" aria-label={`Vrátiť slovo ${word(id)}`} onClick={() => setPicked(picked.filter((x) => x !== id))}>
+            <button key={id} type="button" class="pw-word" aria-label={`Vrátiť slovo ${word(id)}`} onClick={() => {
+                setPicked(picked.filter((x) => x !== id));
+                setMsg('');
+                focusTiles();
+              }}>
               {word(id)}
             </button>
           ))
@@ -440,14 +481,22 @@ function PasswordStep({ b, cast, onDone }: BeatProps<PasswordBeat>) {
         <b aria-hidden="true">{METER[level]}</b>
       </div>
       <p class={`tip${msg ? ' flag' : ''}`} aria-live="polite">
-        {msg || `Aspoň ${b.min_words} slová, ktoré o tebe nikto nevie.`}
+        {msg || `Sila hesla: ${METER[level]}. Aspoň ${b.min_words} slová, ktoré o tebe nikto nevie.`}
       </p>
       <div class="row">
         <button type="button" class="btn" disabled={picked.length === 0} onClick={check}>
           Skontrolovať heslo
         </button>
         {picked.length > 0 && (
-          <button type="button" class="btn alt" onClick={() => setPicked([])}>
+          <button
+            type="button"
+            class="btn alt"
+            onClick={() => {
+              setPicked([]);
+              setMsg('');
+              focusTiles();
+            }}
+          >
             Vymazať
           </button>
         )}
@@ -461,6 +510,7 @@ function TeachStep({ b, cast, onDone }: BeatProps<TeachBeat>) {
   const [i, setI] = useState(0);
   const [answers, setAnswers] = useState<(string | null)[]>(() => b.questions.map(() => null));
   const nextRef = useRef<HTMLButtonElement>(null);
+  const countRef = useRef<HTMLParagraphElement>(null);
   const q = b.questions[i];
   if (!q) return null;
   const picked = answers[i] ?? null;
@@ -471,11 +521,11 @@ function TeachStep({ b, cast, onDone }: BeatProps<TeachBeat>) {
   return (
     <>
       <Setting text={b.setting} />
-      <p class="quiz-count">
+      <p class="quiz-count" tabIndex={-1} ref={countRef}>
         Otázka {i + 1} z {b.questions.length}
       </p>
       <Dialogue key={i} lines={[{ speaker: b.student, text: q.question }]} cast={cast} />
-      <p class="question">Čo Kubo odpovie?</p>
+      <p class="question">{b.question}</p>
       <div class="choices">
         {q.options.map((o, k) => (
           <button
@@ -504,7 +554,14 @@ function TeachStep({ b, cast, onDone }: BeatProps<TeachBeat>) {
         {picked === null ? 'Vyber jednu odpoveď.' : `${ok ? 'Správne.' : `Tentoraz nie. Správne je ${LETTERS[q.options.findIndex((o) => o.correct)] ?? ''}.`} ${q.feedback}`}
       </p>
       {picked !== null && (
-        <button type="button" class="btn" ref={nextRef} onClick={() => (lastQ ? onDone(nRight >= b.min) : setI(i + 1))}>
+        <button type="button" class="btn" ref={nextRef} onClick={() => {
+            if (lastQ) onDone(nRight >= b.min);
+            else {
+              setI(i + 1);
+              // The button unmounts: keep focus on the new question (WCAG 2.4.3).
+              focusSoon(countRef);
+            }
+          }}>
           {lastQ ? `${NEXT} (správne ${nRight} z ${b.questions.length})` : 'Ďalšia otázka'}
         </button>
       )}
@@ -595,7 +652,7 @@ export function EpisodeView(props: Props) {
         </StageHeading>
         <ol class="beat-dots" aria-label={`Krok ${stage.i + 1} z ${e.beats.length}`}>
           {e.beats.map((x, k) => (
-            <li key={k} class={`${k < stage.i ? 'done' : k === stage.i ? 'now' : ''}${x.type === 'scene' ? '' : ' star'}`} />
+            <li key={k} aria-hidden="true" class={`${k < stage.i ? 'done' : k === stage.i ? 'now' : ''}${x.type === 'scene' ? '' : ' star'}`} />
           ))}
         </ol>
         <BeatStep key={stage.i} b={b} cast={track.cast} wallpaper={props.wallpaper} onDone={finishBeat} />
@@ -623,7 +680,7 @@ export function EpisodeView(props: Props) {
       <section class="closed reward" aria-labelledby="ep-reward-h">
         <h3 id="ep-reward-h">{track.phone?.title ?? 'Telefón'}</h3>
         <p>
-          ✓ <b>{e.reward.item}</b> je nastavené.
+          ✓ Nastavené: <b>{e.reward.item}</b>
         </p>
         <p>
           <WallpaperSwatch id={e.reward.wallpaper} /> Nová tapeta: <b>{wpName}</b>. Vybrať ju môžeš pri zozname dielov.

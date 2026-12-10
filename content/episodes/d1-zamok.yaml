@@ -10,6 +10,7 @@ day: Deň 1
 summary: Kubo dostal prvý telefón. Nastav mu PIN, ktorý neuhádne ani sestra Ema.
 sources:
   - sk-skcert-tipy-deti-2018
+  - cz-policie-prvni-mobil
   - sk-skcert-rodicovska-kontrola-2018
   - sk-csirt-passwords-infographic-2024
   - sk-nks-prvy-smartfon-2025
@@ -21,7 +22,7 @@ risk: [stranger]
 beats:
   - type: scene
     title: Najlepší darček
-    setting: Sobota ráno. Kubo má jedenásť a rozbaľuje darček.
+    setting: Pondelok ráno pred školou. Kubo má jedenásť a rozbaľuje darček.
     phone:
       kind: lock
       header: Vitaj
@@ -46,7 +47,7 @@ beats:
     guesser: ema
     guesses: ["1234", "0000", "1205"]
     options:
-      - { id: easy, code: "1234", label: "1234, ten si zapamätám hneď", why: "Rad čísel ako 1234 skúša každý ako prvý." }
+      - { id: easy, code: "1234", label: "1234, ten si zapamätám hneď", why: "Rad čísel ako 1234 sa dá ľahko uhádnuť." }
       - { id: birthday, code: "1205", label: "1205, moje narodeniny 12. 5.", why: "Dátum narodenín pozná celá rodina aj trieda." }
       - { id: random, code: "385172", label: "385172, šesť čísel bez súvisu", why: "Čísla bez súvisu sa ťažko hádajú. Tento kód je len z hry, svoj si vymysli iný." }
     weak_phone:
@@ -68,7 +69,7 @@ beats:
 
   - type: scene
     title: Prestávka
-    setting: Pondelok v škole. Spolužiačka Nina si všimne nový telefón.
+    setting: Cez prestávku v škole. Spolužiačka Nina si všimne nový telefón.
     lines:
       - { speaker: nina, text: "Nový telefón? Ide na ňom Kryptoria?" }
       - { speaker: kubo, text: "Ide. Už mám aj draka." }
@@ -132,15 +133,15 @@ beats:
             - Gratulujeme. Pre výhru ťukni na odkaz.
         result:
           - { speaker: kubo, text: "Prečo mi zrazu píšu cudzí ľudia?" }
-          - { speaker: otec, text: "Komentár vidí ktokoľvek. Aj ten, kto zbiera čísla na podvodné správy." }
+          - { speaker: otec, text: "Komentár vidí ktokoľvek. Aj ten, kto by tvoje číslo mohol zneužiť." }
           - { speaker: mama, text: "Neodpisuj im. Ukáž mi to a číslo spolu zablokujeme." }
         calm: Toto sa môže stať komukoľvek. Na odkaz neťukaj a ukáž správy dospelému, ktorému dôveruješ.
       - id: dm
         text: Pošlem číslo len tomu, kto súťaž robí, do súkromnej správy.
         outcome: bad
         result:
-          - { speaker: kubo, text: "Odpísal mi. Vraj mám poslať ešte adresu a názov školy." }
-          - { speaker: mama, text: "Tak dosť. Číslo, adresa a škola sú osobné údaje." }
+          - { speaker: kubo, text: "Odpísal mi. Vraj mám poslať ešte celé meno a mamino číslo." }
+          - { speaker: mama, text: "Tak dosť. Meno a telefónne čísla sú osobné údaje." }
           - { speaker: mama, text: "Ďalej mu nepíš. Ukáž mi celú správu a spolu ho zablokujeme." }
         calm: Toto sa môže stať komukoľvek. Cudzím neodpisuj a ukáž správu dospelému, ktorému dôveruješ.
       - id: ask
@@ -161,7 +162,7 @@ beats:
       - { speaker: ema, text: "A ja? Môžem byť tvoj dospelý?" }
       - { speaker: kubo, text: "Ema, máš sedem." }
 
-rule: Keď niekto chce tvoj PIN alebo číslo, tak ho nedaj a povedz to dospelému.
+rule: Keď niekto chce tvoj PIN, tak ho nedaj. Číslo dávaj len tým, ktorých poznáš.
 if_it_happened:
   - Toto sa môže stať komukoľvek. Nie je to hanba.
   - Keď už niekto pozná tvoj PIN, povedz to dospelému, ktorému dôveruješ. Spolu ho hneď zmeníte.

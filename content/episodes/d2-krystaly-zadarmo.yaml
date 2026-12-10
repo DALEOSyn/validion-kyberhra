@@ -31,6 +31,7 @@ beats:
       lines:
         - Nová súkromná správa od Kryptoria_Admin2026
     lines:
+      - { speaker: kubo, text: "Najprv PIN. Ten poznám len ja, mama a otec." }
       - { speaker: kubo, text: "Ema, pozri. Môj drak má už level 12." }
       - { speaker: ema, text: "Môžem ho pohladkať?" }
       - { speaker: kubo, text: "Je v telefóne, Ema." }
@@ -137,7 +138,7 @@ beats:
       - { id: modry, text: Modrý }
       - { id: ema, text: Ema, personal: "Meno sestry pozná celá trieda. Skús iné slovo." }
       - { id: kaktus, text: Kaktus }
-      - { id: rok, text: "2015", personal: "Rok narodenia sa skúša ako jeden z prvých." }
+      - { id: rok, text: "2015", personal: "Rok narodenia sa dá ľahko zistiť aj uhádnuť." }
       - { id: tancuje, text: Tancuje }
       - { id: na, text: Na }
       - { id: streche, text: Streche }
@@ -151,7 +152,7 @@ beats:
       - { speaker: ema, text: "Moja veta je: Ema je najlepšia." }
       - { speaker: kubo, text: "Ema, to je zlé heslo. Je v ňom tvoje meno." }
 
-rule: Keď niekto pýta heslo, tak ho nedaj. Heslo je dlhá veta, pre každý účet iná.
+rule: Keď niekto pýta heslo, tak ho nedaj. Každý účet má inú dlhú vetu.
 if_it_happened:
   - Toto sa môže stať komukoľvek. Dá sa to napraviť.
   - Povedz to dospelému, ktorému dôveruješ, čo najskôr. Spolu heslo zmeníte a skontrolujete účet.

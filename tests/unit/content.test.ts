@@ -269,7 +269,7 @@ describe('„Môj prvý telefón“ episodes', () => {
     expect(telefon?.cases).toEqual(IDS);
     expect(telefon?.refrain).toMatch(/^Keď váhaš, zastav sa a poraď sa s nami alebo s iným dospelým, ktorému dôveruješ\./);
     expect(Object.keys(episodes).sort()).toEqual(IDS);
-    expect(telefon?.phone?.wallpapers.map((w) => w.id).sort()).toEqual(['hviezdy', 'krystaly', 'oblaky', 'vlny']);
+    expect(telefon?.phone?.wallpapers.map((w) => w.id).sort()).toEqual(['hviezdy', 'krystaly', 'oblaky', 'vlny', 'zakladna']);
   });
 
   it('every episode has 1 to 4 scored beats, a rule, „Ak sa to už stalo“ and its own wallpaper', () => {

@@ -490,6 +490,8 @@ export const TeachBeatSchema = z.strictObject({
   title: text,
   setting: text.optional(),
   student: id,
+  /** The line above the answers. */
+  question: text.default('Čo Kubo odpovie?'),
   questions: z.array(QuizQuestionSchema).min(2).max(4),
   min: z.number().int().min(1),
 });

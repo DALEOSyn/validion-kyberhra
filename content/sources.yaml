@@ -377,8 +377,19 @@ sources:
     accessed: 2026-12-08
     region: CZ
     tier: 4
-    used_for: []  # supporting background for D1 (PIN not even to friends); not cited, tier 4 non-SK
+    used_for: [D1, D4]  # supporting only (tier 4, CZ): PIN without repeated or sequential digits
     notes: "Opened 2026-12-08 (stored copy dated 2026-12-05). SUPPORTING ONLY (publisher unclear, operator co-produced, Czech). 'PIN je bezpečnostní číselný kód'; set a PIN that cannot be easily guessed, no repeated or sequential digits; 'Nikomu nesdílejte kódy, které vám přišly přes SMS.'; 'Vysvětlete dětem, že by neměly telefon půjčovat cizím lidem. Kamarádům také ne.' (lending the phone, NOT telling the PIN). Nothing on unknown calls or replying to strangers."
+
+  - id: sk-skcert-smishing-2021
+    publisher: NCKB / SK-CERT (NBÚ)
+    title: "Protect yourself from smishing"
+    url: https://www.sk-cert.sk/en/protect-yourself-from-smishing/index.html
+    published: 2021-06-07
+    accessed: 2026-12-10
+    region: SK
+    tier: 2
+    used_for: [D3]
+    notes: "Opened 2026-12-10 by fraud-researcher. 'The message contains an urgency factor'; 'do not click on links'; 'check the message via another channel'. Does NOT mention threats to block or cancel an account (so D3 uses urgency, not a cancellation threat)."
 
   - id: sk-csirt-ms-2026-06
     publisher: CSIRT.SK

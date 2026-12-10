@@ -7,6 +7,7 @@ import type { PhoneView as PhoneViewData } from '../content/schema.ts';
  * tracks.yaml (`phone.wallpapers`). The phone is a plain rounded frame that looks like no real phone (Red Line 1).
  */
 export const WALLPAPERS: Record<WallpaperId, string> = {
+  zakladna: 'linear-gradient(160deg, #3a4a63, #55687f)',
   oblaky: 'radial-gradient(ellipse 30% 9% at 22% 78%, rgba(255, 255, 255, 0.7) 0 60%, transparent 62%), radial-gradient(ellipse 36% 10% at 74% 88%, rgba(255, 255, 255, 0.6) 0 60%, transparent 62%), linear-gradient(180deg, #2f6ea6, #6fa9d6)',
   krystaly: 'conic-gradient(from 45deg at 50% 40%, #4b2f8f, #23706c, #4b2f8f, #8a4a9e, #4b2f8f)',
   vlny: 'repeating-radial-gradient(circle at 50% 120%, #1f5f91 0 14px, #2f78b0 14px 28px)',
@@ -21,7 +22,7 @@ export function WallpaperSwatch({ id }: { id: WallpaperId }) {
 /** The phone frame: a status bar and a screen with the wallpaper behind whatever the beat shows. */
 export function PhoneFrame({ wallpaper, time, children }: { wallpaper: WallpaperId; time?: string | undefined; children: ComponentChildren }) {
   return (
-    <div class="phone" data-wallpaper={wallpaper}>
+    <div class="phone-frame" data-wallpaper={wallpaper}>
       <div class="phone-screen" style={{ background: WALLPAPERS[wallpaper] }}>
         <div class="phone-status" aria-hidden="true">
           <span>{time ?? ''}</span>

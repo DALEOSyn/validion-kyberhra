@@ -82,7 +82,11 @@ async function playBeat(page: Page, b: Beat) {
       for (const [i, q] of b.questions.entries()) {
         await page.locator(`[data-quiz-option="${q.options.find((o) => o.correct)?.id}"]`).click();
         await expect(page.locator('.tip')).toContainText(`Správne. ${q.feedback}`);
-        if (i < b.questions.length - 1) await page.getByRole('button', { name: 'Ďalšia otázka' }).click();
+        if (i < b.questions.length - 1) {
+          await page.getByRole('button', { name: 'Ďalšia otázka' }).click();
+          // The button unmounts: focus moves to the new question's counter (QA 2).
+          await expect(page.locator('.quiz-count')).toBeFocused();
+        }
       }
       break;
   }
@@ -160,6 +164,7 @@ test('day 1: a weak PIN opens the phone and a wrong choice can be retried, but o
   const retry = page.getByRole('button', { name: 'Skúsiť iný PIN' });
   await expect(retry).toBeFocused();
   await retry.click();
+  await expect(page.locator(`[data-pin="${weak?.id}"]`)).toHaveAttribute('aria-disabled', 'true');
   await playBeat(page, pin);
   // The scene, then the choice: a bad pick plays its result and a calm line, then the options come back.
   await playBeat(page, e.beats[2] as Beat);
@@ -187,18 +192,25 @@ test('day 3: a personal word weakens the password; the clue scan can be revealed
   await playBeat(page, e.beats[0] as Beat);
   await page.getByRole('button', { name: 'Ukáž mi stopy' }).click();
   await expect(page.locator('[data-clue][aria-pressed="true"]')).toHaveCount(4);
+  await expect(page.locator('.clue-list li')).toHaveCount(4);
   await next(page).click();
   for (const b of e.beats.slice(2, 4)) await playBeat(page, b);
   const pw = e.beats[4];
   if (!pw || pw.type !== 'password') throw new Error('fixture missing');
   const personal = pw.tiles.find((t) => t.personal);
   const plain = pw.tiles.filter((t) => !t.personal);
-  await page.locator(`[data-tile="${personal?.id}"]`).click();
+  // Keyboard: a picked tile keeps focus (aria-disabled, not disabled; QA 1).
+  await page.locator(`[data-tile="${personal?.id}"]`).focus();
+  await page.keyboard.press('Enter');
+  await expect(page.locator(`[data-tile="${personal?.id}"]`)).toBeFocused();
+  await expect(page.locator(`[data-tile="${personal?.id}"]`)).toHaveAttribute('aria-disabled', 'true');
   for (const t of plain.slice(0, pw.min_words)) await page.locator(`[data-tile="${t.id}"]`).click();
   await expect(page.locator('.pw-meter')).toHaveAttribute('aria-label', 'Sila hesla: Ľahko uhádnuteľné');
   await page.getByRole('button', { name: 'Skontrolovať heslo' }).click();
   await expect(page.locator('.tip')).toHaveText(personal?.personal ?? 'x');
   await page.getByRole('button', { name: `Vrátiť slovo ${personal?.text}` }).click();
+  // The word button unmounts: focus goes to the first free tile.
+  await expect(page.locator(`[data-tile="${personal?.id}"]`)).toBeFocused();
   await page.getByRole('button', { name: 'Skontrolovať heslo' }).click();
   await expect(page.locator('.calm')).toHaveText(pw.strong);
   await next(page).click();
@@ -230,15 +242,15 @@ test('the phone panel ticks watched days and keeps the picked wallpaper', async 
   const panel = page.getByTestId('phone-panel');
   await expect(panel.locator('.setup-list li.done')).toHaveCount(2);
   await expect(panel.locator('[data-setup="d1-zamok"]')).toContainText('hotovo');
-  await expect(panel.getByRole('radio', { disabled: true })).toHaveCount(track.phone.wallpapers.length - 2);
+  await expect(panel.getByRole('radio', { disabled: true })).toHaveCount(track.phone.wallpapers.length - 3);
   await panel.getByRole('radio', { name: /Kryštály/ }).check();
-  await expect(panel.locator('.phone')).toHaveAttribute('data-wallpaper', 'krystaly');
+  await expect(panel.locator('.phone-frame')).toHaveAttribute('data-wallpaper', 'krystaly');
   await page.reload();
   await page.locator('[data-track="telefon"]').click();
-  await expect(page.getByTestId('phone-panel').locator('.phone')).toHaveAttribute('data-wallpaper', 'krystaly');
+  await expect(page.getByTestId('phone-panel').locator('.phone-frame')).toHaveAttribute('data-wallpaper', 'krystaly');
   // The episode's phone frame uses the picked wallpaper too.
   await page.locator('[data-case="d1-zamok"]').click();
-  await expect(page.locator('section.episode .phone').first()).toHaveAttribute('data-wallpaper', 'krystaly');
+  await expect(page.locator('section.episode .phone-frame').first()).toHaveAttribute('data-wallpaper', 'krystaly');
 });
 
 test('after the last episode the completion screen lists every rule and the refrain', async ({ page }) => {

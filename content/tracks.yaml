@@ -143,6 +143,7 @@ tracks:
       ready: Telefón je pripravený. Kubo aj ty viete, čo robiť.
       wallpaper_title: Tapeta
       wallpapers:
+        - { id: zakladna, name: Základná }
         - { id: oblaky, name: Oblaky }
         - { id: krystaly, name: Kryštály }
         - { id: vlny, name: Vlny }
