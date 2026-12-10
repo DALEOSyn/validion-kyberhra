@@ -1,10 +1,14 @@
 import { expect, test, type Page } from '@playwright/test';
 import { resolve } from 'node:path';
 import { loadContent } from '../../scripts/lib/content.ts';
-import type { Episode } from '../../src/content/schema.ts';
+import type { Beat, Episode } from '../../src/content/schema.ts';
+import { maxStars } from '../../src/engine/scoring.ts';
 import { axe } from './play.ts';
 
-/** „Môj prvý telefón“: scenes, the quiz, the end card with the refrain, and the track's completion screen. */
+/**
+ * „Môj prvý telefón“ (rework, package C): Kubo's first week. Every beat type on its best path, the retry paths, the
+ * reward and the phone panel, leaving mid-episode, and the completion screen.
+ */
 const loaded = loadContent(resolve(import.meta.dirname, '../../content'));
 const track = loaded.content?.tracks.find((t) => t.id === 'telefon');
 const episodes = loaded.content?.episodes ?? {};
@@ -22,37 +26,83 @@ test.afterEach(async ({ page }) => {
   expect(errors.get(page) ?? []).toEqual([]);
 });
 
-async function setProgress(page: Page, cases: Record<string, { stars: number; closed: boolean }>) {
+async function setProgress(page: Page, cases: Record<string, { stars: number; closed: boolean }>, wallpaper: string | null = null) {
   await page.goto('./');
-  await page.evaluate((v) => localStorage.setItem('stopa.progress.v1', v), JSON.stringify({ version: 1, cases, lastTrack: null, sound: false }));
+  await page.evaluate((v) => localStorage.setItem('stopa.progress.v1', v), JSON.stringify({ version: 1, cases, lastTrack: null, sound: false, wallpaper }));
   await page.goto('./');
 }
 
-/** Clicks through every scene (checking each heading takes focus) to the first quiz question. */
-async function playScenes(page: Page, e: Episode, check = false) {
-  for (const [i, sc] of e.scenes.entries()) {
-    const h = page.getByRole('heading', { level: 2, name: new RegExp(`Scéna ${i + 1}: ${sc.title.replace(/[?.]/g, '\\$&')}`) });
-    await expect(h).toBeFocused();
-    for (const l of sc.lines.slice(0, 2)) await expect(page.locator('.chat')).toContainText(l.text);
-    if (sc.artefact) await expect(page.getByRole('figure', { name: sc.artefact.aria_label })).toBeVisible();
-    if (check && i === 0) await axe(page);
-    await page.getByRole('button', { name: i === e.scenes.length - 1 ? 'Ďalej: kvíz' : 'Ďalšia scéna', exact: true }).click();
+async function open(page: Page, id: string) {
+  await page.locator('[data-track="telefon"]').click();
+  await page.locator(`[data-case="${id}"]`).click();
+}
+
+const next = (page: Page) => page.locator('section.episode').getByRole('button', { name: /^Ďalej/ });
+
+/** Plays one beat on its best path (a star for every scored beat). */
+async function playBeat(page: Page, b: Beat) {
+  switch (b.type) {
+    case 'scene':
+      for (const l of b.lines.slice(0, 2)) await expect(page.locator('.chat').first()).toContainText(l.text);
+      if (b.phone) await expect(page.getByRole('figure', { name: b.phone.aria_label })).toBeVisible();
+      break;
+    case 'choice': {
+      const best = b.options.find((o) => o.outcome === 'best');
+      await page.locator(`[data-choice="${best?.id}"]`).click();
+      await expect(page.locator('.calm')).toContainText('Na prvý raz');
+      await expect(next(page)).toBeFocused();
+      break;
+    }
+    case 'clues':
+      for (const l of b.evidence.lines) for (const s of l.segments) if (s.clue) await page.locator(`[data-clue="${s.clue.id}"]`).click();
+      break;
+    case 'swipe':
+      for (const [i, it] of b.items.entries()) {
+        await page.locator(it.answer === 'trust' ? '.b-safe' : '.b-trap').click();
+        await expect(page.locator('.tip')).toContainText('Správne.');
+        if (i < b.items.length - 1) await page.getByRole('button', { name: 'Ďalšie upozornenie' }).click();
+      }
+      break;
+    case 'pin': {
+      const strong = b.options.find((o) => !b.guesses.includes(o.code));
+      await page.locator(`[data-pin="${strong?.id}"]`).click();
+      await expect(page.locator('.pin-title')).toHaveText('Zamknuté');
+      await expect(page.locator('.pin-tries li')).toHaveCount(b.guesses.length);
+      break;
+    }
+    case 'password': {
+      const ok = b.tiles.filter((t) => !t.personal).slice(0, b.min_words);
+      for (const t of ok) await page.locator(`[data-tile="${t.id}"]`).click();
+      await expect(page.locator('.pw-meter')).toHaveAttribute('aria-label', 'Sila hesla: Ťažko uhádnuteľné');
+      await page.getByRole('button', { name: 'Skontrolovať heslo' }).click();
+      await expect(page.locator('.calm')).toHaveText(b.strong);
+      break;
+    }
+    case 'teach':
+      for (const [i, q] of b.questions.entries()) {
+        await page.locator(`[data-quiz-option="${q.options.find((o) => o.correct)?.id}"]`).click();
+        await expect(page.locator('.tip')).toContainText(`Správne. ${q.feedback}`);
+        if (i < b.questions.length - 1) await page.getByRole('button', { name: 'Ďalšia otázka' }).click();
+      }
+      break;
+  }
+  await next(page).click();
+}
+
+async function playBest(page: Page, e: Episode, check = false) {
+  const seen = new Set<string>();
+  for (const [i, b] of e.beats.entries()) {
+    await expect(page.locator('section.episode')).toHaveAttribute('data-beat', String(i + 1));
+    await expect(page.getByRole('heading', { level: 2, name: `Diel ${e.number} · ${e.day} · ${b.title}` })).toBeFocused();
+    if (check && !seen.has(b.type)) {
+      seen.add(b.type);
+      await axe(page);
+    }
+    await playBeat(page, b);
   }
 }
 
-/** Answers every question right and opens the end card. */
-async function playQuiz(page: Page, e: Episode) {
-  for (const [i, q] of e.quiz.questions.entries()) {
-    await expect(page.locator('.quiz-count')).toHaveText(`Otázka ${i + 1} z ${e.quiz.questions.length}`);
-    await page.locator(`[data-quiz-option="${q.options.find((o) => o.correct)?.id}"]`).click();
-    await expect(page.locator('.tip')).toContainText(`Správne. ${q.feedback}`);
-    const next = page.getByRole('button', { name: i === e.quiz.questions.length - 1 ? 'Ukázať výsledok' : e.quiz.button, exact: true });
-    await expect(next).toBeFocused();
-    await next.click();
-  }
-}
-
-test('the start screen offers the third track with its own theme', async ({ page }) => {
+test('the start screen offers the third track with its own theme and the phone panel', async ({ page }) => {
   if (!track) throw new Error('track telefon missing');
   await page.goto('./');
   const card = page.locator('[data-track="telefon"]');
@@ -62,80 +112,145 @@ test('the start screen offers the third track with its own theme', async ({ page
   await card.click();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'telefon');
   await expect(page.locator(`[data-case="${track.cases[1]}"]`)).toHaveAttribute('aria-disabled', 'true');
+  const panel = page.getByTestId('phone-panel');
+  await expect(panel).toContainText(track.phone?.checklist_title ?? 'x');
+  await expect(panel.locator('.setup-list li.done')).toHaveCount(0);
+  await expect(panel.getByRole('radio')).toHaveCount(track.phone?.wallpapers.length ?? 0);
+  await expect(panel.getByRole('radio', { checked: true })).toHaveValue(track.phone?.wallpapers[0]?.id ?? 'x');
+  await expect(panel.getByRole('radio', { disabled: true })).toHaveCount((track.phone?.wallpapers.length ?? 1) - 1);
   await axe(page);
 });
 
 for (const id of track?.cases ?? []) {
-  test(`episode ${id}: scenes, quiz with all right answers, end card with rule and refrain`, async ({ page }) => {
+  test(`episode ${id}: every beat on its best path, end card with all stars, reward, rule and refrain`, async ({ page }) => {
     const e = episodes[id];
     if (!e || !track) throw new Error('fixtures missing');
+    await page.emulateMedia({ reducedMotion: 'reduce' });
     await setProgress(page, Object.fromEntries(track.cases.filter((x) => x !== id).map((x) => [x, { stars: 0, closed: true }])));
-    await page.locator('[data-track="telefon"]').click();
-    await page.locator(`[data-case="${id}"]`).click();
-    await playScenes(page, e, true);
-    await axe(page);
-    await playQuiz(page, e);
-    await expect(page.getByText(`Správne odpovede: ${e.quiz.questions.length} z ${e.quiz.questions.length}`)).toBeVisible();
+    await open(page, id);
+    await playBest(page, e, true);
+    const max = maxStars(e);
+    await expect(page.getByText(`Hviezdy: ${max} z ${max}`)).toBeVisible();
+    await expect(page.locator('.reward')).toContainText(e.reward.item);
+    await expect(page.locator('.reward')).toContainText(track.phone?.wallpapers.find((w) => w.id === e.reward.wallpaper)?.name ?? 'x');
     await expect(page.getByText(e.rule)).toBeVisible();
     await expect(page.locator('.refrain')).toHaveText(track.refrain ?? '');
     await expect(page.getByText('116 111').first()).toBeVisible();
     await axe(page);
     const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('stopa.progress.v1') ?? '{}') as { cases: Record<string, { stars: number }> });
-    expect(saved.cases[id]?.stars).toBe(e.quiz.questions.length);
+    expect(saved.cases[id]?.stars).toBe(max);
   });
 }
 
-test('a wrong answer shows the right one and the feedback, and costs only that star', async ({ page }) => {
-  const e = episodes['d1-prvy-telefon'];
+test('day 1: a weak PIN opens the phone and a wrong choice can be retried, but only the first try scores', async ({ page }) => {
+  const e = episodes['d1-zamok'];
   if (!e) throw new Error('fixture missing');
+  const pin = e.beats.find((b) => b.type === 'pin');
+  if (!pin || pin.type !== 'pin') throw new Error('fixture missing');
   await setProgress(page, {});
-  await page.locator('[data-track="telefon"]').click();
-  await page.locator('[data-case="d1-prvy-telefon"]').click();
-  await playScenes(page, e);
-  const q = e.quiz.questions[0];
-  const wrong = q?.options.find((o) => !o.correct);
-  await page.locator(`[data-quiz-option="${wrong?.id}"]`).click();
-  await expect(page.locator('.tip')).toContainText('Tentoraz nie. Správne je');
-  await expect(page.locator('.choice.right')).toHaveCount(1);
-  // a second tap changes nothing
-  await page.locator(`[data-quiz-option="${q?.options.find((o) => o.correct)?.id}"]`).click({ force: true });
-  await expect(page.locator('.tip')).toContainText('Tentoraz nie.');
-  await page.getByRole('button', { name: e.quiz.button, exact: true }).click();
-  for (const [i, qq] of e.quiz.questions.slice(1).entries()) {
-    await page.locator(`[data-quiz-option="${qq.options.find((o) => o.correct)?.id}"]`).click();
-    await page.getByRole('button', { name: i === e.quiz.questions.length - 2 ? 'Ukázať výsledok' : e.quiz.button, exact: true }).click();
-  }
-  await expect(page.getByText(`Správne odpovede: ${e.quiz.questions.length - 1} z ${e.quiz.questions.length}`)).toBeVisible();
+  await open(page, e.id);
+  await playBeat(page, e.beats[0] as Beat);
+  // The weak PIN: the guesser tries codes one by one (animated), the phone opens and the silly message shows.
+  const weak = pin.options.find((o) => pin.guesses.includes(o.code));
+  await page.locator(`[data-pin="${weak?.id}"]`).click();
+  await expect(page.locator('.pin-title')).toHaveText('Odomknuté');
+  await expect(page.locator('.pin-tries li.hit .code')).toHaveText(weak?.code ?? 'x');
+  if (pin.weak_phone) await expect(page.getByRole('figure', { name: pin.weak_phone.aria_label })).toBeVisible();
+  await expect(page.locator('.chat')).toContainText(pin.weak_result[0]?.text ?? 'x');
+  const retry = page.getByRole('button', { name: 'Skúsiť iný PIN' });
+  await expect(retry).toBeFocused();
+  await retry.click();
+  await playBeat(page, pin);
+  // The scene, then the choice: a bad pick plays its result and a calm line, then the options come back.
+  await playBeat(page, e.beats[2] as Beat);
+  const choice = e.beats[3];
+  if (!choice || choice.type !== 'choice') throw new Error('fixture missing');
+  const bad = choice.options.find((o) => o.outcome === 'bad');
+  await page.locator(`[data-choice="${bad?.id}"]`).click();
+  await expect(page.locator('.calm.retry')).toHaveText(bad?.calm ?? 'x');
+  await page.getByRole('button', { name: 'Skúsiť inak' }).click();
+  await expect(page.locator(`[data-choice="${bad?.id}"]`)).toHaveAttribute('aria-disabled', 'true');
+  await expect(page.locator(`[data-choice="${bad?.id}"]`)).toContainText('Už vyskúšané');
+  await page.locator(`[data-choice="${choice.options.find((o) => o.outcome === 'best')?.id}"]`).click();
+  await expect(page.locator('.calm')).toHaveText('Teraz to sedí.');
+  await next(page).click();
+  for (const b of e.beats.slice(4)) await playBeat(page, b);
+  await expect(page.getByText(`Hviezdy: ${maxStars(e) - 2} z ${maxStars(e)}`)).toBeVisible();
 });
 
-test('leaving during the quiz asks first; leaving during the scenes does not', async ({ page }) => {
-  const e = episodes['d1-prvy-telefon'];
+test('day 3: a personal word weakens the password; the clue scan can be revealed without the star', async ({ page }) => {
+  const e = episodes['d2-krystaly-zadarmo'];
   if (!e) throw new Error('fixture missing');
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await setProgress(page, { 'd1-zamok': { stars: 3, closed: true } });
+  await open(page, e.id);
+  await playBeat(page, e.beats[0] as Beat);
+  await page.getByRole('button', { name: 'Ukáž mi stopy' }).click();
+  await expect(page.locator('[data-clue][aria-pressed="true"]')).toHaveCount(4);
+  await next(page).click();
+  for (const b of e.beats.slice(2, 4)) await playBeat(page, b);
+  const pw = e.beats[4];
+  if (!pw || pw.type !== 'password') throw new Error('fixture missing');
+  const personal = pw.tiles.find((t) => t.personal);
+  const plain = pw.tiles.filter((t) => !t.personal);
+  await page.locator(`[data-tile="${personal?.id}"]`).click();
+  for (const t of plain.slice(0, pw.min_words)) await page.locator(`[data-tile="${t.id}"]`).click();
+  await expect(page.locator('.pw-meter')).toHaveAttribute('aria-label', 'Sila hesla: Ľahko uhádnuteľné');
+  await page.getByRole('button', { name: 'Skontrolovať heslo' }).click();
+  await expect(page.locator('.tip')).toHaveText(personal?.personal ?? 'x');
+  await page.getByRole('button', { name: `Vrátiť slovo ${personal?.text}` }).click();
+  await page.getByRole('button', { name: 'Skontrolovať heslo' }).click();
+  await expect(page.locator('.calm')).toHaveText(pw.strong);
+  await next(page).click();
+  await expect(page.getByText(`Hviezdy: 1 z ${maxStars(e)}`)).toBeVisible();
+});
+
+test('leaving after a scored beat asks first; leaving before it does not', async ({ page }) => {
+  const e = episodes['d1-zamok'];
+  if (!e) throw new Error('fixture missing');
+  await page.emulateMedia({ reducedMotion: 'reduce' });
   await setProgress(page, {});
-  await page.locator('[data-track="telefon"]').click();
-  await page.locator('[data-case="d1-prvy-telefon"]').click();
+  await open(page, e.id);
   await page.getByRole('button', { name: 'Úvod', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Vyber si trasu' })).toBeVisible();
-  await page.locator('[data-track="telefon"]').click();
-  await page.locator('[data-case="d1-prvy-telefon"]').click();
-  await playScenes(page, e);
+  await open(page, e.id);
+  await playBeat(page, e.beats[0] as Beat);
+  await playBeat(page, e.beats[1] as Beat);
   await page.getByRole('button', { name: 'Úvod', exact: true }).click();
-  await expect(page.getByRole('alertdialog')).toContainText('Odísť z kvízu?');
-  await expect(page.getByRole('button', { name: 'Zostať v kvíze' })).toBeFocused();
+  await expect(page.getByRole('alertdialog')).toContainText('Odísť z dielu?');
+  await expect(page.getByRole('button', { name: 'Zostať v diele' })).toBeFocused();
   await page.keyboard.press('Escape');
-  await expect(page.locator('.quiz-count')).toBeVisible();
+  await expect(page.locator('section.episode')).toHaveAttribute('data-beat', '3');
 });
 
-test('after the last episode the completion screen lists both rules and the refrain', async ({ page }) => {
+test('the phone panel ticks watched days and keeps the picked wallpaper', async ({ page }) => {
+  if (!track?.phone) throw new Error('track missing');
+  await setProgress(page, { 'd1-zamok': { stars: 2, closed: true }, 'd2-krystaly-zadarmo': { stars: 1, closed: true } });
+  await page.locator('[data-track="telefon"]').click();
+  const panel = page.getByTestId('phone-panel');
+  await expect(panel.locator('.setup-list li.done')).toHaveCount(2);
+  await expect(panel.locator('[data-setup="d1-zamok"]')).toContainText('hotovo');
+  await expect(panel.getByRole('radio', { disabled: true })).toHaveCount(track.phone.wallpapers.length - 2);
+  await panel.getByRole('radio', { name: /Kryštály/ }).check();
+  await expect(panel.locator('.phone')).toHaveAttribute('data-wallpaper', 'krystaly');
+  await page.reload();
+  await page.locator('[data-track="telefon"]').click();
+  await expect(page.getByTestId('phone-panel').locator('.phone')).toHaveAttribute('data-wallpaper', 'krystaly');
+  // The episode's phone frame uses the picked wallpaper too.
+  await page.locator('[data-case="d1-zamok"]').click();
+  await expect(page.locator('section.episode .phone').first()).toHaveAttribute('data-wallpaper', 'krystaly');
+});
+
+test('after the last episode the completion screen lists every rule and the refrain', async ({ page }) => {
   if (!track) throw new Error('track missing');
   const last = episodes[track.cases[track.cases.length - 1] ?? ''];
   if (!last) throw new Error('fixture missing');
+  await page.emulateMedia({ reducedMotion: 'reduce' });
   await setProgress(page, Object.fromEntries(track.cases.slice(0, -1).map((x) => [x, { stars: 1, closed: true }])));
   await page.locator('[data-track="telefon"]').click();
   await expect(page.getByTestId('track-done')).toHaveCount(0);
   await page.locator(`[data-case="${last.id}"]`).click();
-  await playScenes(page, last);
-  await playQuiz(page, last);
+  await playBest(page, last);
   await page.getByRole('button', { name: track.completion.button, exact: true }).click();
   await expect(page.getByRole('heading', { name: track.completion.stamp, level: 2 })).toBeFocused();
   for (const id of track.cases) await expect(page.locator(`[data-rule="${id}"]`)).toContainText(episodes[id]?.rule ?? 'x');
@@ -145,4 +260,5 @@ test('after the last episode the completion screen lists both rules and the refr
   await axe(page);
   await page.getByRole('button', { name: 'Späť na diely' }).click();
   await expect(page.getByTestId('track-done')).toBeVisible();
+  await expect(page.getByTestId('phone-panel')).toContainText(track.phone?.ready ?? 'x');
 });

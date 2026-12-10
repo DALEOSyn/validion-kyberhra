@@ -1,4 +1,15 @@
-# „Môj prvý telefón“ — upravené scenáre 1. a 2. dielu (pracovná verzia)
+# „Môj prvý telefón“
+
+> **Prepracované 2026-12-10 (Roman, balík C).** Diely v hre už nie sú rozhovor rodičov s kvízom. Hra má štyri diely,
+> „Kubov prvý týždeň s telefónom“: 1. Zámok (PIN hra so sestrou Emou, Nina chce PIN, súťaž o číslo),
+> 2. Kryštály zadarmo (stopy vo falošnej správe správcu hry, rozhodnutie, heslo z vety), 3. Neznáme číslo (päť
+> upozornení „V poriadku / Pasca“, neznámy hovor), 4. Babka má nový telefón (Kubo učí babku, falošná správa „nové
+> číslo“ chce kód z SMS). Hrdina sa volá Kubo (Tomáš sa bil s kamarátom Tomášom z junior prípadu 2). Pribudli
+> sestra Ema (7), spolužiačka Nina a babka Viera. Text v hre je v `content/episodes/*.yaml`. Návrh a dôvody:
+> dokument „Môj prvý telefón: how to make it engaging“ (2026-12-10). Nižšie je pôvodná úprava scenárov VALIDION, z
+> ktorej nové diely vychádzajú (pravidlá, zdroje a zmeny oproti originálu ostávajú platné).
+
+## Pôvodná úprava scenárov 1. a 2. dielu (2026-12-08)
 
 Zdroj: dva dokumenty od Romana (2026-12-08), „1. diel: Môj prvý telefón – radosť, zábava, ale aj bezpečnosť“ a „2. diel: Heslo je ako tajný kľúč“. Tento súbor je ich úprava podľa pravidiel v `CLAUDE.md`. Kde sa text líši od originálu, je to zapísané v časti „Zmeny oproti originálu“ na konci.
 

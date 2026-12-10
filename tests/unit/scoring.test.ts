@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { resolve } from 'node:path';
 import { loadContent } from '../../scripts/lib/content.ts';
-import { computeStars, decoyCount, defaultMaxDecoys, emptyRun, episodeStars, maxStars, rankFor, ruleLabel } from '../../src/engine/scoring.ts';
-import { clueIds, emptyLockUp, firstStage, inProgress, nextAllowed, nextEpisodeStage, nextStage, shuffledOrder, stagesFor, tapLockUp, type EpisodeStage } from '../../src/engine/flow.ts';
+import { beatMaxDecoys, computeStars, decoyCount, defaultMaxDecoys, emptyRun, episodeStars, maxStars, rankFor, ruleLabel, scoredBeats } from '../../src/engine/scoring.ts';
+import { checkPassword, clueIds, emptyLockUp, firstStage, inProgress, nextAllowed, nextEpisodeStage, nextStage, passwordLevel, pinAttempt, shuffledOrder, stagesFor, tapLockUp, type EpisodeStage } from '../../src/engine/flow.ts';
 
 const content = loadContent(resolve(import.meta.dirname, '../../content')).content;
 const j1 = content?.cases['j1-drak-zadarmo'];
@@ -145,25 +145,52 @@ describe('recall stage', () => {
 });
 
 describe('episodes („Môj prvý telefón“)', () => {
-  const e = loadContent(resolve(import.meta.dirname, '../../content')).content?.episodes['d1-prvy-telefon'];
+  const e = loadContent(resolve(import.meta.dirname, '../../content')).content?.episodes['d1-zamok'];
   if (!e) throw new Error('fixture missing');
 
-  it('one star per right answer, max = number of questions', () => {
-    const right = e.quiz.questions.map((q) => q.options.find((o) => o.correct)?.id ?? null);
-    expect(episodeStars(e, right)).toBe(e.quiz.questions.length);
-    expect(episodeStars(e, e.quiz.questions.map(() => null))).toBe(0);
-    expect(episodeStars(e, [right[0] ?? null, 'nope', null, null])).toBe(1);
-    expect(maxStars(e)).toBe(e.quiz.questions.length);
+  it('one star per scored beat done well at the first try; scenes never score', () => {
+    const scored = scoredBeats(e);
+    expect(scored.length).toBe(e.beats.filter((b) => b.type !== 'scene').length);
+    const all = e.beats.map(() => true);
+    expect(episodeStars(e, all)).toBe(scored.length);
+    expect(episodeStars(e, e.beats.map(() => undefined))).toBe(0);
+    const one = e.beats.map((_, i) => (i === scored[0] ? true : i === scored[1] ? false : undefined));
+    expect(episodeStars(e, one)).toBe(1);
+    expect(maxStars(e)).toBe(scored.length);
   });
 
-  it('stages go through every scene, then every question, then the end', () => {
-    let st: EpisodeStage = { kind: 'scene', i: 0 };
-    const seen: string[] = [];
-    for (let n = 0; n < 20 && st.kind !== 'end'; n++) {
-      seen.push(`${st.kind}${st.i}`);
+  it('stages go through every beat, then the end', () => {
+    let st: EpisodeStage = { kind: 'beat', i: 0 };
+    const seen: number[] = [];
+    for (let n = 0; n < 30 && st.kind !== 'end'; n++) {
+      seen.push(st.i);
       st = nextEpisodeStage(e, st);
     }
-    expect(seen).toEqual([...e.scenes.map((_, i) => `scene${i}`), ...e.quiz.questions.map((_, i) => `quiz${i}`)]);
+    expect(seen).toEqual(e.beats.map((_, i) => i));
     expect(nextEpisodeStage(e, { kind: 'end' })).toEqual({ kind: 'end' });
+  });
+
+  it('PIN game: a guessed PIN opens at its guess; a strong one holds after every guess', () => {
+    expect(pinAttempt(['1234', '0000', '1205'], '0000')).toEqual({ tries: ['1234', '0000'], opened: true });
+    expect(pinAttempt(['1234', '0000', '1205'], '385172')).toEqual({ tries: ['1234', '0000', '1205'], opened: false });
+  });
+
+  it('password builder: a personal word first, then length, else strong; the meter follows', () => {
+    const tiles = [{ id: 'kubo', personal: 'meno' }, { id: 'a' }, { id: 'b' }, { id: 'c' }, { id: 'd' }];
+    expect(checkPassword(tiles, ['a', 'kubo', 'b', 'c'], 4)).toEqual({ kind: 'personal', hint: 'meno' });
+    expect(checkPassword(tiles, ['a', 'b'], 4)).toEqual({ kind: 'short' });
+    expect(checkPassword(tiles, ['a', 'b', 'c', 'd'], 4)).toEqual({ kind: 'strong' });
+    expect(passwordLevel(tiles, [], 4)).toBe(0);
+    expect(passwordLevel(tiles, ['a'], 4)).toBe(1);
+    expect(passwordLevel(tiles, ['a', 'kubo', 'b', 'c'], 4)).toBe(1);
+    expect(passwordLevel(tiles, ['a', 'b', 'c'], 4)).toBe(2);
+    expect(passwordLevel(tiles, ['a', 'b', 'c', 'd'], 4)).toBe(3);
+  });
+
+  it('clues beat decoy limit: half the decoys, at least 1, unless max_decoys is set', () => {
+    const ev = (n: number) => ({ evidence: { lines: [{ segments: Array.from({ length: n }, () => ({ decoy: 'x' })) }] } });
+    expect(beatMaxDecoys(ev(1))).toBe(1);
+    expect(beatMaxDecoys(ev(4))).toBe(2);
+    expect(beatMaxDecoys({ ...ev(4), max_decoys: 0 })).toBe(0);
   });
 });

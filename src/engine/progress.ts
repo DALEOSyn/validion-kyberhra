@@ -2,7 +2,7 @@
  * Progress: best stars per case and closed cases, per track. Lives in localStorage only (Red Line 7),
  * behind a versioned key. Every storage call is wrapped: private mode or a full disk must never break play.
  */
-import { TRACK_IDS } from '../content/ids.ts';
+import { TRACK_IDS, WALLPAPER_IDS, type WallpaperId } from '../content/ids.ts';
 import type { Track, TrackId, TrackItem } from '../content/schema.ts';
 
 export const STORAGE_KEY = 'stopa.progress.v1';
@@ -18,9 +18,11 @@ export interface Progress {
   cases: Record<string, CaseProgress>;
   lastTrack: TrackId | null;
   sound: boolean;
+  /** The wallpaper picked for the hero's phone („Môj prvý telefón“); null = the track's first one. */
+  wallpaper: WallpaperId | null;
 }
 
-export const emptyProgress = (): Progress => ({ version: VERSION, cases: {}, lastTrack: null, sound: false });
+export const emptyProgress = (): Progress => ({ version: VERSION, cases: {}, lastTrack: null, sound: false, wallpaper: null });
 
 /** Minimal storage surface, so tests can pass a fake or a throwing one. */
 export interface StorageLike {
@@ -58,6 +60,8 @@ export function parseProgress(raw: string | null): Progress {
     const last = d['lastTrack'];
     if (typeof last === 'string' && (TRACK_IDS as readonly string[]).includes(last)) out.lastTrack = last as TrackId;
     out.sound = d['sound'] === true;
+    const wp = d['wallpaper'];
+    if (typeof wp === 'string' && (WALLPAPER_IDS as readonly string[]).includes(wp)) out.wallpaper = wp as WallpaperId;
     return out;
   } catch {
     return emptyProgress();

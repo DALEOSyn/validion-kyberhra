@@ -1,0 +1,169 @@
+# „Môj prvý telefón“, 1. diel „Zámok“ (rework, Roman 2026-12-10: package C). Built from VALIDION's script
+# „1. diel: Môj prvý telefón“ (docs/epizody/PRVY-TELEFON.md). Schema: docs/CONTENT_SCHEMA.md §14.
+# Every value is teaching text: no exclamation marks (Red Line 5). Lines aimed at the player have no gendered forms
+# (Red Line 9); Kubo and the family speak about themselves in their own gender.
+id: d1-zamok
+track: telefon
+number: 1
+title: Zámok
+day: Deň 1
+summary: Kubo dostal prvý telefón. Nastav mu PIN, ktorý neuhádne ani sestra Ema.
+sources:
+  - sk-skcert-tipy-deti-2018
+  - sk-skcert-rodicovska-kontrola-2018
+  - sk-csirt-passwords-infographic-2024
+  - sk-nks-prvy-smartfon-2025
+  - sk-zodpovedne-osobne-udaje
+  - eu-bik-ie-scams-young-2026
+  - eu-youreurope-emergency-faq-sk
+risk: [stranger]
+
+beats:
+  - type: scene
+    title: Najlepší darček
+    setting: Sobota ráno. Kubo má jedenásť a rozbaľuje darček.
+    phone:
+      kind: lock
+      header: Vitaj
+      meta: "08:15"
+      aria_label: Nový telefón. Na obrazovke je výzva nastaviť zámok.
+      lines:
+        - Nastav si zámok obrazovky.
+    lines:
+      - { speaker: kubo, text: "To je môj telefón? Naozaj môj?" }
+      - { speaker: mama, text: "Tvoj. Všetko najlepšie, Kubo." }
+      - { speaker: otec, text: "Má fotoaparát, hudbu aj hry. Vraj sa z neho dá aj volať." }
+      - { speaker: ema, text: "Aj ja chcem telefón." }
+      - { speaker: mama, text: "Keď budeš mať jedenásť, Ema." }
+      - { speaker: kubo, text: "Píše, že si mám nastaviť zámok. Čo to je?" }
+
+  - type: pin
+    title: Prvý PIN
+    prompt:
+      - { speaker: otec, text: "Zámok je PIN. Kód, ktorým telefón odomkneš." }
+      - { speaker: ema, text: "Daj 1234. To si zapamätáš aj ty." }
+    question: Aký PIN si Kubo nastaví? Ema potom skúsi telefón odomknúť.
+    guesser: ema
+    guesses: ["1234", "0000", "1205"]
+    options:
+      - { id: easy, code: "1234", label: "1234, ten si zapamätám hneď", why: "Rad čísel ako 1234 skúša každý ako prvý." }
+      - { id: birthday, code: "1205", label: "1205, moje narodeniny 12. 5.", why: "Dátum narodenín pozná celá rodina aj trieda." }
+      - { id: random, code: "385172", label: "385172, šesť čísel bez súvisu", why: "Čísla bez súvisu sa ťažko hádajú. Tento kód je len z hry, svoj si vymysli iný." }
+    weak_phone:
+      kind: notification
+      header: Bzuk · Trieda 5.B
+      meta: práve teraz
+      aria_label: Upozornenie, že z Kubovho telefónu odišla do triednej skupiny správa s jednorožcami
+      lines:
+        - "Kubo: 🦄🦄🦄🍕🦄"
+    weak_result:
+      - { speaker: ema, text: "Odomknuté. Poslala som tvojej triede jednorožce." }
+      - { speaker: kubo, text: "Ema. To vidí celá trieda." }
+      - { speaker: mama, text: "Nič vážne sa nestalo. Ale cudzí človek by mohol čítať tvoje správy." }
+      - { speaker: mama, text: "Skúsme PIN, ktorý Ema neuhádne." }
+    strong_result:
+      - { speaker: ema, text: "1234. Nie. 0000. Nie. Narodeniny. Tiež nie. Nuda." }
+      - { speaker: otec, text: "Tento zámok nepustí ani Emu. A to je naša najlepšia zlodejka koláčov." }
+      - { speaker: mama, text: "PIN poznáš ty a my dvaja. Nikto iný." }
+
+  - type: scene
+    title: Prestávka
+    setting: Pondelok v škole. Spolužiačka Nina si všimne nový telefón.
+    lines:
+      - { speaker: nina, text: "Nový telefón? Ide na ňom Kryptoria?" }
+      - { speaker: kubo, text: "Ide. Už mám aj draka." }
+      - { speaker: nina, text: "Tak mi povedz PIN. Zahrám sa, kým budeš pri tabuli." }
+
+  - type: choice
+    title: Nina chce PIN
+    question: Čo Kubo urobí?
+    options:
+      - id: tell
+        text: Poviem jej PIN. Je to predsa kamarátka.
+        outcome: bad
+        result:
+          - { speaker: nina, text: "Super. Wau, máš tu aj fotky z narodenín." }
+          - { speaker: kubo, text: "Hej, tie nie sú pre teba." }
+          - { speaker: nina, text: "Prepáč. Ani ja by som nechcela, aby niekto pozeral moje." }
+        calm: Toto sa môže stať komukoľvek. Keď už PIN niekto pozná, s dospelým si ho zmeň.
+      - id: whisper
+        text: Pošepkám jej ho, nech ho nikto iný nepočuje.
+        outcome: bad
+        result:
+          - { speaker: nina, text: "Dík. Neboj sa, nikomu ho nepoviem." }
+          - { speaker: kubo, text: "Ako to, že ho na obede vedel aj Dano?" }
+          - { speaker: nina, text: "Prepáč. Nejako mi ušiel." }
+        calm: Toto sa môže stať komukoľvek. Tajomstvo, ktoré pozná niekto ďalší, už nie je celkom tvoje. S dospelým si PIN zmeň.
+      - id: show
+        text: PIN si nechám. Hru jej ukážem na svojom telefóne.
+        outcome: best
+        result:
+          - { speaker: nina, text: "Dobre. Aj tak by som si ho nezapamätala." }
+          - { speaker: kubo, text: "Pozri, toto je môj drak." }
+          - { speaker: nina, text: "Je super. Ja mám tiež svoj PIN a ten nepoviem ani tebe." }
+
+  - type: scene
+    title: Súťaž v komentároch
+    setting: Večer Kubo pozerá videá o Kryptorii.
+    phone:
+      kind: chat
+      header: Videá · komentáre
+      meta: "19:42"
+      aria_label: Komentáre pod videom, kde niekto sľubuje kryštály za telefónne číslo
+      lines:
+        - "KryptoFan_99: Súťaž. Napíšte sem svoje telefónne číslo a vyhrajte 1 000 kryštálov."
+        - "Mišo_12: 0903 xxx xxx"
+    lines:
+      - { speaker: kubo, text: "Tisíc kryštálov. Za jedno číslo." }
+
+  - type: choice
+    title: Číslo za kryštály
+    question: Čo Kubo urobí so svojím číslom?
+    options:
+      - id: post
+        text: Napíšem ho do komentára. Veď je to len číslo.
+        outcome: bad
+        phone:
+          kind: sms
+          header: SMS · neznáme číslo
+          meta: "20:10"
+          aria_label: SMS od neznámeho čísla, ktorá sľubuje výhru
+          lines:
+            - Gratulujeme. Pre výhru ťukni na odkaz.
+        result:
+          - { speaker: kubo, text: "Prečo mi zrazu píšu cudzí ľudia?" }
+          - { speaker: otec, text: "Komentár vidí ktokoľvek. Aj ten, kto zbiera čísla na podvodné správy." }
+          - { speaker: mama, text: "Neodpisuj im. Ukáž mi to a číslo spolu zablokujeme." }
+        calm: Toto sa môže stať komukoľvek. Na odkaz neťukaj a ukáž správy dospelému, ktorému dôveruješ.
+      - id: dm
+        text: Pošlem číslo len tomu, kto súťaž robí, do súkromnej správy.
+        outcome: bad
+        result:
+          - { speaker: kubo, text: "Odpísal mi. Vraj mám poslať ešte adresu a názov školy." }
+          - { speaker: mama, text: "Tak dosť. Číslo, adresa a škola sú osobné údaje." }
+          - { speaker: mama, text: "Ďalej mu nepíš. Ukáž mi celú správu a spolu ho zablokujeme." }
+        calm: Toto sa môže stať komukoľvek. Cudzím neodpisuj a ukáž správu dospelému, ktorému dôveruješ.
+      - id: ask
+        text: Číslo nenapíšem. Ukážem komentár mame.
+        outcome: best
+        tells_adult: true
+        result:
+          - { speaker: mama, text: "Dobre, že ukazuješ. Súťaž, ktorá chce číslo v komentári, je pasca." }
+          - { speaker: otec, text: "Číslo dávame rodine a kamarátom, ktorých poznáme. Nie celému internetu." }
+          - { speaker: kubo, text: "Tak si kryštály zarobím v hre. Normálne." }
+
+  - type: scene
+    title: Prvý deň
+    setting: Večer pred spaním.
+    lines:
+      - { speaker: mama, text: "Keď ti v telefóne niečo príde divné, príď za nami. Aj keď je to maličkosť." }
+      - { speaker: otec, text: "Keď nie sme doma, babka alebo pani učiteľka. Alebo Linka detskej istoty 116 111." }
+      - { speaker: ema, text: "A ja? Môžem byť tvoj dospelý?" }
+      - { speaker: kubo, text: "Ema, máš sedem." }
+
+rule: Keď niekto chce tvoj PIN alebo číslo, tak ho nedaj a povedz to dospelému.
+if_it_happened:
+  - Toto sa môže stať komukoľvek. Nie je to hanba.
+  - Keď už niekto pozná tvoj PIN, povedz to dospelému, ktorému dôveruješ. Spolu ho hneď zmeníte.
+  - Keď ti po zverejnení čísla píšu cudzí, neodpisuj, nič nemaž a ukáž to dospelému alebo zavolaj na 116 111.
+reward: { item: Zámok obrazovky, wallpaper: oblaky }

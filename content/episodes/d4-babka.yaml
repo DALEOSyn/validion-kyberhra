@@ -1,0 +1,135 @@
+# „Môj prvý telefón“, 4. diel „Babka má nový telefón“ (rework, Roman 2026-12-10: package C). The finale: Kubo
+# teaches babka what he learned (retrieval practice), then helps her with a „new number“ message that asks for the
+# code from an SMS. Claims stay inside the J2 and T4 sources. No exclamation marks (Red Line 5).
+id: d4-babka
+track: telefon
+number: 4
+title: Babka má nový telefón
+day: Deň 7
+summary: Babka dostala telefón a Kubo ju učí, čo za týždeň zistil. Potom príde správa od „Kuba“.
+sources:
+  - sk-skcert-whatsapp-vote-2026
+  - sk-skcert-nova-vlna-2025
+  - sk-minv-pk-podvod-leaflet
+  - sk-news-sita-ahoj-mami-2025
+  - eu-esas-ai-scams-factsheet-sk
+  - sk-skcert-hacked-accounts-2018
+  - sk-csirt-passwords-infographic-2024
+  - sk-skcert-passwords-2018
+  - sk-nks-prvy-smartfon-2025
+risk: [stranger]
+
+beats:
+  - type: scene
+    title: Nedeľný obed
+    setting: Nedeľa. Babka Viera prišla na obed a sedí vedľa Kuba.
+    phone:
+      kind: call
+      header: Babka Viera
+      meta: videohovor
+      aria_label: Prichádzajúci videohovor od babky
+      lines:
+        - Prichádzajúci videohovor
+    lines:
+      - { speaker: kubo, text: "Babka mi volá. Videohovorom. Sedí vedľa mňa." }
+      - { speaker: babka, text: "Prepáč, Kubko. Len skúšam, čo robí tá zelená ikonka." }
+      - { speaker: babka, text: "Dostala som nový telefón. Naučíš ma, čo vieš ty?" }
+      - { speaker: ema, text: "Ja jej ukážem jednorožce." }
+
+  - type: teach
+    title: Kubo učí babku
+    student: babka
+    min: 2
+    questions:
+      - question: Kubko, aký PIN si mám dať? Myslím, že 1234. To si zapamätám.
+        options:
+          - { id: easy, text: "Daj si 1234, ten je dobrý." }
+          - { id: random, text: "Daj si čísla bez súvisu a nikomu ich nehovor.", correct: true }
+          - { id: birthday, text: "Daj si dátum narodenín, ten nezabudneš." }
+        feedback: Rad čísel a dátum narodenín sa skúšajú ako prvé. PIN bez súvisu pozná len ten, kto ho má.
+      - question: A heslá? Môžem mať jedno na všetko? Nechce sa mi ich pamätať.
+        options:
+          - { id: one, text: "Áno, jedno heslo stačí." }
+          - { id: note, text: "Napíš si ho na papierik a nalep na telefón." }
+          - { id: sentences, text: "Každý účet iné heslo, z dlhej vety. Pomôžeme ti s aplikáciou na heslá.", correct: true }
+        feedback: Keď niekto zistí jedno heslo, skúša ho aj inde. Preto má každý účet iné.
+      - question: Zvoní mi neznáme číslo. Mám zdvihnúť?
+        options:
+          - { id: ask, text: "Zdvihni a opýtaj sa, odkiaľ má tvoje číslo." }
+          - { id: ring, text: "Nemusíš. Keď je to dôležité, ozve sa znova. A povedz to nám.", correct: true, tells_adult: true }
+          - { id: back, text: "Nezdvihni, ale hneď mu zavolaj späť." }
+        feedback: Neznáme číslo dvíhať nemusíš. Keď váhaš, opýtaj sa niekoho, komu dôveruješ.
+
+  - type: scene
+    title: Správa pre babku
+    setting: Babke pípne telefón.
+    phone:
+      kind: sms
+      header: SMS · neznáme číslo
+      meta: "13:05"
+      aria_label: SMS od neznámeho čísla, ktoré sa vydáva za Kuba a pýta kód
+      lines:
+        - Babi, tu Kubo. Mám nové číslo. Prišiel ti kód v SMS, pošli mi ho, prosím. Súrne.
+    lines:
+      - { speaker: babka, text: "Kubko, ty si mi písal? Že máš nové číslo?" }
+      - { speaker: kubo, text: "Babi, sedím vedľa teba. A jem tvoje rezne." }
+      - { speaker: babka, text: "Aha. A chceš odo mňa nejaký kód." }
+
+  - type: choice
+    title: Kód pre falošného Kuba
+    question: Čo Kubo babke poradí?
+    options:
+      - id: send
+        text: Pošli mu ten kód, nech je pokoj.
+        outcome: bad
+        phone:
+          kind: notification
+          header: Bzuk
+          meta: "13:09"
+          aria_label: Upozornenie, že babkin účet sa prihlásil na inom telefóne
+          lines:
+            - Tvoj účet sa prihlásil na inom telefóne.
+        result:
+          - { speaker: babka, text: "Poslala som ho. A teraz mi nejdú správy." }
+          - { speaker: otec, text: "Niekto sa dostal do babkinho účtu. Nič sa nebojte, opravíme to spolu." }
+          - { speaker: mama, text: "Kód z SMS je ako kľúč od účtu. Ten nedávame nikomu." }
+        calm: Toto sa môže stať komukoľvek. Hneď to povedzte dospelému a spolu účet zabezpečte.
+      - id: reply
+        text: Odpíš mu a opýtaj sa, či je to naozaj on.
+        outcome: bad
+        phone:
+          kind: sms
+          header: SMS · neznáme číslo
+          meta: "13:07"
+          aria_label: Odpoveď podvodníka
+          lines:
+            - Áno babi, som to ja. Rýchlo, prosím.
+        result:
+          - { speaker: babka, text: "Píše, že áno a že sa ponáhľa." }
+          - { speaker: kubo, text: "Podvodník povie vždy áno. Overuje sa to inou cestou." }
+        calm: Toto sa môže stať komukoľvek. Neodpisuj, kód nedávaj a ukáž správu dospelému.
+      - id: verify
+        text: Kód nikomu. Ukážeme správu mame a overíme to na čísle, ktoré poznáme.
+        outcome: best
+        tells_adult: true
+        result:
+          - { speaker: mama, text: "Ukáž. Kód z SMS je ako kľúč od účtu. Nikomu ho nedávame." }
+          - { speaker: babka, text: "Ani vnukovi?" }
+          - { speaker: kubo, text: "Ani mne, babi. Pravý Kubo ho nikdy nepýta." }
+          - { speaker: babka, text: "Tak toto číslo zablokujem. Ukáž mi, kde sa to robí." }
+
+  - type: scene
+    title: Telefón pripravený
+    setting: Po obede. Celá rodina na gauči.
+    lines:
+      - { speaker: otec, text: "Týždeň s telefónom. Zámok, heslá, neznáme čísla a teraz aj babka." }
+      - { speaker: mama, text: "A vieš to naučiť aj iných. To je najlepší štít." }
+      - { speaker: babka, text: "Kubko, a teraz ma nauč posielať jednorožce." }
+      - { speaker: ema, text: "To naučím ja." }
+
+rule: Keď niekto pýta kód z SMS, tak ho nedaj, ani keď píše ako rodina, a over si to inak.
+if_it_happened:
+  - Toto sa môže stať komukoľvek. Nie je to hanba.
+  - Keď už kód niekto má, povedz to hneď dospelému, ktorému dôveruješ. Spolu zabezpečte účet a zmeňte heslo.
+  - Keď píše niekto z rodiny z nového čísla, zavolaj mu na staré, uložené číslo.
+reward: { item: Babka v bezpečí, wallpaper: hviezdy }

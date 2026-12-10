@@ -499,28 +499,47 @@ gender the player either.
 
 ## 14. Episodes („Môj prvý telefón“, `content/episodes/<id>.yaml`)
 
-A track with `kind: episodes` lists episode ids under `cases` and plays them with `src/ui/EpisodeView.tsx` instead of
-the case flow: every scene in order („Ďalšia scéna“, „Predchádzajúca scéna“), then the quiz, then the end card
-(stars, the rule, „Ak sa to už stalo“, the track's `refrain`, the help line). The track also sets `item_label`
-(„Diel“, used on cards, the top bar and the completion screen) and `refrain` (required for an episodes track,
-refused on a cases track).
+Reworked 2026-12-10 (Roman, package C): an episode is one day of Kubo's first week with a phone, played as a list of
+**beats**. A track with `kind: episodes` lists episode ids under `cases` and plays them with `src/ui/EpisodeView.tsx`:
+every beat in order, then the end card (stars, the reward, the rule, „Ak sa to už stalo“, the track's `refrain`, the
+help line). The track also sets `item_label` („Diel“), `refrain` and `phone` (all three required for an episodes
+track; `refrain` and `phone` are refused on a cases track).
 
-| Field | Meaning |
+| Episode field | Meaning |
 |---|---|
 | `id`, `number`, `title`, `summary` | As for a case. `number` matches the position in tracks.yaml; the file is `<id>.yaml`. |
+| `day` | The day of the week, e.g. „Deň 1“. Shown in the heading and on the card. |
 | `track` | `telefon` (the only episodes track). |
 | `sources` | Ids from sources.yaml; at least one Slovak or EU source of tier 1–3 (Red Line 6). |
-| `risk` | As for a case. When set, a **correct** quiz option needs `tells_adult: true` (Red Line 8). |
-| `scenes[]` | `title`, optional `setting` (one stage direction, shown in italics), optional `artefact`, `lines` of `{ speaker, text }` from the track's cast. 1–8 scenes. |
-| `scenes[].artefact` | A message shown above the dialogue, not scanned: `kind` (chat, sms, email, popup), `header`, optional `meta`, `aria_label`, 1–4 plain `lines`. |
-| `quiz` | `title` (default „Kvíz: Bezpečnostný detektív“), `button`, 2–4 `questions`. |
-| `quiz.questions[]` | `question`, 2–4 `options` (`id`, `text`, exactly one `correct: true`, optional `tells_adult`), `feedback` shown after any answer. One try per question; the right answer is shown after a wrong one. |
-| `rule` | One sentence, „Keď…, tak…“ where it fits. Listed on the completion screen; not repeated in the completion block. |
+| `risk` | As for a case. When set, a `best` choice option or a correct teach answer needs `tells_adult: true` (Red Line 8). |
+| `beats[]` | 2–12 beats (below). 1–4 of them are scored (one star each; progress keeps at most 4 per item). |
+| `rule` | One sentence, „Keď…, tak…“. Listed on the completion screen. |
 | `if_it_happened` | 1–4 calm steps with a trusted adult (Red Line 4). |
+| `reward` | `item` (a line of the phone's setup checklist, e.g. „Zámok obrazovky“) and `wallpaper` (one of `WALLPAPER_IDS` in src/content/ids.ts, named in the track's `phone.wallpapers`). |
 
-Stars: one per question answered right, saved at the end card (progress keeps at most 4 per item, so a quiz has at
-most 4 questions). Leaving during the quiz asks first („Odísť z kvízu?“); leaving during the scenes does not.
+Beats (`type`), each with `title` and optional `setting` (one stage direction in italics):
+
+| Type | What the player does | Star (first try only) |
+|---|---|---|
+| `scene` | Reads up to 6 dialogue `lines`; optional `phone` view. | none |
+| `choice` | Picks what Kubo does from 2–4 `options` (`outcome` best/ok/bad, `result` dialogue ≤ 4 lines, optional `phone`, `calm`, `tells_adult`). A pick that is not best plays its result and a calm line, then „Skúsiť inak“. Optional `prompt` dialogue, required `question`. | the first pick is best |
+| `clues` | Taps clues in one `evidence` (same shape as a case's evidence, with clues and decoys); „Ukáž mi stopy“ reveals them. | `min_clues` found, decoys ≤ `max_decoys` (default half, at least 1), no reveal |
+| `swipe` | Marks 3–6 notifications (`items`: `source`, `text`, `answer` trust/trap, `why`) „V poriadku“ or „Pasca“ on the phone. | at least `min` right |
+| `pin` | Picks one of 3–4 PINs (`options`: `id`, `code`, `label`, `why`); the `guesser` (cast id) tries `guesses` on the lock screen. A PIN in `guesses` opens the phone (`weak_result`, optional `weak_phone`) and the player picks again; another holds (`strong_result`). The schema needs at least one weak and one strong PIN. | the first PIN holds |
+| `password` | Taps 6–10 word `tiles` into a password; a tile with `personal` (a name, a year) is weak and shows that hint; fewer than `min_words` is `weak_short`; else `strong`, then `result` dialogue. | the first check is strong |
+| `teach` | The `student` (cast id, e.g. babka) asks 2–4 quiz `questions` (as in the old quiz: one `correct`, `feedback`). | at least `min` right |
+
+`phone` views (`kind` lock, notification, chat, sms, call, popup; `header`, optional `meta`, `aria_label`, up to 4
+`lines`) are drawn in the phone frame of src/ui/Phone.tsx with the player's wallpaper. Chat and SMS lines written as
+„Meno: text“ show the sender in bold. The frame is a plain rounded shape that imitates no real phone (Red Line 1).
+
+The track's `phone` block: `title`, `checklist_title`, `ready` (shown when every episode is watched),
+`wallpaper_title`, `wallpapers` (`id`, `name`; the first is unlocked from the start). The track screen shows the phone,
+the checklist (one `reward.item` per episode, ticked when watched) and the wallpaper picker; the pick is saved as
+`wallpaper` in progress (localStorage only).
+
+Leaving an episode asks first („Odísť z dielu?“) once a scored beat is done; before that it does not.
 
 Red-line linter: every value of an episode file is teaching text, so the exclamation-mark rule applies to all of it
-(`fileRules`). The gender rule applies too: Tomáš may speak about himself in the masculine („Vyhral som“), but lines
-*to* him are written without gendered forms, because the player reads them as addressed to themselves.
+(`fileRules`). The gender rule applies too: Kubo and his family speak about themselves in their own gender, but option
+texts (the player's moves, in the first person) and lines *to* Kubo are written without gendered forms.

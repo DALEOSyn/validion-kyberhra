@@ -3,6 +3,8 @@ import type { Track, TrackItem } from '../content/schema.ts';
 import { isTrackComplete, isUnlocked, trackStars, type Progress } from '../engine/progress.ts';
 import { maxStars, rankFor } from '../engine/scoring.ts';
 import { StageHeading, Stars } from './Heading.tsx';
+import type { WallpaperId } from '../content/ids.ts';
+import { PhoneFrame, WallpaperSwatch } from './Phone.tsx';
 
 interface Props {
   track: Track;
@@ -13,9 +15,81 @@ interface Props {
   onCompletion: () => void;
   onReset: () => void;
   onBack: () => void;
+  /** Episodes tracks: picks the wallpaper of the hero's phone. */
+  onWallpaper?: (id: WallpaperId) => void;
 }
 
-export function TrackScreen({ track, cases, progress, onOpen, onCompletion, onReset, onBack }: Props) {
+/** The wallpaper the phone shows: the picked one when it is unlocked, else the track's first. */
+export function currentWallpaper(track: Track, items: Record<string, TrackItem>, progress: Progress): WallpaperId | null {
+  const first = track.phone?.wallpapers[0]?.id;
+  if (!first) return null;
+  const pickedOk = progress.wallpaper && unlockedWallpapers(track, items, progress).includes(progress.wallpaper);
+  return pickedOk ? progress.wallpaper : first;
+}
+
+/** The first wallpaper, plus each one a watched episode unlocked. */
+export function unlockedWallpapers(track: Track, items: Record<string, TrackItem>, progress: Progress): WallpaperId[] {
+  const out: WallpaperId[] = [];
+  const first = track.phone?.wallpapers[0]?.id;
+  if (first) out.push(first);
+  for (const id of track.cases) {
+    const it = items[id];
+    if (it && 'reward' in it && progress.cases[id]?.closed && !out.includes(it.reward.wallpaper)) out.push(it.reward.wallpaper);
+  }
+  return out;
+}
+
+/** „Kubov telefón“: the setup checklist (one line per episode) and the wallpaper picker. */
+function PhonePanel({ track, items, progress, onWallpaper }: { track: Track; items: Record<string, TrackItem>; progress: Progress; onWallpaper?: ((id: WallpaperId) => void) | undefined }) {
+  const ph = track.phone;
+  const wp = currentWallpaper(track, items, progress);
+  if (!ph || !wp) return null;
+  const open = unlockedWallpapers(track, items, progress);
+  const lines = track.cases.map((id) => items[id]).filter((it): it is Extract<TrackItem, { reward: unknown }> => !!it && 'reward' in it);
+  const ready = lines.length > 0 && lines.every((it) => progress.cases[it.id]?.closed);
+  return (
+    <section class="phone-panel" aria-labelledby="phone-panel-h" data-testid="phone-panel">
+      <PhoneFrame wallpaper={wp}>
+        <div class="pv pv-lock">
+          <p class="pv-time" aria-hidden="true">
+            {lines.filter((it) => progress.cases[it.id]?.closed).length}/{lines.length}
+          </p>
+          <p class="pv-date">{ph.title}</p>
+        </div>
+      </PhoneFrame>
+      <div class="phone-side">
+        <h3 id="phone-panel-h">{ph.checklist_title}</h3>
+        <ul class="setup-list">
+          {lines.map((it) => {
+            const done = progress.cases[it.id]?.closed === true;
+            return (
+              <li key={it.id} class={done ? 'done' : ''} data-setup={it.id}>
+                <span aria-hidden="true">{done ? '✓' : '○'}</span> {it.reward.item}
+                <span class="sr-only">{done ? ', hotovo' : ', ešte nie'}</span>
+              </li>
+            );
+          })}
+        </ul>
+        {ready && <p class="ready">{ph.ready}</p>}
+        <fieldset class="wp-pick">
+          <legend>{ph.wallpaper_title}</legend>
+          {ph.wallpapers.map((w) => {
+            const can = open.includes(w.id);
+            return (
+              <label key={w.id} class={can ? '' : 'locked'}>
+                <input type="radio" name="wallpaper" value={w.id} checked={wp === w.id} disabled={!can} onChange={() => onWallpaper?.(w.id)} />
+                <WallpaperSwatch id={w.id} /> {w.name}
+                {!can && <span class="muted small"> (zamknutá)</span>}
+              </label>
+            );
+          })}
+        </fieldset>
+      </div>
+    </section>
+  );
+}
+
+export function TrackScreen({ track, cases, progress, onOpen, onCompletion, onReset, onBack, onWallpaper }: Props) {
   const [confirm, setConfirm] = useState(false);
   const [resetMsg, setResetMsg] = useState('');
   const resetBtn = useRef<HTMLButtonElement>(null);
@@ -42,6 +116,7 @@ export function TrackScreen({ track, cases, progress, onOpen, onCompletion, onRe
           </button>
         </div>
       )}
+      {track.phone && <PhonePanel track={track} items={cases} progress={progress} onWallpaper={onWallpaper} />}
       <ul class="cases">
         {Array.from({ length: planned }, (_, i) => {
           const id = track.cases[i];
@@ -66,6 +141,7 @@ export function TrackScreen({ track, cases, progress, onOpen, onCompletion, onRe
               <button type="button" class={`case-card${open ? '' : ' locked'}`} aria-disabled={!open} data-case={id} onClick={() => open && onOpen(id)}>
                 <span class="name">
                   {track.item_label} č. {c.number}: {c.title}
+                  {'day' in c && <span class="day"> · {c.day}</span>}
                 </span>
                 <span>{c.summary}</span>
                 {cp?.closed ? (

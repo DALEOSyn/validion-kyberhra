@@ -1,27 +1,536 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
-import type { Episode, EpisodeArtefact, Help, Track } from '../content/schema.ts';
+import type { WallpaperId } from '../content/ids.ts';
+import type { Beat, CastMember, PhoneView as PhoneViewData, ChoiceBeat, CluesBeat, Episode, Help, PasswordBeat, PinBeat, SceneBeat, SwipeBeat, TeachBeat, Track } from '../content/schema.ts';
+import { checkPassword, nextEpisodeStage, passwordLevel, pinAttempt, type EpisodeStage, type PasswordCheck } from '../engine/flow.ts';
 import { isTrackComplete, recordCase, trackStars, type Progress } from '../engine/progress.ts';
-import { episodeStars, rankFor } from '../engine/scoring.ts';
-import { nextEpisodeStage, type EpisodeStage } from '../engine/flow.ts';
+import { beatMaxDecoys, episodeStars, maxStars, rankFor } from '../engine/scoring.ts';
 import { Dialogue } from './CaseView.tsx';
+import { Evidence, type TapResult } from './Evidence.tsx';
 import { StageHeading, Stars } from './Heading.tsx';
 import { HelpLine } from './Help.tsx';
+import { PhoneFrame, PhoneView, WallpaperSwatch } from './Phone.tsx';
 import { beep } from './sound.ts';
 
 const LETTERS = ['A', 'B', 'C', 'D'];
+const NEXT = 'Ďalej';
+const DEFAULT_CALM = 'Toto sa môže stať komukoľvek. Skús to inak.';
 
-function Artefact({ a }: { a: EpisodeArtefact }) {
+/** True when the player asked for less motion: the PIN guesses then appear at once. */
+function reducedMotion(): boolean {
+  try {
+    return typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  } catch {
+    return false;
+  }
+}
+
+/** Moves focus to an element after the next paint (a button that just appeared). */
+function focusSoon(ref: { current: HTMLElement | null }) {
+  requestAnimationFrame(() => ref.current?.focus());
+}
+
+interface BeatProps<B extends Beat> {
+  b: B;
+  cast: CastMember[];
+  wallpaper: WallpaperId;
+  /** Ends the beat. `scored` is the star result of a scored beat (first try), undefined for a scene. */
+  onDone: (scored?: boolean) => void;
+}
+
+function Setting({ text }: { text?: string | undefined }) {
+  return text ? <p class="scene-setting">{text}</p> : null;
+}
+
+function Phone({ b, wallpaper }: { b: { phone?: PhoneViewData | undefined }; wallpaper: WallpaperId }) {
+  const v = b.phone;
+  if (!v) return null;
   return (
-    <figure class="episode-artefact" aria-label={a.aria_label} data-artefact={a.kind}>
-      <div class="artefact-head">
-        <span>{a.header}</span>
-        {a.meta && <span class="meta">{a.meta}</span>}
-      </div>
-      {a.lines.map((l, i) => (
-        <p key={i}>{l}</p>
-      ))}
-    </figure>
+    <PhoneFrame wallpaper={wallpaper} time={v.kind === 'lock' ? undefined : v.meta}>
+      <PhoneView v={v} />
+    </PhoneFrame>
   );
+}
+
+function SceneStep({ b, cast, wallpaper, onDone }: BeatProps<SceneBeat>) {
+  return (
+    <>
+      <Setting text={b.setting} />
+      <div class="beat-body">
+        <Phone b={b} wallpaper={wallpaper} />
+        <Dialogue lines={b.lines} cast={cast} />
+      </div>
+      <button type="button" class="btn" onClick={() => onDone()}>
+        {NEXT}
+      </button>
+    </>
+  );
+}
+
+/** A choice: a pick that is not best plays its result and lets the player try again; the first pick scores. */
+function ChoiceStep({ b, cast, wallpaper, onDone }: BeatProps<ChoiceBeat>) {
+  const [tried, setTried] = useState<string[]>([]);
+  const [shown, setShown] = useState<string | null>(null);
+  const nextRef = useRef<HTMLButtonElement>(null);
+  const firstRef = useRef<HTMLButtonElement>(null);
+  const opt = b.options.find((o) => o.id === shown);
+  const pick = (id: string) => {
+    if (shown) return;
+    const o = b.options.find((x) => x.id === id);
+    setTried((t) => (t.includes(id) ? t : [...t, id]));
+    setShown(id);
+    beep(o?.outcome === 'best' ? 880 : 300, 0.12);
+    focusSoon(nextRef);
+  };
+  if (opt) {
+    const best = opt.outcome === 'best';
+    return (
+      <>
+        <div class="beat-body">
+          <Phone b={opt} wallpaper={wallpaper} />
+          <div>
+            <p class="picked">
+              <b>{best ? 'Dobrá voľba:' : 'Tvoja voľba:'}</b> {opt.text}
+            </p>
+            <Dialogue lines={opt.result} cast={cast} />
+          </div>
+        </div>
+        <p class={`calm${best ? '' : ' retry'}`} role="status">
+          {best ? (tried.length === 1 ? 'Na prvý raz. To je hviezda.' : 'Teraz to sedí.') : (opt.calm ?? DEFAULT_CALM)}
+        </p>
+        <button
+          type="button"
+          class="btn"
+          ref={nextRef}
+          onClick={() => {
+            if (best) onDone(tried[0] === opt.id);
+            else {
+              setShown(null);
+              focusSoon(firstRef);
+            }
+          }}
+        >
+          {best ? NEXT : 'Skúsiť inak'}
+        </button>
+      </>
+    );
+  }
+  return (
+    <>
+      <Setting text={b.setting} />
+      <div class="beat-body">
+        <Phone b={b} wallpaper={wallpaper} />
+        {b.prompt.length > 0 && <Dialogue lines={b.prompt} cast={cast} />}
+      </div>
+      <p class="question">{b.question}</p>
+      <div class="choices">
+        {b.options.map((o, i) => {
+          const done = tried.includes(o.id);
+          return (
+            <button key={o.id} type="button" class={`choice${done ? ' wrong' : ''}`} data-choice={o.id} aria-disabled={done} ref={i === b.options.findIndex((x) => !tried.includes(x.id)) ? firstRef : undefined} onClick={() => !done && pick(o.id)}>
+              <span class="k" aria-hidden="true">
+                {LETTERS[i]}
+              </span>
+              <span>{o.text}</span>
+              {done && <span class="quiz-mark">✗ Už vyskúšané</span>}
+            </button>
+          );
+        })}
+      </div>
+    </>
+  );
+}
+
+/** Tap the clues in one message. The star needs `min_clues` found and few decoys, before any reveal. */
+function CluesStep({ b, onDone }: BeatProps<CluesBeat>) {
+  const [found, setFound] = useState<string[]>([]);
+  const [decoys, setDecoys] = useState<string[]>([]);
+  const [revealed, setRevealed] = useState(false);
+  const [tip, setTip] = useState<{ text: string; flag: boolean }>({ text: b.prompt, flag: false });
+  const total = b.evidence.lines.reduce((n, l) => n + l.segments.filter((s) => s.clue).length, 0);
+  const allIds = b.evidence.lines.flatMap((l) => l.segments.flatMap((s) => (s.clue ? [s.clue.id] : [])));
+  const onTap = (key: string, r: TapResult) => {
+    if (r.kind === 'clue') {
+      if (!found.includes(r.id)) {
+        setFound([...found, r.id]);
+        beep(880, 0.09);
+      }
+      setTip({ text: r.hint, flag: true });
+    } else {
+      if (!decoys.includes(key)) setDecoys([...decoys, key]);
+      setTip({ text: r.hint, flag: false });
+      beep(300, 0.08, 'sine');
+    }
+  };
+  const enough = found.length >= b.min_clues;
+  const shownFound = new Set(revealed ? allIds : found);
+  return (
+    <>
+      <Setting text={b.setting} />
+      <Evidence evidence={b.evidence} found={shownFound} missed={new Set(decoys)} onTap={onTap} index={0} />
+      <p class="meter-line" aria-live="polite">
+        Nájdené stopy: <b>{found.length}</b> z {total}
+        {!enough && !revealed && ` · potrebuješ aspoň ${b.min_clues}`}
+      </p>
+      <p class={`tip${tip.flag ? ' flag' : ''}`} aria-live="polite">
+        {tip.text}
+      </p>
+      <div class="row">
+        {enough || revealed ? (
+          <button type="button" class="btn" onClick={() => onDone(!revealed && enough && decoys.length <= beatMaxDecoys(b))}>
+            {NEXT}
+          </button>
+        ) : (
+          <button
+            type="button"
+            class="btn alt"
+            onClick={() => {
+              setRevealed(true);
+              setTip({ text: 'Všetky stopy sú teraz označené. Prečítaj si ich a pokračuj.', flag: false });
+            }}
+          >
+            Ukáž mi stopy
+          </button>
+        )}
+      </div>
+    </>
+  );
+}
+
+/** Notifications pop up one by one on the phone: „V poriadku“ or „Pasca“. */
+function SwipeStep({ b, wallpaper, onDone }: BeatProps<SwipeBeat>) {
+  const [answers, setAnswers] = useState<boolean[]>([]);
+  const [answered, setAnswered] = useState(false);
+  const nextRef = useRef<HTMLButtonElement>(null);
+  const cardRef = useRef<HTMLDivElement>(null);
+  const current = answered ? answers.length - 1 : answers.length;
+  const item = b.items[current];
+  if (!item) return null;
+  const last = answers[current];
+  const answer = (a: 'trust' | 'trap') => {
+    const ok = a === item.answer;
+    setAnswers([...answers, ok]);
+    setAnswered(true);
+    beep(ok ? 880 : 200, 0.12);
+    focusSoon(nextRef);
+  };
+  const isLast = current >= b.items.length - 1;
+  return (
+    <>
+      <Setting text={b.setting} />
+      <ol class="dots" aria-label={`Upozornenie ${current + 1} z ${b.items.length}`}>
+        {b.items.map((_, i) => {
+          const r = answers[i];
+          return <li key={i} class={r === true ? 'y' : r === false ? 'n' : i === current ? 'c' : ''} />;
+        })}
+      </ol>
+      <div class="swipe-phone" tabIndex={-1} ref={cardRef} role="group" aria-label={`Upozornenie ${current + 1} z ${b.items.length}`}>
+        <PhoneFrame wallpaper={wallpaper}>
+          <div class="pv pv-notification" key={current}>
+            <div class="pv-head">
+              <span>{item.source}</span>
+            </div>
+            <p>{item.text}</p>
+          </div>
+        </PhoneFrame>
+      </div>
+      {!answered && (
+        <div class="tt-btns">
+          <button type="button" class="b-safe" onClick={() => answer('trust')}>
+            {b.trust_label}
+          </button>
+          <button type="button" class="b-trap" onClick={() => answer('trap')}>
+            {b.trap_label}
+          </button>
+        </div>
+      )}
+      <p class={`tip${answered && !last ? ' flag' : ''}`} aria-live="polite">
+        {answered ? `${last ? 'Správne.' : 'Tentoraz nie.'} ${item.answer === 'trust' ? b.trust_label : b.trap_label}. ${item.why}` : b.prompt}
+      </p>
+      {answered && (
+        <button
+          type="button"
+          class="btn"
+          ref={nextRef}
+          onClick={() => {
+            if (isLast) onDone(answers.filter(Boolean).length >= b.min);
+            else {
+              setAnswered(false);
+              focusSoon(cardRef);
+            }
+          }}
+        >
+          {isLast ? `${NEXT} (správne ${answers.filter(Boolean).length} z ${b.items.length})` : 'Ďalšie upozornenie'}
+        </button>
+      )}
+    </>
+  );
+}
+
+/** PIN game: pick a PIN, then the guesser tries codes on the lock screen. A weak PIN opens; pick again. */
+function PinStep({ b, cast, wallpaper, onDone }: BeatProps<PinBeat>) {
+  const [first, setFirst] = useState<string | null>(null);
+  const [pick, setPick] = useState<string | null>(null);
+  const [shownTries, setShownTries] = useState(0);
+  const nextRef = useRef<HTMLButtonElement>(null);
+  const firstOptRef = useRef<HTMLButtonElement>(null);
+  const opt = b.options.find((o) => o.id === pick);
+  const attempt = opt ? pinAttempt(b.guesses, opt.code) : null;
+  const guesser = cast.find((c) => c.id === b.guesser)?.name ?? b.guesser;
+  const finished = !!attempt && shownTries >= attempt.tries.length;
+  useEffect(() => {
+    if (!attempt || finished) return;
+    if (reducedMotion()) {
+      setShownTries(attempt.tries.length);
+      return;
+    }
+    const t = setTimeout(() => setShownTries((n) => n + 1), 550);
+    return () => clearTimeout(t);
+  }, [pick, shownTries]);
+  useEffect(() => {
+    if (finished) {
+      beep(attempt?.opened ? 300 : 880, 0.15);
+      focusSoon(nextRef);
+    }
+  }, [finished]);
+
+  if (opt && attempt) {
+    const tries = attempt.tries.slice(0, shownTries);
+    return (
+      <>
+        <div class="beat-body">
+          <PhoneFrame wallpaper={wallpaper}>
+            <div class={`pin-lock${finished ? (attempt.opened ? ' opened' : ' held') : ''}`} role="group" aria-label={`Zamknutá obrazovka. ${guesser} skúša PIN.`}>
+              <p class="pin-title">{finished ? (attempt.opened ? 'Odomknuté' : 'Zamknuté') : `${guesser} skúša…`}</p>
+              <ul class="pin-tries">
+                {tries.map((code, i) => {
+                  const hit = attempt.opened && i === attempt.tries.length - 1;
+                  return (
+                    <li key={i} class={hit ? 'hit' : 'miss'}>
+                      <span class="code">{code}</span> <span>{hit ? '✓ sedí' : '✗ nesedí'}</span>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+            {finished && attempt.opened && b.weak_phone && <PhoneView v={b.weak_phone} />}
+          </PhoneFrame>
+          {finished && <Dialogue lines={attempt.opened ? b.weak_result : b.strong_result} cast={cast} />}
+        </div>
+        <p class="sr-only" aria-live="polite">
+          {finished ? (attempt.opened ? `${guesser} telefón odomkla.` : `${guesser} telefón neodomkla.`) : ''}
+        </p>
+        {finished && (
+          <>
+            <p class={`calm${attempt.opened ? ' retry' : ''}`}>
+              <b>{opt.code}:</b> {opt.why}
+            </p>
+            <button
+              type="button"
+              class="btn"
+              ref={nextRef}
+              onClick={() => {
+                if (attempt.opened) {
+                  setPick(null);
+                  setShownTries(0);
+                  focusSoon(firstOptRef);
+                } else onDone(first === opt.id);
+              }}
+            >
+              {attempt.opened ? 'Skúsiť iný PIN' : NEXT}
+            </button>
+          </>
+        )}
+      </>
+    );
+  }
+  return (
+    <>
+      <Setting text={b.setting} />
+      {b.prompt.length > 0 && <Dialogue lines={b.prompt} cast={cast} />}
+      <p class="question">{b.question}</p>
+      <div class="choices pin-options">
+        {b.options.map((o, i) => (
+          <button
+            key={o.id}
+            type="button"
+            class="choice"
+            data-pin={o.id}
+            ref={i === 0 ? firstOptRef : undefined}
+            onClick={() => {
+              if (first === null) setFirst(o.id);
+              setPick(o.id);
+              setShownTries(0);
+            }}
+          >
+            <span class="k" aria-hidden="true">
+              {LETTERS[i]}
+            </span>
+            <span>{o.label}</span>
+          </button>
+        ))}
+      </div>
+    </>
+  );
+}
+
+const METER = ['Prázdne', 'Ľahko uhádnuteľné', 'Ešte krátke', 'Ťažko uhádnuteľné'];
+
+/** Password builder: tap words into a sentence; personal words and short sentences are weak. */
+function PasswordStep({ b, cast, onDone }: BeatProps<PasswordBeat>) {
+  const [picked, setPicked] = useState<string[]>([]);
+  const [checks, setChecks] = useState<PasswordCheck[]>([]);
+  const [msg, setMsg] = useState('');
+  const doneRef = useRef<HTMLButtonElement>(null);
+  const strongCheck = checks.find((c) => c.kind === 'strong');
+  const level = passwordLevel(b.tiles, picked, b.min_words);
+  const word = (id: string) => b.tiles.find((t) => t.id === id)?.text ?? '';
+  const check = () => {
+    const c = checkPassword(b.tiles, picked, b.min_words);
+    setChecks([...checks, c]);
+    setMsg(c.kind === 'personal' ? c.hint : c.kind === 'short' ? b.weak_short : b.strong);
+    beep(c.kind === 'strong' ? 880 : 300, 0.12);
+    if (c.kind === 'strong') focusSoon(doneRef);
+  };
+  if (strongCheck) {
+    return (
+      <>
+        <p class="pw-built done" aria-label={`Heslo: ${picked.map(word).join('')}`}>
+          {picked.map(word).join('')}
+        </p>
+        <p class="calm" role="status">
+          {msg}
+        </p>
+        <Dialogue lines={b.result} cast={cast} />
+        <button type="button" class="btn" ref={doneRef} onClick={() => onDone(checks[0]?.kind === 'strong')}>
+          {NEXT}
+        </button>
+      </>
+    );
+  }
+  return (
+    <>
+      <Setting text={b.setting} />
+      {b.prompt.length > 0 && <Dialogue lines={b.prompt} cast={cast} />}
+      <p class="question">Ťukaj na slová v poradí, v akom ich chceš mať v hesle. Ťuknutím na slovo v hesle ho vrátiš.</p>
+      <div class="pw-tiles" role="group" aria-label="Slová na výber">
+        {b.tiles.map((t) => {
+          const on = picked.includes(t.id);
+          return (
+            <button key={t.id} type="button" class="pw-tile" data-tile={t.id} aria-pressed={on} disabled={on} onClick={() => setPicked([...picked, t.id])}>
+              {t.text}
+            </button>
+          );
+        })}
+      </div>
+      <div class="pw-built" role="group" aria-label="Tvoje heslo">
+        {picked.length === 0 ? (
+          <span class="muted">Zatiaľ prázdne</span>
+        ) : (
+          picked.map((id) => (
+            <button key={id} type="button" class="pw-word" aria-label={`Vrátiť slovo ${word(id)}`} onClick={() => setPicked(picked.filter((x) => x !== id))}>
+              {word(id)}
+            </button>
+          ))
+        )}
+      </div>
+      <div class={`pw-meter l${level}`} role="img" aria-label={`Sila hesla: ${METER[level]}`}>
+        <span />
+        <span />
+        <span />
+        <b aria-hidden="true">{METER[level]}</b>
+      </div>
+      <p class={`tip${msg ? ' flag' : ''}`} aria-live="polite">
+        {msg || `Aspoň ${b.min_words} slová, ktoré o tebe nikto nevie.`}
+      </p>
+      <div class="row">
+        <button type="button" class="btn" disabled={picked.length === 0} onClick={check}>
+          Skontrolovať heslo
+        </button>
+        {picked.length > 0 && (
+          <button type="button" class="btn alt" onClick={() => setPicked([])}>
+            Vymazať
+          </button>
+        )}
+      </div>
+    </>
+  );
+}
+
+/** The hero teaches someone: the student asks, the player picks the hero's answer. */
+function TeachStep({ b, cast, onDone }: BeatProps<TeachBeat>) {
+  const [i, setI] = useState(0);
+  const [answers, setAnswers] = useState<(string | null)[]>(() => b.questions.map(() => null));
+  const nextRef = useRef<HTMLButtonElement>(null);
+  const q = b.questions[i];
+  if (!q) return null;
+  const picked = answers[i] ?? null;
+  const right = q.options.find((o) => o.correct);
+  const ok = picked !== null && picked === right?.id;
+  const nRight = b.questions.filter((qq, k) => qq.options.find((o) => o.correct)?.id === answers[k]).length;
+  const lastQ = i === b.questions.length - 1;
+  return (
+    <>
+      <Setting text={b.setting} />
+      <p class="quiz-count">
+        Otázka {i + 1} z {b.questions.length}
+      </p>
+      <Dialogue key={i} lines={[{ speaker: b.student, text: q.question }]} cast={cast} />
+      <p class="question">Čo Kubo odpovie?</p>
+      <div class="choices">
+        {q.options.map((o, k) => (
+          <button
+            key={o.id}
+            type="button"
+            class={`choice${picked !== null && o.correct ? ' right' : ''}${picked === o.id && !o.correct ? ' wrong' : ''}`}
+            data-quiz-option={o.id}
+            aria-disabled={picked !== null}
+            onClick={() => {
+              if (picked !== null) return;
+              setAnswers((prev) => (prev[i] != null ? prev : prev.map((a, j) => (j === i ? o.id : a))));
+              beep(o.correct ? 880 : 300, 0.12);
+              focusSoon(nextRef);
+            }}
+          >
+            <span class="k" aria-hidden="true">
+              {LETTERS[k]}
+            </span>
+            <span>{o.text}</span>
+            {picked !== null && o.correct && <span class="quiz-mark">✓ Správna odpoveď</span>}
+            {picked === o.id && !o.correct && <span class="quiz-mark">✗ Tvoja odpoveď</span>}
+          </button>
+        ))}
+      </div>
+      <p class="tip" aria-live="polite">
+        {picked === null ? 'Vyber jednu odpoveď.' : `${ok ? 'Správne.' : `Tentoraz nie. Správne je ${LETTERS[q.options.findIndex((o) => o.correct)] ?? ''}.`} ${q.feedback}`}
+      </p>
+      {picked !== null && (
+        <button type="button" class="btn" ref={nextRef} onClick={() => (lastQ ? onDone(nRight >= b.min) : setI(i + 1))}>
+          {lastQ ? `${NEXT} (správne ${nRight} z ${b.questions.length})` : 'Ďalšia otázka'}
+        </button>
+      )}
+    </>
+  );
+}
+
+function BeatStep(props: BeatProps<Beat>) {
+  const { b } = props;
+  switch (b.type) {
+    case 'scene':
+      return <SceneStep {...props} b={b} />;
+    case 'choice':
+      return <ChoiceStep {...props} b={b} />;
+    case 'clues':
+      return <CluesStep {...props} b={b} />;
+    case 'swipe':
+      return <SwipeStep {...props} b={b} />;
+    case 'pin':
+      return <PinStep {...props} b={b} />;
+    case 'password':
+      return <PasswordStep {...props} b={b} />;
+    case 'teach':
+      return <TeachStep {...props} b={b} />;
+  }
+  return null;
 }
 
 interface Props {
@@ -29,6 +538,8 @@ interface Props {
   track: Track;
   progress: Progress;
   help: Help;
+  /** The wallpaper of the hero's phone. */
+  wallpaper: WallpaperId;
   /** The next episode, when it exists and is unlocked after this one. */
   nextEpisode: Episode | null;
   onProgress: (p: Progress) => void;
@@ -36,19 +547,18 @@ interface Props {
   onAgain: () => void;
   onList: () => void;
   onComplete?: () => void;
-  /** Set while rendering: true during the quiz, when leaving would lose the answers (stars are saved at the end). */
+  /** Set while rendering: true once a scored beat is done, when leaving would lose the stars (saved at the end). */
   busyRef?: { current: boolean };
 }
 
-/** Plays one „Môj prvý telefón“ episode: the scenes, the „Bezpečnostný detektív“ quiz, then the end card. */
+/** Plays one „Môj prvý telefón“ episode: its beats in order, then the end card with the reward. */
 export function EpisodeView(props: Props) {
   const { e, track } = props;
-  const [stage, setStage] = useState<EpisodeStage>({ kind: 'scene', i: 0 });
-  const [answers, setAnswers] = useState<(string | null)[]>(() => e.quiz.questions.map(() => null));
+  const [stage, setStage] = useState<EpisodeStage>({ kind: 'beat', i: 0 });
+  const [results, setResults] = useState<(boolean | undefined)[]>(() => e.beats.map(() => undefined));
   const [info, setInfo] = useState<{ stars: number; rankBefore: string; rankAfter: string } | null>(null);
-  const nextRef = useRef<HTMLButtonElement>(null);
   const { busyRef } = props;
-  if (busyRef) busyRef.current = stage.kind === 'quiz';
+  if (busyRef) busyRef.current = stage.kind === 'beat' && results.some((r) => r !== undefined);
   useEffect(
     () => () => {
       if (busyRef) busyRef.current = false;
@@ -58,110 +568,50 @@ export function EpisodeView(props: Props) {
   const isLast = track.cases[track.cases.length - 1] === e.id;
   const onComplete = props.onComplete && isLast && isTrackComplete(props.progress, track) ? props.onComplete : undefined;
 
-  const advance = () => {
+  const finishBeat = (scored?: boolean) => {
+    if (stage.kind !== 'beat') return;
+    const r = results.map((x, k) => (k === stage.i && scored !== undefined ? scored : x));
+    setResults(r);
     const next = nextEpisodeStage(e, stage);
-    if (next.kind === 'end' && stage.kind !== 'end') {
-      const stars = episodeStars(e, answers);
+    if (next.kind === 'end') {
+      const stars = episodeStars(e, r);
       const before = rankFor(track.ranks, trackStars(props.progress, track)).name;
       const p = recordCase(props.progress, e.id, stars);
       const after = rankFor(track.ranks, trackStars(p, track)).name;
       setInfo({ stars, rankBefore: before, rankAfter: after });
       props.onProgress(p);
       beep(1046, 0.3);
-    } else {
-      beep(520, 0.1);
-    }
+    } else beep(520, 0.1);
     setStage(next);
   };
 
-  if (stage.kind === 'scene') {
-    const sc = e.scenes[stage.i];
-    if (!sc) return null;
-    const lastScene = stage.i === e.scenes.length - 1;
+  if (stage.kind === 'beat') {
+    const b = e.beats[stage.i];
+    if (!b) return null;
     return (
-      <section class="screen" data-episode-scene={stage.i + 1}>
-        <StageHeading key={`scene-${stage.i}`}>
-          {track.item_label} {e.number} · Scéna {stage.i + 1}: {sc.title}
+      <section class="screen episode" data-beat={stage.i + 1} data-beat-type={b.type}>
+        <StageHeading key={`beat-${stage.i}`}>
+          {track.item_label} {e.number} · {e.day} · {b.title}
         </StageHeading>
-        {sc.setting && <p class="scene-setting">{sc.setting}</p>}
-        {sc.artefact && <Artefact a={sc.artefact} />}
-        <Dialogue lines={sc.lines} cast={track.cast} />
-        <div class="row">
-          <button type="button" class="btn" onClick={advance}>
-            {lastScene ? 'Ďalej: kvíz' : 'Ďalšia scéna'}
-          </button>
-          {stage.i > 0 && (
-            <button type="button" class="btn alt" onClick={() => setStage({ kind: 'scene', i: stage.i - 1 })}>
-              Predchádzajúca scéna
-            </button>
-          )}
-        </div>
-      </section>
-    );
-  }
-
-  if (stage.kind === 'quiz') {
-    const q = e.quiz.questions[stage.i];
-    if (!q) return null;
-    const picked = answers[stage.i] ?? null;
-    const right = q.options.find((o) => o.correct);
-    const ok = picked !== null && picked === right?.id;
-    const pick = (id: string) => {
-      if (picked !== null) return;
-      const at = stage.i;
-      // Functional update: two taps in one frame can never replace the first answer (sceptic 8).
-      setAnswers((prev) => (prev[at] != null ? prev : prev.map((a, i) => (i === at ? id : a))));
-      beep(id === right?.id ? 880 : 300, 0.12);
-      requestAnimationFrame(() => nextRef.current?.focus());
-    };
-    const lastQ = stage.i === e.quiz.questions.length - 1;
-    return (
-      <section class="screen" data-quiz={stage.i + 1}>
-        <StageHeading key={`quiz-${stage.i}`}>{e.quiz.title}</StageHeading>
-        <p class="quiz-count">
-          Otázka {stage.i + 1} z {e.quiz.questions.length}
-        </p>
-        <p>{q.question}</p>
-        <div class="choices">
-          {q.options.map((o, i) => (
-            <button
-              key={o.id}
-              type="button"
-              class={`choice${picked !== null && o.correct ? ' right' : ''}${picked === o.id && !o.correct ? ' wrong' : ''}`}
-              data-quiz-option={o.id}
-              aria-disabled={picked !== null}
-              onClick={() => pick(o.id)}
-            >
-              <span class="k" aria-hidden="true">
-                {LETTERS[i]}
-              </span>
-              <span>{o.text}</span>
-              {/* Not by colour alone (WCAG 1.4.1, QA 3): a visible mark on the right answer and on a wrong pick. */}
-              {picked !== null && o.correct && <span class="quiz-mark">✓ Správna odpoveď</span>}
-              {picked === o.id && !o.correct && <span class="quiz-mark">✗ Tvoja odpoveď</span>}
-            </button>
+        <ol class="beat-dots" aria-label={`Krok ${stage.i + 1} z ${e.beats.length}`}>
+          {e.beats.map((x, k) => (
+            <li key={k} class={`${k < stage.i ? 'done' : k === stage.i ? 'now' : ''}${x.type === 'scene' ? '' : ' star'}`} />
           ))}
-        </div>
-        <p class="tip" aria-live="polite">
-          {picked === null ? 'Vyber jednu možnosť.' : `${ok ? 'Správne.' : `Tentoraz nie. Správne je ${LETTERS[q.options.findIndex((o) => o.correct)] ?? ''}.`} ${q.feedback}`}
-        </p>
-        {picked !== null && (
-          <button type="button" class="btn" ref={nextRef} onClick={advance}>
-            {lastQ ? 'Ukázať výsledok' : e.quiz.button}
-          </button>
-        )}
+        </ol>
+        <BeatStep key={stage.i} b={b} cast={track.cast} wallpaper={props.wallpaper} onDone={finishBeat} />
       </section>
     );
   }
 
+  const wpName = track.phone?.wallpapers.find((w) => w.id === e.reward.wallpaper)?.name ?? e.reward.wallpaper;
   return (
     <section class="screen" data-screen="episode-end">
       <StageHeading>
-        {track.item_label} {e.number} · {e.title}
+        {track.item_label} {e.number} · {e.day} · {e.title}
       </StageHeading>
       {info && (
         <p class="done-line">
-          Správne odpovede: {info.stars} z {e.quiz.questions.length} <Stars count={info.stars} max={e.quiz.questions.length} big />
+          Hviezdy: {info.stars} z {maxStars(e)} <Stars count={info.stars} max={maxStars(e)} big />
           {info.rankAfter !== info.rankBefore && (
             <>
               <br />
@@ -170,6 +620,15 @@ export function EpisodeView(props: Props) {
           )}
         </p>
       )}
+      <section class="closed reward" aria-labelledby="ep-reward-h">
+        <h3 id="ep-reward-h">{track.phone?.title ?? 'Telefón'}</h3>
+        <p>
+          ✓ <b>{e.reward.item}</b> je nastavené.
+        </p>
+        <p>
+          <WallpaperSwatch id={e.reward.wallpaper} /> Nová tapeta: <b>{wpName}</b>. Vybrať ju môžeš pri zozname dielov.
+        </p>
+      </section>
       <section class="closed" aria-labelledby="ep-rule-h">
         <h3 id="ep-rule-h">Pravidlo</h3>
         <p class="rule">{e.rule}</p>
@@ -198,7 +657,7 @@ export function EpisodeView(props: Props) {
           Späť na diely
         </button>
         <button type="button" class="btn alt" onClick={props.onAgain}>
-          Pozrieť znova
+          Hrať znova
         </button>
       </div>
       <HelpLine help={props.help} />

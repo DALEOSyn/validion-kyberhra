@@ -1,0 +1,159 @@
+# „Môj prvý telefón“, 2. diel „Kryštály zadarmo“ (rework, Roman 2026-12-10: package C). Built from VALIDION's script
+# „2. diel: Heslo je ako tajný kľúč“ (docs/epizody/PRVY-TELEFON.md). Roblox and Robux are replaced by the fictional
+# game Kryptoria and its crystals (Red Line 1). Schema: docs/CONTENT_SCHEMA.md §14. No exclamation marks (Red Line 5).
+id: d2-krystaly-zadarmo
+track: telefon
+number: 2
+title: Kryštály zadarmo
+day: Deň 3
+summary: Falošný správca hry chce Kubovo heslo. Nájdi stopy a postav heslo, ktoré nikto neuhádne.
+sources:
+  - sk-skcert-online-games-2020
+  - eu-bik-gaming-teachers
+  - eu-bik-ie-scams-young-2026
+  - eu-esas-ai-scams-factsheet-sk
+  - sk-skcert-passwords-2018
+  - sk-csirt-passwords-infographic-2024
+  - sk-skcert-hacked-accounts-2018
+  - sk-skcert-nova-vlna-2025
+  - sk-zodpovedne-hry
+risk: [stranger]
+
+beats:
+  - type: scene
+    title: Drak na leveli 12
+    setting: Streda poobede. Kubo hrá Kryptoriu, Ema sa pozerá.
+    phone:
+      kind: notification
+      header: Kryptoria
+      meta: "16:40"
+      aria_label: Upozornenie z hry Kryptoria o novej súkromnej správe
+      lines:
+        - Nová súkromná správa od Kryptoria_Admin2026
+    lines:
+      - { speaker: kubo, text: "Ema, pozri. Môj drak má už level 12." }
+      - { speaker: ema, text: "Môžem ho pohladkať?" }
+      - { speaker: kubo, text: "Je v telefóne, Ema." }
+      - { speaker: kubo, text: "Počkaj. Píše mi správca hry." }
+
+  - type: clues
+    title: Správa od „správcu“
+    prompt: Ťukni na časti správy, ktoré ti nesedia. Nájdi aspoň 3 stopy.
+    min_clues: 3
+    evidence:
+      kind: chat
+      label: Súkromná správa v Kryptorii
+      header: Kryptoria · súkromná správa
+      meta: "16:40"
+      aria_label: Súkromná správa v hre od používateľa Kryptoria_Admin2026
+      lines:
+        - style: sender
+          segments:
+            - text: Kryptoria_Admin2026
+              clue:
+                id: name
+                hint: "Stopa: slovo Admin si do mena môže dať hocikto. Meno nie je dôkaz, že píše správca."
+        - segments:
+            - text: "Ahoj Kubo. "
+              decoy: Toto nie je stopa. Tvoju prezývku v hre vidí každý.
+            - text: Vyhrávaš 5 000 kryštálov.
+              clue:
+                id: prize
+                hint: "Stopa: výhra, o ktorú nikto nežiadal. To je častá návnada."
+        - segments:
+            - text: Pošli nám meno a heslo k účtu.
+              clue:
+                id: password
+                hint: "Stopa: skutočný správca hry heslo nikdy nepýta."
+        - segments:
+            - text: Máš 10 minút, potom výhra prepadne.
+              clue:
+                id: hurry
+                hint: "Stopa: zhon. Chcú, aby nebol čas premýšľať ani sa niekoho opýtať."
+        - segments:
+            - text: Tvoj drak bude najsilnejší v celej hre.
+              decoy: Toto je lákadlo, nie stopa. Dôležité je, čo od teba chcú.
+
+  - type: choice
+    title: Čo s tou správou?
+    question: Čo Kubo urobí?
+    options:
+      - id: send
+        text: Pošlem meno a heslo, kým výhra neprepadne.
+        outcome: bad
+        phone:
+          kind: notification
+          header: Kryptoria
+          meta: "16:52"
+          aria_label: Upozornenie z hry o prihlásení z nového zariadenia
+          lines:
+            - Prihlásenie z nového zariadenia.
+        result:
+          - { speaker: kubo, text: "Neviem sa prihlásiť. A drak je preč." }
+          - { speaker: otec, text: "Niekto má tvoje heslo. Nehanbi sa, vyriešime to spolu." }
+          - { speaker: mama, text: "Zmeníme heslo a napíšeme podpore priamo v aplikácii hry." }
+        calm: Toto sa môže stať komukoľvek. Hneď to povedz dospelému a spolu heslo zmeňte.
+      - id: ask-admin
+        text: Opýtam sa ho, či je to naozaj pravda.
+        outcome: bad
+        phone:
+          kind: chat
+          header: Kryptoria_Admin2026
+          meta: "16:44"
+          aria_label: Odpoveď falošného správcu
+          lines:
+            - Áno, je to pravda. Ponáhľaj sa.
+        result:
+          - { speaker: kubo, text: "Vraj je to pravda." }
+          - { speaker: otec, text: "Podvodník vždy povie, že je to pravda. Overuje sa to inou cestou." }
+          - { speaker: otec, text: "Otvor hru priamo v aplikácii a pozri, či tam nejaká výhra je." }
+        calm: Toto sa môže stať komukoľvek. Neodpisuj mu a ukáž správu dospelému, ktorému dôveruješ.
+      - id: show
+        text: Neodpíšem. Správu ukážem otcovi.
+        outcome: best
+        tells_adult: true
+        result:
+          - { speaker: otec, text: "Dobre, že ukazuješ. Heslo nikto z hry nepotrebuje." }
+          - { speaker: otec, text: "Otvoríme hru priamo v aplikácii. Pozri, žiadna výhra tam nie je." }
+          - { speaker: kubo, text: "Tak ho nahlásim a zablokujem." }
+
+  - type: scene
+    title: Otcovo priznanie
+    setting: Večer pri večeri.
+    lines:
+      - { speaker: otec, text: "Mám priznanie. Kedysi som mal jedno heslo na všetko." }
+      - { speaker: kubo, text: "A čo sa stalo?" }
+      - { speaker: otec, text: "Niekto ho zistil z jednej starej stránky. Potom ho skúšal aj na môj e-mail." }
+      - { speaker: mama, text: "Celý víkend sme menili heslá. Odvtedy má otec každé heslo iné." }
+      - { speaker: otec, text: "Tak poď. Ukážem ti, ako sa robí heslo z vety." }
+
+  - type: password
+    title: Heslo z vety
+    prompt:
+      - { speaker: otec, text: "Vyber slová, ktoré spolu tvoria čudnú vetu. Čím dlhšia, tým lepšia." }
+      - { speaker: ema, text: "Daj tam Ema. Ja som najlepšie slovo." }
+    tiles:
+      - { id: kubo, text: Kubo, personal: "Vlastné meno do hesla nedávaj. Uhádne ho každý." }
+      - { id: modry, text: Modrý }
+      - { id: ema, text: Ema, personal: "Meno sestry pozná celá trieda. Skús iné slovo." }
+      - { id: kaktus, text: Kaktus }
+      - { id: rok, text: "2015", personal: "Rok narodenia sa skúša ako jeden z prvých." }
+      - { id: tancuje, text: Tancuje }
+      - { id: na, text: Na }
+      - { id: streche, text: Streche }
+      - { id: potichu, text: Potichu }
+    min_words: 4
+    weak_short: Ešte je to krátke. Pridaj ďalšie slová, aspoň štyri.
+    strong: Silné heslo. Dlhá veta, ktorú nikto nečaká, a ľahko sa pamätá. Tento príklad nepoužívaj, svoju vetu vymysli inú.
+    result:
+      - { speaker: otec, text: "Takú vetu si zapamätáš. A pre každý účet vymysli inú." }
+      - { speaker: mama, text: "Keď ich bude veľa, pomôžeme ti uložiť ich do aplikácie na heslá." }
+      - { speaker: ema, text: "Moja veta je: Ema je najlepšia." }
+      - { speaker: kubo, text: "Ema, to je zlé heslo. Je v ňom tvoje meno." }
+
+rule: Keď niekto pýta heslo, tak ho nedaj. Heslo je dlhá veta, pre každý účet iná.
+if_it_happened:
+  - Toto sa môže stať komukoľvek. Dá sa to napraviť.
+  - Povedz to dospelému, ktorému dôveruješ, čo najskôr. Spolu heslo zmeníte a skontrolujete účet.
+  - Ak máš rovnaké heslo aj inde, zmeňte ho aj tam.
+reward: { item: Silné heslá, wallpaper: krystaly }
