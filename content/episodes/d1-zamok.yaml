@@ -17,6 +17,7 @@ sources:
   - sk-zodpovedne-osobne-udaje
   - eu-bik-ie-scams-young-2026
   - eu-youreurope-emergency-faq-sk
+  - sk-zodpovedne-internetove-podvody
 risk: [stranger]
 
 beats:
@@ -141,7 +142,7 @@ beats:
         outcome: bad
         result:
           - { speaker: kubo, text: "Odpísal mi. Vraj mám poslať ešte celé meno a mamino číslo." }
-          - { speaker: mama, text: "Tak dosť. Meno a telefónne čísla sú osobné údaje." }
+          - { speaker: mama, text: "Počkaj. Meno a telefónne čísla sú osobné údaje." }
           - { speaker: mama, text: "Ďalej mu nepíš. Ukáž mi celú správu a spolu ho zablokujeme." }
         calm: Toto sa môže stať komukoľvek. Cudzím neodpisuj a ukáž správu dospelému, ktorému dôveruješ.
       - id: ask

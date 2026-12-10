@@ -95,7 +95,7 @@ beats:
           - { speaker: babka, text: "Poslala som ho. A teraz mi nejdú správy." }
           - { speaker: otec, text: "Niekto sa dostal do babkinho účtu. Nič sa nebojte, opravíme to spolu." }
           - { speaker: mama, text: "Kód z SMS je ako kľúč od účtu. Ten nedávame nikomu." }
-        calm: Toto sa môže stať komukoľvek. Hneď to povedzte rodičom a spolu účet zabezpečte.
+        calm: Toto sa môže stať komukoľvek. Hneď to povedz dospelému, ktorému dôveruješ, a spolu účet zabezpečte.
       - id: reply
         text: Odpíš mu a opýtaj sa, či je to naozaj on.
         outcome: bad
@@ -134,4 +134,4 @@ if_it_happened:
   - Toto sa môže stať komukoľvek. Nie je to hanba.
   - Keď už kód niekto má, povedz to hneď dospelému, ktorému dôveruješ. Spolu odhláste cudzie zariadenie, zapnite overenie v dvoch krokoch a varujte známych.
   - Keď píše niekto z rodiny z nového čísla, zavolaj mu na staré, uložené číslo.
-reward: { item: Ochrana babkinho účtu, wallpaper: hviezdy }
+reward: { item: Kód z SMS nikomu, wallpaper: hviezdy }

@@ -7,7 +7,7 @@ track: telefon
 number: 3
 title: Neznáme číslo
 day: Deň 5
-summary: Kubo je s Emou sám doma. Telefón pípa a zvoní. Čomu sa dá veriť?
+summary: Kubo je s Emou doma. Telefón pípa a zvoní. Čomu sa dá veriť?
 sources:
   - sk-nks-prvy-smartfon-2025
   - sk-skcert-rodicovska-kontrola-2018
@@ -19,11 +19,12 @@ sources:
   - eu-youreurope-emergency-faq-sk
   - sk-minv-pk-podvod-leaflet
   - sk-skcert-smishing-2021
+  - sk-zodpovedne-internetove-podvody
 risk: [stranger]
 
 beats:
   - type: scene
-    title: Sami doma
+    title: Piatok poobede
     setting: Piatok poobede. Mama je v obchode, otec ešte v práci.
     phone:
       kind: lock
@@ -121,7 +122,7 @@ beats:
       - { speaker: kubo, text: "Nový telefón. Ale veď už jeden mám." }
       - { speaker: otec, text: "Ja by som bral. Môj je starší ako Ema." }
       - { speaker: mama, text: "Výhra bez súťaže je pasca. Na odkaz neťukáme a číslo zablokujeme." }
-      - { speaker: mama, text: "Aj to neznáme číslo zablokujeme. Ste v bezpečí." }
+      - { speaker: mama, text: "Zablokujeme aj číslo, ktoré volalo. Dobre, že ste to ukázali." }
       - { speaker: otec, text: "A keby ti cudzí písal alebo sľuboval darčeky, hneď to ukáž nám. Alebo volaj 116 111." }
 
 rule: Keď píše alebo volá neznáme číslo, tak nič neťukaj a ukáž to dospelému.
@@ -129,4 +130,4 @@ if_it_happened:
   - Toto sa môže stať komukoľvek. Nie je to hanba.
   - Keď už niečo o sebe cudziemu prezradíš, povedz to hneď dospelému, ktorému dôveruješ.
   - Keď už na odkaz ťukneš alebo tam niečo napíšeš, povedz to dospelému. Ak tam bolo heslo, spolu ho zmeňte.
-reward: { item: Neznáme čísla, wallpaper: vlny }
+reward: { item: Blokovanie neznámych čísel, wallpaper: vlny }

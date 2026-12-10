@@ -680,7 +680,7 @@ export function EpisodeView(props: Props) {
       <section class="closed reward" aria-labelledby="ep-reward-h">
         <h3 id="ep-reward-h">{track.phone?.title ?? 'Telefón'}</h3>
         <p>
-          ✓ Nastavené: <b>{e.reward.item}</b>
+          <span aria-hidden="true">✓</span> Nastavené: <b>{e.reward.item}</b>
         </p>
         <p>
           <WallpaperSwatch id={e.reward.wallpaper} /> Nová tapeta: <b>{wpName}</b>. Vybrať ju môžeš pri zozname dielov.

@@ -1595,7 +1595,9 @@ a.btn {
   cursor: pointer;
 }
 .pw-tile[aria-disabled='true'] {
-  opacity: 0.35;
+  color: var(--muted);
+  background: var(--paper-line);
+  border-style: dashed;
   cursor: default;
 }
 .pw-built {
