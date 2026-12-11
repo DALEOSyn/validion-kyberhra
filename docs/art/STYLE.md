@@ -1,6 +1,6 @@
 # Style sheet (VALIDION art)
 
-Owner: `art-director`. Status: **draft v0.2 (2026-12-11, after the first sceptic-reviewer and learning-psychologist review), awaiting their re-review.** No asset is drawn from this sheet until both pass it.
+Owner: `art-director`. Status: **v0.2 passed sceptic-reviewer and learning-psychologist (2026-12-11). v0.3 (2026-12-11, after batch 1): §4.2 rim rule (back rim + amber rim) and §11 repo SVGO config; these two changes go to both reviewers with batch 1.**
 Read with `docs/art/BRIEF.md` (what is needed) and `docs/art/TICKETS.md` (what to draw now). CLAUDE.md and its Red Lines win over this file.
 
 Units: all measurements are in SVG user units on the master canvas named in each section (512×512 for portraits and marks, 1600×900 for key art). "Display" means CSS pixels on screen.
@@ -45,7 +45,7 @@ Test of the family: put Mira, Sára and Kubo N portraits side by side at 96 px. 
 - No highlights except: one small white eye highlight, and Dax's polish (section 8).
 - **No gradients, filters, blur, drop shadows, masks or opacity** in portraits and marks. Key art may use **one** linear gradient for the sky or the window light, and `opacity` on that gradient only.
 - Light comes from the upper left in every asset.
-- Value contrast: Hair and face are separated by the outline (junior, telefon) or by a 4-unit outline in the hair shade (teen). Never change a character's skin or hair colour to meet a contrast number. The figure's outer edge against its backdrop disc at least **3:1** (WCAG 1.4.11; `art-checker` measures it from the fills). In junior and telefon the outline is the edge, so the outline colour against the disc counts; in teen (thin outline) the fill or the amber rim must reach 3:1 against the slate disc.
+- Value contrast: Hair and face are separated by the outline (junior, telefon) or by a 4-unit outline in the hair shade (teen). Never change a character's skin or hair colour to meet a contrast number. The figure's outer edge against its backdrop disc at least **3:1** (WCAG 1.4.11; `art-checker` measures it from the fills). In junior and telefon the outline is the edge, so the outline colour against the disc counts; in teen (thin outline) the fill or the rim (back rim or amber rim, §4.2) must reach 3:1 against the slate disc along the whole edge, both sides.
 
 ## 4 Palettes (literal values; tied to `src/styles/tokens.css`)
 
@@ -89,7 +89,10 @@ Use only these values in a track's assets, plus the shared skin and hair ramps (
 | NAHRÁVAME light, lamp | `#e0533f` / glow `#ff9b8c` | `--bad` (glow) |
 
 Amber is the only accent. Mint appears at most on one small object per image. The red NAHRÁVAME light is a story prop, not an accent.
-**Rim rule:** dark hair (`#1f2330`, `#2b2118`) on the slate disc would fall under 3:1, so every teen portrait gets an amber rim: a 6-unit `#f0c060` stroke along the lit (upper-left) edge of the hair and shoulder. This is the track's editorial signature.
+**Rim rule (v0.3, 2026-12-11, after batch 1):** the teen clothes and most hair colours are darker than the slate disc and no dark colour can reach 3:1 against it, so every teen figure gets a light rim along its **whole** outer edge, in two parts:
+1. **Back rim** in muted `#b3bac4` (3.9:1 on slate): straight after the disc, one under-layer that strokes each outer silhouette path (back hair, bun, front hair, hood, the shoulder top line as an open path, never the disc arc) at **16** units. Everything else is drawn on top, so only about 6 units show outside the figure, and none on the face.
+2. **Amber rim** `#f0c060` (4.5:1): a 6-unit stroke along the lit (upper-left) edge of the hair and the left shoulder, drawn on top of the back rim. This is the track's editorial signature (the key light); the muted rim is the cool back light.
+Skin that touches the disc (neck sides) uses the skin base, which is at least 3:1 on slate for every base in 4.4 from `#c99a74` up; the shade tone goes only under the chin. Bases from `#c98f6b` down get the back rim along the neck sides too.
 
 ### 4.3 Telefon „Môj prvý telefón“: soft rounded, evening blue, cosy
 
@@ -244,7 +247,7 @@ Only three groups change between expressions: **eyes, brows, mouth**. Head, hair
 - No `<image>`, rasters, fonts, `<script>`, `on*=` attributes, `<a>`, `<foreignObject>`, `data:` or `javascript:` URIs, `<metadata>`, comments, editor attributes or author names. `href`/`xlink:href` and `url()` may only reference a same-file `#id`. No `@import`. No `<animate>`, `<animateMotion>`, `<animateTransform>` or `<set>` (same list as `art-checker`).
 - Accessibility lives in the game, not in the file: no `<title>`/`<desc>` (alt text comes from YAML via `art-integrator`).
 - **ids:** only when something references them (a gradient in key art), and prefixed with the file stem (`key-junior-sky`) so inline SVGs never collide. Group names are not needed.
-- Coordinates rounded to whole units (key art) or one decimal (marks, glyphs). Optimise with the pinned SVGO (`npx --no-install svgo <file>`), keep the result readable.
+- Coordinates rounded to whole units (key art) or one decimal (marks, glyphs). Optimise with the pinned SVGO and the repo's **`svgo.config.mjs`** (from the repo root: `npx --no-install svgo --config svgo.config.mjs <file>`), keep the result readable. The config is SVGO's preset-default with five plugins changed: colour short names off (literal hex stays), no transforms baked into paths, no moving group attributes, no collapsing groups, no merging paths, so the eye, brow and mouth groups that W and H swap stay separate. Never run SVGO with its defaults on art; `art-checker` fails a file that the repo config would still change.
 - Group order: disc, back hair, shoulders, neck, head, ears, face (eyes, brows, nose, mouth, cheeks), front hair, accessory.
 
 ### 11.1 Size budgets

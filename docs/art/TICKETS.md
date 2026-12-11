@@ -24,8 +24,8 @@ Owner: `art-director`. One section per batch, one ticket per asset. The illustra
 - **Must show:** girl of 11–12, founder of the club, calm and a little funny. Skin `#e2b896`. Short purple-black hair `#3b2a6b` (chin-length bob with a side fringe, clearly shorter than Lea's). Teal headband `#23716a` (**signature 1**). Magnifier pendant on a cord: gold ring `#c98a00`, pale lens `#bcd6e8`, sitting on her chest inside the 80 % circle. Navy top `#2d3f55` so the gold pendant reads. N expression: level brows, closed smile, eyes looking at the viewer.
 - **Avoid:** pendant so small it disappears at 44 px (ring at least 56 units across); any letters or logo on the top; a "bossy" frown.
 - **Alt (draft, owner `scenario-writer`):** „Mira, vedúca kancelárie, s tyrkysovou čelenkou a lupou na krku.“
-- **Gates:** art-checker — · art-director — · sceptic-reviewer — · learning-psychologist —
-- **Source note:** —
+- **Gates:** art-checker PASS (2026-12-11) · art-director APPROVED (2026-12-11; pendant cord is a 5-unit line that shows from 96 px and may vanish at 44 px, the ring carries the signature) · sceptic-reviewer — · learning-psychologist —
+- **Source note:** „original, no reference used, ticket ART-B1-01 (svg-illustrator, 2026-12-11)“ Hair pair #3b2a6b / #2c1f50 (shade not used in N). 2 021 bytes.
 
 ### ART-B1-02 · Fúzik, N
 - **Path:** `public/art/cast/junior/fuzik-n.svg`
@@ -35,8 +35,8 @@ Owner: `art-director`. One section per batch, one ticket per asset. The illustra
 - **Must show:** the club's detective dog, friendly and clever. Fur `#a06a3c`, long floppy ears `#6e4526` hanging to about `y=340` (**silhouette signature**), cream muzzle `#f3ead6`, ink nose. Navy detective cap `#2d3f55` with a short rounded brim and a tiny teal button, tilted 8° right. Teal collar `#23716a` with a round gold tag `#c98a00`. N: eyes to the viewer, closed mouth, tufts level.
 - **Avoid:** teeth, tongue (tongue only in H later), a deerstalker with ear flaps that covers his own ears, a pipe, any real cartoon-dog look-alike.
 - **Alt (draft, owner `scenario-writer`):** „Fúzik, detektívny pes s dlhými ovisnutými ušami a tmavomodrou čiapkou.“
-- **Gates:** art-checker — · art-director — · sceptic-reviewer — · learning-psychologist —
-- **Source note:** —
+- **Gates:** art-checker PASS (2026-12-11) · art-director APPROVED (2026-12-11) · sceptic-reviewer — · learning-psychologist —
+- **Source note:** „original, no reference used, ticket ART-B1-02 (svg-illustrator, 2026-12-11)“ Fur #a06a3c, ears and brow tufts #6e4526. 1 972 bytes.
 
 ### ART-B1-03 · Lea, N
 - **Path:** `public/art/cast/junior/lea-n.svg`
@@ -46,8 +46,8 @@ Owner: `art-director`. One section per batch, one ticket per asset. The illustra
 - **Must show:** classmate, the first client (J1). Skin `#f0c7a8`. Long mustard hair `#e0a526` past the shoulders, straight with a middle parting (silhouette clearly different from Mira's bob). Gamer headset worn **around the neck** (**signature**): navy band `#2d3f55`, two round ear cups resting on the collarbones, one small teal dot light. Teal top `#2a7d74`. N: friendly, open, closed smile.
 - **Avoid:** any game logo or character on the headset or top; headset on the ears (it is around the neck); a guilty or ashamed look (she is the client, not the one at fault).
 - **Alt (draft, owner `scenario-writer`):** „Lea s dlhými zlatistými vlasmi a herným headsetom okolo krku.“
-- **Gates:** art-checker — · art-director — · sceptic-reviewer — · learning-psychologist —
-- **Source note:** —
+- **Gates:** art-checker PASS (2026-12-11) · art-director APPROVED (2026-12-11; the teal dot light vanishes at 44 px, accepted: the two cups carry the signature) · sceptic-reviewer — · learning-psychologist —
+- **Source note:** „original, no reference used, ticket ART-B1-03 (svg-illustrator, 2026-12-11)“ Hair pair #e0a526 / #a87b1c (back hair). 2 032 bytes.
 
 ### ART-B1-04 · Sára, N
 - **Path:** `public/art/cast/teen/sara-n.svg`
@@ -57,8 +57,8 @@ Owner: `art-director`. One section per batch, one ticket per asset. The illustra
 - **Must show:** 15, host and founder of the Ozvena podcast; confident and warm. Skin `#d9a27e`. Dark hair `#1f2330` in a high bun. Big over-ear studio headphones on her head (**signature**): light band `#eceef1`, amber cups `#f0c060`. Panel-grey jacket `#343a44` over a light top `#eceef1`. N: calm, direct look, small closed smile.
 - **Avoid:** a boom microphone on the headphones (that reads as a gaming headset, Lea's signature); any logo; make-up or styling that makes her look older than 15; the headphones covering the bun's silhouette.
 - **Alt (draft, owner `scenario-writer`):** „Sára, moderátorka Ozveny, s vysokým drdolom a veľkými slúchadlami.“
-- **Gates:** art-checker — · art-director — · sceptic-reviewer — · learning-psychologist —
-- **Source note:** —
+- **Gates:** art-checker FAIL check 6 (2026-12-11: hair #1f2330 2.05:1, jacket #343a44 1.5:1 on the right side; art-director adds neck #bb8462 2.4:1) · art-director REDO (2026-12-11): 1. Straight after the disc, add one under-layer that strokes the back-hair path (closed), the bun circle and the shoulder top line (open path `m74 424 22-20c24-14 54-18 100-20h120c46 2 76 6 100 20l22 20`, never the disc arc) in `#b3bac4` at 16 units, no fill; everything else stays on top unchanged (STYLE §4.2 v0.3 back rim). 2. Keep the three amber rims (hair arc, bun arc, left shoulder) as they are, on top. 3. Neck: fill and stroke `#d9a27e` (skin base, 3.4:1) instead of `#bb8462`, plus one `#bb8462` under-chin shade inside the neck, a soft crescent about 56 wide and 14 deep just under the chin (about y 326–340). 4. SVGO with the repo `svgo.config.mjs`, re-render 44/96/160 on light and dark, back to art-checker for check 6 on both sides · art-director APPROVED (2026-12-11, after a direct correction by art-director: the light band hid the dark hair and the head read as a light cap or headscarf with only the bun dark. Headphone band moved down and thinned: path `M160 232c-8-140 200-140 192 0`, `#b3bac4` 20 under `#eceef1` 14 (was peak y≈107 at 24/16); a dark hair dome now shows above the band at 160 and 44 px. Back rim, cups, colours unchanged; SVGO run, 2 784 bytes; check 6 edge script re-run on the repo file, PASS both sides) · sceptic-reviewer — · learning-psychologist —
+- **Source note:** „original, no reference used, ticket ART-B1-04 (svg-illustrator, 2026-12-11)“ Hair pair #1f2330 / #171a24 (outline); jacket outline #272c34. REDO 1–3 done (2026-12-11): back rim #b3bac4 at 16 on back hair, bun and shoulder line straight after the disc; amber rims unchanged on top; neck #d9a27e with a #bb8462 under-chin crescent (y 324–340, 56 wide). 2 485 bytes. Check 6 fix (2026-12-11): the #b3bac4 16-unit back rim after the disc now also strokes the face outline (jaw) and both headphone cups (filled #b3bac4 under them); cup, jaw and band colours unchanged. 2 786 bytes.
 
 ### ART-B1-05 · Matej, N
 - **Path:** `public/art/cast/teen/matej-n.svg`
@@ -68,8 +68,8 @@ Owner: `art-director`. One section per batch, one ticket per asset. The illustra
 - **Must show:** 14, sound and editing, curious, a bit overconfident. Skin `#f0c7a8`. Short messy brown hair `#6b4a2b` with a few spiky tufts (silhouette clearly not a bun). Grey hoodie `#414955`, hood down, visible behind the neck. An amber audio cable `#f0c060` slung over his right shoulder, a simple round plug end on his chest (**signature**). N: the "slightly cocky grin": the closed smile raised 6 units on one side (allowed variation of STYLE §5.1 for Matej only), one brow 4 units higher.
 - **Avoid:** a smirk that reads as mean; the grin must not read as a sneer at 44 px (check the 44 px render; if it does, reduce the raise to 4 units); any brand on the hoodie; headphones (Sára's signature).
 - **Alt (draft, owner `scenario-writer`):** „Matej v sivej mikine s káblom prehodeným cez plece.“
-- **Gates:** art-checker — · art-director — · sceptic-reviewer — · learning-psychologist —
-- **Source note:** —
+- **Gates:** art-checker FAIL check 6 (2026-12-11: hoodie #414955 1.19:1, hood #343a44 1.5:1 on the right side; art-director adds hair #6b4a2b 1.04:1 on the right, where the amber rim does not run) · art-director REDO (2026-12-11): 1. Straight after the disc, add one under-layer that strokes the front-hair path (the whole `M162 206c-10-54…` path), the hood path (`M188 392c-10-40 18-58 68-58s78 18 68 58`, open, top edge only) and the shoulder top line (open path `m74 424 22-20c24-14 54-18 100-20h120c46 2 76 6 100 20l22 20`, never the disc arc) in `#b3bac4` at 16 units, no fill; everything else stays on top unchanged, so no rim shows on the forehead (STYLE §4.2 v0.3 back rim). 2. Keep the amber hair and shoulder rims, the cable and the grin as they are (the grin reads as a smile at 44 px). 3. SVGO with the repo `svgo.config.mjs`, re-render, back to art-checker for check 6 on both sides · art-director APPROVED (2026-12-11; 32-unit cable under-layer reads as the teen light rim, not a second cable; grin still a smile at 44 px) · sceptic-reviewer — · learning-psychologist —
+- **Source note:** „original, no reference used, ticket ART-B1-05 (svg-illustrator, 2026-12-11)“ Hair pair #6b4a2b / #50371f; hoodie #414955, hood and outline #343a44; grin raised 6, right brow 4 higher, reads as a smile at 44 px. REDO 1–2 done (2026-12-11): back rim #b3bac4 at 16 on the whole front-hair path, the hood top edge and the shoulder line straight after the disc; amber rims, cable and grin unchanged. 2 444 bytes. Check 6 fix (2026-12-11): a #b3bac4 under-layer at 32 units (cable 20 + 6 each side) follows the cable path right after the disc, so the light rim is outermost where the cable leaves the shoulder; cable colours unchanged. 2 536 bytes.
 
 ### ART-B1-06 · Kubo, N
 - **Path:** `public/art/cast/telefon/kubo-n.svg`
@@ -79,8 +79,8 @@ Owner: `art-director`. One section per batch, one ticket per asset. The illustra
 - **Must show:** 11, happy and a little proud of his first phone. Skin `#f0c7a8`. Short brown hair `#6b4226`, a fringe. A sporty blue headband `#2b5d8c` with one thin cream stripe `#fffdf7` (matches the current avatar; reads differently from Mira's plain teal band). He holds his **new phone** at chest height with both mitten hands, the **back** of the phone towards the viewer (**signature**): evening-blue case `#2b5d8c` with one small lamp-warm star sticker `#f2b65c` and one small round camera dot in the top centre. Lamp-cream T-shirt `#fde9c8`. N: closed smile, eyes to the viewer.
 - **Avoid:** the phone's screen, any icons or UI; a camera cluster or shape of a real phone; the phone outside the 80 % circle; looking glued to the screen.
 - **Alt (draft, owner `scenario-writer`):** „Kubo s modrou čelenkou drží v rukách svoj nový telefón.“
-- **Gates:** art-checker — · art-director — · sceptic-reviewer — · learning-psychologist —
-- **Source note:** —
+- **Gates:** art-checker PASS (2026-12-11) · art-director REDO (2026-12-11): 1. Shorten the fringe curls (`M208 176q6 20…`): every curl bottom, stroke included, at y 185 or higher (today about 194), so at least 16 units of forehead show between the fringe and the N brow tops (about y 201); keep the band, hair mass, brows and eyes where they are. 2. Check in a scratch file (not committed) that a W brow (inner ends raised 10) and an H brow (raised 6) clear the fringe and band by at least 6 units. 3. SVGO with the repo `svgo.config.mjs`, re-render, back to art-checker. The cream band stripe may vanish at 44 px; accepted · art-director APPROVED (2026-12-11; fringe reads as short curls under the band, forehead clear, W and H brows clear in the scratch render) · sceptic-reviewer — · learning-psychologist —
+- **Source note:** „original, no reference used, ticket ART-B1-06 (svg-illustrator, 2026-12-11)“ Hair pair #6b4226 / #50311c (shade not used in N). REDO 1–2 done (2026-12-11): fringe curls end at y 185 with stroke (16.6 units of forehead above the N brows); scratch W brow (inner ends +10) clears fringe 10.7, band 14.9, hair 15.2; H brow (+6) clears fringe 9.1, band 11.2, hair 11.9. 2 555 bytes.
 
 ### ART-B1-07 · Ema, N
 - **Path:** `public/art/cast/telefon/ema-n.svg`
@@ -90,8 +90,8 @@ Owner: `art-director`. One section per batch, one ticket per asset. The illustra
 - **Must show:** Kubo's sister, 7, cheeky and quick. Skin `#f0c7a8`. Long chestnut hair `#a0522d`, wavy, with one small butterfly hair clip in lamp-warm `#f2b65c` above her left ear (**signature**). Terracotta top `#c46f52`. Cheekiness from a 6° head tilt and the clip, the face stays the N template (closed smile).
 - **Avoid:** looking the same age as Kubo (smaller shoulders, rounder head, lower eye line per §5); a phone (she has none); a pout.
 - **Alt (draft, owner `scenario-writer`):** „Ema, Kubova mladšia sestra, s dlhými gaštanovými vlasmi a sponkou v tvare motýľa.“
-- **Gates:** art-checker — · art-director — · sceptic-reviewer — · learning-psychologist —
-- **Source note:** —
+- **Gates:** art-checker PASS (2026-12-11) · art-director APPROVED (2026-12-11; shoulders 310 instead of 330 accepted, inside the ±60 build range of STYLE §5, and she still reads younger than Kubo at 44 px) · sceptic-reviewer — · learning-psychologist —
+- **Source note:** „original, no reference used, ticket ART-B1-07 (svg-illustrator, 2026-12-11)“ Hair pair #a0522d / #783e22 (back hair); head group rotated 6° about (256, 340). 2 223 bytes.
 
 ### ART-B1-08 · Key art, junior: Kancelária STOPA
 - **Path:** `public/art/key/junior.svg`
@@ -103,7 +103,7 @@ Owner: `art-director`. One section per batch, one ticket per asset. The illustra
 - **Avoid:** anything readable on the notes; the Tieň dragon (spoiler and not a warning sign); a dark or messy "detective noir" mood; any screen content; a person sitting in the empty chair.
 - **Alt (draft, owner `scenario-writer`):** „Kancelária STOPA v podkroví nad pekárňou. Mira pripína lístok na korkovú tabuľu, pes Fúzik sedí pri stole a jedna stolička je voľná.“
 - **Gates:** art-checker — · art-director — · sceptic-reviewer — · learning-psychologist —
-- **Source note:** —
+- **Source note:** „original, no reference used, ticket ART-B1-08 (svg-illustrator, 2026-12-11)“ Mira and Fúzik reuse the ART-B1-01/02 head paths at scale 0.5 (strokes 12/8 in the group = 6/4 on the canvas); one gradient `key-junior-sky` for the window sky; passers-by: wheelchair user (skin #e2b896) and a separate walker (skin #a8704a, hair #1f2330); no lettering (bakery sign not shown). 12 360 bytes. Renders /tmp/art/junior-1600.png, junior-640.png, junior-crop43.png.
 
 ### ART-B1-09 · Key art, teen: Ozvena studio
 - **Path:** `public/art/key/teen.svg`
@@ -115,7 +115,7 @@ Owner: `art-director`. One section per batch, one ticket per asset. The illustra
 - **Avoid:** Dax or any face on the board (spoiler); readable text on cards or screens; neon or "hacker" look; green code; a real microphone or mixer model's shape and logo.
 - **Alt (draft, owner `scenario-writer`):** „Štúdio Ozveny pri školskej knižnici. Nad dverami svieti červené svetlo s nápisom Nahrávame. Sára sedí pri mikrofóne, Matej pri mixpulte a jedna stolička je voľná.“
 - **Gates:** art-checker — · art-director — · sceptic-reviewer — · learning-psychologist —
-- **Source note:** —
+- **Source note:** „original, no reference used, ticket ART-B1-09 (svg-illustrator, 2026-12-11)“ Sára and Matej reuse the ART-B1-04/05 head, rim and cable paths at scale 0.45 (back rim 18–24, amber rim 10 in the group); one gradient `key-teen-glow` (stop-opacity .55 to .12) for the lamp cone over the empty chair; mint only on the mixer level meter; lettering „NAHRÁVAME“ drawn as one stroked path (5 units, #eceef1 on #e0533f) for sceptic-reviewer to read by eye; door sticker is a shape only (light disc with a magnifier); library students: hearing aid on the student with skin #e8c3a0 / hair #6b4a2b, a separate student on skin #7a4b2e. 14 842 bytes. Renders /tmp/art/teen-1600.png, teen-640.png, teen-crop43.png.
 
 ### ART-B1-10 · Key art, telefon: Kubo's living room
 - **Path:** `public/art/key/telefon.svg`
@@ -127,7 +127,7 @@ Owner: `art-director`. One section per batch, one ticket per asset. The illustra
 - **Avoid:** the phone's screen content; a child alone with a glowing phone in the dark; a TV showing anything recognisable; anything placed on the free cushion; Mama or Otec looking stern or worried (the start card should feel like a good evening).
 - **Alt (draft, owner `scenario-writer`):** „Večer v obývačke. Kubo ukazuje mame nový telefón, Ema sa na nich zvedavo pozerá z opierky gauča a otec stojí vo dverách. Vedľa Kuba je voľný vankúš.“
 - **Gates:** art-checker — · art-director — · sceptic-reviewer — · learning-psychologist —
-- **Source note:** —
+- **Source note:** „original, no reference used, ticket ART-B1-10 (svg-illustrator, 2026-12-11)“ Kubo and Ema reuse the ART-B1-06/07 head paths at scale 0.45 (pupils moved toward the phone); Mama (adult construction, skin #ecc29e / #d2a37f, hair #6b4226 with a bun at the back right, shade not used) and Otec (adult construction, skin #e2b896 / #c79875, short hair and short beard #5a3a22, shade #442b1a not used) are new designs for their later portraits; one gradient `key-telefon-sky` for the dusk sky; lamp glow is a flat #fde9c8 ellipse; free cushion #f2b65c in the glow; board game box with dots only, no lettering. 12 280 bytes. Renders /tmp/art/telefon-1600.png, telefon-640.png, telefon-crop43.png.
 
 ### ART-B1-11 · Logo mark
 - **Path:** `public/art/logo/lipovec-mark.svg`

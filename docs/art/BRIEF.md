@@ -3,7 +3,7 @@
 Source: ux-artist whole-game review, 2026-12-11. Owned by `art-director`; change it only through that agent, reviewed by `sceptic-reviewer` and `learning-psychologist`. Placeholders and file names refer to main at 08b94fa.
 
 ## 1 General requirements
-- **Format:** SVG (flat vectors, optimised with SVGO (pinned devDependency, `npx --no-install svgo`), no embedded rasters, no text baked in), because the target bundle is
+- **Format:** SVG (flat vectors, optimised with SVGO (pinned devDependency, `npx --no-install svgo --config svgo.config.mjs` with the repo config, STYLE.md §11), no embedded rasters, no text baked in), because the target bundle is
   under 1 MB and the art must stay sharp on projectors. If a piece needs painterly texture, also deliver WebP at 1× and 2×. Deliver layered
   source files (Figma, AI or Affinity) under CC BY-SA 4.0-compatible terms (content licence) or a licence that allows that.
 - **Budget:** about 400 KB total for all art. Portrait ≤ 15 KB SVG, scene ≤ 60 KB SVG or ≤ 80 KB WebP.
