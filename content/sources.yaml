@@ -203,6 +203,17 @@ sources:
     used_for: [HELP]
     notes: "Opened 2026-11-25 (re-review). Supporting: do not send money (demands escalate); 'block all contacts'; 'do not keep it to yourself, but immediately seek the help of parents, guardians, relatives, friends, educators'; report to police. Slovenian routes are NOT for Slovak players."
 
+  - id: si-policija-grooming
+    publisher: Policija (Slovenian national police)
+    title: "Grooming (Sexual abuse of children online)"
+    url: https://www.policija.si/eng/prevention/internet-security/cyber-violence-and-sexual-abuse-of-children-online/sexual-abuse-of-children-online/grooming
+    published: n/d
+    accessed: 2026-12-11
+    region: SI
+    tier: 3
+    used_for: [HELP]
+    notes: "Opened 2026-12-11 (the fetch tool served a stored copy of unknown date). SUPPORTING ONLY (region SI) for the grooming card's warning signs: groomers tell children their conversations and relationship are secret and set them against parents and friends; they press children for sexual photos and keep asking for more after the first; they may meet children in person and use gifts so the child tells no one. Advice to children is only 'talk to someone' if it goes beyond what they want. Slovenian routes are NOT for Slovak players."
+
   # =============================================================== Slovakia: national CERTs (tier 2)
   - id: sk-skcert-cyberbullying-2018
     publisher: SK-CERT (NBÚ)
@@ -568,6 +579,28 @@ sources:
     tier: 4
     used_for: [HELP]
     notes: "Opened 2026-11-25 (re-review). 'nie ste na vine – za tento trestný čin je zodpovedný iba páchateľ'; important to report to the police despite shame; report link 'Chcem nahlásiť nevhodný obsah'. No pay/evidence/block steps. The grooming page (ochranma.sk/nevhodny_obsah/detsky-grooming/) only defines grooming and links to the report form. No Slovak official page with step-by-step sextortion advice for children was found in this session."
+
+  - id: sk-ochranma-grooming
+    publisher: Ochráň ma (national hotline, INHOPE)
+    title: "Detský grooming"
+    url: https://ochranma.sk/nevhodny_obsah/detsky-grooming/
+    published: n/d
+    accessed: 2026-12-11
+    region: SK
+    tier: 4
+    used_for: [HELP]
+    notes: "Opened 2026-12-11. Definition only: 'Útočník sa snaží s obeťou nadviazať dôverný vzťah a nalákať obeť na osobné stretnutie s cieľom sexuálneho zneužívania.' Backs the 'stretnutie' warning sign (supporting, tier 4) and that Ochráň ma takes grooming reports. No secrecy, photo or gift signs and no advice for the child on this page."
+
+  - id: sk-unicef-kmc-alica-2025
+    publisher: Kancelária UNICEF v Slovenskej republike with Koordinačno-metodické centrum pre rodovo podmienené a domáce násilie (KMC); published on zastavmenasilie.gov.sk
+    title: "Alica v krajine za obrazovkou: Ako chrániť deti pred nástrahami v online priestore. Príručka pre rodičov a pedagógov"
+    url: https://www.zastavmenasilie.gov.sk/wp-content/uploads/2026/04/Alice-in-cyberland-SK-digital.pdf
+    published: 2025
+    accessed: 2026-12-11
+    region: SK
+    tier: 3
+    used_for: [HELP]
+    notes: "Opened 2026-12-11 (the fetch tool served a stored copy retrieved 2026-11-25). Slovak guide for parents and teachers, (c) UNICEF 2025, co-prepared by the state KMC and hosted on a gov.sk site (hence tier 3). Grooming, pp. 8-9: secrecy, 'Groomeri zvyčajne deti navádzajú, aby deti o kontakte s nimi nehovorili' (the bond is presented as unique so nobody else would understand it); photos, 'žiadosti o explicitný sexuálny obsah obvykle neprichádzajú hneď, ale obeť navádzajú na zdieľanie postupne'; meeting, 'Cieľom groomera je získať úplnú dôveru dieťaťa, aby súhlasilo s osobným stretnutím'. Also p. 21 'Nik by od teba nemal chcieť, aby si na internete robil/robila niečo sexuálne alebo im niečo také posielal/posielala'; p. 26 block and report, including to an adult; p. 29 'Nikdy nie je chybou mladého človeka, ak je jeho/jej podobizeň zdieľaná bez jeho/jej súhlasu'; p. 39 lists Linka detskej istoty. No advice to a child not to forward images (checked pp. 7-31)."
 
   - id: sk-ldi-home
     publisher: Linka detskej istoty, n. o. (operator of 116 111)

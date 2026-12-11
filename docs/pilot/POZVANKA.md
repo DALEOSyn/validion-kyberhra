@@ -8,7 +8,7 @@ Text e-mailu, ktorý VALIDION posiela učiteľom. Hranaté zátvorky doplní odo
 
 Dobrý deň,
 
-VALIDION pripravil bezplatnú hru **Lipovec · internetové prípady** pre deti od 11 do 15 rokov. Deti v nej riešia
+VALIDION pripravil bezplatnú hru **Lipovec · internetové prípady** pre deti od 9 do 15 rokov. Deti v nej riešia
 krátke prípady: falošnú výhru v hre, kód, ktorý si pýta „kamarát“, ponuku „ľahkej brigády“ či nové číslo, ktoré sa
 vydáva za známeho. Učia sa nájsť stopy podvodu, overiť si vec inou cestou a povedať to dospelému, ktorému dôverujú.
 
@@ -36,7 +36,8 @@ Pred zverejnením by sme hru radi vyskúšali v niekoľkých triedach. Prosíme 
 **Prílohy:** návod pre učiteľov, list pre rodičov, záznam z hodiny, vstupný lístok.
 
 **Kontakt na koordinátora pilotu:** [meno, e-mail, telefón]. Na tento kontakt píšte aj vtedy, keď sa počas hodiny
-stane niečo, čo nepatrí do formulára, napríklad keď dieťa povie niečo osobné.
+stane niečo, čo nepatrí do formulára. Ak dieťa povie niečo osobné, podrobnosti zostávajú v škole a riešia sa
+podľa jej pravidiel; koordinátorovi napíšte len to, ktorý prípad alebo obrazovka dieťa rozrušili.
 
 Ďakujeme, že nám pomôžete hru vylepšiť.
 

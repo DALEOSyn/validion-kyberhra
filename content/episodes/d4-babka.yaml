@@ -75,7 +75,7 @@ beats:
       - { speaker: babka, text: "Kubko, ty si mi písal? Že máš nové číslo?" }
       - { speaker: kubo, text: "Babka, sedím vedľa teba. A jem tvoje rezne." }
       - { speaker: babka, text: "Aha. A chceš odo mňa nejaký kód." }
-      - { speaker: babka, text: "Počkaj. Ty mi predsa hovoríš babka, nie babi." }
+      - { speaker: babka, text: "Počkaj. Prečo by si chcel môj kód, keď sedíš vedľa mňa?" }
 
   - type: choice
     title: Kód pre falošného Kuba

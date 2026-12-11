@@ -4,8 +4,8 @@ Pre učiteľov, ktorí nechcú použiť formulár na GitHube. Má rovnaké otáz
 Vyplnený záznam (fotku alebo sken) pošlite koordinátorovi pilotu. Ten ho prepíše do formulára a fotku zmaže.
 
 **Nepíšte sem mená detí, názov školy, mesto ani označenie triedy.** Ak bolo niektoré dieťa rozrušené, podrobnosti
-sem nepíšte. Povedzte ich koordinátorovi pilotu osobne alebo telefonicky. Ak dieťa prezradí, že je v ohrození,
-postupujte podľa pravidiel školy a dajte mu číslo Linky detskej istoty 116 111.
+o ňom sem nepíšte a neposielajte ich ani koordinátorovi pilotu. Zostávajú v škole a riešia sa podľa jej pravidiel. Ak dieťa
+prezradí, že je v ohrození, postupujte podľa pravidiel školy a dajte mu číslo Linky detskej istoty 116 111.
 
 ---
 
@@ -37,7 +37,7 @@ T1 Ľahká brigáda · T2 Cheat zadarmo · T3 Bez signálu · T4 Nové číslo
 
 &nbsp;
 
-**Bol niekto rozrušený?** Nie · Áno (podrobnosti iba koordinátorovi, nie sem)
+**Bol niekto rozrušený?** Nie · Áno. Ak áno, ktorý prípad alebo obrazovka (bez údajov o dieťati): ____________
 
 **Použili by ste hru znova?** Áno · Možno, po úpravách · Nie
 

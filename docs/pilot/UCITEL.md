@@ -1,6 +1,6 @@
 # Pilotná hodina: návod pre učiteľov
 
-Hra **Lipovec · internetové prípady** od VALIDION (trasy Kancelária STOPA a Ozvena) učí deti od 11 do 15 rokov rozpoznať podvody na internete a zachovať sa bezpečne. Je zadarmo a beží v prehliadači. Hra o dieťati nič neodosiela. Jediné, čo sa dá odoslať, je pripomienka, ktorú dospelý napíše v časti „O hre“ a sám odošle tlačidlom „Odoslať“, ak je to tlačidlo v hre zapnuté. Ďakujeme, že ju vyskúšate so svojou triedou.
+Hra **Lipovec · internetové prípady** od VALIDION (trasy Môj prvý telefón, Kancelária STOPA a Ozvena) učí deti od 9 do 15 rokov rozpoznať podvody na internete a zachovať sa bezpečne. Je zadarmo a beží v prehliadači. Hra o dieťati nič neodosiela. Jediné, čo sa dá odoslať, je pripomienka, ktorú dospelý napíše v časti „O hre“ a sám odošle tlačidlom „Odoslať“, ak je to tlačidlo v hre zapnuté. Ďakujeme, že ju vyskúšate so svojou triedou.
 
 ## Pred hodinou
 - **Adresa hry:** dostanete ju od VALIDION spolu s pozvánkou. Hra beží v prehliadači na počítači, tablete aj mobile. Nič sa neinštaluje a netreba žiadne účty.
@@ -24,7 +24,7 @@ Hra **Lipovec · internetové prípady** od VALIDION (trasy Kancelária STOPA a 
 - Postupujte podľa pravidiel školy a zapojte školského psychológa alebo výchovného poradcu.
 - Pri peniazoch, účtoch alebo ponuke práce informujte rodiča ešte v ten deň a pomôžte kontaktovať banku. Pri vyhrážkach alebo sexuálnom obsahu nežiadajte, aby vám dieťa preposlalo obrázky.
 - Dajte mu číslo Linky detskej istoty **116 111**. V hre je aj obrazovka „Kde nájsť pomoc“. Ak ide o bezprostredné ohrozenie, volajte **112**.
-- Podrobnosti o konkrétnom dieťati nepíšte do žiadneho formulára. Pošlite ich súkromne koordinátorovi pilotu, ktorého kontakt dostanete od VALIDION.
+- Podrobnosti o konkrétnom dieťati zostávajú v škole a riešia sa podľa jej pravidiel. Nepíšte ich do žiadneho formulára a neposielajte ich VALIDION ani koordinátorovi pilotu. Koordinátorovi stačí napísať, ktorý prípad alebo obrazovka dieťa rozrušili, bez údajov o dieťati.
 
 ## Po hodine
 Vyplňte formulár **„Pilotná hodina (učiteľ)“** na `github.com/DALEOSyn/validion-kyberhra/issues` (tlačidlo „New issue“). Zaberie asi 10 minút. Formulár je verejný, preto doň nepíšte mená detí, školu, mesto ani triedu. Ak nemáte účet GitHub alebo ho nechcete použiť, vyplňte papierový záznam `ZAZNAM.md` a pošlite ho koordinátorovi pilotu. Ten ho zapíše.
