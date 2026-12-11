@@ -17,7 +17,7 @@ Kontakt vo veciach ochrany osobných údajov: DPO@daleosynergy.eu.
 | --- | --- |
 | Účet, prihlásenie, meno, trieda, škola | Nie. Hra sa na nič z toho nepýta. |
 | Cookies, analytika, reklama, sledovanie | Nie. Stránka má prísnu politiku obsahu (CSP), ktorá povolí spojenie len s vlastnou adresou hry, prípadne so serverom pre pripomienky. |
-| Postup v hre | Hviezdy, uzavreté prípady, posledná trasa a nastavenie zvuku sú len v úložisku prehliadača (localStorage) v danom zariadení. Neodosielajú sa. Tlačidlo „Vymazať postup“ vymaže hviezdy a uzavreté prípady; všetko vymaže vymazanie údajov stránky v prehliadači. |
+| Postup v hre | Hviezdy, uzavreté prípady a diely, posledná trasa, tapeta telefónu a nastavenie zvuku sú len v úložisku prehliadača (localStorage) v danom zariadení. Neodosielajú sa. Tlačidlo „Vymazať postup“ vymaže hviezdy, uzavreté prípady a diely aj tapetu; všetko vymaže vymazanie údajov stránky v prehliadači. |
 | Hra bez internetu | Prehliadač si uloží súbory hry (service worker). Neobsahujú údaje o dieťati. |
 | Čo hra odosiela o dieťati | Nič. |
 

@@ -24,8 +24,8 @@ pages:
         heading: Čo zostáva v zariadení
         text:
           - Hra nemá účty a nepýta sa na meno ani na iné údaje o dieťati.
-          - Postup v hre (hviezdy, uzavreté prípady, posledná trasa a nastavenie zvuku) sa ukladá len v úložisku prehliadača (localStorage) v tomto zariadení. Nikam sa neodosiela a VALIDION ho nevidí.
-          - Tlačidlo „Vymazať postup“ na stránke trasy vymaže hviezdy a uzavreté prípady na oboch trasách. Všetko vrátane nastavenia zvuku vymažete vymazaním údajov stránky v nastaveniach prehliadača.
+          - Postup v hre (hviezdy, uzavreté prípady a diely, posledná trasa, tapeta telefónu a nastavenie zvuku) sa ukladá len v úložisku prehliadača (localStorage) v tomto zariadení. Nikam sa neodosiela a VALIDION ho nevidí.
+          - Tlačidlo „Vymazať postup“ na stránke trasy vymaže hviezdy, uzavreté prípady a diely na všetkých trasách aj tapetu telefónu. Všetko vrátane nastavenia zvuku vymažete vymazaním údajov stránky v nastaveniach prehliadača.
           - Aby hra fungovala aj bez internetu, prehliadač si uloží jej súbory. Nie sú v nich žiadne údaje o dieťati.
           - Hra nepoužíva cookies, analytické nástroje, reklamu ani sledovanie.
       - id: pripomienky

@@ -2,7 +2,7 @@
 
 Vážení rodičia,
 
-na jednej vyučovacej hodine si vaše dieťa vyskúša novú hru **Lipovec · internetové prípady** od VALIDION (trasy Kancelária STOPA a Ozvena). Hra je pre deti od 11 do 15 rokov. Učí rozpoznať podvodné správy, falošné výhry, ponuky „ľahkej brigády“ či podvodné aplikácie a zachovať sa bezpečne: overiť si to inak a povedať to dospelému.
+na jednej vyučovacej hodine si vaše dieťa vyskúša novú hru **Lipovec · internetové prípady** od VALIDION (trasy Môj prvý telefón, Kancelária STOPA a Ozvena). Hra je pre deti od 9 do 15 rokov. Učí rozpoznať podvodné správy, falošné výhry, ponuky „ľahkej brigády“ či podvodné aplikácie a zachovať sa bezpečne: overiť si to inak a povedať to dospelému.
 
 - **Žiadne osobné údaje.** Hra sa nepýta na meno a nevyžaduje účet. Hra o dieťati nič neodosiela. Jediné, čo sa dá odoslať, je pripomienka, ktorú dospelý napíše v časti „O hre“ a sám odošle tlačidlom „Odoslať“, ak je to tlačidlo v hre zapnuté. Postup sa ukladá iba v prehliadači zariadenia. Hra je uložená na GitHub Pages; ako pri každej webovej stránke, server vidí bežné technické údaje o pripojení.
 - **Pokojný tón.** Hra nestraší a nikoho nezosmiešňuje. Citlivé témy ako vydieranie či šikana sa v hre neprehrávajú, sú len na obrazovke s kontaktmi na pomoc, napríklad Linka detskej istoty 116 111.

@@ -81,9 +81,10 @@ entries:
       Nie je to tvoja chyba. Neplať a nič ďalšie neposielaj. Správy nemaž, sú to dôkazy.
       Odosielateľa zablokuj. Povedz to dospelému, ktorému dôveruješ, alebo zavolaj na 116 111.
     contacts: [linka-detskej-istoty, viac-ako-nick, ochran-ma, policia]
-  # Grooming (sceptic-mvp re-review minor 3, psych-mvp H1). Only already-sourced advice: tell a trusted adult and
-  # 116 111 (sk-ldi-home, eu-bik-sextortion-teachers); anonymity of 116 111 (sk-ldi-home); Ochráň ma takes grooming
-  # reports (sk-ochranma-home). fraud-researcher: please add this card's rows to docs/SOURCES.md "Help topic cards".
+  # Grooming (sceptic-mvp re-review minor 3, psych-mvp H1). Tell a trusted adult and 116 111 (sk-ldi-home,
+  # eu-bik-sextortion-teachers); anonymity of 116 111 (sk-ldi-home); Ochráň ma takes grooming reports (sk-ochranma-home).
+  # Warning signs tajnosť, fotky, stretnutie: sk-unicef-kmc-alica-2025 (pp. 8-9); supporting sk-ochranma-grooming
+  # (stretnutie), si-policija-grooming (all three). Rows in docs/SOURCES.md "Help topic cards" (fraud-researcher, 2026-12-11).
   - id: pomoc-cudzi-tajomstvo
     topic: grooming
     name: Cudzí človek mi píše a chce, aby to zostalo tajomstvo

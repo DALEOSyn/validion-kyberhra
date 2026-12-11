@@ -36,7 +36,8 @@ Pred zverejnením by sme hru radi vyskúšali v niekoľkých triedach. Prosíme 
 **Prílohy:** návod pre učiteľov, list pre rodičov, záznam z hodiny, vstupný lístok.
 
 **Kontakt na koordinátora pilotu:** [meno, e-mail, telefón]. Na tento kontakt píšte aj vtedy, keď sa počas hodiny
-stane niečo, čo nepatrí do formulára, napríklad keď dieťa povie niečo osobné.
+stane niečo, čo nepatrí do formulára. Ak dieťa povie niečo osobné, podrobnosti zostávajú v škole a riešia sa
+podľa jej pravidiel; koordinátorovi napíšte len to, ktorý prípad alebo obrazovka dieťa rozrušili.
 
 Ďakujeme, že nám pomôžete hru vylepšiť.
 

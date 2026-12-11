@@ -7,9 +7,9 @@ sections:
   - id: hra
     heading: Čo je táto hra
     text:
-      - Lipovec · internetové prípady je bezplatná hra od VALIDION pre deti od 11 do 15 rokov.
+      - Lipovec · internetové prípady je bezplatná hra od VALIDION pre deti od 9 do 15 rokov.
       - Učí spoznať podvody na internete a chrániť svoje účty. Je o kybernetickej bezpečnosti.
-      - Má dve trasy. Kancelária STOPA je pre 11 až 12 rokov, Ozvena pre 13 až 15 rokov.
+      - Má tri trasy. Môj prvý telefón je pre 9 až 11 rokov spolu s rodičom. Kancelária STOPA je pre 11 až 12 rokov, Ozvena pre 13 až 15 rokov.
       - Toto je pilotná verzia. Hru ešte vylepšujeme.
       - Kód hry má licenciu MIT. Texty hry majú licenciu CC BY-SA 4.0.
   - id: sukromie
@@ -23,7 +23,7 @@ sections:
         when_send: false
       - Nepýta sa ťa na meno ani na nič iné o tebe.
       - Postup sa ukladá len v tomto prehliadači na tomto zariadení.
-      - Postup vymažeš tlačidlom „Vymazať postup“ dole na stránke trasy. Zmažú sa hviezdy a uzavreté prípady na oboch trasách. Nastavenie zvuku zostane.
+      - Postup vymažeš tlačidlom „Vymazať postup“ dole na stránke trasy. Zmažú sa hviezdy, uzavreté prípady a diely na všetkých trasách aj tapeta telefónu. Nastavenie zvuku zostane.
   - id: pripomienky
     heading: "Pre dospelých: pripomienky a chyby"
     text:
