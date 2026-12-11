@@ -1302,30 +1302,6 @@ a.btn {
   color: var(--muted);
   margin: 0 0 8px;
 }
-.episode-artefact {
-  background: var(--surface);
-  border: 2px solid var(--paper-line);
-  border-radius: var(--radius);
-  padding: 10px 14px;
-  margin: 0 0 12px;
-  max-width: 32rem;
-}
-.episode-artefact .artefact-head {
-  display: flex;
-  justify-content: space-between;
-  gap: 8px;
-  font-weight: 800;
-  border-bottom: 1px solid var(--paper-line);
-  padding-bottom: 4px;
-  margin-bottom: 6px;
-}
-.episode-artefact .artefact-head .meta {
-  font-weight: 400;
-  color: var(--muted);
-}
-.episode-artefact p {
-  margin: 4px 0;
-}
 .refrain {
   background: var(--note-bg);
   color: var(--note-ink);
@@ -1351,4 +1327,432 @@ a.btn {
 }
 .choice.wrong .quiz-mark {
   color: var(--bad);
+}
+
+/* „Môj prvý telefón“ rework: beats, the phone frame, the PIN game, the password builder, the phone panel. */
+.beat-dots {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+  padding: 0;
+  margin: 0 0 12px;
+}
+.beat-dots li {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--paper-line);
+}
+.beat-dots li.star {
+  border-radius: 2px;
+  transform: rotate(45deg);
+}
+.beat-dots li.done {
+  background: var(--accent);
+}
+.beat-dots li.now {
+  background: var(--ink);
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.beat-body {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: flex-start;
+  margin-bottom: 12px;
+}
+.beat-body > .chat,
+.beat-body > div:not(.phone-frame) {
+  flex: 1 1 13rem;
+  min-width: 0;
+}
+.question {
+  font-weight: 800;
+  margin: 8px 0;
+}
+.picked {
+  margin: 0 0 8px;
+}
+.calm.retry {
+  background: var(--note-bg);
+  color: var(--note-ink);
+  border-radius: var(--radius);
+  padding: 8px 12px;
+}
+.meter-line {
+  margin: 8px 0 0;
+}
+
+.phone-frame {
+  flex: 0 0 auto;
+  width: 14rem;
+  max-width: 100%;
+  border-radius: 28px;
+  padding: 10px;
+  background: #22252e;
+  box-shadow: 0 6px 0 rgba(0, 0, 0, 0.18);
+}
+.phone-screen {
+  border-radius: 20px;
+  min-height: 15rem;
+  padding: 8px 10px 14px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.phone-status {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: #ffffff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+  min-height: 1.1rem;
+  margin-bottom: 6px;
+}
+.phone-icons {
+  display: inline-flex;
+  gap: 4px;
+  align-items: center;
+}
+.phone-icons .sig {
+  width: 12px;
+  height: 9px;
+  background: linear-gradient(90deg, #fff 0 20%, transparent 20% 40%, #fff 40% 60%, transparent 60% 80%, #fff 80%);
+}
+.phone-icons .bat {
+  width: 16px;
+  height: 8px;
+  border: 1.5px solid #fff;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #fff 70%, transparent 70%);
+}
+.phone-content {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+.pv {
+  margin: 0;
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--ink);
+  border-radius: 14px;
+  padding: 8px 10px;
+  font-size: 0.95rem;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+}
+.pv p {
+  margin: 4px 0;
+}
+.pv-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  font-weight: 800;
+  font-size: 0.85rem;
+}
+.pv-head .meta {
+  font-weight: 400;
+  color: var(--muted);
+}
+.pv-lock {
+  background: transparent;
+  box-shadow: none;
+  color: #ffffff;
+  text-align: center;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85), 0 0 8px rgba(0, 0, 0, 0.45);
+}
+.pv-time {
+  font-family: var(--f-display);
+  font-size: 2.6rem;
+  font-weight: 800;
+  line-height: 1;
+  margin: 10px 0 0;
+}
+.pv-date {
+  font-weight: 700;
+}
+.pv-chip {
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--ink);
+  text-shadow: none;
+  border-radius: 12px;
+  padding: 6px 10px;
+  margin-top: 16px;
+  font-weight: 700;
+}
+.pv-thread {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 6px;
+}
+.pv-bubble {
+  background: var(--surface-alt);
+  border-radius: 12px 12px 12px 2px;
+  padding: 6px 8px;
+  margin: 0;
+}
+.pv-call {
+  text-align: center;
+  background: rgba(20, 24, 36, 0.86);
+  color: #ffffff;
+}
+.pv-caller {
+  font-family: var(--f-display);
+  font-size: 1.4rem;
+  font-weight: 800;
+}
+.pv-number,
+.pv-sub {
+  color: #e6e8ef;
+}
+.pv-call-btns {
+  display: flex;
+  justify-content: space-around;
+  margin-top: 14px;
+}
+.pv-call-btns span {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+}
+.pv-call-btns .no {
+  background: var(--bad);
+}
+.pv-call-btns .yes {
+  background: var(--good);
+}
+
+.swipe-phone {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 8px;
+}
+
+.pin-lock {
+  text-align: center;
+  color: #ffffff;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.7);
+}
+.pin-title {
+  font-family: var(--f-display);
+  font-size: 1.4rem;
+  font-weight: 800;
+  margin: 6px 0;
+}
+.pin-tries {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.pin-tries li {
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--ink);
+  text-shadow: none;
+  border-radius: 10px;
+  padding: 4px 8px;
+  font-weight: 700;
+}
+.pin-tries li.hit {
+  outline: 3px solid var(--bad);
+}
+.pin-tries .code {
+  font-family: var(--f-type);
+  letter-spacing: 0.15em;
+}
+.pin-lock.held .pin-title::before {
+  content: '🔒 ';
+}
+.pin-lock.opened .pin-title::before {
+  content: '🔓 ';
+}
+
+.pw-tiles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 8px 0;
+}
+.pw-tile,
+.pw-word {
+  font: inherit;
+  font-weight: 800;
+  border-radius: 10px;
+  border: 2px solid var(--accent);
+  background: var(--surface);
+  color: var(--ink);
+  padding: 8px 12px;
+  min-height: 44px;
+  cursor: pointer;
+}
+.pw-tile[aria-disabled='true'] {
+  color: var(--muted);
+  background: var(--paper-line);
+  border-style: dashed;
+  cursor: default;
+}
+.pw-built {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  min-height: 52px;
+  align-items: center;
+  border: 2px dashed var(--dashed);
+  border-radius: var(--radius);
+  padding: 6px 8px;
+  margin: 8px 0;
+  font-family: var(--f-type);
+  font-size: 1.1rem;
+  word-break: break-all;
+}
+.pw-built.done {
+  border-style: solid;
+  border-color: var(--good);
+}
+.pw-word {
+  background: var(--accent);
+  color: var(--btn-ink);
+  border-color: var(--accent);
+  font-family: var(--f-type);
+}
+.pw-meter {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  margin: 4px 0;
+}
+.pw-meter span {
+  width: 48px;
+  height: 10px;
+  border-radius: 5px;
+  background: var(--paper-line);
+}
+.pw-meter b {
+  margin-left: 8px;
+}
+.pw-meter.l1 span:nth-child(1) {
+  background: var(--bad);
+}
+.pw-meter.l2 span:nth-child(-n + 2) {
+  background: var(--warn);
+}
+.pw-meter.l3 span {
+  background: var(--good);
+}
+
+.wp-swatch {
+  display: inline-block;
+  width: 1.4em;
+  height: 1.4em;
+  border-radius: 50%;
+  vertical-align: middle;
+  border: 2px solid var(--paper-line);
+}
+.phone-panel {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: flex-start;
+  background: var(--surface);
+  border: 2px solid var(--paper-line);
+  border-radius: var(--radius);
+  padding: 12px;
+  margin: 12px 0;
+}
+.phone-panel .phone-frame {
+  width: 9.5rem;
+}
+.phone-panel .phone-screen {
+  min-height: 11rem;
+}
+.phone-side {
+  flex: 1 1 14rem;
+}
+.phone-side h3 {
+  margin: 0 0 6px;
+}
+.setup-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 8px;
+}
+.setup-list li {
+  padding: 2px 0;
+  color: var(--muted);
+}
+.setup-list li.done {
+  color: var(--ink);
+  font-weight: 700;
+}
+.setup-list li.done > span:first-child {
+  color: var(--good);
+}
+.phone-side .ready {
+  font-weight: 800;
+  color: var(--good);
+}
+.wp-pick {
+  border: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+}
+.wp-pick legend {
+  font-weight: 800;
+  padding: 0;
+  margin-bottom: 4px;
+}
+.wp-pick label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  cursor: pointer;
+}
+.wp-pick label.locked {
+  color: var(--muted);
+  cursor: default;
+}
+.case-card .day {
+  font-weight: 400;
+  color: var(--muted);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pv,
+  .pin-tries li {
+    animation: pv-in 0.25s ease-out;
+  }
+  @keyframes pv-in {
+    from {
+      transform: translateY(-6px);
+      opacity: 0;
+    }
+  }
+}
+@media (forced-colors: active) {
+  .phone-frame,
+  .pv,
+  .pin-tries li,
+  .pw-meter span {
+    border: 1px solid CanvasText;
+  }
+}
+.episode .quiz-mark {
+  white-space: normal;
+}
+.clue-list {
+  background: var(--surface-alt);
+  border-radius: var(--radius);
+  padding: 8px 12px 8px 2em;
 }

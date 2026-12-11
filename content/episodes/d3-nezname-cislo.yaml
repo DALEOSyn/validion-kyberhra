@@ -1,0 +1,133 @@
+# „Môj prvý telefón“, 3. diel „Neznáme číslo“ (rework, Roman 2026-12-10: package C). Built from VALIDION's script
+# „1. diel“, scenes on phone numbers, unknown callers and prize messages (docs/epizody/PRVY-TELEFON.md).
+# „Neznáme číslo nemusíš dvíhať“ stays a soft parents' tip, not a claim about fraud (no source says „never answer“).
+# Strangers who promise gifts are only named as advice, never played (Red Line 8). No exclamation marks (Red Line 5).
+id: d3-nezname-cislo
+track: telefon
+number: 3
+title: Neznáme číslo
+day: Deň 5
+summary: Kubo je s Emou doma. Telefón pípa a zvoní. Čomu sa dá veriť?
+sources:
+  - sk-nks-prvy-smartfon-2025
+  - sk-skcert-rodicovska-kontrola-2018
+  - sk-zodpovedne-osobne-udaje
+  - eu-bik-ie-scams-young-2026
+  - sk-skcert-online-games-2020
+  - sk-skcert-whatsapp-vote-2026
+  - sk-skcert-nova-vlna-2025
+  - eu-youreurope-emergency-faq-sk
+  - sk-minv-pk-podvod-leaflet
+  - sk-skcert-smishing-2021
+  - sk-zodpovedne-internetove-podvody
+risk: [stranger]
+
+beats:
+  - type: scene
+    title: Piatok poobede
+    setting: Piatok poobede. Mama je v obchode, otec ešte v práci.
+    phone:
+      kind: lock
+      header: Piatok
+      meta: "15:30"
+      aria_label: Zamknutá obrazovka s piatimi novými upozorneniami
+      lines:
+        - 5 nových upozornení
+    lines:
+      - { speaker: kubo, text: "Heslo do Kryptorie je dlhá veta. Tú neuhádneš, Ema." }
+      - { speaker: ema, text: "Kubo, nudím sa." }
+      - { speaker: kubo, text: "Môžeš sa nudiť potichu?" }
+      - { speaker: ema, text: "Tvoj telefón sa nenudí. Stále pípa." }
+
+  - type: swipe
+    title: Päť upozornení
+    prompt: Je to v poriadku, alebo je to pasca?
+    min: 4
+    items:
+      - source: SMS · Mama
+        text: Kúpim aj mlieko. Chcete s Emou zmrzlinu?
+        answer: trust
+        why: Je to mamino uložené číslo a správa nič nechce. Keď niečo nesedí, zavolaj jej.
+      - source: SMS · neznáme číslo
+        text: "Vyhrávaš nový telefón. Ťukni na odkaz a zadaj adresu: vyhra-telefon.example"
+        answer: trap
+        why: Výhra bez súťaže a odkaz, ktorý chce adresu. Neťukaj a ukáž to dospelému.
+      - source: Bzuk · Nina
+        text: Zajtra nesiem Kryptoria karty. Prinesieš svoje?
+        answer: trust
+        why: Nina je spolužiačka z triedy a nič od teba nechce.
+      - source: Bzuk · neznámy používateľ
+        text: Pridaj sa do skupiny Kryptoria Bonusy. Stačí poslať kód, ktorý ti príde v SMS.
+        answer: trap
+        why: Kód z SMS je ako kľúč od účtu. Nikomu ho neposielaj.
+      - source: SMS · neznáme číslo
+        text: "Tvoj účet v Kryptorii treba ešte dnes overiť. Prihlás sa tu: kryptoria-ucet.example"
+        answer: trap
+        why: Súri a posiela odkaz na prihlásenie. Neťukaj. Hru otvor priamo v aplikácii.
+
+  - type: scene
+    title: Zvoní telefón
+    phone:
+      kind: call
+      header: Neznáme číslo
+      meta: +421 9xx xxx x47
+      aria_label: Prichádzajúci hovor z neznámeho čísla
+      lines:
+        - Prichádzajúci hovor
+    lines:
+      - { speaker: ema, text: "Zvoní ti telefón. Zdvihni to, zdvihni to." }
+      - { speaker: kubo, text: "To číslo nepoznám." }
+
+  - type: choice
+    title: Neznámy hovor
+    question: Čo Kubo urobí?
+    options:
+      - id: talk
+        text: Zdvihnem a poviem, ako sa volám.
+        outcome: bad
+        result:
+          - { speaker: kubo, text: "Vraj som vyhral. Chcel moje celé meno a mamino číslo." }
+          - { speaker: ema, text: "Výhra cez telefón? To je čudné." }
+          - { speaker: kubo, text: "Zložil som. Hneď volám mame." }
+        calm: Toto sa môže stať komukoľvek. Zavolaj dospelému, ktorému dôveruješ, a povedz, čo sa stalo.
+      - id: call-back
+        text: Nezdvihnem, ale potom mu zavolám späť a zistím, kto to je.
+        outcome: ok
+        result:
+          - { speaker: ema, text: "A načo? Keď je to dôležité, ozve sa." }
+          - { speaker: kubo, text: "Pravda. Cudziemu volať nemusím." }
+        calm: Neznáme číslo nemusíš dvíhať ani mu volať späť. Keď je to dôležité, ozve sa znova alebo napíše.
+      - id: ring
+        text: Nechám zvoniť a zavolám mame na jej uložené číslo.
+        outcome: best
+        tells_adult: true
+        phone:
+          kind: call
+          header: Mama
+          meta: hovor
+          aria_label: Kubo volá mame
+          lines:
+            - Spojené
+        result:
+          - { speaker: mama, text: "Dobre, že voláš. Neznáme číslo dvíhať nemusíš." }
+          - { speaker: mama, text: "Keď je to dôležité, ozve sa znova alebo napíše. Pozrieme sa na to spolu." }
+          - { speaker: kubo, text: "Ukážem ti aj tú výhru telefónu." }
+          - { speaker: mama, text: "Dobre. A zmrzlinu kupujem dve." }
+
+  - type: scene
+    title: Mama je doma
+    setting: O hodinu neskôr. Prišiel aj otec.
+    lines:
+      - { speaker: mama, text: "Tak, ukáž mi tú výhru." }
+      - { speaker: kubo, text: "Nový telefón. Ale veď už jeden mám." }
+      - { speaker: otec, text: "Ja by som bral. Môj je starší ako Ema." }
+      - { speaker: mama, text: "Výhra bez súťaže je pasca. Na odkaz neťukáme a číslo zablokujeme." }
+      - { speaker: mama, text: "Zablokujeme aj číslo, ktoré volalo. Dobre, že ste to ukázali." }
+      - { speaker: otec, text: "A keby ti cudzí písal alebo sľuboval darčeky, hneď to ukáž nám. Alebo volaj 116 111." }
+
+rule: Keď píše alebo volá neznáme číslo, tak nič neťukaj a ukáž to dospelému.
+if_it_happened:
+  - Toto sa môže stať komukoľvek. Nie je to hanba.
+  - Keď už niečo o sebe cudziemu prezradíš, povedz to hneď dospelému, ktorému dôveruješ.
+  - Keď už na odkaz ťukneš alebo tam niečo napíšeš, povedz to dospelému. Ak tam bolo heslo, spolu ho zmeňte.
+reward: { item: Blokovanie neznámych čísel, wallpaper: vlny }

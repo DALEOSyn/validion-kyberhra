@@ -121,53 +121,78 @@ tracks:
       - t3-bez-signalu
       - t4-nove-cislo
 
-  # „Môj prvý telefón“ (Roman, 2026-12-08): family episodes from VALIDION's scripts, adapted to the Red Lines
-  # (docs/epizody/PRVY-TELEFON.md lists every change). Dialogue scenes and a quiz, no evidence scan.
-  # Schema: docs/CONTENT_SCHEMA.md §14.
+  # „Môj prvý telefón“ (Roman, 2026-12-08; reworked 2026-12-10, package C): Kubo's first week with a phone, one day
+  # per episode. Episodes are beats: scenes, choices with a retry, a clue scan, a notification round, a PIN game, a
+  # password builder and teaching babka (docs/CONTENT_SCHEMA.md §14). Built from VALIDION's scripts
+  # (docs/epizody/PRVY-TELEFON.md lists the changes).
   - id: telefon
     kind: episodes
     item_label: Diel
     title: Môj prvý telefón
-    tagline: Tomáš a jeho prvý telefón
+    tagline: Kubov prvý týždeň s telefónom
     age: odporúčame od 11 rokov, aj spolu s dospelým
     theme: telefon
     intro: >-
-      Tomáš dostal na narodeniny prvý telefón. Mama a otec mu ukazujú, ako ho používať bezpečne.
-      Pozri si diel a potom si to vyskúšaj v kvíze.
-    planned_cases: 2
+      Kubo dostal na narodeniny prvý telefón. Za jeden týždeň s ním zažije zámok, falošného správcu hry, neznáme
+      číslo aj babkin prvý telefón. Ty rozhoduješ, čo Kubo urobí.
+    planned_cases: 4
     refrain: Keď váhaš, zastav sa a poraď sa s nami alebo s iným dospelým, ktorému dôveruješ. Opýtať sa je vždy dobrý krok.
+    phone:
+      title: Kubov telefón
+      checklist_title: Nastavenie telefónu
+      ready: Telefón je pripravený. Kubo aj ty viete, čo robiť.
+      wallpaper_title: Tapeta
+      wallpapers:
+        - { id: zakladna, name: Základná }
+        - { id: oblaky, name: Oblaky }
+        - { id: krystaly, name: Kryštály }
+        - { id: vlny, name: Vlny }
+        - { id: hviezdy, name: Hviezdy }
     rank_label: Štít
     rank_new: Máš nový štít
     ranks:
       - { min_stars: 0, name: Papierový štít }
       - { min_stars: 3, name: Bronzový štít }
-      - { min_stars: 5, name: Strieborný štít }
-      - { min_stars: 8, name: Zlatý štít }
-    footer: Tomáš, jeho rodina, hra Kryptoria aj všetky mená v správach sú vymyslené.
+      - { min_stars: 6, name: Strieborný štít }
+      - { min_stars: 9, name: Zlatý štít }
+    footer: Kubo, jeho rodina, Nina, hra Kryptoria, aplikácia Bzuk aj všetky mená v správach sú vymyslené.
     completion:
-      stamp: Môj prvý telefón · Oba diely pozreté
+      stamp: Môj prvý telefón · Celý týždeň
       badge: Odznak Bezpečný telefón
-      badge_note: Na odznak stačí pozrieť oba diely. Na počte hviezd nezáleží.
-      done: Oba diely sú pozreté.
+      badge_note: Na odznak stačí pozrieť všetky štyri diely. Na počte hviezd nezáleží.
+      done: Všetky štyri diely sú pozreté.
       card: >-
-        Tomáš už vie, ako si chrániť telefón aj účty. Porozprávaj sa o pravidlách doma.
-        Ďalšie diely pribudnú.
-      rules_title: Pravidlá z dielov
+        Kubov prvý týždeň s telefónom sa skončil. Porozprávaj sa o pravidlách doma a nauč ich niekoho ďalšieho,
+        tak ako Kubo babku.
+      rules_title: Pravidlá z týždňa
       if_it_happened: >-
         Toto sa môže stať komukoľvek. Ak sa ti niečo z toho už stalo, povedz to dospelému, ktorému dôveruješ.
         Spolu zmeňte PIN alebo heslo. Kontakty nájdeš pod tlačidlom Pomoc.
       button: Záverečná karta a odznak
     cast:
-      - id: tomas
-        name: Tomáš
+      - id: kubo
+        name: Kubo
         role: 11 rokov
-        avatar: { kind: person, skin: "#f0c7a8", hair: "#6b4226", hair_style: short, band: "#3d4650" }
+        avatar: { kind: person, skin: "#f0c7a8", hair: "#6b4226", hair_style: short, band: "#2b5d8c" }
+      - id: ema
+        name: Ema
+        role: sestra, 7 rokov
+        avatar: { kind: person, skin: "#f0c7a8", hair: "#a0522d", hair_style: long }
       - id: mama
         name: Mama
         avatar: { kind: person, skin: "#ecc29e", hair: "#6b4226", hair_style: bun }
       - id: otec
         name: Otec
         avatar: { kind: person, skin: "#e2b896", hair: "#5a3a22", hair_style: short }
+      - id: babka
+        name: Babka Viera
+        avatar: { kind: person, skin: "#ecc9a8", hair: "#c9c9c9", hair_style: bun }
+      - id: nina
+        name: Nina
+        role: spolužiačka
+        avatar: { kind: person, skin: "#c99a74", hair: "#2a1b12", hair_style: long }
     cases:
-      - d1-prvy-telefon
-      - d2-heslo-tajny-kluc
+      - d1-zamok
+      - d2-krystaly-zadarmo
+      - d3-nezname-cislo
+      - d4-babka

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { resolve } from 'node:path';
 import { aboutLines } from '../../src/content/about.ts';
 import { aboutIssues, caseIssues, completionIssues, episodeIssues, helpIssues, loadContent, trackIssues } from '../../scripts/lib/content.ts';
-import { AboutFileSchema, CaseSchema, EpisodeSchema, HelpEntrySchema, QuizQuestionSchema, RecallSchema, TrackSchema } from '../../src/content/schema.ts';
+import { AboutFileSchema, CaseSchema, ChoiceBeatSchema, EpisodeSchema, PinBeatSchema, HelpEntrySchema, QuizQuestionSchema, RecallSchema, TrackSchema } from '../../src/content/schema.ts';
 
 const CONTENT = resolve(import.meta.dirname, '../../content');
 const res = loadContent(CONTENT);
@@ -262,46 +262,71 @@ describe('„Môj prvý telefón“ episodes', () => {
   const telefon = res.content?.tracks.find((t) => t.id === 'telefon');
   const sourceMap = new Map(res.sources.map((s) => [s.id, s]));
 
-  it('the track lists both episodes in order, with the refrain', () => {
+  const IDS = ['d1-zamok', 'd2-krystaly-zadarmo', 'd3-nezname-cislo', 'd4-babka'];
+
+  it('the track lists the four days in order, with the refrain and the phone panel', () => {
     expect(telefon?.kind).toBe('episodes');
-    expect(telefon?.cases).toEqual(['d1-prvy-telefon', 'd2-heslo-tajny-kluc']);
+    expect(telefon?.cases).toEqual(IDS);
     expect(telefon?.refrain).toMatch(/^Keď váhaš, zastav sa a poraď sa s nami alebo s iným dospelým, ktorému dôveruješ\./);
-    expect(Object.keys(episodes).sort()).toEqual(['d1-prvy-telefon', 'd2-heslo-tajny-kluc']);
+    expect(Object.keys(episodes).sort()).toEqual(IDS);
+    expect(telefon?.phone?.wallpapers.map((w) => w.id).sort()).toEqual(['hviezdy', 'krystaly', 'oblaky', 'vlny', 'zakladna']);
   });
 
-  it('every episode has scenes, a quiz with one right answer per question, a rule and „Ak sa to už stalo“', () => {
+  it('every episode has 1 to 4 scored beats, a rule, „Ak sa to už stalo“ and its own wallpaper', () => {
+    const wps = new Set<string>();
     for (const e of Object.values(episodes)) {
-      expect(e.scenes.length).toBeGreaterThan(0);
-      for (const q of e.quiz.questions) expect(q.options.filter((o) => o.correct)).toHaveLength(1);
+      const scored = e.beats.filter((b) => b.type !== 'scene').length;
+      expect(scored).toBeGreaterThanOrEqual(1);
+      expect(scored).toBeLessThanOrEqual(4);
+      for (const b of e.beats) if (b.type === 'scene') expect(b.lines.length).toBeLessThanOrEqual(6);
       expect(e.rule.length).toBeGreaterThan(0);
       expect(e.if_it_happened.length).toBeGreaterThan(0);
       expect(episodeIssues(e, telefon, sourceMap)).toEqual([]);
+      wps.add(e.reward.wallpaper);
     }
+    expect(wps.size).toBe(Object.keys(episodes).length);
   });
 
-  it('no real game names in the episodes (Red Line 1)', () => {
+  it('the track uses every interactive beat type at least once', () => {
+    const types = new Set(Object.values(episodes).flatMap((e) => e.beats.map((b) => b.type)));
+    expect([...types].sort()).toEqual(['choice', 'clues', 'password', 'pin', 'scene', 'swipe', 'teach']);
+  });
+
+  it('no real game names and no old hero name in the episodes (Red Line 1; clash with junior case 2)', () => {
     const text = JSON.stringify(episodes).toLowerCase();
     expect(text).not.toMatch(/roblox|robux/);
+    expect(text).not.toMatch(/tomáš|tomas/);
   });
 
-  it('the validator wants a correct option that tells an adult when risk is set (Red Line 8)', () => {
-    const d2 = episodes['d2-heslo-tajny-kluc'];
+  it('the validator wants a best option that tells an adult when risk is set (Red Line 8)', () => {
+    const d2 = episodes['d2-krystaly-zadarmo'];
     if (!d2 || !telefon) throw new Error('fixtures missing');
-    const noAdult = { ...d2, quiz: { ...d2.quiz, questions: d2.quiz.questions.map((q) => ({ ...q, options: q.options.map((o) => ({ ...o, tells_adult: false })) })) } };
+    const noAdult = { ...d2, beats: d2.beats.map((b) => (b.type === 'choice' ? { ...b, options: b.options.map((o) => ({ ...o, tells_adult: false })) } : b)) };
     expect(episodeIssues(noAdult, telefon, sourceMap).join('\n')).toMatch(/tells_adult/);
     expect(episodeIssues({ ...d2, sources: ['nope'] }, telefon, sourceMap).join('\n')).toMatch(/not in sources.yaml/);
-    expect(episodeIssues({ ...d2, scenes: [{ title: 'x', lines: [{ speaker: 'mira', text: 'y' }] }] }, telefon, sourceMap).join('\n')).toMatch(/speaker "mira"/);
+    expect(episodeIssues({ ...d2, beats: [{ type: 'scene', title: 'x', lines: [{ speaker: 'mira', text: 'y' }] }, ...d2.beats] }, telefon, sourceMap).join('\n')).toMatch(/speaker "mira"/);
   });
 
-  it('the schema refuses a quiz question with two right answers and an episode on another track', () => {
+  it('the schema refuses bad beats and an episode on another track', () => {
     expect(QuizQuestionSchema.safeParse({ question: 'q', feedback: 'f', options: [{ id: 'a', text: 'a', correct: true }, { id: 'b', text: 'b', correct: true }] }).success).toBe(false);
-    const d1 = episodes['d1-prvy-telefon'];
+    const d1 = episodes['d1-zamok'];
     expect(EpisodeSchema.safeParse({ ...d1, track: 'junior' }).success).toBe(false);
+    const pin = d1?.beats.find((b) => b.type === 'pin');
+    if (!pin || pin.type !== 'pin') throw new Error('fixture missing');
+    // Every PIN guessable: no strong PIN left to pick.
+    expect(PinBeatSchema.safeParse({ ...pin, guesses: [...pin.guesses, ...pin.options.filter((o) => !pin.guesses.includes(o.code)).map((o) => o.code)] }).success).toBe(false);
+    // A choice without exactly one best option.
+    const ch = d1?.beats.find((b) => b.type === 'choice');
+    if (!ch || ch.type !== 'choice') throw new Error('fixture missing');
+    expect(ChoiceBeatSchema.safeParse({ ...ch, options: ch.options.map((o) => ({ ...o, outcome: 'bad' })) }).success).toBe(false);
+    // Five scored beats: more stars than progress keeps.
+    expect(EpisodeSchema.safeParse({ ...d1, beats: [...(d1?.beats ?? []), ch, ch, ch] }).success).toBe(false);
   });
 
   it('an episodes track needs a refrain; a cases track may not have one', () => {
     if (!telefon) throw new Error('fixtures missing');
     expect(trackIssues({ ...telefon, refrain: undefined }).join('\n')).toMatch(/refrain/);
+    expect(trackIssues({ ...telefon, phone: undefined }).join('\n')).toMatch(/phone panel/);
     const junior = res.content?.tracks.find((t) => t.id === 'junior');
     if (!junior) throw new Error('fixtures missing');
     expect(trackIssues({ ...junior, refrain: 'x' }).join('\n')).toMatch(/refrain is for episodes tracks only/);

@@ -12,7 +12,7 @@ import { CompletionScreen } from './ui/CompletionScreen.tsx';
 import { EpisodeView } from './ui/EpisodeView.tsx';
 import { HelpScreen } from './ui/Help.tsx';
 import { StartScreen } from './ui/StartScreen.tsx';
-import { TrackScreen } from './ui/TrackScreen.tsx';
+import { currentWallpaper, TrackScreen } from './ui/TrackScreen.tsx';
 import { setSound } from './ui/sound.ts';
 
 /** Neutral game title on the start screen; each track keeps its own name and look inside it. */
@@ -249,6 +249,7 @@ export function App() {
         onCompletion={() => setScreen({ name: 'completion', track: track.id })}
         onReset={() => update({ ...clearProgress(), sound: progress.sound, lastTrack: progress.lastTrack })}
         onBack={() => setScreen({ name: 'start' })}
+        onWallpaper={(wallpaper) => update({ ...progress, wallpaper })}
       />
     );
   } else if (track && screen.name === 'case' && track.kind === 'episodes') {
@@ -263,6 +264,7 @@ export function App() {
           track={track}
           progress={progress}
           help={content.help}
+          wallpaper={currentWallpaper(track, content.episodes, progress) ?? 'oblaky'}
           nextEpisode={next ?? null}
           onProgress={update}
           onNext={() => nextId && setScreen({ name: 'case', track: track.id, caseId: nextId, play: Date.now() })}
@@ -358,12 +360,12 @@ export function App() {
         {leaveTo && (
           <div class="leave" role="alertdialog" aria-modal="true" aria-labelledby="leave-h" aria-describedby="leave-d">
             <p id="leave-h" class="leave-title">
-              {track?.kind === 'episodes' ? 'Odísť z kvízu?' : 'Odísť z prípadu?'}
+              {track?.kind === 'episodes' ? 'Odísť z dielu?' : 'Odísť z prípadu?'}
             </p>
-            <p id="leave-d">{track?.kind === 'episodes' ? 'Odpovede z kvízu sa neuložia. Hviezdy sa ukladajú až na konci dielu.' : 'Rozohraný prípad sa neuloží. Hviezdy sa ukladajú až v spise.'}</p>
+            <p id="leave-d">{track?.kind === 'episodes' ? 'Rozohraný diel sa neuloží. Hviezdy sa ukladajú až na konci dielu.' : 'Rozohraný prípad sa neuloží. Hviezdy sa ukladajú až v spise.'}</p>
             <div class="row">
               <button type="button" class="btn" ref={stayBtn} onClick={stay}>
-                {track?.kind === 'episodes' ? 'Zostať v kvíze' : 'Zostať v prípade'}
+                {track?.kind === 'episodes' ? 'Zostať v diele' : 'Zostať v prípade'}
               </button>
               <button type="button" class="btn alt" onClick={confirmLeave}>
                 Odísť

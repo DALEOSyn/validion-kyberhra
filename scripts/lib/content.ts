@@ -125,10 +125,28 @@ export function episodeIssues(e: Episode, track: Track | undefined, sources: Map
   const cited = e.sources.map((s) => sources.get(s)).filter((s): s is Source => !!s);
   if (cited.length > 0 && !cited.some(isPrimarySource)) out.push(`${where}: cite at least one Slovak or EU source of tier 1-3 (Red Line 6)`);
   const cast = new Set(track?.cast.map((m) => m.id) ?? []);
-  for (const sc of e.scenes) for (const l of sc.lines) if (track && !cast.has(l.speaker)) out.push(`${where}: speaker "${l.speaker}" is not in the cast of track ${e.track}`);
-  if (e.risk.length > 0 && !e.quiz.questions.some((q) => q.options.some((o) => o.correct && o.tells_adult))) {
-    out.push(`${where}: risk (${e.risk.join(', ')}) needs a correct quiz option with tells_adult: true (Red Line 8)`);
+  const speakers: string[] = [];
+  for (const b of e.beats) {
+    if (b.type === 'scene') speakers.push(...b.lines.map((l) => l.speaker));
+    if (b.type === 'choice') speakers.push(...b.prompt.map((l) => l.speaker), ...b.options.flatMap((o) => o.result.map((l) => l.speaker)));
+    if (b.type === 'pin') speakers.push(b.guesser, ...[...b.prompt, ...b.weak_result, ...b.strong_result].map((l) => l.speaker));
+    if (b.type === 'password') speakers.push(...[...b.prompt, ...b.result].map((l) => l.speaker));
+    if (b.type === 'teach') speakers.push(b.student);
   }
+  if (track) for (const sp of new Set(speakers)) if (!cast.has(sp)) out.push(`${where}: speaker "${sp}" is not in the cast of track ${e.track}`);
+  const adultOk = e.beats.some(
+    (b) => (b.type === 'choice' && b.options.some((o) => o.outcome === 'best' && o.tells_adult)) || (b.type === 'teach' && b.questions.some((q) => q.options.some((o) => o.correct && o.tells_adult))),
+  );
+  if (e.risk.length > 0 && !adultOk) {
+    out.push(`${where}: risk (${e.risk.join(', ')}) needs a best choice option or a right teach answer with tells_adult: true (Red Line 8)`);
+  }
+  for (const b of e.beats) {
+    if (b.type !== 'clues') continue;
+    const clues = b.evidence.lines.flatMap((l) => l.segments.filter((sg) => sg.clue)).length;
+    if (b.min_clues > clues) out.push(`${where}: clues beat „${b.title}“ asks for ${b.min_clues} clues but has ${clues}`);
+  }
+  for (const b of e.beats) if ((b.type === 'swipe' && b.min > b.items.length) || (b.type === 'teach' && b.min > b.questions.length)) out.push(`${where}: beat „${b.title}“ has min above its number of items`);
+  if (track?.phone && !track.phone.wallpapers.some((w) => w.id === e.reward.wallpaper)) out.push(`${where}: reward wallpaper "${e.reward.wallpaper}" is not named in the track's phone.wallpapers`);
   return out;
 }
 
@@ -245,6 +263,8 @@ export function trackIssues(t: Track): string[] {
   if (new Set(t.cases).size !== t.cases.length) out.push(`track ${t.id}: case ids must be unique`);
   if (t.planned_cases !== undefined && t.planned_cases < t.cases.length) out.push(`track ${t.id}: planned_cases is less than the listed cases`);
   if (t.kind === 'episodes' && !t.refrain) out.push(`track ${t.id}: an episodes track needs its refrain (the parents' closing line)`);
+  if (t.kind === 'episodes' && !t.phone) out.push(`track ${t.id}: an episodes track needs its phone panel (phone:)`);
+  if (t.kind === 'cases' && t.phone) out.push(`track ${t.id}: phone is for episodes tracks only`);
   if (t.kind === 'cases' && t.refrain) out.push(`track ${t.id}: refrain is for episodes tracks only`);
   return out;
 }

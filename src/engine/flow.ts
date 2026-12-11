@@ -99,12 +99,36 @@ export function tapLockUp(l: LockUpData, st: LockUpState, id: string): [LockUpSt
   return [{ ...st, errors: st.errors + 1, slotErrors: st.slotErrors + 1 }, { kind: 'early', hint: step.hint ?? l.wrong_order_hint }];
 }
 
-/** Where the player is in an episode: a scene, a quiz question, or the end. */
-export type EpisodeStage = { kind: 'scene'; i: number } | { kind: 'quiz'; i: number } | { kind: 'end' };
+/** Where the player is in an episode: a beat, or the end. */
+export type EpisodeStage = { kind: 'beat'; i: number } | { kind: 'end' };
 
-/** The stage after `st`: scenes in order, then the questions, then the end. Pure, unit-tested. */
+/** The stage after `st`: beats in order, then the end. Pure, unit-tested. */
 export function nextEpisodeStage(e: Episode, st: EpisodeStage): EpisodeStage {
-  if (st.kind === 'scene') return st.i + 1 < e.scenes.length ? { kind: 'scene', i: st.i + 1 } : { kind: 'quiz', i: 0 };
-  if (st.kind === 'quiz') return st.i + 1 < e.quiz.questions.length ? { kind: 'quiz', i: st.i + 1 } : { kind: 'end' };
+  if (st.kind === 'beat') return st.i + 1 < e.beats.length ? { kind: 'beat', i: st.i + 1 } : { kind: 'end' };
   return st;
+}
+
+/** Where the player stands in a PIN beat after picking `code`: how many guesses run, and whether one opens it. */
+export function pinAttempt(guesses: string[], code: string): { tries: string[]; opened: boolean } {
+  const at = guesses.indexOf(code);
+  return at < 0 ? { tries: [...guesses], opened: false } : { tries: guesses.slice(0, at + 1), opened: true };
+}
+
+export type PasswordCheck = { kind: 'personal'; hint: string } | { kind: 'short' } | { kind: 'strong' };
+
+/** Judges a built password: a personal tile first (its hint), then length, else strong. Pure, unit-tested. */
+export function checkPassword(tiles: { id: string; personal?: string | undefined }[], picked: string[], minWords: number): PasswordCheck {
+  for (const pid of picked) {
+    const t = tiles.find((x) => x.id === pid);
+    if (t?.personal) return { kind: 'personal', hint: t.personal };
+  }
+  return picked.length < minWords ? { kind: 'short' } : { kind: 'strong' };
+}
+
+/** Meter level 0..3 while building: 0 empty, 1 weak (personal or one word), 2 short, 3 strong. */
+export function passwordLevel(tiles: { id: string; personal?: string | undefined }[], picked: string[], minWords: number): number {
+  if (picked.length === 0) return 0;
+  const c = checkPassword(tiles, picked, minWords);
+  if (c.kind === 'personal' || picked.length < 2) return 1;
+  return c.kind === 'short' ? 2 : 3;
 }

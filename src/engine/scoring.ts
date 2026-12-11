@@ -69,12 +69,28 @@ export function computeStars(c: Case, run: CaseRun): number {
 }
 
 export function maxStars(c: TrackItem): number {
-  return 'stars' in c ? c.stars.length : c.quiz.questions.length;
+  return 'stars' in c ? c.stars.length : scoredBeats(c).length;
 }
 
-/** Episode stars: one for each quiz question answered right at the first (only) try. */
-export function episodeStars(e: Episode, answers: (string | null)[]): number {
-  return e.quiz.questions.reduce((n, q, i) => n + (q.options.find((o) => o.correct)?.id === answers[i] ? 1 : 0), 0);
+/** The beats of an episode that earn a star (all but scenes), in order. */
+export function scoredBeats(e: Episode): number[] {
+  return e.beats.flatMap((b, i) => (b.type === 'scene' ? [] : [i]));
+}
+
+/**
+ * Episode stars: one for each scored beat done well at the first try. `results[i]` is true when beat i earned its
+ * star, false when not, undefined when not reached.
+ */
+export function episodeStars(e: Episode, results: (boolean | undefined)[]): number {
+  return scoredBeats(e).filter((i) => results[i] === true).length;
+}
+
+/** Default decoy limit of a clues beat without `max_decoys`: half its decoys, rounded down, at least 1. */
+export function beatMaxDecoys(b: { evidence: { lines: { segments: { decoy?: string | undefined }[] }[] }; max_decoys?: number | undefined }): number {
+  if (b.max_decoys !== undefined) return b.max_decoys;
+  let n = 0;
+  for (const l of b.evidence.lines) for (const s of l.segments) if (s.decoy) n++;
+  return Math.max(1, Math.floor(n / 2));
 }
 
 /** The highest rank whose min_stars the total reaches. Ranks are listed with rising min_stars. */

@@ -5,9 +5,9 @@
  * normalised JSON to the browser. Runtime code imports only the *types* from this file, never Zod.
  */
 import { z } from 'zod';
-import { TRACK_IDS } from './ids.ts';
+import { TRACK_IDS, WALLPAPER_IDS } from './ids.ts';
 
-export { TRACK_IDS };
+export { TRACK_IDS, WALLPAPER_IDS };
 
 const id = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, 'ids are lowercase kebab-case (a-z, 0-9, -)');
 const text = z.string().trim().min(1);
@@ -76,6 +76,21 @@ export const TrackSchema = z.strictObject({
   item_label: text.default('Prípad'),
   /** Episodes only: the parents' line that closes every episode, the same in each. */
   refrain: text.optional(),
+  /**
+   * Episodes only: the hero's phone on the track screen. Its checklist lists each episode's `reward.item` (ticked when
+   * the episode is watched); the player picks a wallpaper among those the watched episodes unlocked.
+   */
+  phone: z
+    .strictObject({
+      title: text,
+      checklist_title: text,
+      /** Shown when every checklist line is ticked, e.g. „Telefón je pripravený.“ */
+      ready: text,
+      wallpaper_title: text,
+      /** Names of the wallpapers; the first is the one the phone has from the start. */
+      wallpapers: z.array(z.strictObject({ id: z.enum(WALLPAPER_IDS), name: text })).min(1),
+    })
+    .optional(),
   intro: text,
   placeholder: z.boolean().default(false),
   planned_cases: z.number().int().min(1).max(12).optional(),
@@ -323,26 +338,138 @@ export const CaseSchema = z.strictObject({
 // ---------- episodes/<id>.yaml („Môj prvý telefón“) ----------
 
 /**
- * A short artefact inside an episode scene, e.g. the message Tomáš gets during a game. Shown, not scanned: no clues
- * or decoys (the episodes teach by talking it through; the detective tracks do the scanning).
+ * What the hero's phone shows during a beat, drawn inside the phone frame (src/ui/Phone.tsx): the lock screen, a
+ * notification, a chat, an SMS, an incoming call or a pop-up. Shown, not scanned (the `clues` beat scans).
  */
-export const EpisodeArtefactSchema = z.strictObject({
-  kind: z.enum(['chat', 'sms', 'email', 'popup']),
+export const PhoneViewSchema = z.strictObject({
+  kind: z.enum(['lock', 'notification', 'chat', 'sms', 'call', 'popup']),
+  /** App name, sender or caller, e.g. „Kryptoria“, „Neznáme číslo“. */
   header: text,
+  /** Small text on the right, e.g. a time. */
   meta: text.optional(),
   aria_label: text,
-  lines: z.array(text).min(1).max(4),
+  lines: z.array(text).max(4).default([]),
 });
 
-export const EpisodeSceneSchema = z.strictObject({
-  /** Scene title, e.g. „PIN je moje tajomstvo“. */
+const BeatBase = {
+  /** Heading of the beat, e.g. „Narodeniny“. */
   title: text,
-  /** One stage direction in italics, e.g. „Tomáš sa prihlasuje do hry.“ */
+  /** One stage direction in italics, e.g. „Kubo sedí v kuchyni.“ */
   setting: text.optional(),
-  /** Shown before the dialogue. */
-  artefact: EpisodeArtefactSchema.optional(),
-  lines: z.array(DialogueLineSchema).min(1),
+  phone: PhoneViewSchema.optional(),
+};
+
+/** A short dialogue moment, at most 6 lines (pacing rule). */
+export const SceneBeatSchema = z.strictObject({
+  type: z.literal('scene'),
+  ...BeatBase,
+  lines: z.array(DialogueLineSchema).min(1).max(6),
 });
+
+/**
+ * The player decides what the hero does. A pick that is not `best` plays its short result and lets the player try
+ * again („Skúsiť inak“); only the first pick scores. Scored: one star when the first pick is `best`.
+ */
+export const ChoiceBeatSchema = z
+  .strictObject({
+    type: z.literal('choice'),
+    ...BeatBase,
+    prompt: z.array(DialogueLineSchema).max(4).default([]),
+    /** The question above the options, e.g. „Čo Kubo urobí?“ */
+    question: text,
+    options: z
+      .array(
+        z.strictObject({
+          id,
+          text,
+          outcome: z.enum(['best', 'ok', 'bad']),
+          /** What happens next: dialogue, at most 4 lines. */
+          result: z.array(DialogueLineSchema).min(1).max(4),
+          phone: PhoneViewSchema.optional(),
+          /** Calm line under a result that is not best (default: „Toto sa môže stať komukoľvek. Skús to inak.“). */
+          calm: text.optional(),
+          /** True when the option includes telling a trusted adult (Red Line 8). */
+          tells_adult: z.boolean().optional(),
+        }),
+      )
+      .min(2)
+      .max(4),
+  })
+  .refine((c) => c.options.filter((o) => o.outcome === 'best').length === 1, 'exactly one choice option has outcome: best')
+  .refine((c) => new Set(c.options.map((o) => o.id)).size === c.options.length, 'choice option ids must be unique');
+
+/** Tap what does not fit in one message (the case scan, smaller). Scored: enough clues and few decoys. */
+export const CluesBeatSchema = z.strictObject({
+  type: z.literal('clues'),
+  title: text,
+  setting: text.optional(),
+  prompt: text.default('Ťukni na časti správy, ktoré ti nesedia.'),
+  evidence: EvidenceSchema,
+  min_clues: z.number().int().min(1),
+  /** At most this many decoys for the star (default: half the decoys, rounded down, at least 1). */
+  max_decoys: z.number().int().min(0).optional(),
+});
+
+/** Notifications pop up on the phone; the player marks each „V poriadku“ or „Pasca“. Scored: at least `min` right. */
+export const SwipeBeatSchema = z.strictObject({
+  type: z.literal('swipe'),
+  title: text,
+  setting: text.optional(),
+  prompt: text.default('Je to v poriadku, alebo je to pasca?'),
+  trust_label: text.default('V poriadku'),
+  trap_label: text.default('Pasca'),
+  items: z.array(TrustTrapItemSchema).min(3).max(6),
+  min: z.number().int().min(1),
+});
+
+const pinCode = z.string().regex(/^\d{4,6}$/, 'a PIN is 4 to 6 digits');
+
+/**
+ * PIN mini-game: the player picks one of the PINs, then `guesser` tries the codes in `guesses` on the lock screen. A
+ * PIN in `guesses` is weak: it opens the phone and plays `weak_result`; the player picks again. Scored: one star
+ * when the first pick holds.
+ */
+export const PinBeatSchema = z
+  .strictObject({
+    type: z.literal('pin'),
+    title: text,
+    setting: text.optional(),
+    prompt: z.array(DialogueLineSchema).max(4).default([]),
+    question: text,
+    /** Cast id of who tries to unlock the phone. */
+    guesser: id,
+    /** The codes the guesser tries, in order (3 or 4). */
+    guesses: z.array(pinCode).min(3).max(4),
+    options: z.array(z.strictObject({ id, code: pinCode, label: text, why: text })).min(3).max(4),
+    weak_result: z.array(DialogueLineSchema).min(1).max(4),
+    /** What the phone shows when a weak PIN opened it, e.g. the silly message the guesser sent. */
+    weak_phone: PhoneViewSchema.optional(),
+    strong_result: z.array(DialogueLineSchema).min(1).max(4),
+  })
+  .refine((p) => p.options.some((o) => p.guesses.includes(o.code)), 'a pin beat needs at least one weak PIN (in guesses)')
+  .refine((p) => p.options.some((o) => !p.guesses.includes(o.code)), 'a pin beat needs at least one strong PIN (not in guesses)')
+  .refine((p) => new Set(p.options.map((o) => o.id)).size === p.options.length, 'pin option ids must be unique');
+
+/**
+ * Password builder: the player taps word tiles into a password. A tile with `personal` is easy to guess (a name, a
+ * year, a pet) and shows that hint; fewer than `min_words` tiles are too short. Scored: the first check is strong.
+ */
+export const PasswordBeatSchema = z
+  .strictObject({
+    type: z.literal('password'),
+    title: text,
+    setting: text.optional(),
+    prompt: z.array(DialogueLineSchema).max(4).default([]),
+    tiles: z.array(z.strictObject({ id, text: z.string().regex(/^\S+$/, 'one word per tile'), personal: text.optional() })).min(6).max(10),
+    min_words: z.number().int().min(3).max(5),
+    /** Shown when the password is too short. */
+    weak_short: text,
+    /** Shown when it is strong. */
+    strong: text,
+    result: z.array(DialogueLineSchema).min(1).max(4),
+  })
+  .refine((p) => p.tiles.filter((t) => !t.personal).length >= p.min_words, 'a password beat needs at least min_words tiles without personal')
+  .refine((p) => new Set(p.tiles.map((t) => t.id)).size === p.tiles.length, 'password tile ids must be unique');
 
 export const QuizQuestionSchema = z
   .strictObject({
@@ -354,29 +481,52 @@ export const QuizQuestionSchema = z
   .refine((q) => q.options.filter((o) => o.correct).length === 1, 'exactly one quiz option has correct: true')
   .refine((q) => new Set(q.options.map((o) => o.id)).size === q.options.length, 'quiz option ids must be unique');
 
-export const EpisodeSchema = z.strictObject({
-  id,
-  track: z.literal('telefon'),
-  number: z.number().int().min(1),
+/**
+ * Teach someone: `student` (a cast member, e.g. babka) asks, the player picks the answer the hero gives. Retrieval
+ * practice of earlier episodes. Scored: at least `min` right at the first try.
+ */
+export const TeachBeatSchema = z.strictObject({
+  type: z.literal('teach'),
   title: text,
-  /** One line on the episode card. */
-  summary: text,
-  /** Ids from content/sources.yaml. At least one (Red Line 6). */
-  sources: z.array(id).min(1),
-  /** As for cases (Red Line 8): when any is given, a correct quiz option must have `tells_adult: true`. */
-  risk: z.array(z.enum(['money', 'threat', 'stranger'])),
-  scenes: z.array(EpisodeSceneSchema).min(1).max(8),
-  quiz: z.strictObject({
-    title: text.default('Kvíz: Bezpečnostný detektív'),
-    /** One star for each question answered right at the first try (progress keeps at most 4 stars per item). */
-    questions: z.array(QuizQuestionSchema).min(2).max(4),
-    button: text.default('Ďalšia otázka'),
-  }),
-  /** The episode's rule in one sentence, listed on the track's completion screen. */
-  rule: text,
-  /** „Ak sa to už stalo“: calm steps, with a trusted adult (Red Line 4). */
-  if_it_happened: z.array(text).min(1).max(4),
+  setting: text.optional(),
+  student: id,
+  /** The line above the answers. */
+  question: text.default('Čo Kubo odpovie?'),
+  questions: z.array(QuizQuestionSchema).min(2).max(4),
+  min: z.number().int().min(1),
 });
+
+export const BeatSchema = z.union([SceneBeatSchema, ChoiceBeatSchema, CluesBeatSchema, SwipeBeatSchema, PinBeatSchema, PasswordBeatSchema, TeachBeatSchema]);
+
+/** Beat types that earn a star (everything except `scene`). */
+export const SCORED_BEATS = ['choice', 'clues', 'swipe', 'pin', 'password', 'teach'] as const;
+
+export const EpisodeSchema = z
+  .strictObject({
+    id,
+    track: z.literal('telefon'),
+    number: z.number().int().min(1),
+    title: text,
+    /** The day of the hero's first week, e.g. „Deň 1“. */
+    day: text,
+    /** One line on the episode card. */
+    summary: text,
+    /** Ids from content/sources.yaml. At least one (Red Line 6). */
+    sources: z.array(id).min(1),
+    /** As for cases (Red Line 8): when any is given, a best choice option or a right teach answer needs `tells_adult`. */
+    risk: z.array(z.enum(['money', 'threat', 'stranger'])),
+    beats: z.array(BeatSchema).min(2).max(12),
+    /** The episode's rule in one sentence, listed on the track's completion screen. */
+    rule: text,
+    /** „Ak sa to už stalo“: calm steps, with a trusted adult (Red Line 4). */
+    if_it_happened: z.array(text).min(1).max(4),
+    /** What finishing the episode adds to the hero's phone: a checklist line and a wallpaper. */
+    reward: z.strictObject({ item: text, wallpaper: z.enum(WALLPAPER_IDS) }),
+  })
+  .refine((e) => {
+    const n = e.beats.filter((b) => b.type !== 'scene').length;
+    return n >= 1 && n <= 4;
+  }, 'an episode has 1 to 4 scored beats (one star each; progress keeps at most 4 stars)');
 
 // ---------- sources.yaml, help.yaml ----------
 
@@ -528,8 +678,15 @@ export type Recall = z.output<typeof RecallSchema>;
 export type Scene = z.output<typeof SceneSchema>;
 export type StarRule = z.output<typeof StarRuleSchema>;
 export type Case = z.output<typeof CaseSchema>;
-export type EpisodeArtefact = z.output<typeof EpisodeArtefactSchema>;
-export type EpisodeScene = z.output<typeof EpisodeSceneSchema>;
+export type PhoneView = z.output<typeof PhoneViewSchema>;
+export type SceneBeat = z.output<typeof SceneBeatSchema>;
+export type ChoiceBeat = z.output<typeof ChoiceBeatSchema>;
+export type CluesBeat = z.output<typeof CluesBeatSchema>;
+export type SwipeBeat = z.output<typeof SwipeBeatSchema>;
+export type PinBeat = z.output<typeof PinBeatSchema>;
+export type PasswordBeat = z.output<typeof PasswordBeatSchema>;
+export type TeachBeat = z.output<typeof TeachBeatSchema>;
+export type Beat = z.output<typeof BeatSchema>;
 export type QuizQuestion = z.output<typeof QuizQuestionSchema>;
 export type Episode = z.output<typeof EpisodeSchema>;
 /** One item of a track: a detective case or a family episode. */
