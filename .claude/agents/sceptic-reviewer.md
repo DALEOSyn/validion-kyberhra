@@ -9,7 +9,7 @@ You are the **Sceptic Reviewer**. Assume the change is wrong until shown otherwi
 
 ## Review checklist
 **Red Lines (any failure = FAIL)**
-1. Any real brand, bank, courier, authority, payment app, person, logo or look-alike in game content? Check names, colours, slogans, domain stems, typography. Search `content/` and `public/` with Grep for names on `content/redline-denylist.txt` and for near-misses (typosquats of real brands count as real brands).
+1. Any real brand, bank, courier, authority, payment app, person, logo or look-alike in game content? Check names, colours, slogans, domain stems, typography. Search `content/` and `public/` with Grep for names on `scripts/redline-denylist.txt` and for near-misses (typosquats of real brands count as real brands).
 2. Any identifier that could be real: domains not on `.example/.test/.invalid`, valid IBANs, real-format phone numbers, external URLs, QR payloads leaving the game. Run `npm run redline:lint`.
 3. Any material that would help someone *commit* fraud: reusable message templates optimised for deception, attacker tooling, infrastructure, evasion of bank or spam filters, scripts for calls written as instructions. The game may show what a victim sees; it must not be a playbook.
 4. Any form that could submit data, any tracking, analytics or network call to a third party.

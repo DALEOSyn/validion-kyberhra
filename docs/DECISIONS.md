@@ -23,6 +23,7 @@ Gates and producer decisions. A task that depends on an open gate is not started
 | 2026-12-11 | Lesson length | Roman | **One track = two 45-minute lessons** is the official design (cases take about 7–9 minutes). CLAUDE.md, GDD, store texts and the teacher pack follow. |
 | 2026-12-11 | „Môj prvý telefón“ in the pilot | Roman | **Yes.** The track needs a lesson plan, discussion questions, a certificate and slip items, and counts for RELEASE.md §1.1 like the other two. |
 | 2026-12-11 | Slovak first pass before the native read | Roman | **Yes.** The localizer's first-pass fixes (review 2026-12-11) are applied before the native Slovak reader starts. |
+| 2026-12-11 | Art for the game | Roman | An agent art team makes the illustrations instead of waiting for VALIDION: `art-director` and `svg-illustrator` on Opus (style judgement and hand-drawn SVG need the strongest model), `art-integrator` on Sonnet (routine frontend wiring), `art-checker` on Haiku (fast mechanical checks). Brief in docs/art/BRIEF.md. Art VALIDION supplies takes the same checks. Replaces the 2026-12-08 note "no illustrations until VALIDION supplies them". |
 
 ## Open gates
 - **G-v1.0** (Roman): remove the pilot label and `noindex`. Conditions and steps: docs/RELEASE.md §1 and §5.
