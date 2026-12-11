@@ -1,0 +1,171 @@
+# Art tickets
+
+Owner: `art-director`. One section per batch, one ticket per asset. The illustrator draws only from a ticket, against `docs/art/STYLE.md`.
+
+**Gate order per asset** (BRIEF §7): art-checker PASS → art-director APPROVED → sceptic-reviewer PASS → learning-psychologist PASS → `art-integrator` wires it in. Record each result on the asset's gate line as `PASS` / `APPROVED` / `FAIL (see …)` / `REDO (see …)` with the date.
+
+**Alt text:** drafts below are in Slovak, describe what is shown, and never address or gender the player. The named owner confirms or rewrites them in YAML; the art files carry no alt text (STYLE.md §11). Where a portrait sits next to the speaker's name (chat rows at 44 px), it is decorative and gets `alt=""`; the draft is for intros (96–160 px).
+
+---
+
+## Batch 1 — logo, track key art, main-cast N portraits (BRIEF §6 step 1)
+
+**Status: blocked until `docs/art/STYLE.md` passes `sceptic-reviewer` and `learning-psychologist`.** `content/brands.yaml` is not needed for this batch (no brand marks in it).
+
+**Drawing order inside the batch:** portraits first (they fix how each character looks), then key art (which reuses those designs), then the logo.
+
+**Batch-wide must-nots:** no real person, brand, app, game, phone or interface; no `<text>` (lettering only where a ticket allows it, drawn as paths); no teaching text; no scam screens; no Tieň glyph or Dax anywhere in this batch; no fear, shame or crying.
+
+### ART-B1-01 · Mira, N
+- **Path:** `public/art/cast/junior/mira-n.svg`
+- **Size:** viewBox `0 0 512 512`; displayed at 44 px (chat) and 96–160 px (intro)
+- **Budget:** target 6 KB, max 15 KB
+- **Style:** junior (STYLE §4.1), child construction (§5), disc `#f3ead6`, ink outline 8
+- **Must show:** girl of 11–12, founder of the club, calm and a little funny. Skin `#e2b896`. Short purple-black hair `#3b2a6b` (chin-length bob with a side fringe, clearly shorter than Lea's). Teal headband `#23716a` (**signature 1**). Magnifier pendant on a cord: gold ring `#c98a00`, pale lens `#bcd6e8`, sitting on her chest inside the 80 % circle. Navy top `#2d3f55` so the gold pendant reads. N expression: level brows, closed smile, eyes looking at the viewer.
+- **Avoid:** pendant so small it disappears at 44 px (ring at least 56 units across); any letters or logo on the top; a "bossy" frown.
+- **Alt (draft, owner `scenario-writer`):** „Mira, vedúca kancelárie, s tyrkysovou čelenkou a lupou na krku.“
+- **Gates:** art-checker — · art-director — · sceptic-reviewer — · learning-psychologist —
+- **Source note:** —
+
+### ART-B1-02 · Fúzik, N
+- **Path:** `public/art/cast/junior/fuzik-n.svg`
+- **Size:** viewBox `0 0 512 512`; 44 px and 96–160 px
+- **Budget:** target 6 KB, max 15 KB
+- **Style:** junior, dog construction (STYLE §5.3), disc `#f3ead6`
+- **Must show:** the club's detective dog, friendly and clever. Fur `#a06a3c`, long floppy ears `#6e4526` hanging to about `y=340` (**silhouette signature**), cream muzzle `#f3ead6`, ink nose. Navy detective cap `#2d3f55` with a short rounded brim and a tiny teal button, tilted 8° right. Teal collar `#23716a` with a round gold tag `#c98a00`. N: eyes to the viewer, closed mouth, tufts level.
+- **Avoid:** teeth, tongue (tongue only in H later), a deerstalker with ear flaps that covers his own ears, a pipe, any real cartoon-dog look-alike.
+- **Alt (draft, owner `scenario-writer`):** „Fúzik, detektívny pes s dlhými ovisnutými ušami a tmavomodrou čiapkou.“
+- **Gates:** art-checker — · art-director — · sceptic-reviewer — · learning-psychologist —
+- **Source note:** —
+
+### ART-B1-03 · Lea, N
+- **Path:** `public/art/cast/junior/lea-n.svg`
+- **Size:** viewBox `0 0 512 512`; 44 px and 96–160 px
+- **Budget:** target 6 KB, max 15 KB
+- **Style:** junior, child construction, disc `#f3ead6`
+- **Must show:** classmate, the first client (J1). Skin `#f0c7a8`. Long mustard hair `#e0a526` past the shoulders, straight with a middle parting (silhouette clearly different from Mira's bob). Gamer headset worn **around the neck** (**signature**): navy band `#2d3f55`, two round ear cups resting on the collarbones, one small teal dot light. Teal top `#2a7d74`. N: friendly, open, closed smile.
+- **Avoid:** any game logo or character on the headset or top; headset on the ears (it is around the neck); a guilty or ashamed look (she is the client, not the one at fault).
+- **Alt (draft, owner `scenario-writer`):** „Lea s dlhými zlatistými vlasmi a herným headsetom okolo krku.“
+- **Gates:** art-checker — · art-director — · sceptic-reviewer — · learning-psychologist —
+- **Source note:** —
+
+### ART-B1-04 · Sára, N
+- **Path:** `public/art/cast/teen/sara-n.svg`
+- **Size:** viewBox `0 0 512 512`; 44 px and 96–160 px
+- **Budget:** target 6 KB, max 15 KB
+- **Style:** teen (STYLE §4.2), teen construction, disc `#4a5466`, thin 4-unit outline in each shape's shade, **amber rim** on hair and shoulder
+- **Must show:** 15, host and founder of the Ozvena podcast; confident and warm. Skin `#d9a27e`. Dark hair `#1f2330` in a high bun. Big over-ear studio headphones on her head (**signature**): light band `#eceef1`, amber cups `#f0c060`. Panel-grey jacket `#343a44` over a light top `#eceef1`. N: calm, direct look, small closed smile.
+- **Avoid:** a boom microphone on the headphones (that reads as a gaming headset, Lea's signature); any logo; make-up or styling that makes her look older than 15; the headphones covering the bun's silhouette.
+- **Alt (draft, owner `scenario-writer`):** „Sára, moderátorka Ozveny, s vysokým drdolom a veľkými slúchadlami.“
+- **Gates:** art-checker — · art-director — · sceptic-reviewer — · learning-psychologist —
+- **Source note:** —
+
+### ART-B1-05 · Matej, N
+- **Path:** `public/art/cast/teen/matej-n.svg`
+- **Size:** viewBox `0 0 512 512`; 44 px and 96–160 px
+- **Budget:** target 6 KB, max 15 KB
+- **Style:** teen, teen construction, disc `#4a5466`, amber rim
+- **Must show:** 14, sound and editing, curious, a bit overconfident. Skin `#f0c7a8`. Short messy brown hair `#6b4a2b` with a few spiky tufts (silhouette clearly not a bun). Grey hoodie `#414955`, hood down, visible behind the neck. An amber audio cable `#f0c060` slung over his right shoulder, a simple round plug end on his chest (**signature**). N: the "slightly cocky grin": the closed smile raised 6 units on one side (allowed variation of STYLE §5.1 for Matej only), one brow 4 units higher.
+- **Avoid:** a smirk that reads as mean; the grin must not read as a sneer at 44 px (check the 44 px render; if it does, reduce the raise to 4 units); any brand on the hoodie; headphones (Sára's signature).
+- **Alt (draft, owner `scenario-writer`):** „Matej v sivej mikine s káblom prehodeným cez plece.“
+- **Gates:** art-checker — · art-director — · sceptic-reviewer — · learning-psychologist —
+- **Source note:** —
+
+### ART-B1-06 · Kubo, N
+- **Path:** `public/art/cast/telefon/kubo-n.svg`
+- **Size:** viewBox `0 0 512 512`; 44 px and 96–160 px
+- **Budget:** target 6 KB, max 15 KB
+- **Style:** telefon (STYLE §4.3), child construction, disc `#d6e0ea`, evening-navy outline `#1c3f61`
+- **Must show:** 11, happy and a little proud of his first phone. Skin `#f0c7a8`. Short brown hair `#6b4226`, a fringe. A sporty blue headband `#2b5d8c` with one thin cream stripe `#fffdf7` (matches the current avatar; reads differently from Mira's plain teal band). He holds his **new phone** at chest height with both mitten hands, the **back** of the phone towards the viewer (**signature**): evening-blue case `#2b5d8c` with one small lamp-warm star sticker `#f2b65c` and one small round camera dot in the top centre. Lamp-cream T-shirt `#fde9c8`. N: closed smile, eyes to the viewer.
+- **Avoid:** the phone's screen, any icons or UI; a camera cluster or shape of a real phone; the phone outside the 80 % circle; looking glued to the screen.
+- **Alt (draft, owner `scenario-writer`):** „Kubo s modrou čelenkou drží v rukách svoj nový telefón.“
+- **Gates:** art-checker — · art-director — · sceptic-reviewer — · learning-psychologist —
+- **Source note:** —
+
+### ART-B1-07 · Ema, N
+- **Path:** `public/art/cast/telefon/ema-n.svg`
+- **Size:** viewBox `0 0 512 512`; 44 px and 96–160 px
+- **Budget:** target 6 KB, max 15 KB
+- **Style:** telefon, seven-year-old construction (STYLE §5), disc `#d6e0ea`, outline `#1c3f61`
+- **Must show:** Kubo's sister, 7, cheeky and quick. Skin `#f0c7a8`. Long chestnut hair `#a0522d`, wavy, with one small butterfly hair clip in lamp-warm `#f2b65c` above her left ear (**signature**). Terracotta top `#c46f52`. Cheekiness from a 6° head tilt and the clip, the face stays the N template (closed smile).
+- **Avoid:** looking the same age as Kubo (smaller shoulders, rounder head, lower eye line per §5); a phone (she has none); a pout.
+- **Alt (draft, owner `scenario-writer`):** „Ema, Kubova mladšia sestra, s dlhými gaštanovými vlasmi a sponkou v tvare motýľa.“
+- **Gates:** art-checker — · art-director — · sceptic-reviewer — · learning-psychologist —
+- **Source note:** —
+
+### ART-B1-08 · Key art, junior: Kancelária STOPA
+- **Path:** `public/art/key/junior.svg`
+- **Size:** viewBox `0 0 1600 900`; **safe 4:3 centre** `x 200–1400` holds both characters and the cork board; must also read at 640×360 (start card thumbnail, same file)
+- **Budget:** target 40 KB, max 60 KB
+- **Style:** junior, outline 6 / inner 4 (STYLE §2), one linear gradient allowed for the window sky
+- **Must show:** the club's attic office above Babi Zora's bakery, on a sunny afternoon. A big cork board `#c99a63` with mustard sticky notes, paper cards and red pins with red string between two of them; a desk with a paper folder and a gold magnifier; a round window with Lipovec roofs, a linden tree and the onion-dome tower. The top of the stairs on one side, warm light coming up from the bakery, a basket of rolls on the landing. **Mira** at the board pinning a note and **Fúzik** in his cap on a cushion beside the desk, both matching ART-B1-01/02. An **empty chair** at the desk, pulled out and turned slightly toward the viewer, in the warm light, not in shadow, with a small teal club badge waiting on the seat (the player's place, no person). Through the window, two tiny passers-by in the street: one a wheelchair user, and one passer-by on skin #a8704a, a different figure from the wheelchair user.
+- **Allowed lettering (paths, signage only):** none required. If the bakery sign shows, it reads „PEKÁREŇ“.
+- **Avoid:** anything readable on the notes; the Tieň dragon (spoiler and not a warning sign); a dark or messy "detective noir" mood; any screen content; a person sitting in the empty chair.
+- **Alt (draft, owner `scenario-writer`):** „Kancelária STOPA v podkroví nad pekárňou. Mira pripína lístok na korkovú tabuľu, pes Fúzik sedí pri stole a jedna stolička je voľná.“
+- **Gates:** art-checker — · art-director — · sceptic-reviewer — · learning-psychologist —
+- **Source note:** —
+
+### ART-B1-09 · Key art, teen: Ozvena studio
+- **Path:** `public/art/key/teen.svg`
+- **Size:** viewBox `0 0 1600 900`; safe 4:3 centre `x 200–1400`; reads at 640×360
+- **Budget:** target 40 KB, max 60 KB
+- **Style:** teen, thin outlines, flat editorial; amber is the only accent, mint on at most one small object; one gradient allowed for the lamp glow
+- **Must show:** a converted storeroom next to the school library, at evening. Acoustic foam panels in navy tones, a table with two podcast microphones on short arms, a small mixer as abstract rounded blocks, cables. Above the door the **red „NAHRÁVAME“ light** lit (`#e0533f`, glow `#ff9b8c`). On the wall a "spis" board: dark panel with a few blank light cards and amber threads, an audio-waveform strip along the bottom of the board. **Sára** at one mic with her headphones on, **Matej** at the mixer with his cable, both matching ART-B1-04/05, in teen body proportions (head about 1/6). An **empty chair** at a third place, pulled out and turned slightly toward the viewer, in the warm light, not in shadow, with a closed notebook and a pen: the verification desk, waiting for the player. Through a glass panel in the door: library shelves and two students reading: one with a hearing aid, and a second student on skin #7a4b2e, so the hearing aid and the deeper skin tone are on different figures.
+- **Allowed lettering (paths, signage only):** „NAHRÁVAME“ on the light, correct diacritics. A small round „Kancelária STOPA“ sticker on the door may be a shape only (cameo, GDD §6.2), no lettering.
+- **Avoid:** Dax or any face on the board (spoiler); readable text on cards or screens; neon or "hacker" look; green code; a real microphone or mixer model's shape and logo.
+- **Alt (draft, owner `scenario-writer`):** „Štúdio Ozveny pri školskej knižnici. Nad dverami svieti červené svetlo s nápisom Nahrávame. Sára sedí pri mikrofóne, Matej pri mixpulte a jedna stolička je voľná.“
+- **Gates:** art-checker — · art-director — · sceptic-reviewer — · learning-psychologist —
+- **Source note:** —
+
+### ART-B1-10 · Key art, telefon: Kubo's living room
+- **Path:** `public/art/key/telefon.svg`
+- **Size:** viewBox `0 0 1600 900`; safe 4:3 centre `x 200–1400`; reads at 640×360
+- **Budget:** target 40 KB, max 60 KB
+- **Style:** telefon, soft rounded, evening-navy outline 6 / inner 4; one gradient allowed for the dusk sky
+- **Must show:** a cosy panel-block living room in the evening. A big window with dusk sky `#9fb8cf` and a few lit windows in the block opposite; a floor lamp with warm light `#f2b65c` / `#fde9c8`; a terracotta sofa `#c46f52`; a plant; a few family things (a board game box with no lettering, a blanket). **Kubo** on the sofa holding his new phone, back of the phone visible, matching ART-B1-06; **Mama** beside him, leaning in, looking at the phone together with him (co-use is the track's habit); **Ema** kneeling on the sofa arm, peeking over. A **free cushion** on the sofa beside Kubo (the player's place, in the lamp light, no person). **Otec** in the doorway, relaxed and smiling, adult construction (skin `#e2b896`, short hair `#5a3a22`). Mama follows the cast (skin `#ecc29e`, hair `#6b4226` in a bun, adult construction); this key art establishes Mama's and Otec's designs for their later portraits.
+- **Allowed lettering:** none.
+- **Avoid:** the phone's screen content; a child alone with a glowing phone in the dark; a TV showing anything recognisable; anything placed on the free cushion; Mama or Otec looking stern or worried (the start card should feel like a good evening).
+- **Alt (draft, owner `scenario-writer`):** „Večer v obývačke. Kubo ukazuje mame nový telefón, Ema sa na nich zvedavo pozerá z opierky gauča a otec stojí vo dverách. Vedľa Kuba je voľný vankúš.“
+- **Gates:** art-checker — · art-director — · sceptic-reviewer — · learning-psychologist —
+- **Source note:** —
+
+### ART-B1-11 · Logo mark
+- **Path:** `public/art/logo/lipovec-mark.svg`
+- **Size:** viewBox `0 0 512 512`; must read at 24, 48 and 192 px (it later becomes the PWA and maskable icon, BRIEF §5)
+- **Budget:** target 4 KB, max 6 KB
+- **Style:** neutral start palette (STYLE §4.5), shapes only, no outline thinner than 32 units
+- **Must show:** a magnifier (ink `#1f2330` ring and handle) whose lens holds a heart-shaped **linden leaf** in linden green `#5f9a4a` with one shade vein `#3f7236`, on white. Lipovec is named after the linden; the magnifier is the game's verb (look closely). Optional: three small dots along the handle in teal `#23716a`, amber `#f0c060`, evening blue `#2b5d8c` for the three tracks, only if they survive 48 px.
+- **Avoid:** a map pin, a globe, a shield, a padlock, a tree inside a circle, a check mark, any letter; a design that only reads with the dots; the Tieň glyph or any dragon (Tieň stays off the logo and the start screen, STYLE §7).
+- **Alt:** none in the file; where the mark is shown alone the integrator uses „Lipovec · internetové prípady“ (owner `scenario-writer`).
+- **Gates:** art-checker — · art-director — · sceptic-reviewer — · learning-psychologist —
+- **Source note:** —
+
+### ART-B1-12 · Logo, horizontal (mark + wordmark)
+- **Path:** `public/art/logo/lipovec-horizontal.svg`
+- **Size:** viewBox `0 0 1200 300`; displayed about 320–600 px wide on the start screen
+- **Budget:** target 12 KB, max 20 KB
+- **Style:** neutral start palette; mark of ART-B1-11 at the left, height 220
+- **Must show:** the mark plus the wordmark **„Lipovec · internetové prípady“** in two lines or one line: „Lipovec“ large in ink `#1f2330`, „internetové prípady“ smaller in start blue `#2c5f8a`, a middle dot between them if on one line.
+- **Lettering exception (recorded by art-director, 2026-12-11):** the wordmark is the logo's own lettering, not teaching text, so it is allowed. It is drawn **as paths** (no `<text>`, no font file), as original hand-made rounded lettering in the spirit of the game's display face (round terminals, generous counters); no outlines copied from any font. Slovak diacritics must be correct (é, í). Because paths cannot be grepped, `sceptic-reviewer` reads the lettering by eye and confirms it spells the name and resembles no real wordmark.
+- **VALIDION lock-up:** leave clear space of 80 units on the right; VALIDION's own mark is **not drawn by us**. It is added only from a file VALIDION supplies (see open questions).
+- **Avoid:** script or handwriting styles that are hard to read for 9-year-olds; outlines or shadows on the letters; letter shapes that copy a real brand's distinctive wordmark.
+- **Alt:** „Lipovec · internetové prípady“ (owner `scenario-writer`).
+- **Gates:** art-checker — · art-director — · sceptic-reviewer — · learning-psychologist —
+- **Source note:** —
+
+### ART-B1-13 · Logo, square (mark + stacked wordmark)
+- **Path:** `public/art/logo/lipovec-square.svg`
+- **Size:** viewBox `0 0 512 512`; used for the store listing and "O hre", shown at 160–256 px (the PWA icon uses ART-B1-11 instead, since lettering does not read at 48 px)
+- **Budget:** target 12 KB, max 20 KB
+- **Style:** as ART-B1-12; mark centred in the upper 60 %, „Lipovec“ below, „internetové prípady“ under it
+- **Must show:** the same lettering paths as ART-B1-12 (reuse them, scaled), the same lettering exception applies.
+- **Avoid:** as ART-B1-12.
+- **Alt:** „Lipovec · internetové prípady“ (owner `scenario-writer`).
+- **Gates:** art-checker — · art-director — · sceptic-reviewer — · learning-psychologist —
+- **Source note:** —
+
+### Review pack before batch 3
+The W expression rules (STYLE §5.1, with one sample W face) and the Dax mask panel spec (STYLE §8) go into the school psychologist's review pack before batch 3 (W and H expressions, BRIEF §6) is drawn.
+
+### Batch 1 budget
+Targets: 7 portraits × 6 KB + 3 key art × 40 KB + logo 4 + 12 + 12 KB = **190 KB**, which is close to half of BRIEF §1's 400 KB for all art. See the open question in `docs/STATUS.md` before batch 2.
