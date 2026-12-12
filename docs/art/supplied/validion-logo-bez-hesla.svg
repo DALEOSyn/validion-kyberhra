@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 712 238">
+ <defs>
+  <linearGradient id="validion-v-l" x1="109.1" x2="60.13" y1="81.83" y2="96.11" gradientUnits="userSpaceOnUse">
+   <stop offset="0" stop-color="#0151f6"/>
+   <stop offset=".5" stop-color="#0151fb"/>
+   <stop offset="1" stop-color="#011ef1"/>
+  </linearGradient>
+  <linearGradient id="validion-v-r" x1="134.25" x2="192.63" y1="83.39" y2="96.27" gradientUnits="userSpaceOnUse">
+   <stop offset="0" stop-color="#02b4f6"/>
+   <stop offset=".5" stop-color="#01d3f9"/>
+   <stop offset="1" stop-color="#02d4f2"/>
+  </linearGradient>
+  <linearGradient id="validion-v-o" x1="107.8" x2="141.09" y1="140.89" y2="148.95" gradientUnits="userSpaceOnUse">
+   <stop offset="0" stop-color="#05a0fd"/>
+   <stop offset=".5" stop-color="#016afc"/>
+   <stop offset="1" stop-color="#0252fd"/>
+  </linearGradient>
+  <linearGradient id="validion-v-t" x1="101.85" x2="135.47" y1="163.47" y2="174.64" gradientUnits="userSpaceOnUse">
+   <stop offset="0" stop-color="#025fdd"/>
+   <stop offset=".5" stop-color="#030bfa"/>
+   <stop offset="1" stop-color="#0100e6"/>
+  </linearGradient>
+  <linearGradient id="validion-v-s" x1="45.33" x2="122.55" y1="40.96" y2="133" gradientUnits="userSpaceOnUse">
+   <stop offset=".8" stop-color="#011ef5" stop-opacity="0"/>
+   <stop offset="1" stop-color="#011ef5"/>
+  </linearGradient>
+ </defs>
+ <path fill="url(#validion-v-l)" d="M39.87 40h44.08l58.58 116.8h-42.01Z"/>
+ <path fill="url(#validion-v-s)" d="M39.87 40h44.08l58.58 116.8h-42.01Z"/>
+ <path fill="url(#validion-v-r)" d="M167.55 40h41.46l-65.05 116.8h-42.61Z"/>
+ <path fill="url(#validion-v-o)" d="m123.2 118.25 19.33 38.55h-41.18Z"/>
+ <path fill="url(#validion-v-t)" d="M100.52 156.8h43.44l-22.48 40.37Z"/>
+ <path fill="#02003b" d="M217.38 69.4h13.01l29.86 67 29.75-67h12.72l-36.82 82.2h-11.4Zm81.72 54.33a29 28.77 0 1 1 58 0 29 28.77 0 1 1-58 0m11.3-.03a19 18.9 0 1 0 38 0 19 18.9 0 1 0-38 0m38-27.8h11.3v55.5h-11.3ZM379 66.2h11.1v85.2H379Zm29.5 29.7h11.3v55.5h-11.3Zm-1.55-21.6a7.2 7.2 0 1 1 14.4 0 7.2 7.2 0 1 1-14.4 0m28.35 49.4a28.9 28.76 0 1 1 57.8 0 28.9 28.76 0 1 1-57.8 0m11.5.05a19.15 18.95 0 1 0 38.3 0 19.15 18.95 0 1 0-38.3 0m38.3-57.55h11v85.2h-11Zm29.5 29.7h11.3v55.5h-11.3Zm-1.55-21.6a7.2 7.2 0 1 1 14.4 0 7.2 7.2 0 1 1-14.4 0m29.45 49.5a30.8 28.95 0 1 1 61.6 0 30.8 28.95 0 1 1-61.6 0m10.8-.05a19.85 18.95 0 1 0 39.7 0 19.85 18.95 0 1 0-39.7 0m66.1 27.65V95.9h11.3v7.86a22.8 20.4 0 0 1 41.6 11.54v36.1h-11V118a14.3 13.24 0 0 0-14.3-13.24A16.3 13.24 0 0 0 630.7 118v33.4Z"/>
+</svg>

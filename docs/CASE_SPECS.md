@@ -42,43 +42,43 @@
 | Sourcing | Medium. Teach: a message asking for your game login is a red flag; free items/prizes for your password is a common trick; open the game yourself; buy only in the official store. Do NOT claim a Slovak body warned about skins; do NOT say games never give free items. |
 | Reuse | Prototype `stopa-case1-v0.2.html` almost as is; fixes listed below |
 
-**Story beat.** First day in the office. Lea got a Bzuk DM: she won a rare dragon skin in Kryptoria if she logs in via a link.
+**Story beat.** First day in the office. Lea got a Bzuk DM: she won a rare dragon skin in Kryštálovo if she logs in via a link.
 
 **Brief.**
 - Mira: „Vitaj v STOPE. Práve prišla klientka.“
-- Lea: „prišla mi táto správa v Bzuku. vraj som vyhrala draka do Kryptorie. mám kliknúť?“
+- Lea: „prišla mi táto správa v Bzuku. vraj som vyhrala draka do Kryštálova. mám kliknúť?“
 - Mira: „Zober lupu a preskúmaj správu. Nájdi aspoň 3 stopy, že niečo nesedí.“
-- Fúzik: „Haf. Bzuk je chatovacia appka, Kryptoria je hra. Obe sú vymyslené. Triky sú skutočné.“
+- Fúzik: „Haf. Bzuk je chatovacia appka, Kryštálovo je hra. Obe sú vymyslené. Triky sú skutočné.“
 
 **Artefact A: Bzuk DM to Lea, 19:41** (`minClues` 3, total 5)
 
 | Span (draft) | Kind | Hint |
 |---|---|---|
-| „Kryptoria_Oficial_Team · nový kontakt“ | clue `sender` | „Stopa: neznámy účet. Hra ti zvyčajne nepíše cez chatovaciu appku. Slovo „Oficial“ si do mena môže dať ktokoľvek.“ |
+| „Krystalovo_Oficial_Team · nový kontakt“ | clue `sender` | „Stopa: neznámy účet. Hra ti zvyčajne nepíše cez chatovaciu appku. Slovo „Oficial“ si do mena môže dať ktokoľvek.“ |
 | „GRATULUJEME 🎉“ | decoy | „Toto samo osebe stopa nie je. „Gratulujeme“ píšu aj skutočné hry. Sleduj, čo od teba chcú.“ |
 | „Si medzi 50 výhercami: 5 000 kryštálov a skin Ohnivý drak zadarmo.“ | clue `prize` | „Stopa: veľká výhra zadarmo. Lákadlo, ktoré má vypnúť opatrnosť.“ |
 | „Výhru si vyzdvihni do 15 minút, inak prepadne.“ | clue `hurry` | „Stopa: časový tlak. Kto ťa ženie, nechce, aby bol čas niečo overiť.“ (fixes prototype's gendered *stihol*) |
-| „kryptoria-odmeny.example/login“ | clue `link` | „Stopa: cudzí odkaz. Do hry sa vždy dostaneš cez jej vlastnú aplikáciu.“ |
+| „krystalovo-odmeny.example/login“ | clue `link` | „Stopa: cudzí odkaz. Do hry sa vždy dostaneš cez jej vlastnú aplikáciu.“ |
 | „Prihlás sa menom a heslom do hry, aby sme ti výhru poslali.“ | clue `pass` | „Stopa: pýtajú heslo. Na poslanie výhry nikto tvoje heslo nepotrebuje.“ |
-| „Tím Kryptoria 🐉“ | decoy | „Podpis sám osebe nič nedokazuje. Skutoční podvodníci sa nepodpisujú. Ale toho draka si zapamätaj.“ |
+| „Tím Kryštálovo 🐉“ | decoy | „Podpis sám osebe nič nedokazuje. Skutoční podvodníci sa nepodpisujú. Ale toho draka si zapamätaj.“ |
 
 **Decision.** Lea: „tak čo mám spraviť? ten drak je fakt super“
 
 | Opt | Text | Class | Consequence |
 |---|---|---|---|
-| A | „Kliknúť na odkaz a rýchlo sa prihlásiť, kým výhra neprepadne.“ | bad | „Stránka vyzerá ako Kryptoria, ale patrí Tieňovi. Po zadaní hesla sa do Leinho účtu prihlási niekto iný a rozdá jej predmety. Žiadny drak neprišiel.“ + „Toto sa môže stať komukoľvek. Ďalší krok: otvoriť hru priamo a zmeniť heslo.“ |
+| A | „Kliknúť na odkaz a rýchlo sa prihlásiť, kým výhra neprepadne.“ | bad | „Stránka vyzerá ako Kryštálovo, ale patrí Tieňovi. Po zadaní hesla sa do Leinho účtu prihlási niekto iný a rozdá jej predmety. Žiadny drak neprišiel.“ + „Toto sa môže stať komukoľvek. Ďalší krok: otvoriť hru priamo a zmeniť heslo.“ |
 | B | „Odpísať tomu účtu a opýtať sa, či je to naozaj pravé.“ | ok | „Účet hneď odpíše: „Áno, je to 100 % pravé, ponáhľaj sa.“ Podvodník sa neprizná.“ + „Ďalší krok: overovať inou cestou, nie u toho, kto správu poslal.“ |
-| C | „Neklikať. Otvoriť hru Kryptoria priamo a pozrieť správy v nej. Účet v Bzuku nahlásiť a zablokovať.“ | best | „Lea otvorí Kryptoriu vlastnou cestou. V hre žiadna výhra nie je. Účet v Bzuku nahlási. Tieň odchádza naprázdno.“ |
+| C | „Neklikať. Otvoriť hru Kryštálovo priamo a pozrieť správy v nej. Účet v Bzuku nahlásiť a zablokovať.“ | best | „Lea otvorí Kryštálovo vlastnou cestou. V hre žiadna výhra nie je. Účet v Bzuku nahlási. Tieň odchádza naprázdno.“ |
 
 **Quick round (TT).** Keep the prototype's 5 items unchanged:
 
 | # | Source | Text | Answer | Why |
 |---|---|---|---|---|
-| 1 | Launcher Pixelbrána · upozornenie v aplikácii | „Nová aktualizácia Kryptorie je pripravená. Spusti ju tlačidlom Aktualizovať.“ | safe | Prišlo v launcheri, ktorý máš nainštalovaný, a nepýta heslo. |
+| 1 | Launcher Pixelbrána · upozornenie v aplikácii | „Nová aktualizácia Kryštálova je pripravená. Spusti ju tlačidlom Aktualizovať.“ | safe | Prišlo v launcheri, ktorý máš nainštalovaný, a nepýta heslo. |
 | 2 | Bzuk · kamarát Tomáš | „čau, prišiel ti teraz SMS kód? pošli mi ho prosím, potrebujem ho na turnaj“ | trap | Kód zo SMS je kľúč k účtu. Nikomu, ani kamarátovi. |
 | 3 | Video · komentár | „GENERÁTOR KRYŠTÁLOV ZADARMO. Stiahni program z kryst-gen.example a spusti ho.“ | trap | Generátory nefungujú; takéto programy často kradnú heslá. |
-| 4 | Kryptoria · obchod v hre | „Víkendová akcia: skin Mesačná líška za 200 kryštálov.“ | safe | Je to priamo v hre. Ak ide o skutočné peniaze, najprv sa porad s rodičom. |
-| 5 | E-mail · podpora-kryptoria@ucet.example | „Váš účet bude dnes zrušený. Overte heslo tu: kryptoria-support.example“ | trap | Strašenie a odkaz, ktorý pýta heslo. Otvor hru vlastnou cestou. |
+| 4 | Kryštálovo · obchod v hre | „Víkendová akcia: skin Mesačná líška za 200 kryštálov.“ | safe | Je to priamo v hre. Ak ide o skutočné peniaze, najprv sa porad s rodičom. |
+| 5 | E-mail · podpora-krystalovo@ucet.example | „Váš účet bude dnes zrušený. Overte heslo tu: krystalovo-support.example“ | trap | Strašenie a odkaz, ktorý pýta heslo. Otvor hru vlastnou cestou. |
 
 **Debrief.**
 - Rule: „Keď výhra chce prihlásenie cez odkaz, tak otvor hru vlastnou cestou.“
@@ -118,7 +118,7 @@
 | B | „ahoj, prišla ti teraz SMS s kódom? omylom som tam dal tvoje číslo, pošli mi ho sem“ | clue `askcode` | „Stopa: pýta kód, ktorý prišiel tebe. Kód nikdy nikomu, ani kamarátovi.“ |
 | B | „prosím, rýchlo, o 5 minút začína turnaj“ | clue `hurry` | „Stopa: zhon. Kto sa ponáhľa, nechce, aby bol čas overiť.“ |
 | B | „nevolaj, som v autobuse a nemôžem hovoriť“ | clue `nocall` | „Stopa: nechce hovor. A práve hovor na Tomášovo známe číslo to overí.“ |
-| B | „turnaj v Kryptorii“ | decoy | „Tomáš Kryptoriu naozaj hrá. Kto ukradne účet, vidí aj staré správy a vie, čo kamaráti robia.“ |
+| B | „turnaj v Kryštálove“ | decoy | „Tomáš Kryštálovo naozaj hrá. Kto ukradne účet, vidí aj staré správy a vie, čo kamaráti robia.“ |
 
 No "unusual writing style" clue: it is not in SOURCES.md. The "omylom" excuse stays as plain flavour inside the `askcode` span, not as a separate tell.
 
@@ -137,7 +137,7 @@ No "unusual writing style" clue: it is not in SOURCES.md. The "omylom" excuse st
 | 1 | Práve sa prihlasuješ do Bzuku na novom tablete. SMS · BZUK | „Tvoj kód je 731 205. Nikomu ho neposielaj.“ | safe | Kód patrí k prihláseniu, ktoré práve robíš. Zadaj ho len do aplikácie. |
 | 2 | Bzuk · Lea | „ahoj, môžeš mi poslať kód, čo ti príde? chcem ťa pridať do súťaže“ | trap | Kód nikdy nikomu, ani kamarátke. Jej účet mohol niekto ukradnúť. |
 | 3 | Bzuk · Babi Zora | „Mám čerstvé rožky. Príďte dole, kým sú teplé.“ | safe | Bežná správa. Nič od teba nechce. |
-| 4 | E-mail · „Podpora Kryptoria“ | „Napíšte nám kód z SMS, aby sme overili váš účet.“ | trap | Žiadna podpora kód nepotrebuje. |
+| 4 | E-mail · „Podpora Kryštálovo“ | „Napíšte nám kód z SMS, aby sme overili váš účet.“ | trap | Žiadna podpora kód nepotrebuje. |
 | 5 | Bzuk · neznáme číslo | „Ahoj, to som ja, Tomáš, mám nové číslo. Pošli mi kód, čo ti príde.“ | trap | Nové číslo a prosba o kód. Over si to u Tomáša na starom čísle. |
 
 **Debrief.**
@@ -160,18 +160,18 @@ No "unusual writing style" clue: it is not in SOURCES.md. The "omylom" excuse st
 | Sources | sk-skcert-passwords-2018, sk-skcert-online-games-2020, sk-csirt-passwords-infographic-2024, sk-skcert-hacked-accounts-2018; supporting: sk-zodpovedne-osobne-udaje |
 | Sourcing | Medium-High. Teach: a passphrase of at least 12 characters; a different password per account (and per game account); a password manager can remember them; two-step login, an app code is stronger than SMS; never tell anyone your password. Do NOT use "at least 7 characters" or "never use dictionary words"; do NOT say SMS codes are useless; no "check if your email was in a breach" step. |
 
-**Story beat.** The school game club's Kryptoria account posts fake "prizes" and its picture is now a dragon. Pani učiteľka Šimková asks the club for help. In this case the clues are *weak spots*, not scam tells.
+**Story beat.** The school game club's Kryštálovo account posts fake "prizes" and its picture is now a dragon. Pani učiteľka Šimková asks the club for help. In this case the clues are *weak spots*, not scam tells.
 
 **Brief.**
 - Pani učiteľka Šimková: „Náš klubový účet píše deťom čudné výhry. My sme nič také nepísali.“
 - Mira: „Tieň sa dostal dnu. Nájdime, kade.“
 - Fúzik: „Fórum Kotol minulý mesiac vykradli. Unikli aj heslá.“
 
-**Artefact A: email "Kryptoria: nové prihlásenie"** (genuine alert) · **Artefact B: sticky note on the club's shared computer** (`minClues` 3, total 4)
+**Artefact A: email "Kryštálovo: nové prihlásenie"** (genuine alert) · **Artefact B: sticky note on the club's shared computer** (`minClues` 3, total 4)
 
 | Art. | Span (draft) | Kind | Hint |
 |---|---|---|---|
-| A | „Nové prihlásenie do účtu HernyKlubLipovec z neznámeho zariadenia. Ak ste to neboli vy, zmeňte heslo v aplikácii.“ | decoy | „Toto je dobrý pomocník. Upozornenie prišlo od Kryptorie, nemá odkaz na prihlásenie a radí zmeniť heslo v aplikácii.“ |
+| A | „Nové prihlásenie do účtu HernyKlubLipovec z neznámeho zariadenia. Ak ste to neboli vy, zmeňte heslo v aplikácii.“ | decoy | „Toto je dobrý pomocník. Upozornenie prišlo od Kryštálova, nemá odkaz na prihlásenie a radí zmeniť heslo v aplikácii.“ |
 | A | „Dvojstupňové overenie: vypnuté“ | clue `no2fa` | „Slabé miesto: chýba druhý zámok. S ním by samotné heslo nestačilo.“ |
 | B | „meno: HernyKlubLipovec“ | decoy | „Meno účtu môže poznať každý. Chrániť treba heslo.“ |
 | B | „heslo: klub1234“ | clue `short` | „Slabé miesto: krátke heslo z názvu klubu a čísel. Také sa skúša ako prvé.“ |
@@ -195,7 +195,7 @@ No "unusual writing style" clue: it is not in SOURCES.md. The "omylom" excuse st
 
 | Rank | Step |
 |---|---|
-| 1 | „Otvoriť Kryptoriu vlastnou cestou a ísť do Nastavení.“ |
+| 1 | „Otvoriť Kryštálovo vlastnou cestou a ísť do Nastavení.“ |
 | 2 | „Zmeniť heslo na nové dlhé heslo, iné ako na e-maile.“ |
 | 3 | „Zapnúť druhý zámok (dvojstupňové overenie). Kód z aplikácie je silnejší ako SMS.“ |
 | 3 | „Napísať členom klubu, že účet bol cudzí, nech na jeho správy nereagujú.“ |
@@ -260,9 +260,9 @@ Distractor: „Napísať nové heslo na lístok a nalepiť ho na počítač.“ 
 | # | Source | Text | Answer | Why |
 |---|---|---|---|---|
 | 1 | Aplikácia „Baterka“ z oficiálneho obchodu | „Baterka chce prístup k tvojim kontaktom a SMS.“ | trap | Baterka kontakty ani SMS nepotrebuje. Odmietni a aplikáciu odinštaluj. |
-| 2 | Oficiálny obchod s aplikáciami | „Kryptoria · vývojár Kryptoria Studio · 4,6 ★ · 120 tis. hodnotení · Inštalovať“ | safe | Oficiálny obchod, známy vývojár a hodnotenia. Aj tak pozri, aké povolenia chce. |
-| 3 | Kryptoria · v hre | „Odmena za týždennú výzvu je v tvojom batohu.“ | safe | Je to priamo v hre a nič nepýta. |
-| 4 | Bzuk · neznámy účet | „Zadaj heslo do Kryptorie a dostaneš 1000 kryštálov.“ | trap | Heslo za výhru je vždy pasca. |
+| 2 | Oficiálny obchod s aplikáciami | „Kryštálovo · vývojár Kryštálovo Studio · 4,6 ★ · 120 tis. hodnotení · Inštalovať“ | safe | Oficiálny obchod, známy vývojár a hodnotenia. Aj tak pozri, aké povolenia chce. |
+| 3 | Kryštálovo · v hre | „Odmena za týždennú výzvu je v tvojom batohu.“ | safe | Je to priamo v hre a nič nepýta. |
+| 4 | Bzuk · neznámy účet | „Zadaj heslo do Kryštálova a dostaneš 1000 kryštálov.“ | trap | Heslo za výhru je vždy pasca. |
 | 5 | Lea, osobne v škole | „Zapla som si druhý zámok. Ukážem ti, ako na to.“ | safe | Kamarátka osobne a dobrá rada. |
 
 **Debrief.**

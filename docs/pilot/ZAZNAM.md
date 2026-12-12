@@ -9,17 +9,18 @@ prezradí, že je v ohrození, postupujte podľa pravidiel školy a dajte mu č�
 
 ---
 
-**Trasa** (zakrúžkujte): Kancelária STOPA (11–12 rokov) · Ozvena (13–15 rokov)
+**Trasa** (zakrúžkujte): Môj prvý telefón (9–11 rokov) · Kancelária STOPA (11–12 rokov) · Ozvena (13–15 rokov)
 
-**Ktoré prípady trieda hrala** (zakrúžkujte):
+**Ktoré prípady alebo diely trieda hrala** (zakrúžkujte):
+D1 Zámok · D2 Kryštály zadarmo · D3 Neznáme číslo · D4 Babka má nový telefón ·
 J1 Drak zadarmo · J2 Kód pre kamaráta · J3 Zámok na účte · J4 Kričiaca obrazovka ·
 T1 Ľahká brigáda · T2 Cheat zadarmo · T3 Bez signálu · T4 Nové číslo
 
 **Počet detí na hodine:** ______
 
-**Koľko detí dokončilo aspoň jeden prípad:** ______
+**Koľko detí dokončilo aspoň jeden prípad alebo diel:** ______
 
-**Koľko minút trval jeden prípad (zvyčajne):** ______
+**Koľko minút trval jeden prípad alebo diel (zvyčajne):** ______
 
 **Bavilo vás to?** (počet hlasov) Áno, veľmi: ____ · Trochu: ____ · Nie: ____
 
@@ -37,7 +38,7 @@ T1 Ľahká brigáda · T2 Cheat zadarmo · T3 Bez signálu · T4 Nové číslo
 
 &nbsp;
 
-**Bol niekto rozrušený?** Nie · Áno. Ak áno, ktorý prípad alebo obrazovka (bez údajov o dieťati): ____________
+**Bol niekto rozrušený?** Nie · Áno. Ak áno, ktorý prípad, diel alebo obrazovka (bez údajov o dieťati): ____________
 
 **Použili by ste hru znova?** Áno · Možno, po úpravách · Nie
 

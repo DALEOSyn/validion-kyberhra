@@ -146,11 +146,11 @@ trust_or_trap:
       answer: trap
       why: Baterka kontakty ani SMS nepotrebuje. Odmietni a aplikáciu odinštaluj.
     - source: Oficiálny obchod s aplikáciami
-      text: "Kryptoria · vývojár Kryptoria Studio · 4,6 ★ · 120 tis. hodnotení · Inštalovať"
+      text: "Kryštálovo · vývojár Kryštálovo Studio · 4,6 ★ · 120 tis. hodnotení · Inštalovať"
       answer: trust
       why: Oficiálny obchod, známy vývojár, veľa hodnotení. Aj tak pozri povolenia.
     - source: Bzuk · neznámy účet
-      text: Zadaj heslo do Kryptorie na kryst-bonus.example a dostaneš 1 000 kryštálov.
+      text: Zadaj heslo do Kryštálova na kryst-bonus.example a dostaneš 1 000 kryštálov.
       answer: trap
       why: Heslo za výhru je pasca. Otvor hru vlastnou cestou.
     - source: Lea, osobne v škole

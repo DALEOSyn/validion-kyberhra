@@ -77,8 +77,8 @@ evidence:
               id: hurry
               hint: "Stopa: zhon. Kto ťa ženie, nechce, aby bol čas na overenie."
           - " "
-          - text: turnaj v Kryptorii
-            decoy: Tomáš Kryptoriu naozaj hrá. Kto ukradne účet, vidí aj staré správy.
+          - text: turnaj v Kryštálove
+            decoy: Tomáš Kryštálovo naozaj hrá. Kto ukradne účet, vidí aj staré správy.
       - segments:
           - text: nevolaj, som v autobuse a nemôžem hovoriť
             clue:
@@ -131,7 +131,7 @@ trust_or_trap:
       text: Mám čerstvé rožky. Príďte dole, kým sú teplé.
       answer: trust
       why: Bežná správa. Nič od teba nechce.
-    - source: E-mail · Podpora Kryptoria
+    - source: E-mail · Podpora Kryštálovo
       text: Napíšte nám kód zo SMS, aby sme overili váš účet.
       answer: trap
       why: Kód zo SMS sa zadáva len do aplikácie. Nikomu ho nepíš, ani „podpore“.

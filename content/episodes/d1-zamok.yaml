@@ -72,7 +72,7 @@ beats:
     title: Prestávka
     setting: Cez prestávku v škole. Spolužiačka Nina si všimne nový telefón.
     lines:
-      - { speaker: nina, text: "Nový telefón? Ide na ňom Kryptoria?" }
+      - { speaker: nina, text: "Nový telefón? Ide na ňom Kryštálovo?" }
       - { speaker: kubo, text: "Ide. Už mám aj draka." }
       - { speaker: nina, text: "Tak mi povedz PIN. Zahrám sa, kým budeš pri tabuli." }
 
@@ -106,7 +106,7 @@ beats:
 
   - type: scene
     title: Súťaž v komentároch
-    setting: Večer Kubo pozerá videá o Kryptorii.
+    setting: Večer Kubo pozerá videá o Kryštálove.
     phone:
       kind: chat
       header: Videá · komentáre

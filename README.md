@@ -1,10 +1,11 @@
-# Kancelária STOPA
+# Validko · internetové prípady
 
-A short, free browser game in Slovak that teaches children aged 11–15 to recognise online scams and to respond
-safely, for VALIDION's cybersecurity awareness programme. Two tracks, chosen on the start screen:
-**Kancelária STOPA** (junior, 11–12, warm comic detective club) and **Ozvena** (teen, 13–15, investigation desk).
-Each case takes about 5 minutes: read the brief, scan the evidence for clues, choose what to do, verify, practise,
-and close the case file with the one rule and "Ak sa to už stalo".
+A short, free browser game in Slovak that teaches children aged 9–15 to recognise online scams and to respond
+safely, for VALIDION's cybersecurity awareness programme. Three tracks, chosen on the start screen:
+**Môj prvý telefón** (family, about 9–11, played at home with a parent, four episodes), **Kancelária STOPA**
+(junior, 11–12, warm comic detective club) and **Ozvena** (teen, 13–15, investigation desk).
+Each case or episode takes about 7–9 minutes, so a track is two 45-minute lessons. In a case: read the brief,
+scan the evidence for clues, choose what to do, verify, practise, and close the case file with the one rule and "Ak sa to už stalo".
 
 The player only ever defends. All brands, apps, people and addresses in the game are fictional. The game sends
 nothing about the player: no accounts, no analytics, no tracking; progress lives in `localStorage` on the device. The
@@ -57,6 +58,9 @@ lint and build, then the Playwright e2e job (`--trace off`, one retry in CI).
 3. Add `<id>` to the `cases:` list of the track in `content/tracks.yaml`. Its position is the case number.
 4. Run `npm run validate && npm run redline && npm test`, then play it with `npm run dev`.
 
+Family episodes live in `content/episodes/<id>.yaml` and are listed under the `telefon` track; their beats are in
+`docs/CONTENT_SCHEMA.md` §14.
+
 Speakers come from the track's `cast` in `tracks.yaml`. The help screen is `content/help.yaml`.
 
 ## Layout
@@ -75,4 +79,5 @@ prototypes/         the approved HTML prototypes
 
 ## Licence
 
-Code: MIT (`LICENSE`). Content (`content/`, `docs/`): CC BY-SA 4.0.
+Code: MIT (`LICENSE`). Content (`content/`, `docs/`): CC BY-SA 4.0, except VALIDION's own mark in `docs/art/supplied/`
+(and later `public/art/partner/`), which is not licensed for reuse (see the `NOTICE.md` there).

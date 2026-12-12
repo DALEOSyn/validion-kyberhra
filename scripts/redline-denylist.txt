@@ -5,6 +5,7 @@
 # Shorter names match the whole word only. Add a name here before anyone is tempted to use it.
 
 # games, launchers and game currencies
+Kryptoria
 Minecraft
 Roblox
 Robux

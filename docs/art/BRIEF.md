@@ -55,7 +55,7 @@ About 21 characters and about 50 portrait files.
 ## 3 Scenes and key art
 | Item | Size (master) | Use |
 |---|---|---|
-| Game logo / wordmark „Validko · internetové prípady“ (Roman, 2026-12-12) + clear space for VALIDION's own mark (supplied by VALIDION, never redrawn) | SVG, 1200×300, plus a square 512 | start screen, PWA, store |
+| Game logo / wordmark „Validko · internetové prípady“ (Roman, 2026-12-12) ; VALIDION's own mark is placed next to it outside the artwork, from the owner-approved files in `docs/art/supplied/`, never altered (STYLE §4.6) | SVG, about 910×300 (horizontal), plus a square 512 | start screen, PWA, store |
 | Track key art ×3: STOPA office above the bakery with cork board; Ozvena studio with the red NAHRÁVAME light; Kubo's living room in the evening | 1600×900 (16:9) with a safe 4:3 centre crop; one file, which must also read when shown at 640×360 (thumbnail) | start cards, track header |
 | Lipovec town panorama (optional, ties tracks together) | 2400×800 | start screen background band |
 | Case intro hero ×8 (J1-J4, T1-T4): one moment per case, no scam UI shown | 1200×675 | case intro above the dialogue |
@@ -80,7 +80,7 @@ All are SVG, drawn and generic, with no real UI. Size is the max display width �
 | T4 | `[hlasová správa 0:14]` | voice-note bubble: play icon + waveform | 480×96 | CSS/SVG component, reusable |
 
 ## 5 Brand marks (fictional) and UI icons
-- **App and brand icons** (in `public/art/brands/`) 1:1 SVG, rounded square, readable at 24px and 48px: Bzuk (messenger), Kryptoria (game), Pixelbrána
+- **App and brand icons** (in `public/art/brands/`) 1:1 SVG, rounded square, readable at 24px and 48px: Bzuk (messenger), Kryštálovo (game), Pixelbrána
   (launcher), Záber (social), Klipko (video), Kovoboj (game), Telko Lúč (telco), Kvapka Partners (fake firm), Kotol (forum).
   Each needs a row in `content/brands.yaml` with its colour and shape rationale. The sceptic reviews them before use.
 - **Rewards:** junior lupa ×4 (paper, bronze, silver, gold), teen preukaz ×4 (stáž, overovanie, reportáž, hlavný spis), telefon

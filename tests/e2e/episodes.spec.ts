@@ -112,7 +112,10 @@ test('the start screen offers the third track with its own theme and the phone p
   const card = page.locator('[data-track="telefon"]');
   await expect(card).toHaveAttribute('data-theme', 'telefon');
   await expect(card).toContainText(track.title);
-  await expect(card).toContainText(`Pozreté: 0/${track.cases.length}`);
+  await expect(card).toContainText(`Prejdené: 0/${track.cases.length}`);
+  // The context pill, with a pause before the title for screen readers.
+  await expect(card).toContainText(track.start_here ?? 'x');
+  await expect(card).toHaveAccessibleName(new RegExp(`^${track.start_here ?? 'x'}\\s*\\.\\s*${track.title}`));
   await card.click();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'telefon');
   await expect(page.locator(`[data-case="${track.cases[1]}"]`)).toHaveAttribute('aria-disabled', 'true');

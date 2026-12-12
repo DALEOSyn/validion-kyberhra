@@ -1,4 +1,4 @@
-# Hra „Lipovec · internetové prípady“: údaje v skratke pre zodpovednú osobu školy
+# Hra „Validko · internetové prípady“: údaje v skratke pre zodpovednú osobu školy
 
 > **Návrh bez právnej kontroly.** Tento list pripravil vývojový tím bez právnika. VALIDION ho dá skontrolovať pred
 > vydaním verzie 1.0. Hodnoty doplnil Roman 30. 11. 2026. Znenie pre verejnosť je v hre:

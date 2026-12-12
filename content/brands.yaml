@@ -30,8 +30,8 @@
   mark: planned
   notes: Also the SMS sender name „BZUK“ in t-cases. Used by good and bad characters alike, so the mark stays neutral and friendly.
 
-- id: kryptoria
-  name: Kryptoria
+- id: krystalovo
+  name: Kryštálovo
   kind: online game (crystals, dragon skin)
   used_in: [j1-drak-zadarmo, j2-kod-pre-kamarata, j3-zamok-na-ucte, j4-kriciaca-obrazovka, d1-zamok, d2-krystaly-zadarmo, d3-nezname-cislo]
   colours: { bg: "#263a52", fg: "#7fd1c4", dot: "#ffe066" }
@@ -43,11 +43,12 @@
     character head as their mark. A soft three-facet crystal on navy with a single star is none of these.
   mark: planned
   name_check: >-
-    Confirmed 2026-12-11: „Kryptoria: Alpha Citizens“ is a real NFT/play-to-earn game (2022). Red Line 1: the fictional
-    game is renamed in a separate content PR. Do not draw the mark until the rename lands.
+    Renamed 2026-12-12 from an earlier working name that belongs to a real NFT game (checked 2026-12-11, see the status log);
+    Red Line 1. The old name is on the redline denylist. sceptic-reviewer name check of „Kryštálovo“ PASS (2026-12-12;
+    trademark search still open before v1.0).
   notes: >-
-    Official in-world address kryptoria.example. The dragon skin item (J1, D2) must look clearly different from
-    Tieň's glyph (STYLE section 7). The real game is neutral; scam accounts and sites around it (Kryptoria_Admin2026, the group „Kryptoria Bonusy“,
+    Official in-world address krystalovo.example. The dragon skin item (J1, D2) must look clearly different from
+    Tieň's glyph (STYLE section 7). The real game is neutral; scam accounts and sites around it (Krystalovo_Admin2026, the group „Kryštálovo Bonusy“,
     the look-alike addresses) never use the mark itself in a way that makes the mark a clue. Crystals are the in-game currency.
 
 - id: pixelbrana
@@ -252,7 +253,7 @@
 
 # Scam addresses used in content. No mark for any of them: they exist as text in YAML only and must never get a
 # picture, a brand mark or a copy of a real brand's look. Recorded so that every .example stem that acts as a
-# brand is in this registry. Honest in-world addresses (kryptoria.example, kovoboj.example) are noted on their brands.
+# brand is in this registry. Honest in-world addresses (krystalovo.example, kovoboj.example) are noted on their brands.
 
 - id: kryst-gen
   name: kryst-gen
@@ -272,27 +273,27 @@
   not_like: Not shown as a picture, so it cannot resemble anything.
   mark: none
 
-- id: kryptoria-odmeny
-  name: kryptoria-odmeny
-  kind: look-alike reward login page (scam prop, address kryptoria-odmeny.example)
+- id: krystalovo-odmeny
+  name: krystalovo-odmeny
+  kind: look-alike reward login page (scam prop, address krystalovo-odmeny.example)
   used_in: [j1-drak-zadarmo]
   colours: { bg: "none", fg: "none", dot: "none" }
-  shape: No mark. If the page is ever drawn, it must not use the Kryptoria mark as its clue (see kryptoria notes).
+  shape: No mark. If the page is ever drawn, it must not use the Kryštálovo mark as its clue (see krystalovo notes).
   not_like: Not shown as a picture, so it cannot resemble anything.
   mark: none
 
-- id: kryptoria-support
-  name: kryptoria-support
-  kind: look-alike support address (scam prop, address kryptoria-support.example)
+- id: krystalovo-support
+  name: krystalovo-support
+  kind: look-alike support address (scam prop, address krystalovo-support.example)
   used_in: [j1-drak-zadarmo]
   colours: { bg: "none", fg: "none", dot: "none" }
   shape: No mark. Text in YAML only.
   not_like: Not shown as a picture, so it cannot resemble anything.
   mark: none
 
-- id: kryptoria-ucet
-  name: kryptoria-ucet
-  kind: look-alike account check site in an SMS (scam prop, address kryptoria-ucet.example)
+- id: krystalovo-ucet
+  name: krystalovo-ucet
+  kind: look-alike account check site in an SMS (scam prop, address krystalovo-ucet.example)
   used_in: [d3-nezname-cislo]
   colours: { bg: "none", fg: "none", dot: "none" }
   shape: No mark. Text in YAML only.
@@ -301,7 +302,7 @@
 
 - id: ucet
   name: ucet
-  kind: sender domain of a fake support e-mail (scam prop, address podpora-kryptoria@ucet.example)
+  kind: sender domain of a fake support e-mail (scam prop, address podpora-krystalovo@ucet.example)
   used_in: [j1-drak-zadarmo]
   colours: { bg: "none", fg: "none", dot: "none" }
   shape: No mark. Text in YAML only.

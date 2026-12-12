@@ -1,6 +1,6 @@
 # Plán hodiny: Ozvena (7. až 9. ročník, 13–15 rokov)
 
-Jedna vyučovacia hodina, 45 minút. Priebeh zodpovedá návodu `../pilot/UCITEL.md`. Otázky na rozhovor sú v `OTAZKY.md`, certifikát v `CERTIFIKAT.md`.
+Celá trasa zaberie dve vyučovacie hodiny po 45 minút (variant nižšie). V pilote stačí prvá hodina. Priebeh zodpovedá návodu `../pilot/UCITEL.md`. Otázky na rozhovor sú v `OTAZKY.md`, certifikát v `CERTIFIKAT.md`.
 
 ## Cieľ hodiny
 Žiaci pracujú za overovacím stolom školského podcastu Ozvena a overujú tipy, ktoré prídu do redakcie. Spoznajú podvody, s ktorými sa ľudia v ich veku naozaj stretávajú, a odnesú si štyri pravidlá a záverečnú vetu Sáry: „Spomaľ. Over si to inou cestou. Povedz to niekomu, komu dôveruješ.“

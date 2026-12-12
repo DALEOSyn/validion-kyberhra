@@ -8,9 +8,9 @@ const matchers = denyMatchers(parseDenylist(readFileSync(resolve(import.meta.dir
 
 describe('domains', () => {
   it('allows only .example, .test and .invalid', () => {
-    expect(domainIssues('Klikni na kryptoria-odmeny.example/login')).toEqual([]);
+    expect(domainIssues('Klikni na krystalovo-odmeny.example/login')).toEqual([]);
     expect(domainIssues('podpora@ucet.example a https://hra.test/x a shop.invalid')).toEqual([]);
-    expect(domainIssues('Choď na kryptoria.sk')).toHaveLength(1);
+    expect(domainIssues('Choď na krystalovo.sk')).toHaveLength(1);
     expect(domainIssues('https://evil.com/login')).not.toEqual([]);
     expect(domainIssues('napíš na podpora@hra.com')).not.toEqual([]);
   });
@@ -25,9 +25,10 @@ describe('denylist', () => {
     expect(denylistIssues('v Robloxe a na TikToku', matchers)).toHaveLength(2);
     expect(denylistIssues('na bazose', matchers)).toHaveLength(1);
     expect(denylistIssues('Slovenskej sporiteľne', matchers)).toHaveLength(1);
+    expect(denylistIssues('do Kryptorie', matchers)).toHaveLength(1);
   });
   it('does not match inside other words or fictional brands', () => {
-    expect(denylistIssues('Kryptoria, Bzuk, Pixelbrána, Lipovec, telekomunikácie, stena', matchers)).toEqual([]);
+    expect(denylistIssues('Kryštálovo, Bzuk, Pixelbrána, Lipovec, telekomunikácie, stena', matchers)).toEqual([]);
     expect(denylistIssues('GLSX a o2x', matchers)).toEqual([]);
   });
 });
