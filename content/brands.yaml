@@ -1,0 +1,336 @@
+# Fictional brand registry (Red Line 1). Owner: art-director; scenario-writer and ux-artist propose, art-director records.
+# Status: draft v0.2 (2026-12-11, after the first review round), awaiting sceptic-reviewer (resemblance) and learning-psychologist re-review.
+# No mark is drawn from an entry until both reviewers pass it. Not wired into the content schema yet.
+#
+# Fields
+#   id        lowercase ASCII; the mark file is public/art/brands/<id> with the svg extension (STYLE.md section 12)
+#   name      exactly as it appears in content, with diacritics
+#   kind      what it is in the story
+#   used_in   case and episode ids
+#   colours   literal hex values of the mark: bg (rounded square), fg (main shape), dot (one small accent), if any
+#   shape     the mark idea, readable at 24 px; marks are flat shapes on a rounded square (rx 22 percent), no lettering
+#   not_like  why it resembles no real brand; real brands are described generically, never named here
+#   mark      planned (batch 2), none (no mark needed), or later
+#   notes     story constraints
+
+- id: bzuk
+  name: Bzuk
+  kind: chat app
+  used_in: [j1-drak-zadarmo, j2-kod-pre-kamarata, j4-kriciaca-obrazovka, t1-lahka-brigada, t2-cheat-zadarmo, t3-bez-signalu, t4-nove-cislo, d1-zamok, d3-nezname-cislo, d4-babka]
+  colours: { bg: "#e8664a", fg: "#fffaf0", dot: "#bcd6e8" }
+  shape: >-
+    A cream rounded speech bubble with two small pale-blue wing ovals on its top edge, like a buzzing insect.
+    No phone handset, no plane, no lightning, no letter inside. No stripes, no hexagon, no yellow body; the wings
+    are pale ovals, not veined insect wings.
+  not_like: >-
+    Common chat apps use green, blue, violet or a blue-violet gradient, often with a handset, a paper plane or a
+    lightning bolt in the bubble; one well-known chat app uses a yellow bubble. Bee-themed social and chat apps
+    as a category use a yellow-and-black striped bee, a honeycomb hexagon or a bee body; Bzuk has none of those.
+    Bzuk is coral with a winged cream bubble, a palette and shape none of them use.
+  mark: planned
+  notes: Also the SMS sender name „BZUK“ in t-cases. Used by good and bad characters alike, so the mark stays neutral and friendly.
+
+- id: kryptoria
+  name: Kryptoria
+  kind: online game (crystals, dragon skin)
+  used_in: [j1-drak-zadarmo, j2-kod-pre-kamarata, j3-zamok-na-ucte, j4-kriciaca-obrazovka, d1-zamok, d2-krystaly-zadarmo, d3-nezname-cislo]
+  colours: { bg: "#263a52", fg: "#7fd1c4", dot: "#ffe066" }
+  shape: >-
+    A rounded crystal of three soft facets (two mint tones, the darker one #3f8b80) standing on the navy square,
+    with one small mustard star at its upper right.
+  not_like: >-
+    Popular block-building, battle-royale and card-battle games use a wordmark, a pixel cube, a skull or a
+    character head as their mark. A soft three-facet crystal on navy with a single star is none of these.
+  mark: planned
+  name_check: >-
+    Confirmed 2026-12-11: „Kryptoria: Alpha Citizens“ is a real NFT/play-to-earn game (2022). Red Line 1: the fictional
+    game is renamed in a separate content PR. Do not draw the mark until the rename lands.
+  notes: >-
+    Official in-world address kryptoria.example. The dragon skin item (J1, D2) must look clearly different from
+    Tieň's glyph (STYLE section 7). The real game is neutral; scam accounts and sites around it (Kryptoria_Admin2026, the group „Kryptoria Bonusy“,
+    the look-alike addresses) never use the mark itself in a way that makes the mark a clue. Crystals are the in-game currency.
+
+- id: pixelbrana
+  name: Pixelbrána
+  kind: game launcher
+  used_in: [j1-drak-zadarmo]
+  colours: { bg: "#2f5d46", fg: "#fffaf0", dot: "#ffe066" }
+  shape: >-
+    A rounded gate arch built from five chunky cream pixel blocks, one block in mustard.
+  not_like: >-
+    Well-known launchers and stores use a dark navy or black square with a round valve-like emblem, a shield with
+    letters, or a coloured play triangle. A pine-green square with a pixel arch shares neither palette nor shape.
+  mark: planned
+
+- id: zaber
+  name: Záber
+  kind: social network for photos and short videos
+  used_in: [t1-lahka-brigada, t2-cheat-zadarmo, t3-bez-signalu, t4-nove-cislo]
+  colours: { bg: "#7fd1c4", fg: "#1c2026", dot: "#e8664a" }
+  shape: >-
+    A short navy film strip bent into one soft wave across the mint square: a thick rounded band with three
+    rounded frame cells, the middle cell filled coral. At 24 px the wavy band alone carries the mark.
+    No viewfinder or corner brackets, no lens dot, no camera body, no lens rings, no gradient.
+  not_like: >-
+    Big photo and video networks use a camera outline on a warm multicolour gradient, a ghost on yellow, a musical
+    note in cyan and red, or a plain letter. Camera, lens and scanner apps as a category use a camera body, lens
+    rings, an aperture, a dot in a circle or viewfinder corner brackets (the generic scan glyph, which would also
+    confuse the QR lessons). A wavy film strip on mint uses none of these.
+  mark: planned
+  notes: >-
+    T3 in-world image „profilový obrázok, logo Záberu“ uses this mark. The fake recovery profile copies the mark exactly, so the copy must stay visibly identical (the clue is the name, not the picture).
+
+- id: klipko
+  name: Klipko
+  kind: video platform
+  used_in: [t2-cheat-zadarmo, t4-nove-cislo]
+  colours: { bg: "#f2b65c", fg: "#2d3f55", dot: "#fffaf0" }
+  shape: >-
+    A navy paper-clip loop curled into an oval, with a small cream play triangle inside the loop.
+  not_like: >-
+    The best-known video sites use a white play triangle on a red rounded rectangle, a violet speech-bubble screen,
+    or a black square with a music note. Klipko keeps the play triangle tiny inside a paper-clip loop on warm apricot,
+    and never uses red with white.
+  mark: planned
+
+- id: kovoboj
+  name: Kovoboj
+  kind: online multiplayer game (teen)
+  used_in: [t2-cheat-zadarmo]
+  colours: { bg: "#9a5340", fg: "#eceef1", dot: "#1c2026" }
+  shape: >-
+    A chunky light-steel (#eceef1, 4.9:1 on the rust square) hexagonal nut with a dark round hole, slightly tilted, on a rust square.
+  not_like: >-
+    Popular team shooters use a red angular letter, a soldier silhouette, a crosshair or a bold wordmark. A rounded
+    hex nut on rust has no weapon, crosshair or letter.
+  mark: planned
+  notes: >-
+    Official in-world address kovoboj.example. Watch item for sceptic-reviewer: rust-red with light steel is close to
+    the colour identity of a well-known rust-themed survival game; the nut shape and no lettering keep it apart,
+    but recheck the drawn mark against that game. Never a weapon or crosshair in the mark or the video thumbnail (BRIEF 4, T2). The cheat site „kovo-tools“ is a
+    separate entry and must not reuse this mark.
+
+- id: telko-luc
+  name: Telko Lúč
+  kind: mobile operator
+  used_in: [t3-bez-signalu]
+  colours: { bg: "#fffaf0", fg: "#23716a", dot: "#e8664a" }
+  shape: >-
+    A teal half-circle rising from the bottom edge with three short rounded teal rays and one coral dot above.
+  not_like: >-
+    The mobile operators in Slovakia use magenta with a letter, a plain tangerine square, blue bubbles, or a bold
+    numeral. A rising teal half-sun on cream uses none of those colours or shapes.
+  mark: later
+  notes: The fake support line in T3 only claims the name; no mark is shown on the fake page.
+
+- id: kvapka-partners
+  name: Kvapka Partners
+  kind: fake company behind the money-mule offer and the cheat support contact (teen arc)
+  used_in: [t1-lahka-brigada, t2-cheat-zadarmo, t4-nove-cislo]
+  colours: { bg: "#1c2026", fg: "#f0c060", dot: "#eceef1" }
+  shape: >-
+    An amber drop inside a thin amber ring. Plain and generic.
+  not_like: >-
+    It looks like a made-up start-up, not like any bank, payment app or fintech: no letter, no card, no flag,
+    no green, no black-and-white monogram.
+  mark: later
+  notes: >-
+    Its contact handle (kvapka_desk) appears in T1 and T2. Drawn at the same finish as every honest mark; the clue
+    is in the offer, never in the look.
+
+- id: kotol
+  name: Kotol
+  kind: discussion forum (where passwords leaked)
+  used_in: [j3-zamok-na-ucte]
+  colours: { bg: "#5f7d99", fg: "#1f2330", dot: "#fffaf0" }
+  shape: >-
+    A round ink pot (cauldron) with two cream vapour puffs shaped like small speech bubbles.
+  not_like: >-
+    Large forums and link-sharing sites use a tangerine-red square with a character head, or a plain letter. An ink
+    pot with speech-bubble vapour on dusk blue shares neither.
+  mark: later
+
+- id: cistic-pro
+  name: Čistič PRO
+  kind: fake "cleaner" app pushed by the scary pop-up (scam prop)
+  used_in: [j4-kriciaca-obrazovka]
+  colours: { bg: "#6a5a9a", fg: "#fffaf0", dot: "#ffe066" }
+  shape: >-
+    A cream broom tilted to the right with one mustard sparkle.
+  not_like: >-
+    Real cleaner and antivirus tools often use a red letter with a broom, a blue broom, a green check or a red or
+    tangerine shield. Muted violet with a plain broom and no letter avoids all of them.
+  mark: later
+  notes: Address cistic-pro.example. A scam prop in a junior case, so it must look harmless-cheerful, not threatening, and must not look like a real store listing.
+
+- id: bezpecnostne-centrum
+  name: Bezpečnostné centrum
+  kind: fake security pop-up title with a shield icon (scam prop)
+  used_in: [j4-kriciaca-obrazovka]
+  colours: { bg: "none", fg: "#8a94a2", dot: "#fffaf0" }
+  shape: >-
+    A plain grey rounded shield with a cream keyhole. Drawn as the 96 px icon of BRIEF 4 (in-world image), not a
+    rounded-square brand mark.
+  not_like: >-
+    Real security vendors use a green check shield, a yellow check circle, a red shield with a letter, a tangerine
+    or teal wordmark, or the system's own blue shield. A grey shield with a keyhole and no check, letter or colour
+    matches none of them.
+  mark: planned
+  notes: In-world image, file under public/art/inworld/j4-kriciaca-obrazovka/ (style sheet, section 12). No alarm red, no exclamation mark in the art.
+
+- id: kovo-tools
+  name: kovo-tools
+  kind: cheat download site (scam prop, address kovo-tools.example)
+  used_in: [t2-cheat-zadarmo]
+  colours: { bg: "none", fg: "none", dot: "none" }
+  shape: No mark. The site is text in YAML only.
+  not_like: Not shown as a picture, so it cannot resemble anything.
+  mark: none
+
+- id: ozvena
+  name: Ozvena
+  kind: the school podcast (in-world show, teen track identity)
+  used_in: [t3-bez-signalu, t4-nove-cislo]
+  colours: { bg: "#1c2026", fg: "#f0c060", dot: "#e0533f" }
+  shape: >-
+    Five rounded amber waveform bars of different heights, with one small red dot (the NAHRÁVAME light) at the top right.
+  not_like: >-
+    Podcast and music apps use a green circle with three arcs, a violet square with a microphone and rings, or a
+    multicolour sound bar on white. Amber bars on night navy with a red dot are the track's own identity.
+  mark: later
+  notes: Used as Sára's profile picture in T3 and T4 and as the cover in the teen key art.
+
+- id: kancelaria-stopa
+  name: Kancelária STOPA
+  kind: the children's detective club (junior track identity)
+  used_in: [tracks]
+  colours: { bg: "#23716a", fg: "#fffaf0", dot: "#ffe066" }
+  shape: >-
+    A cream magnifier ring whose lens holds a small paw print, one mustard dot as a light glint.
+  not_like: >-
+    A paw inside a magnifier is the club's own sign; no real search, pet or map brand uses teal with a paw lens.
+  mark: later
+  notes: Also the sticker on the library door in the teen track (GDD 6.2 cameo).
+
+- id: pod-lipou
+  name: kaviareň Pod Lipou
+  kind: café in Lipovec (its job poster is a safe item in the T4 quick round)
+  used_in: [t4-nove-cislo]
+  colours: { bg: "none", fg: "none", dot: "none" }
+  shape: No mark planned; if a scene shows the café, the sign is a linden leaf on a cream board.
+  not_like: A local café of an invented town; no chain café colours (no green round badge, no red-and-white stripes).
+  mark: none
+
+- id: recepty-lipovec
+  name: recepty-lipovec
+  kind: recipe website (blurred background behind the J4 pop-up, address recepty-lipovec.example)
+  used_in: [j4-kriciaca-obrazovka]
+  colours: { bg: "none", fg: "none", dot: "none" }
+  shape: No mark. The blurred page in BRIEF 4 shows a recipe layout in abstract blocks and a drawn pastry.
+  not_like: Abstract blocks only; no real recipe or news site layout.
+  mark: none
+
+- id: oficialny-obchod
+  name: Oficiálny obchod s aplikáciami
+  kind: the generic official app shop of the device (the safe place to install apps)
+  used_in: [j4-kriciaca-obrazovka]
+  colours: { bg: "none", fg: "none", dot: "none" }
+  shape: >-
+    No mark planned. If one is ever needed, it must avoid a shopping bag, a coloured play triangle and a letter A,
+    which the real stores use.
+  not_like: Not drawn, so it cannot resemble a real store.
+  mark: none
+
+- id: baterka
+  name: Baterka
+  kind: flashlight app from the official store (trust item in a quick round)
+  used_in: [j4-kriciaca-obrazovka]
+  colours: { bg: "#2d3f55", fg: "#ffe066", dot: "#fffaf0" }
+  shape: A mustard torch beam fanning out of a small cream rounded torch.
+  not_like: A torch on navy is a common generic idea; no real flashlight app is known by this exact palette.
+  mark: none
+
+# Scam addresses used in content. No mark for any of them: they exist as text in YAML only and must never get a
+# picture, a brand mark or a copy of a real brand's look. Recorded so that every .example stem that acts as a
+# brand is in this registry. Honest in-world addresses (kryptoria.example, kovoboj.example) are noted on their brands.
+
+- id: kryst-gen
+  name: kryst-gen
+  kind: fake crystal generator site (scam prop, address kryst-gen.example)
+  used_in: [j1-drak-zadarmo]
+  colours: { bg: "none", fg: "none", dot: "none" }
+  shape: No mark. Text in YAML only.
+  not_like: Not shown as a picture, so it cannot resemble anything.
+  mark: none
+
+- id: kryst-bonus
+  name: kryst-bonus
+  kind: fake crystal bonus site (scam prop, address kryst-bonus.example)
+  used_in: [j4-kriciaca-obrazovka]
+  colours: { bg: "none", fg: "none", dot: "none" }
+  shape: No mark. Text in YAML only.
+  not_like: Not shown as a picture, so it cannot resemble anything.
+  mark: none
+
+- id: kryptoria-odmeny
+  name: kryptoria-odmeny
+  kind: look-alike reward login page (scam prop, address kryptoria-odmeny.example)
+  used_in: [j1-drak-zadarmo]
+  colours: { bg: "none", fg: "none", dot: "none" }
+  shape: No mark. If the page is ever drawn, it must not use the Kryptoria mark as its clue (see kryptoria notes).
+  not_like: Not shown as a picture, so it cannot resemble anything.
+  mark: none
+
+- id: kryptoria-support
+  name: kryptoria-support
+  kind: look-alike support address (scam prop, address kryptoria-support.example)
+  used_in: [j1-drak-zadarmo]
+  colours: { bg: "none", fg: "none", dot: "none" }
+  shape: No mark. Text in YAML only.
+  not_like: Not shown as a picture, so it cannot resemble anything.
+  mark: none
+
+- id: kryptoria-ucet
+  name: kryptoria-ucet
+  kind: look-alike account check site in an SMS (scam prop, address kryptoria-ucet.example)
+  used_in: [d3-nezname-cislo]
+  colours: { bg: "none", fg: "none", dot: "none" }
+  shape: No mark. Text in YAML only.
+  not_like: Not shown as a picture, so it cannot resemble anything.
+  mark: none
+
+- id: ucet
+  name: ucet
+  kind: sender domain of a fake support e-mail (scam prop, address podpora-kryptoria@ucet.example)
+  used_in: [j1-drak-zadarmo]
+  colours: { bg: "none", fg: "none", dot: "none" }
+  shape: No mark. Text in YAML only.
+  not_like: Not shown as a picture, so it cannot resemble anything.
+  mark: none
+
+- id: vyhra-telefon
+  name: vyhra-telefon
+  kind: fake prize site in an SMS (scam prop, address vyhra-telefon.example)
+  used_in: [d3-nezname-cislo]
+  colours: { bg: "none", fg: "none", dot: "none" }
+  shape: No mark. Text in YAML only.
+  not_like: Not shown as a picture, so it cannot resemble anything.
+  mark: none
+
+- id: klipko-video
+  name: klipko-video
+  kind: look-alike video link sent from a hijacked account (scam prop, address klipko-video.example)
+  used_in: [t2-cheat-zadarmo]
+  colours: { bg: "none", fg: "none", dot: "none" }
+  shape: No mark. Never shown with the Klipko mark.
+  not_like: Not shown as a picture, so it cannot resemble anything.
+  mark: none
+
+- id: telko-luc-pomoc
+  name: telko-luc-pomoc
+  kind: fake operator support site (scam prop, address telko-luc-pomoc.example)
+  used_in: [t3-bez-signalu]
+  colours: { bg: "none", fg: "none", dot: "none" }
+  shape: No mark. Text in YAML only (see telko-luc notes).
+  not_like: Not shown as a picture, so it cannot resemble anything.
+  mark: none

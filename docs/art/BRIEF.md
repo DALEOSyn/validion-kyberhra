@@ -3,10 +3,10 @@
 Source: ux-artist whole-game review, 2026-12-11. Owned by `art-director`; change it only through that agent, reviewed by `sceptic-reviewer` and `learning-psychologist`. Placeholders and file names refer to main at 08b94fa.
 
 ## 1 General requirements
-- **Format:** SVG (flat vectors, optimised with SVGO (pinned devDependency, `npx --no-install svgo`), no embedded rasters, no text baked in), because the target bundle is
+- **Format:** SVG (flat vectors, optimised with SVGO (pinned devDependency, `npx --no-install svgo --config svgo.config.mjs` with the repo config, STYLE.md §11), no embedded rasters, no text baked in), because the target bundle is
   under 1 MB and the art must stay sharp on projectors. If a piece needs painterly texture, also deliver WebP at 1× and 2×. Deliver layered
   source files (Figma, AI or Affinity) under CC BY-SA 4.0-compatible terms (content licence) or a licence that allows that.
-- **Budget:** about 400 KB total for all art. Portrait ≤ 15 KB SVG, scene ≤ 60 KB SVG or ≤ 80 KB WebP.
+- **Budget:** about 1 MB raw (about 350 KB compressed) for all art (Roman, 2026-12-12; was 400 KB). Portrait ≤ 15 KB SVG, scene ≤ 60 KB SVG or ≤ 80 KB WebP.
 - **No text in images**, except in-world signage that has no teaching role. All teaching text stays in YAML for screen readers and
   future translation. Writers supply the alt text.
 - **Red Line 1:** every person is invented, with no likeness of real people, influencers or teachers. Every logo is invented and must pass
@@ -19,13 +19,13 @@ Source: ux-artist whole-game review, 2026-12-11. Owned by `art-director`; change
   characters, and different body types.
 - **Legibility:** portraits must read at 44×44px. Use a strong silhouette, one signature accessory per character, high
   value contrast between face and hair, and a circle-crop safe area at 80%.
-- **Three styles, one family:** the same line weight (2-3px at 512px), the same rounded geometry, the same town.
+- **Three styles, one family:** the same line weight (2-3 px as seen on a 160 px intro, which is 8 units on the 512 master; binding values in `docs/art/STYLE.md` §2), the same rounded geometry, the same town.
   - Junior: warm comic, outlined, cork, teal and mustard palette (`--accent #23716a`, `--note-bg #ffe066`, `--desk #c99a63`).
   - Teen: flat editorial, no outline or thin outline, navy and amber (`#1c2026`, `#f0c060`), more realistic proportions.
   - Telefon: soft rounded, evening blue (`#2b5d8c`, `#9fb8cf`), cosy.
 
 ## 2 Characters (portraits)
-Master 512×512 SVG, transparent background, head and shoulders. Displayed at 44px in chats and 96-160px on intros. Expressions:
+Master 512×512 SVG, head and shoulders on a round backdrop disc in the track colour, transparent outside the disc (`docs/art/STYLE.md` §5). Displayed at 44px in chats and 96-160px on intros. Expressions:
 **N** neutral/talking, **W** worried or puzzled, **H** pleased or relieved. Main characters get all three, minor ones N only.
 
 | Track | Character | Notes / signature | Expr. |
@@ -55,8 +55,8 @@ About 21 characters and about 50 portrait files.
 ## 3 Scenes and key art
 | Item | Size (master) | Use |
 |---|---|---|
-| Game logo / wordmark "Lipovec · internetové prípady" (or final name) + VALIDION lock-up | SVG, 1200×300, plus a square 512 | start screen, PWA, store |
-| Track key art ×3: STOPA office above the bakery with cork board; Ozvena studio with the red NAHRÁVAME light; Kubo's living room in the evening | 1600×900 (16:9) with a safe 4:3 centre crop; also delivered as 640×360 thumbnail | start cards, track header |
+| Game logo / wordmark „Validko · internetové prípady“ (Roman, 2026-12-12) + clear space for VALIDION's own mark (supplied by VALIDION, never redrawn) | SVG, 1200×300, plus a square 512 | start screen, PWA, store |
+| Track key art ×3: STOPA office above the bakery with cork board; Ozvena studio with the red NAHRÁVAME light; Kubo's living room in the evening | 1600×900 (16:9) with a safe 4:3 centre crop; one file, which must also read when shown at 640×360 (thumbnail) | start cards, track header |
 | Lipovec town panorama (optional, ties tracks together) | 2400×800 | start screen background band |
 | Case intro hero ×8 (J1-J4, T1-T4): one moment per case, no scam UI shown | 1200×675 | case intro above the dialogue |
 | Episode scene ×4 (D1-D4): one per day | 1200×675 | episode first beat |
