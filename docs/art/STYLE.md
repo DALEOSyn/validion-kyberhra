@@ -131,15 +131,13 @@ Portraits use the cast's avatar colours from `content/tracks.yaml`, so the drawn
 | `#7a4b2e` | `#5e3820` | any character (not yet used by the named cast) |
 | `#5a3624` | `#432719` | any character (not yet used by the named cast) |
 
-The cast's own skin values today run from light to medium only. The three deeper bases are for any character, named or not, in any role; every crowd, street and classroom in key art and scenes shows the full range (BRIEF §1), and a deeper base never means "background only" (section 9). Whether a named character gets a deeper tone is a cast decision for `scenario-writer` and Roman, not for art.
-
-art-director records an open question in docs/STATUS.md for scenario-writer and Roman: at least one named, recurring character per track on a deeper base, in a helper or peer role.
+The cast's own skin values today run from light to medium only. The three deeper bases are for any character, named or not, in any role; every crowd, street and classroom in key art and scenes shows the full range (BRIEF §1), and a deeper base never means "background only" (section 9). Named cast keep the skin values set in `content/tracks.yaml`: Roman decided (2026-12-12) not to give one named character a deeper tone. The deeper bases stay in use for other figures in key art and scenes.
 
 Hair shade = the hair colour darkened by about 25 %; the illustrator lists the pair in the ticket's source note. Mouth interior `#7a2e2e`, tongue `#d9706a`, eye white `#ffffff`, cheek blush = skin shade.
 
 ### 4.5 Neutral start / logo
 
-Logo and start screen are neutral (PSYCHOLOGY finding 3: the start screen frames all tracks without one track's branding): ink `#1f2330`, start blue `#2c5f8a`, linden green `#5f9a4a` / `#3f7236`, white `#ffffff`, and one chip each of teal `#23716a`, amber `#f0c060`, evening blue `#2b5d8c` where the three tracks are shown together.
+Logo and start screen are neutral (PSYCHOLOGY finding 3: the start screen frames all tracks without one track's branding): ink `#1f2330`, start blue `#2c5f8a`, linden green `#5f9a4a` / `#3f7236`, white `#ffffff`, and one chip each of teal `#23716a`, amber `#f0c060`, evening blue `#2b5d8c` where the three tracks are shown together (in the logo mark these three are the dots in the speech-bubble lens, and linden green is the handle). Game name (Roman, 2026-12-12): „Validko · internetové prípady“; Lipovec is the town, not the title.
 
 ## 5 Head and face construction (portraits, 512×512)
 
@@ -252,7 +250,7 @@ Only three groups change between expressions: **eyes, brows, mouth**. Head, hair
 
 ### 11.1 Size budgets
 
-BRIEF §1 caps all art at about 400 KB. To stay inside it:
+BRIEF §1 caps all art at about 1 MB raw, about 350 KB compressed (Roman, 2026-12-12). Per asset:
 
 | Asset | Target | Hard max |
 |---|---|---|
@@ -274,7 +272,7 @@ Lowercase ASCII, hyphens, no diacritics. Character and brand ids are the ids in 
 | Portraits | `public/art/cast/<track>/<id>-<n\|w\|h>.svg` (e.g. `cast/junior/mira-n.svg`) |
 | Full-body poses | `public/art/cast/<track>/<id>-pose-<name>.svg` |
 | Track key art | `public/art/key/<track>.svg` (`junior`, `teen`, `telefon`) |
-| Logo | `public/art/logo/lipovec-horizontal.svg`, `lipovec-square.svg`, `lipovec-mark.svg` |
+| Logo | `public/art/logo/validko-horizontal.svg`, `validko-square.svg`, `validko-mark.svg` |
 | Tieň glyph | `public/art/marks/tien-24.svg`, `tien-96.svg` |
 | Brand marks | `public/art/brands/<brand-id>.svg` |
 | Case heroes, episode scenes, arc endings | `public/art/scenes/<case-or-episode-id>.svg`, `public/art/scenes/arc-<track>.svg` |
