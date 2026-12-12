@@ -1,4 +1,4 @@
-# Store listing texts (Slovak): Lipovec · internetové prípady
+# Store listing texts (Slovak): Validko · internetové prípady
 
 Draft for Roman / VALIDION to paste. **Nothing has been submitted; agents never submit.** Which field goes where in
 each console: `store/README.md` §4. Every limit and questionnaire wording here is from memory; the console wins.
@@ -17,16 +17,14 @@ each console: `store/README.md` §4. Every limit and questionnaire wording here 
 
 ## 1. Name and subtitle
 
-Name (Google Play 30, App Store 30; Microsoft reserves it in the console). Recommended: 1 (matches the page title and
-„O hre“; open question 1 in README.md).
+Name (Google Play 30, App Store 30; Microsoft reserves it in the console). Decided (Roman, 2026-12-12): 1. Option 2 is dropped.
 
 | | Text | Chars |
 |---|---|---|
-| 1 | `Lipovec · internetové prípady` | 29 |
-| 2 | `Kancelária STOPA` | 16 |
+| 1 | `Validko · internetové prípady` | 29 |
 
 ```text
-Lipovec · internetové prípady
+Validko · internetové prípady
 ```
 
 Subtitle (App Store, limit 30). Recommended: 1.
@@ -60,7 +58,7 @@ Bezplatná detektívna hra pre deti od 11 do 15 rokov. Deti riešia internetové
 Plain text (no store renders Markdown); headings in capitals, bullets „•“.
 
 ```text
-Lipovec · internetové prípady je bezplatná detektívna hra o bezpečnosti na internete pre deti od 11 do 15 rokov. Vydáva ju VALIDION ako súčasť programu o kybernetickej bezpečnosti.
+Validko · internetové prípady je bezplatná detektívna hra o bezpečnosti na internete pre deti od 11 do 15 rokov. Vydáva ju VALIDION ako súčasť programu o kybernetickej bezpečnosti.
 
 V meste Lipovec sa dejú zvláštne veci. Niekto rozosiela falošné výhry, kradne účty a nastražuje podvodné odkazy. Deti riešia prípad za prípadom: prezrú správy, nájdu stopy a vyberú bezpečný krok.
 

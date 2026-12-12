@@ -6,7 +6,7 @@ id: j3-zamok-na-ucte
 track: junior
 number: 3
 title: Zámok na účte
-summary: Klubový účet v Kryptorii rozdáva čudné výhry. Ako sa Tieň dostal dnu?
+summary: Klubový účet v Kryštálove rozdáva čudné výhry. Ako sa Tieň dostal dnu?
 sources:
   - sk-skcert-passwords-2018
   - sk-skcert-online-games-2020
@@ -36,17 +36,17 @@ intro:
 
 evidence:
   - kind: email
-    label: Dôkaz A · E-mail od Kryptorie
+    label: Dôkaz A · E-mail od Kryštálova
     header: Pošta klubu · Doručené
     meta: "pondelok 02:14"
-    aria_label: E-mail od hry Kryptoria o novom prihlásení
+    aria_label: E-mail od hry Kryštálovo o novom prihlásení
     lines:
       - style: sender
         segments:
-          - "Kryptoria · ucet@kryptoria.example"
+          - "Kryštálovo · ucet@krystalovo.example"
       - style: subject
         segments:
-          - "Kryptoria: nové prihlásenie"
+          - "Kryštálovo: nové prihlásenie"
       - segments:
           - text: Nové prihlásenie do účtu HernyKlubLipovec z neznámeho zariadenia. Ak ste to neboli vy, zmeňte heslo v aplikácii.
             decoy: Dobrý pomocník. Nemá odkaz a radí zmeniť heslo v aplikácii.
@@ -135,7 +135,7 @@ trust_or_trap:
       text: dáždnik fialová žirafa polievka
       answer: trust
       why: Štyri slová, dlhé, o klube nič neprezradí. Svoje skutočné heslo nikde neukazuj.
-    - source: Prihlásenie do Kryptorie
+    - source: Prihlásenie do Kryštálova
       text: Okrem hesla chce aj kód z aplikácie v telefóne.
       answer: trust
       why: To je druhý zámok. Kód z aplikácie je silnejší ako SMS. Aj SMS je lepšia ako nič.
@@ -148,7 +148,7 @@ lock_up:
       text: Zmeniť heslo k e-mailu klubu na nové dlhé heslo.
       rank: 1
     - id: game
-      text: Otvoriť Kryptoriu vlastnou cestou a dať jej iné dlhé heslo.
+      text: Otvoriť Kryštálovo vlastnou cestou a dať tam iné dlhé heslo.
       rank: 2
       hint: Najprv e-mail. Kto má e-mail, vie zmeniť aj ostatné heslá.
     - id: forum

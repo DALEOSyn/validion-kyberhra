@@ -9,7 +9,7 @@ Otázky čítate deťom, preto sú v tvare *ty*, bez rodových tvarov o hráčov
 ### J1 Drak zadarmo
 Pravidlo: *Keď výhra chce prihlásenie cez odkaz, tak otvor hru vlastnou cestou.*
 1. **Čo presne správa od Lei chcela?** Návyk: stopou je to, čo správa chce. Dobrá odpoveď: prihlásiť sa cez cudzí odkaz. Drak zadarmo je len návnada.
-2. **Kde sa môže Lea bezpečne pozrieť, či výhra existuje?** Návyk: overiť inou cestou (LO-J1). Dobrá odpoveď: otvoriť Kryptoriu sama, nie cez odkaz, a ukázať správu dospelému.
+2. **Kde sa môže Lea bezpečne pozrieť, či výhra existuje?** Návyk: overiť inou cestou (LO-J1). Dobrá odpoveď: otvoriť Kryštálovo sama, nie cez odkaz, a ukázať správu dospelému.
 3. **Správa bola podpísaná malým drakom. Dokazuje to niečo?** Návyk: neutrálny detail nie je stopa (LO-X4). Dobrá odpoveď: nie. Podpis aj obrázok si môže dať ktokoľvek. Sleduj, čo správa chce.
 
 ### J2 Kód pre kamaráta

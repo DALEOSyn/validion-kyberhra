@@ -1,6 +1,6 @@
 # Pilotná hodina: návod pre učiteľov
 
-Hra **Lipovec · internetové prípady** od VALIDION (trasy Môj prvý telefón, Kancelária STOPA a Ozvena) učí deti od 9 do 15 rokov rozpoznať podvody na internete a zachovať sa bezpečne. Je zadarmo a beží v prehliadači. Hra o dieťati nič neodosiela. Jediné, čo sa dá odoslať, je pripomienka, ktorú dospelý napíše v časti „O hre“ a sám odošle tlačidlom „Odoslať“, ak je to tlačidlo v hre zapnuté. Ďakujeme, že ju vyskúšate so svojou triedou.
+Hra **Validko · internetové prípady** od VALIDION (trasy Môj prvý telefón, Kancelária STOPA a Ozvena) učí deti od 9 do 15 rokov rozpoznať podvody na internete a zachovať sa bezpečne. Je zadarmo a beží v prehliadači. Hra o dieťati nič neodosiela. Jediné, čo sa dá odoslať, je pripomienka, ktorú dospelý napíše v časti „O hre“ a sám odošle tlačidlom „Odoslať“, ak je to tlačidlo v hre zapnuté. Ďakujeme, že ju vyskúšate so svojou triedou.
 
 ## Pred hodinou
 - **Adresa hry:** dostanete ju od VALIDION spolu s pozvánkou. Hra beží v prehliadači na počítači, tablete aj mobile. Nič sa neinštaluje a netreba žiadne účty.

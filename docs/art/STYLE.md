@@ -206,7 +206,7 @@ Only three groups change between expressions: **eyes, brows, mouth**. Head, hair
 - Colour: `fill="currentColor"` (one of two exceptions to the literal-fill rule, so it takes the colour of the evidence it sits in). Default display colour is ink `#1f2330` or clue navy `#2d3f55`.
 - Must not resemble an emoji vendor's dragon or any game's dragon logo; it is a round, coiled doodle, not a side-profile western dragon or a long eastern one.
 - It is a story clue, never a real-world warning sign (GDD §5.1), so it never appears on badges, rewards or the help card, and never on the start screen or in the logo.
-- It must be clearly different from the Kryptoria dragon skin (the in-game item in J1 and D2): different body (the glyph is a coiled round doodle; the skin ticket must give the skin another body plan, for example an upright standing dragon with a longer neck), different colour logic (the glyph is mono `currentColor`, the skin is drawn in Kryptoria's palette) and never placed next to it, so no child reads Tieň as "the Kryptoria dragon".
+- It must be clearly different from the Kryštálovo dragon skin (the in-game item in J1 and D2): different body (the glyph is a coiled round doodle; the skin ticket must give the skin another body plan, for example an upright standing dragon with a longer neck), different colour logic (the glyph is mono `currentColor`, the skin is drawn in Kryštálovo's palette) and never placed next to it, so no child reads Tieň as "the Kryštálovo dragon".
 
 ## 8 Dax and the mask (teen)
 

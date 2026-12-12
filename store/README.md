@@ -1,4 +1,4 @@
-# Store kit: Lipovec · internetové prípady (v1.0 item 6, preparation only)
+# Store kit: Validko · internetové prípady (v1.0 item 6, preparation only)
 
 Everything needed to prepare the store listings for the Microsoft Store (Windows), Google Play (Android) and the Apple
 App Store (iOS / iPadOS), **after** the web release (docs/RELEASE.md, "After the web release: app stores").
@@ -173,8 +173,7 @@ build, the kids categories and Slovak texts.
 
 ## 5. Open questions for Roman
 
-1. **Store name.** The page title and „O hre“ say „Lipovec · internetové prípady“; `public/manifest.webmanifest` says
-   „Kancelária STOPA“ (the junior track's name). One name for the stores, and the manifest aligned to it?
+1. **Store name.** Decided (Roman, 2026-12-12): „Validko · internetové prípady“; the manifest says the same (short name „Validko“). A trademark check of the name and the picture mark is still open.
 2. **Apple: Kids category (9–11) or a normal listing with age rating 9+?** Kids is the better fit for 11–12, but the
    age band is hard to change later.
 3. **Comment box in the store app:** keep it without „Odoslať“ (current choice) or hide it?

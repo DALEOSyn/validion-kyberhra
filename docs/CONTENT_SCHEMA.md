@@ -54,7 +54,7 @@ tracks:
     ranks:                     # badges, rising min_stars, one must be 0 (GDD §7)
       - { min_stars: 0, name: Papierová lupa }
       - { min_stars: 3, name: Bronzová lupa }
-    footer: Hra Kryptoria, aplikácia Bzuk ... sú vymyslené.
+    footer: Hra Kryštálovo, aplikácia Bzuk ... sú vymyslené.
     cast:                      # every `speaker:` in this track's cases must be a cast id
       - id: mira
         name: Mira
@@ -154,7 +154,7 @@ evidence:
       - style: sender       # body (default) | sender | subject | meta | link | address | button | title
         speaker: Dax        # optional label before the line (calls, group chats)
         segments:
-          - text: Kryptoria_Oficial_Team          # a CLUE: counts, highlights, shows its hint
+          - text: Krystalovo_Oficial_Team          # a CLUE: counts, highlights, shows its hint
             clue:
               id: sender
               hint: "Stopa: neznámy účet. ..."
@@ -186,7 +186,7 @@ decision:
       text: Kliknúť na odkaz a rýchlo sa prihlásiť.  # infinitive or imperative
       outcome: bad                   # best | ok | bad
       label: Účet je preč            # headline of the consequence
-      consequence: Stránka vyzerá ako Kryptoria ...   # teen: shown as "Hneď:" when `later` is set
+      consequence: Stránka vyzerá ako Kryštálovo ...   # teen: shown as "Hneď:" when `later` is set
       later: O dva dni banka účet zablokuje.          # optional second beat, "Neskôr:" (teen chained consequence)
       calm: "Toto sa môže stať komukoľvek. Ďalší krok: otvoriť hru priamo a zmeniť heslo."
 ```
@@ -418,7 +418,7 @@ intro:
   stamp: Prípad č. 1 · Drak zadarmo
   lines:
     - { speaker: mira, text: Vitaj v STOPE. Práve prišla klientka. }
-    - { speaker: lea, text: prišla mi táto správa v Bzuku. vraj som vyhrala draka do Kryptorie. mám kliknúť? }
+    - { speaker: lea, text: prišla mi táto správa v Bzuku. vraj som vyhrala draka do Kryštálova. mám kliknúť? }
   button: Vziať lupu
 evidence:
   - kind: chat
@@ -429,7 +429,7 @@ evidence:
     lines:
       - style: sender
         segments:
-          - text: Kryptoria_Oficial_Team
+          - text: Krystalovo_Oficial_Team
             clue: { id: sender, hint: "Stopa: neznámy účet. Slovo „Oficial“ si do mena môže dať ktokoľvek." }
           - " · nový kontakt"
       - segments:
@@ -443,7 +443,7 @@ evidence:
             clue: { id: hurry, hint: "Stopa: časový tlak." }
       - style: link
         segments:
-          - text: kryptoria-odmeny.example/login
+          - text: krystalovo-odmeny.example/login
             clue: { id: link, hint: "Stopa: cudzí odkaz." }
 scan: { min_clues: 3, prompt: "Ťukni na časť správy, ktorá ti nesedí.", button: Poradiť Lei }
 decision:
@@ -460,7 +460,7 @@ decision:
         consequence: V hre žiadna výhra nie je., calm: Presne tak. }
 trust_or_trap:
   items:
-    - { source: Kryptoria · obchod v hre, text: "Víkendová akcia: skin za 200 kryštálov.", answer: trust, why: Je to priamo v hre. }
+    - { source: Kryštálovo · obchod v hre, text: "Víkendová akcia: skin za 200 kryštálov.", answer: trust, why: Je to priamo v hre. }
     - { source: Bzuk · kamarát Tomáš, text: pošli mi SMS kód, answer: trap, why: Kód zo SMS nikomu. }
     - { source: Video · komentár, text: Generátor kryštálov na kryst-gen.example, answer: trap, why: Generátory nefungujú. }
 debrief:

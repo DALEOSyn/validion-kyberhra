@@ -18,7 +18,7 @@ tracks:
       - { min_stars: 3, name: Bronzová lupa }
       - { min_stars: 6, name: Strieborná lupa }
       - { min_stars: 9, name: Zlatá lupa }
-    footer: Hra Kryptoria, aplikácia Bzuk, mesto Lipovec aj všetky adresy sú vymyslené.
+    footer: Hra Kryštálovo, aplikácia Bzuk, mesto Lipovec aj všetky adresy sú vymyslené.
     # Completion screen after the J4 arc scene (GDD §5.2, §7). The four rules come from the cases' debrief.rule.
     completion:
       stamp: Kancelária STOPA · Všetky prípady uzavreté
@@ -155,7 +155,7 @@ tracks:
       - { min_stars: 3, name: Bronzový štít }
       - { min_stars: 6, name: Strieborný štít }
       - { min_stars: 9, name: Zlatý štít }
-    footer: Kubo, jeho rodina, Nina, hra Kryptoria, aplikácia Bzuk aj všetky mená v správach sú vymyslené.
+    footer: Kubo, jeho rodina, Nina, hra Kryštálovo, aplikácia Bzuk aj všetky mená v správach sú vymyslené.
     completion:
       stamp: Môj prvý telefón · Celý týždeň
       badge: Odznak Bezpečný telefón

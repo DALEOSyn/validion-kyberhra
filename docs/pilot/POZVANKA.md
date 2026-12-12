@@ -1,4 +1,4 @@
-# Pozvánka pre učiteľov: pilot hry Lipovec · internetové prípady
+# Pozvánka pre učiteľov: pilot hry Validko · internetové prípady
 
 Text e-mailu, ktorý VALIDION posiela učiteľom. Hranaté zátvorky doplní odosielateľ pred odoslaním.
 
@@ -8,7 +8,7 @@ Text e-mailu, ktorý VALIDION posiela učiteľom. Hranaté zátvorky doplní odo
 
 Dobrý deň,
 
-VALIDION pripravil bezplatnú hru **Lipovec · internetové prípady** pre deti od 9 do 15 rokov. Deti v nej riešia
+VALIDION pripravil bezplatnú hru **Validko · internetové prípady** pre deti od 9 do 15 rokov. Deti v nej riešia
 krátke prípady: falošnú výhru v hre, kód, ktorý si pýta „kamarát“, ponuku „ľahkej brigády“ či nové číslo, ktoré sa
 vydáva za známeho. Učia sa nájsť stopy podvodu, overiť si vec inou cestou a povedať to dospelému, ktorému dôverujú.
 

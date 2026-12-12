@@ -130,7 +130,7 @@ Spätná väzba: Výhra bez súťaže je častý trik. Odkaz neotváraj a správ
 
 ### Scéna 1: Prečo je heslo dôležité?
 
-*Tomáš sa v telefóne prihlasuje do svojej obľúbenej hry Kryptoria.*
+*Tomáš sa v telefóne prihlasuje do svojej obľúbenej hry Kryštálovo.*
 
 - **Tomáš:** Oci, načo vlastne potrebujem heslo?
 - **Otec:** Heslo chráni tvoje účty, správy aj osobné údaje.
@@ -142,8 +142,8 @@ Spätná väzba: Výhra bez súťaže je častý trik. Odkaz neotváraj a správ
 
 *Tomáš ukazuje rodičom svoje účty a rozmýšľa, aké heslá používa.*
 
-- **Tomáš:** A čo keď dám rovnaké heslo do Kryptorie, do e-mailu aj všade inde? Aspoň si ho zapamätám.
-- **Otec:** To nie je dobrý nápad. Keď niekto zistí tvoje heslo do Kryptorie, môže ho skúsiť aj na tvoj e-mail.
+- **Tomáš:** A čo keď dám rovnaké heslo do Kryštálova, do e-mailu aj všade inde? Aspoň si ho zapamätám.
+- **Otec:** To nie je dobrý nápad. Keď niekto zistí tvoje heslo do Kryštálova, môže ho skúsiť aj na tvoj e-mail.
 - **Mama:** A cez e-mail si vie obnoviť heslá aj k ďalším účtom.
 - **Tomáš:** Takže jedno prezradené heslo ohrozí aj ostatné účty?
 - **Otec:** Presne. Preto má každý účet iné heslo. Keď ich bude veľa, pomôžeme ti uložiť ich do aplikácie na heslá.
@@ -152,7 +152,7 @@ Spätná väzba: Výhra bez súťaže je častý trik. Odkaz neotváraj a správ
 
 *Počas hry príde Tomášovi správa.*
 
-> **Kryptoria · správa od Kryptoria_Admin2026** (neznámy používateľ)
+> **Kryštálovo · správa od Krystalovo_Admin2026** (neznámy používateľ)
 > Ahoj. Vyhrávaš 5 000 kryštálov.
 > Pošli nám meno a heslo k účtu a odmena je tvoja.
 
@@ -248,7 +248,7 @@ Spätná väzba: Toto sa môže stať komukoľvek. Čím skôr to povieš, tým 
 
 ## Zmeny oproti originálu
 
-1. **Skutočné značky (Červená čiara 1):** Roblox → Kryptoria (vymyslená hra, už je v J3), Robuxy → kryštály, používateľ Roblox_Admin2026 → Kryptoria_Admin2026.
+1. **Skutočné značky (Červená čiara 1):** Roblox → Kryštálovo (vymyslená hra, už je v J3), Robuxy → kryštály, používateľ Roblox_Admin2026 → Krystalovo_Admin2026.
 2. **Rod hráča (Červená čiara 9):** záverečná veta „Keď si nie si istý“ → „Keď váhaš“; kvíz „aby som nezmeškal výhru“ → „aby mi výhra neušla“; „Čo urobíš, ak si omylom prezradil“ → „Heslo omylom niekomu prezradíš. Čo urobíš?“. Tomášove repliky ostali v mužskom rode.
 3. **Výkričníky (Červená čiara 5):** odstránené zo všetkých replík, tón ostal vrúcny.
 4. **Chyby:** v 1. dieli otázka o PIN mala správnu odpoveď „heslo je moje tajomstvo“ → „PIN je moje tajomstvo“; kvíz 1. dielu bol v dokumente dvakrát; v 2. dieli doplnená diakritika a opravené preklepy („poslem“, „nevedei“, „neprezdradim“).

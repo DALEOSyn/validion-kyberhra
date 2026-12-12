@@ -1,7 +1,7 @@
 {
-  "name": "Kancelária STOPA",
-  "short_name": "STOPA",
-  "description": "Detektívna hra o bezpečnosti na internete pre deti od 9 do 15 rokov.",
+  "name": "Validko · internetové prípady",
+  "short_name": "Validko",
+  "description": "Hra o bezpečnosti na internete pre deti od 9 do 15 rokov.",
   "lang": "sk",
   "start_url": "./",
   "scope": "./",

@@ -134,7 +134,7 @@ Brief and arc scenes are chat-style lines (portrait + name + one or two sentence
 
 | Case | Beat | Tieň clue added to the board |
 |---|---|---|
-| J1 Drak zadarmo | Lea is offered a free dragon skin in Kryptoria via a Bzuk DM. | The message is signed with a small dragon. |
+| J1 Drak zadarmo | Lea is offered a free dragon skin in Kryštálovo via a Bzuk DM. | The message is signed with a small dragon. |
 | J2 Kód pre kamaráta | "Tomáš" asks the player for an SMS code; the real Tomáš walks in, his account was stolen. | The stolen account's status changed to 🐉. Tieň writes from stolen accounts. |
 | J3 Zámok na účte | Tieň got into the school game club's account with a password leaked from the Kotol forum. | Tieň did not guess the password: it was in a leak. Tieň collects what people leave lying around. |
 | J4 Kričiaca obrazovka | A scary "virus" pop-up on Babi Zora's tablet pushes a "cleaner" app. | A tiny dragon in the corner of the pop-up. Same dragon, four tricks. |
@@ -167,7 +167,7 @@ Tagline on the start card: *„Niekto v Lipovci zbiera cudzie účty, heslá aj 
 | **pani Lacková** | Sára's mother; receives the "new number" voice note (T4). |
 | **Dax** (`@dax_brigady`) | A friendly, polished "recruiter" with a lifestyle profile. Turns out to be a mask. |
 
-**Cameo.** A "Kancelária STOPA" sticker on the library door and the shared apps (Bzuk, Kryptoria in the background) make it one town. No knowledge of the junior track is needed.
+**Cameo.** A "Kancelária STOPA" sticker on the library door and the shared apps (Bzuk, Kryštálovo in the background) make it one town. No knowledge of the junior track is needed.
 
 ### 6.3 Arc: "Kto je Dax?"
 
@@ -276,7 +276,7 @@ The team plans an episode on summer jobs and gets a tip about an "easy job". Eac
 
 ## 12. Content rules for writers (summary; CLAUDE.md wins)
 
-1. **Fictional names only** (Red Line 1). Registry needed in `content/brands.yaml`: Kryptoria (game), Pixelbrána (launcher), Bzuk (chat app), Záber (photo social network), Klipko (video platform), Kovoboj (teen shooter game), Fórum Kotol (gaming forum), Javor banka (bank), Telko Lúč (mobile operator), Kvapka Partners (fake firm). `sceptic-reviewer` checks none collides with a real brand.
+1. **Fictional names only** (Red Line 1). Registry needed in `content/brands.yaml`: Kryštálovo (game), Pixelbrána (launcher), Bzuk (chat app), Záber (photo social network), Klipko (video platform), Kovoboj (teen shooter game), Fórum Kotol (gaming forum), Javor banka (bank), Telko Lúč (mobile operator), Kvapka Partners (fake firm). `sceptic-reviewer` checks none collides with a real brand.
 2. **Identifiers:** domains only `*.example`; phone numbers masked as `+421 9•• ••• 507`; IBANs start `SK00` (check digits 00 are never valid, so every IBAN fails the checksum by construction).
 3. **No working material:** fake login pages are drawn as static, visibly-in-game images; no input fields that look like credential capture; the J3 passphrase is built from chips, never typed.
 4. **No mechanism walkthroughs:** say "program vzal uložené heslá z počítača", never how; say "hlas sa dá napodobniť z nahrávok", never how.
