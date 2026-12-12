@@ -44,7 +44,7 @@ tracks:
     title: Kancelária STOPA
     tagline: Detektívny klub · Lipovec
     age: 11 – 12 rokov
-    start_here: Doma spolu s rodičom   # optional context pill above the title on the start card: who and where, never a rank
+    start_here: Začni tu   # optional pill above the title on the start card (the family track uses it)
     theme: junior              # junior (warm comic) | teen (dark investigation desk)
     intro: >-                  # sticky note on the case list
       V meste niekto rozposiela falošné výhry ...

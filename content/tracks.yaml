@@ -9,10 +9,9 @@ tracks:
     item_label: Diel
     title: Môj prvý telefón
     tagline: Kubov prvý týždeň s telefónom
-    age: odporúčame 9 – 11 rokov
-    # First card on the start screen (design review P0-3, Roman 2026-12-11). The pill says who the track is played
-    # with and where, not a rank, so older players are not steered to it (learning-psychologist 2026-12-12).
-    start_here: Doma spolu s rodičom
+    age: odporúčame 9 – 11 rokov, doma spolu s rodičom
+    # First card on the start screen with the pill „Začni tu“ (design review P0-3; Roman, 2026-12-12).
+    start_here: Začni tu
     theme: telefon
     intro: >-
       Kubo dostal na narodeniny prvý telefón. Za jeden týždeň s ním zažije zámok, falošného správcu hry, neznáme
