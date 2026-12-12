@@ -1,6 +1,6 @@
 # Style sheet (VALIDION art)
 
-Owner: `art-director`. Status: **v0.2 passed sceptic-reviewer and learning-psychologist (2026-12-11). v0.3 (2026-12-11, after batch 1): §4.2 rim rule (back rim + amber rim) and §11 repo SVGO config; these two changes go to both reviewers with batch 1.**
+Owner: `art-director`. Status: **v0.2 passed sceptic-reviewer and learning-psychologist (2026-12-11). v0.3 (2026-12-11, after batch 1): §4.2 rim rule (back rim + amber rim) and §11 repo SVGO config; these two changes go to both reviewers with batch 1. v0.4 (2026-12-12): §4.6 VALIDION's mark (placement, clear space, light backgrounds, no tagline for children); goes to sceptic-reviewer and learning-psychologist.**
 Read with `docs/art/BRIEF.md` (what is needed) and `docs/art/TICKETS.md` (what to draw now). CLAUDE.md and its Red Lines win over this file.
 
 Units: all measurements are in SVG user units on the master canvas named in each section (512×512 for portraits and marks, 1600×900 for key art). "Display" means CSS pixels on screen.
@@ -139,6 +139,34 @@ Hair shade = the hair colour darkened by about 25 %; the illustrator lists the p
 
 Logo and start screen are neutral (PSYCHOLOGY finding 3: the start screen frames all tracks without one track's branding): ink `#1f2330`, start blue `#2c5f8a`, linden green `#5f9a4a` / `#3f7236`, white `#ffffff`, and one chip each of teal `#23716a`, amber `#f0c060`, evening blue `#2b5d8c` where the three tracks are shown together (in the logo mark these three are the dots in the speech-bubble lens, and linden green is the handle). Game name (Roman, 2026-12-12): „Validko · internetové prípady“; Lipovec is the town, not the title.
 
+### 4.6 VALIDION's mark (publisher, supplied file; art-director, 2026-12-12)
+
+VALIDION is the publisher, so its real mark may appear where the game names who made it (Red Line 1 names real organisations only on the help screen; publisher credit follows the ruling that the legal pages name VALIDION as publisher, DECISIONS 2026-11-30, and each in-game place still needs Roman's confirmation in DECISIONS). It is **their file, not our drawing**: never redrawn, traced, recoloured, recropped, stretched, outlined, shadowed, animated or rebuilt from parts, and never placed inside our artwork (logo, key art, scenes, in-world screens, badges). It never appears in a case or episode, never next to Tieň or Dax, and never as a reward.
+
+**Supplied so far:** `docs/art/supplied/validion-logo-supplied-2026-12-12.png`, 640 × 166 RGBA, 81 KB, no colour profile. Measured: picture mark „V“ with a gradient from royal blue about `#0040f8` to cyan about `#00d2f8`; wordmark „Validion“ navy `#02003b`; tagline „VZDELANIE PRE MODERNÉ FIRMY“ teal about `#34c1cd`, 21 px tall in the file (13 % of the height). Ink box 634 × 158, about 4.0 : 1. About 40 % of its visible pixels are semi-transparent, and half of those are light (a white matte), so it shows a pale fringe on anything but white.
+
+**Where it may appear**
+
+| Place | Version | Size | Status |
+|---|---|---|---|
+| Start screen footer | without tagline | 96–160 CSS px wide, at most a third of the width of the Validko logo above it | waits for the no-tagline vector; until then the footer names VALIDION in text |
+| „O hre“ / „Prevádzkovateľ hry“ | without tagline | 120–240 CSS px wide | waits for the no-tagline vector; until then text only |
+| Certificates (`docs/ucitel/certifikat-*.svg`) | without tagline, vector | 25–45 mm wide, bottom edge, smaller than the game logo | waits for the vector |
+| Store listing graphics (feature graphic, screenshot frames) | without tagline, vector | small, in a bottom corner, never larger than the Validko logo | waits for the vector; app icons carry only the Validko mark, never VALIDION's |
+| Teacher docs, pilot letters, invitations (for adults) | full logo with tagline allowed | screen at most 320 CSS px, print at most 54 mm wide with this PNG | the supplied PNG, once Roman records the permission in DECISIONS |
+
+**Rules**
+- **Light backgrounds only:** white or near white (`#ffffff`, `#fffdf7`, `#fffaf0`). The navy wordmark falls to 1.20 : 1 on the teen desk `#1c2026`, and the cyan half of the „V“ is 1.34 : 1 on the start desk `#d9dee5`. On the teen theme or any mid or dark background, put the file on a plain white plate that includes the clear space. Dark use needs VALIDION's own reversed (white) version.
+- **Clear space:** at least a quarter of the logo's height on every side (for example 21 px at 320 px wide). No text, frame, edge or other logo inside it.
+- **Minimum size:** with the tagline, 240 CSS px wide on screen (below that the tagline is under 8 px and becomes a smudge). Without the tagline, 96 CSS px on screen and 25 mm in print.
+- **Lock-up with Validko:** placed outside our artwork by `art-integrator`, never merged into one file. VALIDION's mark is always the smaller of the two, sits below or after the game logo, and the Validko logo keeps its own clear space. The V picture mark is never used alone in the game: next to our rounded „V“ it would read as a second game logo or a check mark.
+- **Tagline:** not shown on anything children see (game screens, „O hre“ included, certificates, store graphics). „Vzdelanie pre moderné firmy“ speaks to companies, which would make a free children's game look like corporate training to children and parents. At game sizes it is 3–8 px tall and teal on white at 2.17 : 1, so it cannot be read anyway. It is allowed only on teacher and adult materials.
+- **Alt text:** „VALIDION“ (owner `scenario-writer`); `alt=""` when visible text right next to it already names VALIDION.
+- **Licence:** the mark is VALIDION's mark (brand operated by DALEO Synergy s. r. o.) and is **not** covered by the repo's CC BY-SA 4.0 content licence. Its shipped files live apart in `public/art/partner/` with a short notice (the supplied reference file sits in `docs/art/supplied/` with `NOTICE.md`); a certificate that embeds it carries the same notice; any words that introduce it („Hru pripravil…“) are UI text in YAML (owner `scenario-writer`).
+- **Files:** the PNG stays in `docs/art/supplied/` and does not ship in the game. Shipped files: `public/art/partner/validion-logo.svg` (no tagline) and, if VALIDION supplies them, `validion-logo-white.svg` and `validion-logo-tagline.svg`, all byte-identical to VALIDION's files except for SVGO with the repo config (path data unchanged). Every supplied file passes `art-checker`, `art-director`, `sceptic-reviewer` and `learning-psychologist` (BRIEF §7).
+
+**Checked against our logo (2026-12-12):** no clash. Their mark is an angular, two-tone gradient „V“ picture mark with a pointed bottom. Ours is a magnifier and speech bubble with no letter in it, and our wordmark's „V“ has a rounded bottom. Their lettering is a thin geometric sans; ours is heavy, rounded monoline. They use saturated electric blue, cyan and navy (saturation 100 %). We use muted, greyed blues (`#2c5f8a`, saturation 52 %), ink `#1f2330` (22 %), linden green and the three track dots, with no gradient. The shared „Vali-“ and the capital „V“ come from the name Roman chose („derived from VALIDION“), and they read as a family link, not a copy.
+
 ## 5 Head and face construction (portraits, 512×512)
 
 Every person is built from the same skeleton so that expressions and characters stay consistent. Coordinates are for a child; adjustments for teens and adults follow.
@@ -273,6 +301,7 @@ Lowercase ASCII, hyphens, no diacritics. Character and brand ids are the ids in 
 | Full-body poses | `public/art/cast/<track>/<id>-pose-<name>.svg` |
 | Track key art | `public/art/key/<track>.svg` (`junior`, `teen`, `telefon`) |
 | Logo | `public/art/logo/validko-horizontal.svg`, `validko-square.svg`, `validko-mark.svg` |
+| VALIDION's mark (supplied, never redrawn; §4.6) | `public/art/partner/validion-logo.svg` (+ `-white`, `-tagline` if supplied) |
 | Tieň glyph | `public/art/marks/tien-24.svg`, `tien-96.svg` |
 | Brand marks | `public/art/brands/<brand-id>.svg` |
 | Case heroes, episode scenes, arc endings | `public/art/scenes/<case-or-episode-id>.svg`, `public/art/scenes/arc-<track>.svg` |

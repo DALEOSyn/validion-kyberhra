@@ -79,4 +79,5 @@ prototypes/         the approved HTML prototypes
 
 ## Licence
 
-Code: MIT (`LICENSE`). Content (`content/`, `docs/`): CC BY-SA 4.0.
+Code: MIT (`LICENSE`). Content (`content/`, `docs/`): CC BY-SA 4.0, except VALIDION's own mark in `docs/art/supplied/`
+(and later `public/art/partner/`), which is not licensed for reuse (see the `NOTICE.md` there).
