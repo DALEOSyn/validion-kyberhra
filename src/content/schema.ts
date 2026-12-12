@@ -65,6 +65,8 @@ export const TrackSchema = z.strictObject({
   title: text,
   tagline: text,
   age: text,
+  /** Optional pill on the start card, above the title, e.g. „Doma spolu s rodičom“: who and where, never a rank. */
+  start_here: text.optional(),
   theme: z.enum(TRACK_IDS),
   /**
    * `cases` (default): detective cases in content/cases/<track>/. `episodes`: family episodes in
@@ -343,7 +345,7 @@ export const CaseSchema = z.strictObject({
  */
 export const PhoneViewSchema = z.strictObject({
   kind: z.enum(['lock', 'notification', 'chat', 'sms', 'call', 'popup']),
-  /** App name, sender or caller, e.g. „Kryptoria“, „Neznáme číslo“. */
+  /** App name, sender or caller, e.g. „Kryštálovo“, „Neznáme číslo“. */
   header: text,
   /** Small text on the right, e.g. a time. */
   meta: text.optional(),

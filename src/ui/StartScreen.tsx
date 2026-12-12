@@ -2,8 +2,9 @@ import type { Track, TrackId } from '../content/schema.ts';
 import type { Progress } from '../engine/progress.ts';
 
 /**
- * Neutral start screen that frames both tracks equally (PSYCHOLOGY finding 3). Each track card carries its own
- * theme tokens (data-theme), so the teen card looks like Ozvena and not like part of the junior club.
+ * Neutral start screen that frames the tracks equally (PSYCHOLOGY finding 3). Each track card carries its own
+ * theme tokens (data-theme), so the teen card looks like Ozvena and not like part of the junior club. The home
+ * track comes first in content/tracks.yaml and carries a `start_here` pill (design review P0-3).
  */
 export function StartScreen({ title, tracks, progress, onPick, pilot = null }: { title: string; tracks: Track[]; progress: Progress; onPick: (id: TrackId) => void; pilot?: string | null }) {
   return (
@@ -18,11 +19,18 @@ export function StartScreen({ title, tracks, progress, onPick, pilot = null }: {
           const total = Math.max(t.planned_cases ?? 0, t.cases.length);
           return (
             <button key={t.id} type="button" class={`track-card track-${t.theme}`} data-theme={t.theme} data-track={t.id} onClick={() => onPick(t.id)}>
+              {/* The hidden full stop makes a screen reader pause between the pill and the title (QA 2026-12-12). */}
+              {t.start_here && (
+                <span class="small track-start">
+                  {t.start_here}
+                  <span class="sr-only">.</span>
+                </span>
+              )}
               <span class="name">{t.title}</span>
               <span class="small track-age">{t.age}</span>
               <span>{t.tagline}</span>
               <span class="small track-progress">
-                {t.kind === 'episodes' ? 'Pozreté' : 'Uzavreté'}: {closed}/{total}
+                {t.kind === 'episodes' ? 'Prejdené' : 'Uzavreté'}: {closed}/{total}
               </span>
             </button>
           );

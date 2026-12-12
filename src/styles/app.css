@@ -255,7 +255,7 @@ p {
 .tracks {
   display: grid;
   gap: 12px;
-  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr));
 }
 .track-card,
 .case-card {
@@ -285,6 +285,15 @@ p {
 .track-card .track-age,
 .track-card .track-progress {
   color: var(--muted);
+  font-weight: 700;
+}
+.track-card .track-start {
+  align-self: flex-start;
+  /* An outline label, not a filled badge: it reads as context, not as a second button or a recommendation. */
+  color: var(--accent);
+  border: 2px solid var(--accent);
+  border-radius: 999px;
+  padding: 0 10px;
   font-weight: 700;
 }
 .track-card.track-junior {

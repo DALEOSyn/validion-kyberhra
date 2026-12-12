@@ -80,7 +80,7 @@ All are SVG, drawn and generic, with no real UI. Size is the max display width �
 | T4 | `[hlasová správa 0:14]` | voice-note bubble: play icon + waveform | 480×96 | CSS/SVG component, reusable |
 
 ## 5 Brand marks (fictional) and UI icons
-- **App and brand icons** (in `public/art/brands/`) 1:1 SVG, rounded square, readable at 24px and 48px: Bzuk (messenger), Kryptoria (game), Pixelbrána
+- **App and brand icons** (in `public/art/brands/`) 1:1 SVG, rounded square, readable at 24px and 48px: Bzuk (messenger), Kryštálovo (game), Pixelbrána
   (launcher), Záber (social), Klipko (video), Kovoboj (game), Telko Lúč (telco), Kvapka Partners (fake firm), Kotol (forum).
   Each needs a row in `content/brands.yaml` with its colour and shape rationale. The sceptic reviews them before use.
 - **Rewards:** junior lupa ×4 (paper, bronze, silver, gold), teen preukaz ×4 (stáž, overovanie, reportáž, hlavný spis), telefon

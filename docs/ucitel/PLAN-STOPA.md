@@ -1,6 +1,6 @@
 # Plán hodiny: Kancelária STOPA (5. a 6. ročník, 11–12 rokov)
 
-Jedna vyučovacia hodina, 45 minút. Priebeh zodpovedá návodu `../pilot/UCITEL.md`. Otázky na rozhovor sú v `OTAZKY.md`, certifikát v `CERTIFIKAT.md`.
+Celá trasa zaberie dve vyučovacie hodiny po 45 minút (variant nižšie). V pilote stačí prvá hodina. Priebeh zodpovedá návodu `../pilot/UCITEL.md`. Otázky na rozhovor sú v `OTAZKY.md`, certifikát v `CERTIFIKAT.md`.
 
 ## Cieľ hodiny
 Deti ako noví členovia detektívneho klubu v Lipovci riešia internetové prípady. Odnesú si štyri pravidlá v tvare „Keď…, tak…“ a jeden návyk: zastaviť sa, overiť si to inou cestou a povedať to dospelému.

@@ -16,7 +16,7 @@ import { currentWallpaper, TrackScreen } from './ui/TrackScreen.tsx';
 import { setSound } from './ui/sound.ts';
 
 /** Neutral game title on the start screen; each track keeps its own name and look inside it. */
-export const START_TITLE = 'Lipovec · internetové prípady';
+export const START_TITLE = 'Validko · internetové prípady';
 
 type Screen =
   | { name: 'start' }

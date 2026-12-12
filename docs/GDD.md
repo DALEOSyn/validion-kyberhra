@@ -1,13 +1,13 @@
 # GDD — Kancelária STOPA / Ozvena (VALIDION kids' cybersecurity game, MVP)
 
-**Owner:** game-designer · **Date:** 2026-11-25 · **Status:** DRAFT for review (sceptic-reviewer, learning-psychologist, fraud-researcher for every threat claim, Roman for the open questions in §15).
-**Companion:** `docs/CASE_SPECS.md` (all 8 cases in detail). **Rules:** `CLAUDE.md` Red Lines 1–9 override anything here.
+**Owner:** game-designer · **Date:** 2026-11-25, updated 2026-12-12 (three tracks, 7–9 minutes per case, two lessons per track: Roman, 2026-12-11) · **Status:** DRAFT for review (sceptic-reviewer, learning-psychologist, fraud-researcher for every threat claim, Roman for the open questions in §15).
+**Companions:** `docs/CASE_SPECS.md` (all 8 cases in detail), `docs/epizody/PRVY-TELEFON.md` and `docs/CONTENT_SCHEMA.md` §14 (family track episodes). **Rules:** `CLAUDE.md` Red Lines 1–9 override anything here.
 
 ---
 
 ## 1. One-paragraph pitch
 
-A short, free, Slovak browser game for children aged 11–15. On the start screen the player picks one of two tracks. **Kancelária STOPA** (11–12) is a warm comic detective club in the fictional town of Lipovec that chases a scammer called Tieň. **Ozvena** (13–15) is a more grown-up, thriller-light investigation by a school podcast team in the same town, who find out that the friendly recruiter "Dax" is a mask. Each track has 4 cases of about 5 minutes, so one track fits one 45-minute lesson. The player only ever defends: spot the clues, choose the safe action, verify another way, tell a trusted adult, and know what to do if it already happened.
+A short, free, Slovak browser game for children aged 9–15. On the start screen the player picks one of three tracks. **Môj prvý telefón** (about 9–11, played at home with a parent) follows Kubo through his first week with a phone in four episodes (§6a). **Kancelária STOPA** (11–12) is a warm comic detective club in the fictional town of Lipovec that chases a scammer called Tieň. **Ozvena** (13–15) is a more grown-up, thriller-light investigation by a school podcast team in the same town, who find out that the friendly recruiter "Dax" is a mask. Each track has 4 cases or episodes of about 7–9 minutes, so one track is planned as two 45-minute lessons (Roman, 2026-12-11). The player only ever defends: spot the clues, choose the safe action, verify another way, tell a trusted adult, and know what to do if it already happened.
 
 ## 2. Design pillars
 
@@ -18,21 +18,25 @@ A short, free, Slovak browser game for children aged 11–15. On the start scree
 | P3 | **Calm, not fear** | No real timers, no alarm screens outside the in-world fake, no exclamation marks in teaching text. Pressure belongs to the scammer and is shown, never imposed. After every slip: "Toto sa môže stať komukoľvek." plus one fixing step. |
 | P4 | **Consequence and recovery** | A bad choice plays out believably and safely (account gone, money sent, messages from your account), then the player practises recovery. In the teen track the recovery is a scored drill. |
 | P5 | **A trusted adult is always a right answer** | Where money, threats, strangers or account loss appear, "povedz to dospelému, ktorému dôveruješ" is a valid, rewarded option. |
-| P6 | **Short and finishable** | ~5 minutes per case, no case longer than 7 minutes for a slow reader, no dead ends, every case finishable with 0 stars. |
+| P6 | **Short and finishable** | About 7–9 minutes per case or episode (Roman, 2026-12-11; the original ~5-minute target is retired), no dead ends, every case finishable with 0 stars. |
 
 ## 3. Audience split and track choice
 
-| | Junior: **Kancelária STOPA** | Teen: **Ozvena** |
-|---|---|---|
-| Recommended age | 11–12 | 13–15 |
-| Reading age | about 11 | about 13 |
-| Tone | Warm comic, cork board, detective dog Fúzik | Investigative, thriller-light: night messages, a podcast studio, a case file ("spis"). Never horror, never threats of harm. |
-| Player role | New detective in the club ("nová posila kancelárie") | New member of the podcast's verification desk ("overovací stôl") |
-| Threats | Game-item phishing, code theft, weak passwords, fake app pushed by a scare pop-up | Money-mule recruitment, cheat download and stolen passwords, SIM swap with a fake account-recovery contact, "new number" voice-clone family scam |
+| | Family: **Môj prvý telefón** (`telefon`) | Junior: **Kancelária STOPA** | Teen: **Ozvena** |
+|---|---|---|---|
+| Recommended age | about 9–11, at home with a parent | 11–12 | 13–15 |
+| Reading age | about 9 (read with a parent) | about 11 | about 13 |
+| Setting | Home and school; a family, no mystery | School club, classroom | School podcast, classroom |
+| Unit | 4 episodes („Diel“, d1–d4), one day of Kubo's week each | 4 cases | 4 cases |
+| Tone | Warm family comedy: Kubo, his little sister Ema, mama, otec, babka Viera | Warm comic, cork board, detective dog Fúzik | Investigative, thriller-light: night messages, a podcast studio, a case file ("spis"). Never horror, never threats of harm. |
+| Player role | Decides what Kubo does ("Ty rozhoduješ, čo Kubo urobí") | New detective in the club ("nová posila kancelárie") | New member of the podcast's verification desk ("overovací stôl") |
+| Threats | Screen lock and PIN, phone number in public comments, fake game admin asking for a password, unknown numbers and prize SMS, "new number" message asking for an SMS code | Game-item phishing, code theft, weak passwords, fake app pushed by a scare pop-up | Money-mule recruitment, cheat download and stolen passwords, SIM swap with a fake account-recovery contact, "new number" voice-clone family scam |
 
-**Start screen.** Two large cards side by side (stacked on mobile): "Kancelária STOPA · odporúčame 11–12 rokov" and "Ozvena · odporúčame 13–15 rokov". Both are always open (no age gate, no typed age, Red Line 7). Each card shows its own progress (cases done, stars). A "Kde nájsť pomoc" link is always visible. Progress per track is separate in `localStorage`; switching tracks never loses progress.
+**Start screen** (`src/ui/StartScreen.tsx`, order and texts from `content/tracks.yaml`). Heading „Vyber si trasu“. Three cards (a column on narrow screens, a grid on wider ones): the family track card comes first, with the pill „Doma spolu s rodičom“ above its title (who and where the track is played, not a rank, so older players are not steered to it), then Kancelária STOPA, then Ozvena. Each card shows its title, age line („odporúčame 9 – 11 rokov“, „11 – 12“, „13 – 15“), tagline and progress: „Prejdené: n/4“ for episodes, „Uzavreté: n/4“ for cases. All three are always open (no age gate, no typed age, Red Line 7). A "Kde nájsť pomoc" link is always visible. Progress per case and episode is kept in `localStorage`; switching tracks never loses progress.
 
 ## 4. The case loop (shared engine)
+
+This section covers the STOPA and Ozvena cases. The family track plays episodes made of beats instead (§6a, `docs/CONTENT_SCHEMA.md` §14).
 
 Every case is a sequence of **steps** taken from the fixed mechanic list below. The engine plays the steps in order; content decides which steps a case uses.
 
@@ -57,7 +61,7 @@ Every case is a sequence of **steps** taken from the fixed mechanic list below. 
 | **Total** | **~4:30** | **~5:30** |
 | Arc scene (last case only) | +0:45 | +1:00 |
 
-A track (4 cases + arc scene) is therefore about 20–25 minutes of play, which leaves room in a 45-minute lesson for the class discussion the storyline prototype invites.
+This was the original design target. Play-tests measured about 7–9 minutes per case (QA F3), and Roman accepted that length on 2026-12-11: a track (4 cases + arc scene) is about 30–40 minutes of play and is planned as **two 45-minute lessons**, two cases per lesson, which leaves room for the class discussion the storyline prototype invites.
 
 ### 4.2 Mechanic M1: evidence scan
 
@@ -134,7 +138,7 @@ Brief and arc scenes are chat-style lines (portrait + name + one or two sentence
 
 | Case | Beat | Tieň clue added to the board |
 |---|---|---|
-| J1 Drak zadarmo | Lea is offered a free dragon skin in Kryptoria via a Bzuk DM. | The message is signed with a small dragon. |
+| J1 Drak zadarmo | Lea is offered a free dragon skin in Kryštálovo via a Bzuk DM. | The message is signed with a small dragon. |
 | J2 Kód pre kamaráta | "Tomáš" asks the player for an SMS code; the real Tomáš walks in, his account was stolen. | The stolen account's status changed to 🐉. Tieň writes from stolen accounts. |
 | J3 Zámok na účte | Tieň got into the school game club's account with a password leaked from the Kotol forum. | Tieň did not guess the password: it was in a leak. Tieň collects what people leave lying around. |
 | J4 Kričiaca obrazovka | A scary "virus" pop-up on Babi Zora's tablet pushes a "cleaner" app. | A tiny dragon in the corner of the pop-up. Same dragon, four tricks. |
@@ -167,7 +171,7 @@ Tagline on the start card: *„Niekto v Lipovci zbiera cudzie účty, heslá aj 
 | **pani Lacková** | Sára's mother; receives the "new number" voice note (T4). |
 | **Dax** (`@dax_brigady`) | A friendly, polished "recruiter" with a lifestyle profile. Turns out to be a mask. |
 
-**Cameo.** A "Kancelária STOPA" sticker on the library door and the shared apps (Bzuk, Kryptoria in the background) make it one town. No knowledge of the junior track is needed.
+**Cameo.** A "Kancelária STOPA" sticker on the library door and the shared apps (Bzuk, Kryštálovo in the background) make it one town. No knowledge of the junior track is needed.
 
 ### 6.3 Arc: "Kto je Dax?"
 
@@ -184,11 +188,43 @@ The team plans an episode on summer jobs and gets a tip about an "easy job". Eac
 
 **Ending (arc scene after T4).** On the spis, Matej runs Dax's profile photo through a reverse image search with pani Bieliková: the same face sits on four profiles with four names. Pins connect: the `@kvapka.desk` contact (T1, T2), public personal details (T3), the podcast voice (T4). Pani Bieliková, with the parents, hands the spis to the police. Sára: "Dax nie je človek. Je to maska. Za ňou je skupina ľudí ďaleko odtiaľto, ktorá nepotrebuje byť geniálna. Stačí jej, keď sa ponáhľame." The red light turns on and episode 5 "Požičané ja" goes on air. Sára's closing words, which are also the track's summary rule: "Spomaľ. Over si to inou cestou. Povedz to niekomu." Final card: "Spis uzavretý. Odvysielané." with the four rules and the help card. Nobody is in danger, nothing is left open.
 
+## 6a. Family track: Môj prvý telefón
+
+Third track (Roman, 2026-12-08), set as a home track for about 9–11, played with a parent (Roman, 2026-12-11). Built from VALIDION's family scripts; the changes are listed in `docs/epizody/PRVY-TELEFON.md`. Track data: `content/tracks.yaml` (`id: telefon`, `kind: episodes`, `item_label: Diel`); episodes: `content/episodes/d1–d4`; format: `docs/CONTENT_SCHEMA.md` §14.
+
+### 6a.1 Shape
+
+- **Story.** Kubo (11) gets his first phone; each episode is one day of his first week (Deň 1, 3, 5, 7). Cast: Kubo, sister Ema (7), mama, otec, babka Viera, classmate Nina. No villain and no arc scene: the family is the trusted adult on screen, and the refrain on every end card is „Keď váhaš, zastav sa a poraď sa s nami alebo s iným dospelým, ktorému dôveruješ. Opýtať sa je vždy dobrý krok.“
+- **Beats, not steps.** An episode is a list of beats: `scene`, `choice`, `clues`, `swipe`, `pin`, `password`, `teach`. A `choice` that is not `best` plays its result and the calm line, then „Skúsiť inak“, so Kubo always reaches the safe action. Every `best` option involving a stranger has `tells_adult: true` (Red Line 8).
+- **Stars.** One star per scored beat, first try only (d1 and d2: 3 each, d3 and d4: 2 each; 10 in total). Ranks „Štít“: Papierový 0, Bronzový 3, Strieborný 6, Zlatý 9. Badge „Odznak Bezpečný telefón“ for finishing all four episodes, any stars.
+- **Reward.** Each episode ticks one line of Kubo's phone setup checklist (Zámok obrazovky, Silné heslá, Blokovanie neznámych čísel, Kód z SMS nikomu) and unlocks a wallpaper. The end card shows stars, reward, the rule, „Ak sa to už stalo“, the refrain and the help line.
+
+### 6a.2 Episodes and learning objectives
+
+| ID | Episode | Objective (the player can…) | Beats that teach it |
+|---|---|---|---|
+| LO-F1 | d1 Zámok | Set a PIN others cannot guess (no 1234, no birthday), keep it from friends, and not post a phone number for a prize. Rule: „Keď niekto chce tvoj PIN, tak ho nedaj. Číslo dávaj len tým, ktorých poznáš.“ | `pin` (Ema tries 1234, 0000, the birthday), `choice` Nina wants the PIN, `choice` number in a comment contest |
+| LO-F2 | d2 Kryštály zadarmo | Spot a fake game admin (name, unasked prize, password request, hurry), show it to a parent instead of replying, and build a long, different password from a sentence. Rule: „Keď niekto pýta heslo, tak ho nedaj. Každý účet má inú dlhú vetu.“ | `clues` admin message, `choice` what to do, `password` sentence builder |
+| LO-F3 | d3 Neznáme číslo | Tell messages that ask for nothing apart from prize, code and login traps (a request for a code or a login link is a trap even from a known sender); let an unknown number ring and call a parent on a saved number. Rule: „Keď píše alebo volá neznáme číslo, tak nič neťukaj a ukáž to dospelému.“ | `swipe` five notifications (2 safe, 3 traps), `choice` unknown call |
+| LO-F4 | d4 Babka má nový telefón | Explain the week's rules to someone else, and never give an SMS code, not even to family; check a "new number" on the saved number with an adult. Rule: „Keď niekto pýta kód z SMS, tak ho nedaj, ani rodine.“ | `teach` Kubo quizzes babka (PIN, passwords, unknown calls), `choice` fake "Kubo" asks for the code |
+
+LO-X1 to LO-X3 (§10) also apply to every episode. LO-X4 is practised in discussion (d1–d4, e.g. d2's „Admin“ name and d4's „Babi, tu Kubo“) and in d2's decoys; it is not scored.
+
+### 6a.3 Overlap with the classroom tracks
+
+The 2026-12-11 design review found that the family track repeats junior lessons: d2 (fake game admin, password) covers the same ground as J1 (free item for a login) and J3 (passphrase), and the SMS code in d3's swipe round and d4's "new number" message repeats J2 (code for a friend). Design position (not a recorded decision; raise with Roman if it should change): keep it as spaced repetition across tracks, since the family track is meant as the first step: a child who plays it at home and STOPA at school meets each habit twice, in a new setting. The tracks differ in audience and depth:
+
+- **Family:** younger, with a parent beside them; one habit per beat, retries until the safe choice, the family as the trusted adult, no mystery and no recovery drill.
+- **Junior:** a classroom track, one trick per case, more evidence, no retry inside the case, a story arc.
+- **Teen:** several pieces of evidence, decoys that cost a star, chained consequences, verify-channel and recovery drills (§9).
+
+Writers should not add a fourth repetition of the same trick in a new episode or case without a new setting or angle.
+
 ## 7. Progression
 
-- **Unlocks.** Within a track, case n+1 unlocks when case n is *finished* (any number of stars). The arc scene plays after the 4th case is finished. Both tracks are open from the start.
+- **Unlocks.** Within a track, case or episode n+1 unlocks when n is *finished* (any number of stars). In STOPA and Ozvena the arc scene plays after the 4th case is finished. All three tracks are open from the start.
 - **Replay.** Any finished case can be replayed; the best star count per case is kept.
-- **Stars** per case: 0–3 (rules in §8). Track total: 0–12.
+- **Stars** per case: 0–3 (rules in §8). Track total: 0–12. Family track stars and its „Štít“ ranks: §6a.1.
 - **Ranks are badges, not role nouns** (Red Line 9 forbids gendered nouns for the player; the prototype's "nováčik / detektív" must change). Ranks come from the track's total stars and are generous, so finishing with average play reaches the third badge.
 
 | Track total stars | Junior badge | Teen pass ("preukaz") |
@@ -200,7 +236,7 @@ The team plans an episode on summer jobs and gets a tip about an "easy job". Eac
 | All 4 cases finished (any stars) | Odznak STOPA | Odznak "Odvysielané" |
 
 - **Completion screen** per track: badge, the four rules (one per case), the "Ak sa to už stalo" cards, the help card. No totals of mistakes, no ranking against others.
-- **Storage** (`localStorage`, key prefix `stopa.`): `stopa.track.<junior|teen>.case.<id>.best` (0–3), `.finished` (bool), `stopa.settings` (sound, text size, reduced motion). Nothing else. A "Vymazať postup" button on the start screen.
+- **Storage** (`localStorage`, one versioned key `stopa.progress.v1`, `src/engine/progress.ts`): best stars and `closed` per case or episode id for all three tracks, the last track, the sound setting and the family track's wallpaper. Track completion is derived, not stored. Nothing else. A "Vymazať postup" button on the track screen clears it for all tracks, after a confirmation.
 
 ## 8. Scoring rules (exact)
 
@@ -261,6 +297,7 @@ The team plans an episode on summer jobs and gets a tip about an "easy job". Eac
 | LO-T2 | Get games and add-ons only from official stores or the developer; don't run downloaded cheats; if passwords were stolen, recover from a clean device, email first, remove unknown devices, two-step login. | T2 |
 | LO-T3 | Treat a sudden, longer loss of signal as a reason to tell a parent, who calls the operator at once; never give a one-time code to anyone, including "support" or "the operator"; use official recovery you open yourself; share less personal detail; prefer app-based sign-in to SMS. | T3 |
 | LO-T4 | Treat a voice or photo as no proof; for "new number + money", call the old number or someone who is with the person; agree a family code word. | T4 |
+| LO-F1–F4 | Family track objectives, one per episode. | d1–d4, see §6a.2 |
 
 ## 11. Accessibility, devices and time
 
@@ -271,12 +308,12 @@ The team plans an episode on summer jobs and gets a tip about an "easy job". Eac
 - **No real timers.** In-world countdowns (J1 "do 15 minút", J4 "00:59") are static text or loop silently; with `prefers-reduced-motion` they never animate.
 - **Text size** toggle (100 % / 125 %), sound off by default, no flashing (the J4 pop-up "blinks" at most by a static red border).
 - **Session safety:** every step can be left; progress saves after each finished case; a case resumes from its start.
-- **Lesson fit:** a track ≈ 20–25 min of play; teacher can project one case and discuss its decision.
+- **Lesson fit:** a track ≈ 30–40 min of play, planned as two 45-minute lessons (Roman, 2026-12-11); teacher can project one case and discuss its decision. The family track is meant for home with a parent, and is also in the pilot with its own lesson plan (Roman, 2026-12-11).
 - **Bundle:** text and SVG art only; no video, no audio files required (voice notes are transcripts with a waveform graphic).
 
 ## 12. Content rules for writers (summary; CLAUDE.md wins)
 
-1. **Fictional names only** (Red Line 1). Registry needed in `content/brands.yaml`: Kryptoria (game), Pixelbrána (launcher), Bzuk (chat app), Záber (photo social network), Klipko (video platform), Kovoboj (teen shooter game), Fórum Kotol (gaming forum), Javor banka (bank), Telko Lúč (mobile operator), Kvapka Partners (fake firm). `sceptic-reviewer` checks none collides with a real brand.
+1. **Fictional names only** (Red Line 1). Registry needed in `content/brands.yaml`: Kryštálovo (game), Pixelbrána (launcher), Bzuk (chat app), Záber (photo social network), Klipko (video platform), Kovoboj (teen shooter game), Fórum Kotol (gaming forum), Javor banka (bank), Telko Lúč (mobile operator), Kvapka Partners (fake firm). `sceptic-reviewer` checks none collides with a real brand.
 2. **Identifiers:** domains only `*.example`; phone numbers masked as `+421 9•• ••• 507`; IBANs start `SK00` (check digits 00 are never valid, so every IBAN fails the checksum by construction).
 3. **No working material:** fake login pages are drawn as static, visibly-in-game images; no input fields that look like credential capture; the J3 passphrase is built from chips, never typed.
 4. **No mechanism walkthroughs:** say "program vzal uložené heslá z počítača", never how; say "hlas sa dá napodobniť z nahrávok", never how.
@@ -290,7 +327,7 @@ The team plans an episode on summer jobs and gets a tip about an "easy job". Eac
 
 ```yaml
 id: T2
-track: teen            # junior | teen
+track: teen            # junior | teen (family episodes use a beat format: docs/CONTENT_SCHEMA.md §14)
 title: Cheat zadarmo
 threat: [B2.4, B3.1]
 lo: [LO-T2, LO-X1, LO-X3]
@@ -333,14 +370,14 @@ Schema validation in CI should also enforce: ≥ 1 decoy per artefact in teen, T
 
 1. **Teen identity:** is "Ozvena" (school podcast, verification desk, antagonist mask "Dax") the right fit, or should the teen track keep "STOPA" in its name for brand continuity (for example "STOPA: Ozvena")?
 2. **Ranks:** approve replacing "nováčik / detektív" with badges ("Bronzová lupa", "Preukaz: overovanie") to meet the gender-neutral rule.
-3. **Open tracks:** confirm both tracks are open to everyone with the age shown only as a recommendation.
+3. **Open tracks:** confirm all three tracks are open to everyone with the age shown only as a recommendation (shipped that way).
 4. **T4 choice:** confirm the cloned-voice / "new number" case over the fake-influencer investment ad (reasons in §6.3).
 5. **Thin sourcing (decided by the producer 2026-11-25, for Roman's information):** MFA push spam is dropped (no SK/EU source), T3 is now SIM swap + fake account recovery (ENISA). J4 keeps the scare pop-up only as the setting and teaches the SK-CERT store-and-permissions habit; T2 teaches official stores and "don't run downloaded cheats" without claiming an SK/EU warning about cheat infostealers. Roman may still prefer to replace the J4 lure with SK-CERT's "app from a deceptive ad".
 
 ## 16. Hand-offs
 
 - **frontend-engineer:** §4 (mechanics M1–M5, M2v, M4a/b), §7–8 (progression, storage, scoring), §11 (accessibility), §13 (data model).
-- **scenario-writer:** `docs/CASE_SPECS.md` for all text; §5–6 for voice and cast; §12 for rules.
+- **scenario-writer:** `docs/CASE_SPECS.md` for all case text; §5–6 for voice and cast; §6a and `docs/epizody/PRVY-TELEFON.md` for the family episodes; §12 for rules.
 - **fraud-researcher:** every clue marked "source needed" in CASE_SPECS, the sources per case, and the T3 fallback question.
 - **learning-psychologist:** §2, §4.7, §6 (teen tone), §8 (stars and ranks), T1 and T4 wording.
-- **ux-artist:** two visual identities (cork comic vs night-blue spis), devices: chat, SMS, email, profile/post, video page, web page, pop-up, lock screen, call log, voice-note transcript.
+- **ux-artist / art team:** three visual identities (family phone frame and wallpapers, cork comic, night-blue spis), devices: chat, SMS, email, profile/post, video page, web page, pop-up, lock screen, call log, voice-note transcript.

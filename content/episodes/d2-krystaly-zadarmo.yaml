@@ -1,6 +1,6 @@
 # „Môj prvý telefón“, 2. diel „Kryštály zadarmo“ (rework, Roman 2026-12-10: package C). Built from VALIDION's script
 # „2. diel: Heslo je ako tajný kľúč“ (docs/epizody/PRVY-TELEFON.md). Roblox and Robux are replaced by the fictional
-# game Kryptoria and its crystals (Red Line 1). Schema: docs/CONTENT_SCHEMA.md §14. No exclamation marks (Red Line 5).
+# game Kryštálovo and its crystals (Red Line 1). Schema: docs/CONTENT_SCHEMA.md §14. No exclamation marks (Red Line 5).
 id: d2-krystaly-zadarmo
 track: telefon
 number: 2
@@ -22,14 +22,14 @@ risk: [stranger]
 beats:
   - type: scene
     title: Drak na leveli 12
-    setting: Streda poobede. Kubo hrá Kryptoriu, Ema sa pozerá.
+    setting: Streda poobede. Kubo hrá Kryštálovo, Ema sa pozerá.
     phone:
       kind: notification
-      header: Kryptoria
+      header: Kryštálovo
       meta: "16:40"
-      aria_label: Upozornenie z hry Kryptoria o novej súkromnej správe
+      aria_label: Upozornenie z hry Kryštálovo o novej súkromnej správe
       lines:
-        - Nová súkromná správa od Kryptoria_Admin2026
+        - Nová súkromná správa od Krystalovo_Admin2026
     lines:
       - { speaker: kubo, text: "Najprv PIN. Ten poznám len ja, mama a otec." }
       - { speaker: kubo, text: "Ema, pozri. Môj drak má už level 12." }
@@ -43,14 +43,14 @@ beats:
     min_clues: 3
     evidence:
       kind: chat
-      label: Súkromná správa v Kryptorii
-      header: Kryptoria · súkromná správa
+      label: Súkromná správa v Kryštálove
+      header: Kryštálovo · súkromná správa
       meta: "16:40"
-      aria_label: Súkromná správa v hre od používateľa Kryptoria_Admin2026
+      aria_label: Súkromná správa v hre od používateľa Krystalovo_Admin2026
       lines:
         - style: sender
           segments:
-            - text: Kryptoria_Admin2026
+            - text: Krystalovo_Admin2026
               clue:
                 id: name
                 hint: "Stopa: slovo Admin si do mena môže dať hocikto. Meno nie je dôkaz, že píše správca."
@@ -84,7 +84,7 @@ beats:
         outcome: bad
         phone:
           kind: notification
-          header: Kryptoria
+          header: Kryštálovo
           meta: "16:52"
           aria_label: Upozornenie z hry o prihlásení z nového zariadenia
           lines:
@@ -99,7 +99,7 @@ beats:
         outcome: bad
         phone:
           kind: chat
-          header: Kryptoria_Admin2026
+          header: Krystalovo_Admin2026
           meta: "16:44"
           aria_label: Odpoveď falošného správcu
           lines:

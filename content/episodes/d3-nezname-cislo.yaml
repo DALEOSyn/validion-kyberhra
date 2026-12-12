@@ -34,7 +34,7 @@ beats:
       lines:
         - 5 nových upozornení
     lines:
-      - { speaker: kubo, text: "Heslo do Kryptorie je dlhá veta. Tú neuhádneš, Ema." }
+      - { speaker: kubo, text: "Heslo do Kryštálova je dlhá veta. Tú neuhádneš, Ema." }
       - { speaker: ema, text: "Kubo, nudím sa." }
       - { speaker: kubo, text: "Môžeš sa nudiť potichu?" }
       - { speaker: ema, text: "Tvoj telefón sa nenudí. Stále pípa." }
@@ -53,15 +53,15 @@ beats:
         answer: trap
         why: Výhra bez súťaže a odkaz, ktorý chce adresu. Neťukaj a ukáž to dospelému.
       - source: Bzuk · Nina
-        text: Zajtra nesiem Kryptoria karty. Prinesieš svoje?
+        text: Zajtra nesiem karty z Kryštálova. Prinesieš svoje?
         answer: trust
         why: Nina je spolužiačka z triedy a nič od teba nechce.
       - source: Bzuk · neznámy používateľ
-        text: Pridaj sa do skupiny Kryptoria Bonusy. Stačí poslať kód, ktorý ti príde v SMS.
+        text: Pridaj sa do skupiny Kryštálovo Bonusy. Stačí poslať kód, ktorý ti príde v SMS.
         answer: trap
         why: Kód z SMS je ako kľúč od účtu. Nikomu ho neposielaj.
       - source: SMS · neznáme číslo
-        text: "Tvoj účet v Kryptorii treba ešte dnes overiť. Prihlás sa tu: kryptoria-ucet.example"
+        text: "Tvoj účet v Kryštálove treba ešte dnes overiť. Prihlás sa tu: krystalovo-ucet.example"
         answer: trap
         why: Súri a posiela odkaz na prihlásenie. Neťukaj. Hru otvor priamo v aplikácii.
 

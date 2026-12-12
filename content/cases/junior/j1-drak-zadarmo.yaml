@@ -20,11 +20,11 @@ intro:
     - speaker: mira
       text: Vitaj v STOPE. Práve prišla klientka.
     - speaker: lea
-      text: prišla mi táto správa v Bzuku. vraj som vyhrala draka do Kryptorie. mám kliknúť?
+      text: prišla mi táto správa v Bzuku. vraj som vyhrala draka do Kryštálova. mám kliknúť?
     - speaker: mira
       text: Nájdi aspoň 3 stopy. Prvú ti ukážem. Odosielateľa Lea nepozná a „Oficial“ si do mena dá ktokoľvek.
     - speaker: fuzik
-      text: Haf. Bzuk aj Kryptoria sú vymyslené. Triky sú skutočné.
+      text: Haf. Bzuk aj Kryštálovo sú vymyslené. Triky sú skutočné.
   button: Vziať lupu
 
 evidence:
@@ -36,7 +36,7 @@ evidence:
     lines:
       - style: sender
         segments:
-          - text: Kryptoria_Oficial_Team
+          - text: Krystalovo_Oficial_Team
             clue:
               id: sender
               hint: "Stopa: neznámy účet. Slovo „Oficial“ si do mena dá ktokoľvek."
@@ -56,7 +56,7 @@ evidence:
               hint: "Stopa: časový tlak. Kto ťa ženie, nechce, aby bol čas na overenie."
       - style: link
         segments:
-          - text: kryptoria-odmeny.example/login
+          - text: krystalovo-odmeny.example/login
             clue:
               id: link
               hint: "Stopa: cudzí odkaz. Do hry choď cez jej aplikáciu alebo stránku, ktorú otvoríš vlastnou cestou."
@@ -67,7 +67,7 @@ evidence:
               hint: "Stopa: pýtajú heslo. Na poslanie výhry ho nikto nepotrebuje."
       - style: meta
         segments:
-          - text: Tím Kryptoria 🐉
+          - text: Tím Kryštálovo 🐉
             decoy: Podpis nič nedokazuje. Ale toho draka si zapamätaj.
 
 scan:
@@ -87,7 +87,7 @@ decision:
       text: Kliknúť na odkaz a rýchlo sa prihlásiť, kým výhra o 15 minút neprepadne.
       outcome: bad
       label: Účet je preč
-      consequence: Stránka vyzerá ako Kryptoria, ale patrí Tieňovi. Po zadaní hesla sa do Leinho účtu prihlási niekto iný. Žiadny drak.
+      consequence: Stránka vyzerá ako Kryštálovo, ale patrí Tieňovi. Po zadaní hesla sa do Leinho účtu prihlási niekto iný. Žiadny drak.
       calm: "Toto sa môže stať komukoľvek. Ďalší krok: otvoriť hru priamo a zmeniť heslo."
     - id: ask
       text: Odpísať tomu účtu a opýtať sa, či je to naozaj pravé.
@@ -96,17 +96,17 @@ decision:
       consequence: Účet hneď odpíše „Áno, je to 100 % pravé, ponáhľaj sa.“ Podvodník sa neprizná.
       calm: "Toto sa môže stať komukoľvek. Ďalší krok: overovať inou cestou, nie u toho, kto správu poslal."
     - id: verify
-      text: Neklikať, otvoriť Kryptoriu priamo, účet nahlásiť a ukázať to dospelému.
+      text: Neklikať, otvoriť Kryštálovo priamo, účet nahlásiť a ukázať to dospelému.
       outcome: best
       tells_adult: true
       label: Prípad vyriešený
-      consequence: Lea otvorí Kryptoriu vlastnou cestou. V hre žiadna výhra nie je. Správu ukáže mame a účet v Bzuku nahlási. Tieň odchádza naprázdno.
+      consequence: Lea otvorí Kryštálovo vlastnou cestou. V hre žiadna výhra nie je. Správu ukáže mame a účet v Bzuku nahlási. Tieň odchádza naprázdno.
       calm: Presne tak. Overiť vlastnou cestou a povedať to dospelému.
 
 trust_or_trap:
   items:
     - source: Launcher Pixelbrána · upozornenie v aplikácii
-      text: Nová aktualizácia Kryptorie je pripravená. Spusti ju tlačidlom Aktualizovať.
+      text: Nová aktualizácia Kryštálova je pripravená. Spusti ju tlačidlom Aktualizovať.
       answer: trust
       why: Prišlo to v launcheri, ktorý máš nainštalovaný, a nepýta heslo.
     - source: Bzuk · kamarát Tomáš
@@ -114,15 +114,15 @@ trust_or_trap:
       answer: trap
       why: Kód zo SMS je kľúč k tvojmu účtu. Nedávaj ho nikomu, ani kamarátovi.
     - source: Video · komentár pod videom
-      text: GENERÁTOR KRYŠTÁLOV ZADARMO. Choď na kryst-gen.example a zadaj meno a heslo do Kryptorie.
+      text: GENERÁTOR KRYŠTÁLOV ZADARMO. Choď na kryst-gen.example a zadaj meno a heslo do Kryštálova.
       answer: trap
       why: Kryštály za tvoje heslo sú známy trik. Hľadaj ich len priamo v hre.
-    - source: Kryptoria · obchod v hre
+    - source: Kryštálovo · obchod v hre
       text: "Víkendová akcia: skin Mesačná líška za 200 kryštálov."
       answer: trust
       why: Je to v obchode priamo v hre. Ak by išlo o skutočné peniaze, poraď sa najprv s rodičom.
-    - source: E-mail · podpora-kryptoria@ucet.example
-      text: "Váš účet bude dnes zrušený. Overte heslo tu: kryptoria-support.example"
+    - source: E-mail · podpora-krystalovo@ucet.example
+      text: "Váš účet bude dnes zrušený. Overte heslo tu: krystalovo-support.example"
       answer: trap
       why: Strašenie a odkaz, ktorý pýta heslo. Otvor hru vlastnou cestou a pozri účet tam.
 

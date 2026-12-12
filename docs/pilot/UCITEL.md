@@ -1,10 +1,11 @@
 # Pilotná hodina: návod pre učiteľov
 
-Hra **Lipovec · internetové prípady** od VALIDION (trasy Môj prvý telefón, Kancelária STOPA a Ozvena) učí deti od 9 do 15 rokov rozpoznať podvody na internete a zachovať sa bezpečne. Je zadarmo a beží v prehliadači. Hra o dieťati nič neodosiela. Jediné, čo sa dá odoslať, je pripomienka, ktorú dospelý napíše v časti „O hre“ a sám odošle tlačidlom „Odoslať“, ak je to tlačidlo v hre zapnuté. Ďakujeme, že ju vyskúšate so svojou triedou.
+Hra **Validko · internetové prípady** od VALIDION (trasy Môj prvý telefón, Kancelária STOPA a Ozvena) učí deti od 9 do 15 rokov rozpoznať podvody na internete a zachovať sa bezpečne. Je zadarmo a beží v prehliadači. Hra o dieťati nič neodosiela. Jediné, čo sa dá odoslať, je pripomienka, ktorú dospelý napíše v časti „O hre“ a sám odošle tlačidlom „Odoslať“, ak je to tlačidlo v hre zapnuté. Ďakujeme, že ju vyskúšate so svojou triedou.
 
 ## Pred hodinou
 - **Adresa hry:** dostanete ju od VALIDION spolu s pozvánkou. Hra beží v prehliadači na počítači, tablete aj mobile. Nič sa neinštaluje a netreba žiadne účty.
-- **Ktorá trasa:** 5. a 6. ročník hrá **Kanceláriu STOPA** (11–12 rokov). 7. až 9. ročník hrá **Ozvenu** (13–15 rokov).
+- **Ktorá trasa:** 4. a 5. ročník môže hrať **Môj prvý telefón** (9–11 rokov). 5. a 6. ročník hrá **Kanceláriu STOPA** (11–12 rokov). 7. až 9. ročník hrá **Ozvenu** (13–15 rokov).
+- **Môj prvý telefón** je určený na hranie doma s rodičom. V škole sa hrá v dvoch hodinách (D1 a D2, potom D3 a D4). Plán je v `../ucitel/PLAN-TELEFON.md`.
 - **Rodičia:** pošlite im vopred list `RODICIA.md` (alebo jeho text v Edupage).
 - **Vyskúšajte si jeden prípad sami.** Trvá asi 7 až 9 minút.
 - **Otvorte hru na zariadeniach ešte pred hodinou.**
@@ -13,7 +14,7 @@ Hra **Lipovec · internetové prípady** od VALIDION (trasy Môj prvý telefón,
 ## Priebeh hodiny (45 minút)
 | Čas | Čo robíte |
 | --- | --- |
-| 5 min | Krátky úvod. STOPA: „Dnes budeme detektívi a budeme hľadať stopy podvodov na internete.“ Ozvena: „Dnes si ukážeme, ako vyzerajú podvody, ktoré chodia aj ľuďom v našom veku, a čo vtedy urobiť.“ Nestrašte. Podvod sa môže stať komukoľvek. |
+| 5 min | Krátky úvod. Môj prvý telefón: „Kubo dostal prvý telefón. Pozrieme sa, čo s ním zažije za týždeň.“ STOPA: „Dnes budeme detektívi a budeme hľadať stopy podvodov na internete.“ Ozvena: „Dnes si ukážeme, ako vyzerajú podvody, ktoré chodia aj ľuďom v našom veku, a čo vtedy urobiť.“ Nestrašte. Podvod sa môže stať komukoľvek. |
 | 30 min | Deti hrajú samostatne alebo vo dvojiciach, ideálne 2 prípady. Kto skončí skôr, hrá ďalší prípad. Pomôžte, keď sa zaseknú, ale neprezrádzajte odpoveď. Poznačte si, kde sa zasekli a koľko minút trval jeden prípad. |
 | 5 min | Rozhovor: Akú stopu ste našli? Čo urobíte, keď vám niečo podobné príde naozaj? Nepýtajte sa, čo sa komu už stalo. Hovorte o prípadoch z hry. Pripomeňte: povedať to dospelému, ktorému dôverujú, a Linka detskej istoty **116 111**. |
 | 5 min | Hlasovanie naslepo: deti zatvoria oči alebo položia hlavu na lavicu a zdvihnú ruku. Alebo lístky bez mien do krabice. Otázky: „Bavilo vás to?“ (áno, veľmi / trochu / nie) a „Bolo to zrozumiteľné?“ (áno / niekde nie / nie). Spočítajte hlasy. |

@@ -1,5 +1,83 @@
 # Tracks: theme, case order, ranks and cast. Schema: docs/CONTENT_SCHEMA.md
 tracks:
+  # „Môj prvý telefón“ (Roman, 2026-12-08; reworked 2026-12-10, package C): Kubo's first week with a phone, one day
+  # per episode. Episodes are beats: scenes, choices with a retry, a clue scan, a notification round, a PIN game, a
+  # password builder and teaching babka (docs/CONTENT_SCHEMA.md §14). Built from VALIDION's scripts
+  # (docs/epizody/PRVY-TELEFON.md lists the changes).
+  - id: telefon
+    kind: episodes
+    item_label: Diel
+    title: Môj prvý telefón
+    tagline: Kubov prvý týždeň s telefónom
+    age: odporúčame 9 – 11 rokov
+    # First card on the start screen (design review P0-3, Roman 2026-12-11). The pill says who the track is played
+    # with and where, not a rank, so older players are not steered to it (learning-psychologist 2026-12-12).
+    start_here: Doma spolu s rodičom
+    theme: telefon
+    intro: >-
+      Kubo dostal na narodeniny prvý telefón. Za jeden týždeň s ním zažije zámok, falošného správcu hry, neznáme
+      číslo aj babkin prvý telefón. Ty rozhoduješ, čo Kubo urobí.
+    planned_cases: 4
+    refrain: Keď váhaš, zastav sa a poraď sa s nami alebo s iným dospelým, ktorému dôveruješ. Opýtať sa je vždy dobrý krok.
+    phone:
+      title: Kubov telefón
+      checklist_title: Nastavenie telefónu
+      ready: Telefón je pripravený. Kubo aj ty viete, čo robiť.
+      wallpaper_title: Tapeta
+      wallpapers:
+        - { id: zakladna, name: Základná }
+        - { id: oblaky, name: Oblaky }
+        - { id: krystaly, name: Kryštály }
+        - { id: vlny, name: Vlny }
+        - { id: hviezdy, name: Hviezdy }
+    rank_label: Štít
+    rank_new: Máš nový štít
+    ranks:
+      - { min_stars: 0, name: Papierový štít }
+      - { min_stars: 3, name: Bronzový štít }
+      - { min_stars: 6, name: Strieborný štít }
+      - { min_stars: 9, name: Zlatý štít }
+    footer: Kubo, jeho rodina, Nina, hra Kryštálovo, aplikácia Bzuk aj všetky mená v správach sú vymyslené.
+    completion:
+      stamp: Môj prvý telefón · Celý týždeň
+      badge: Odznak Bezpečný telefón
+      badge_note: Na odznak stačí prejsť všetky štyri diely. Na počte hviezd nezáleží.
+      done: Všetky štyri diely máš za sebou.
+      card: >-
+        Kubov prvý týždeň s telefónom sa skončil. Porozprávaj sa o pravidlách doma a nauč ich niekoho ďalšieho,
+        tak ako Kubo babku.
+      rules_title: Pravidlá z týždňa
+      if_it_happened: >-
+        Toto sa môže stať komukoľvek. Ak sa ti niečo z toho už stalo, povedz to dospelému, ktorému dôveruješ.
+        Spolu zmeňte PIN alebo heslo. Kontakty nájdeš pod tlačidlom Pomoc.
+      button: Záverečná karta a odznak
+    cast:
+      - id: kubo
+        name: Kubo
+        role: 11 rokov
+        avatar: { kind: person, skin: "#f0c7a8", hair: "#6b4226", hair_style: short, band: "#2b5d8c" }
+      - id: ema
+        name: Ema
+        role: sestra, 7 rokov
+        avatar: { kind: person, skin: "#f0c7a8", hair: "#a0522d", hair_style: long }
+      - id: mama
+        name: Mama
+        avatar: { kind: person, skin: "#ecc29e", hair: "#6b4226", hair_style: bun }
+      - id: otec
+        name: Otec
+        avatar: { kind: person, skin: "#e2b896", hair: "#5a3a22", hair_style: short }
+      - id: babka
+        name: Babka Viera
+        avatar: { kind: person, skin: "#ecc9a8", hair: "#c9c9c9", hair_style: bun }
+      - id: nina
+        name: Nina
+        role: spolužiačka
+        avatar: { kind: person, skin: "#c99a74", hair: "#2a1b12", hair_style: long }
+    cases:
+      - d1-zamok
+      - d2-krystaly-zadarmo
+      - d3-nezname-cislo
+      - d4-babka
   - id: junior
     title: Kancelária STOPA
     tagline: Detektívny klub · Lipovec
@@ -18,7 +96,7 @@ tracks:
       - { min_stars: 3, name: Bronzová lupa }
       - { min_stars: 6, name: Strieborná lupa }
       - { min_stars: 9, name: Zlatá lupa }
-    footer: Hra Kryptoria, aplikácia Bzuk, mesto Lipovec aj všetky adresy sú vymyslené.
+    footer: Hra Kryštálovo, aplikácia Bzuk, mesto Lipovec aj všetky adresy sú vymyslené.
     # Completion screen after the J4 arc scene (GDD §5.2, §7). The four rules come from the cases' debrief.rule.
     completion:
       stamp: Kancelária STOPA · Všetky prípady uzavreté
@@ -120,79 +198,3 @@ tracks:
       - t2-cheat-zadarmo
       - t3-bez-signalu
       - t4-nove-cislo
-
-  # „Môj prvý telefón“ (Roman, 2026-12-08; reworked 2026-12-10, package C): Kubo's first week with a phone, one day
-  # per episode. Episodes are beats: scenes, choices with a retry, a clue scan, a notification round, a PIN game, a
-  # password builder and teaching babka (docs/CONTENT_SCHEMA.md §14). Built from VALIDION's scripts
-  # (docs/epizody/PRVY-TELEFON.md lists the changes).
-  - id: telefon
-    kind: episodes
-    item_label: Diel
-    title: Môj prvý telefón
-    tagline: Kubov prvý týždeň s telefónom
-    age: odporúčame 9 – 11 rokov, doma spolu s rodičom
-    theme: telefon
-    intro: >-
-      Kubo dostal na narodeniny prvý telefón. Za jeden týždeň s ním zažije zámok, falošného správcu hry, neznáme
-      číslo aj babkin prvý telefón. Ty rozhoduješ, čo Kubo urobí.
-    planned_cases: 4
-    refrain: Keď váhaš, zastav sa a poraď sa s nami alebo s iným dospelým, ktorému dôveruješ. Opýtať sa je vždy dobrý krok.
-    phone:
-      title: Kubov telefón
-      checklist_title: Nastavenie telefónu
-      ready: Telefón je pripravený. Kubo aj ty viete, čo robiť.
-      wallpaper_title: Tapeta
-      wallpapers:
-        - { id: zakladna, name: Základná }
-        - { id: oblaky, name: Oblaky }
-        - { id: krystaly, name: Kryštály }
-        - { id: vlny, name: Vlny }
-        - { id: hviezdy, name: Hviezdy }
-    rank_label: Štít
-    rank_new: Máš nový štít
-    ranks:
-      - { min_stars: 0, name: Papierový štít }
-      - { min_stars: 3, name: Bronzový štít }
-      - { min_stars: 6, name: Strieborný štít }
-      - { min_stars: 9, name: Zlatý štít }
-    footer: Kubo, jeho rodina, Nina, hra Kryptoria, aplikácia Bzuk aj všetky mená v správach sú vymyslené.
-    completion:
-      stamp: Môj prvý telefón · Celý týždeň
-      badge: Odznak Bezpečný telefón
-      badge_note: Na odznak stačí pozrieť všetky štyri diely. Na počte hviezd nezáleží.
-      done: Všetky štyri diely sú pozreté.
-      card: >-
-        Kubov prvý týždeň s telefónom sa skončil. Porozprávaj sa o pravidlách doma a nauč ich niekoho ďalšieho,
-        tak ako Kubo babku.
-      rules_title: Pravidlá z týždňa
-      if_it_happened: >-
-        Toto sa môže stať komukoľvek. Ak sa ti niečo z toho už stalo, povedz to dospelému, ktorému dôveruješ.
-        Spolu zmeňte PIN alebo heslo. Kontakty nájdeš pod tlačidlom Pomoc.
-      button: Záverečná karta a odznak
-    cast:
-      - id: kubo
-        name: Kubo
-        role: 11 rokov
-        avatar: { kind: person, skin: "#f0c7a8", hair: "#6b4226", hair_style: short, band: "#2b5d8c" }
-      - id: ema
-        name: Ema
-        role: sestra, 7 rokov
-        avatar: { kind: person, skin: "#f0c7a8", hair: "#a0522d", hair_style: long }
-      - id: mama
-        name: Mama
-        avatar: { kind: person, skin: "#ecc29e", hair: "#6b4226", hair_style: bun }
-      - id: otec
-        name: Otec
-        avatar: { kind: person, skin: "#e2b896", hair: "#5a3a22", hair_style: short }
-      - id: babka
-        name: Babka Viera
-        avatar: { kind: person, skin: "#ecc9a8", hair: "#c9c9c9", hair_style: bun }
-      - id: nina
-        name: Nina
-        role: spolužiačka
-        avatar: { kind: person, skin: "#c99a74", hair: "#2a1b12", hair_style: long }
-    cases:
-      - d1-zamok
-      - d2-krystaly-zadarmo
-      - d3-nezname-cislo
-      - d4-babka

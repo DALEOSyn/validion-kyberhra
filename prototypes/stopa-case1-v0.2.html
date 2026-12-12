@@ -118,9 +118,9 @@ ul,ol{margin:0;padding-left:1.25em;display:flex;flex-direction:column;gap:4px}
       <p class="stamp">Prípad č. 1 · Drak zadarmo</p>
       <div class="chat">
         <div class="msg"><div class="ava" data-face="mira"></div><div class="bubble"><div class="who">Mira, vedúca kancelárie</div>Vitaj v STOPE. Práve prišla klientka.</div></div>
-        <div class="msg"><div class="ava" data-face="lea"></div><div class="bubble"><div class="who">Lea</div>prišla mi táto správa v Bzuku. vraj som vyhrala draka do Kryptorie. mám kliknúť?</div></div>
+        <div class="msg"><div class="ava" data-face="lea"></div><div class="bubble"><div class="who">Lea</div>prišla mi táto správa v Bzuku. vraj som vyhrala draka do Kryštálova. mám kliknúť?</div></div>
         <div class="msg"><div class="ava" data-face="mira"></div><div class="bubble"><div class="who">Mira</div>Zober lupu a preskúmaj správu. Nájdi aspoň 3 stopy, že niečo nesedí.</div></div>
-        <div class="msg"><div class="ava" data-face="fuzik"></div><div class="bubble"><div class="who">Fúzik, detektívny pes</div>Haf. Bzuk je chatovacia appka, Kryptoria je hra. Obe sú vymyslené. Triky sú skutočné.</div></div>
+        <div class="msg"><div class="ava" data-face="fuzik"></div><div class="bubble"><div class="who">Fúzik, detektívny pes</div>Haf. Bzuk je chatovacia appka, Kryštálovo je hra. Obe sú vymyslené. Triky sú skutočné.</div></div>
       </div>
       <button class="btn" id="go-scan" type="button">Vziať lupu</button>
     </section>
@@ -131,12 +131,12 @@ ul,ol{margin:0;padding-left:1.25em;display:flex;flex-direction:column;gap:4px}
       <div class="evidence" aria-label="Správa v aplikácii Bzuk">
         <div class="evbar"><span>BZUK · súkromná správa</span><span>19:41</span></div>
         <div class="dm" id="dm">
-          <div class="sender"><button class="tap" data-id="sender" type="button">Kryptoria_Oficial_Team</button> <span class="muted small">· nový kontakt</span></div>
+          <div class="sender"><button class="tap" data-id="sender" type="button">Krystalovo_Oficial_Team</button> <span class="muted small">· nový kontakt</span></div>
           <div><button class="tap" data-id="decoy-hi" type="button">GRATULUJEME 🎉</button> <button class="tap" data-id="prize" type="button">Si medzi 50 výhercami: 5 000 kryštálov a skin Ohnivý drak zadarmo.</button></div>
           <div><button class="tap" data-id="hurry" type="button">Výhru si vyzdvihni do 15 minút, inak prepadne.</button></div>
-          <div><button class="tap link" data-id="link" type="button">kryptoria-odmeny.example/login</button></div>
+          <div><button class="tap link" data-id="link" type="button">krystalovo-odmeny.example/login</button></div>
           <div><button class="tap" data-id="pass" type="button">Prihlás sa menom a heslom do hry, aby sme ti výhru poslali.</button></div>
-          <div class="muted small"><button class="tap" data-id="decoy-sig" type="button">Tím Kryptoria 🐉</button></div>
+          <div class="muted small"><button class="tap" data-id="decoy-sig" type="button">Tím Kryštálovo 🐉</button></div>
         </div>
       </div>
       <div class="meter"><span>Stopy</span><span class="mag" id="mag"></span><span id="scanCount">0/5</span></div>
@@ -151,7 +151,7 @@ ul,ol{margin:0;padding-left:1.25em;display:flex;flex-direction:column;gap:4px}
       <div class="choices">
         <button class="choice" data-c="click" type="button"><span class="k">A</span><span>Kliknúť na odkaz a rýchlo sa prihlásiť, kým výhra neprepadne.</span></button>
         <button class="choice" data-c="ask" type="button"><span class="k">B</span><span>Odpísať tomu účtu a opýtať sa, či je to naozaj pravé.</span></button>
-        <button class="choice" data-c="verify" type="button"><span class="k">C</span><span>Neklikať. Otvoriť hru Kryptoria priamo a pozrieť správy v nej. Účet v Bzuku nahlásiť a zablokovať.</span></button>
+        <button class="choice" data-c="verify" type="button"><span class="k">C</span><span>Neklikať. Otvoriť hru Kryštálovo priamo a pozrieť správy v nej. Účet v Bzuku nahlásiť a zablokovať.</span></button>
       </div>
     </section>
 
@@ -204,7 +204,7 @@ ul,ol{margin:0;padding-left:1.25em;display:flex;flex-direction:column;gap:4px}
       <p class="help">Trápi ťa niečo na internete? Linka detskej istoty <strong>116 111</strong>: bezplatne, anonymne a nonstop pre deti a mladých do 18 rokov.</p>
     </section>
   </main>
-  <p class="foot">Prototyp v0.2 pre VALIDION. Hra Kryptoria, aplikácia Bzuk, mesto Lipovec aj všetky adresy sú vymyslené. Hra nič neodosiela.</p>
+  <p class="foot">Prototyp v0.2 pre VALIDION. Hra Kryštálovo, aplikácia Bzuk, mesto Lipovec aj všetky adresy sú vymyslené. Hra nič neodosiela.</p>
 </div>
 
 <script>
@@ -259,9 +259,9 @@ ul,ol{margin:0;padding-left:1.25em;display:flex;flex-direction:column;gap:4px}
   $("go-decide").onclick=function(){beep(520,.1);show("s-decide")};
 
   var outcomes={
-    click:{cls:"bad",label:"Účet je preč",text:"Stránka vyzerá ako Kryptoria, ale patrí Tieňovi. Po zadaní hesla sa niekto iný prihlási do Leinho účtu, zmení heslo a rozdá jej predmety. Žiadny drak neprišiel."},
+    click:{cls:"bad",label:"Účet je preč",text:"Stránka vyzerá ako Kryštálovo, ale patrí Tieňovi. Po zadaní hesla sa niekto iný prihlási do Leinho účtu, zmení heslo a rozdá jej predmety. Žiadny drak neprišiel."},
     ask:{cls:"ok",label:"Skoro",text:"Účet hneď odpíše: „Áno, je to 100 % pravé, ponáhľaj sa.“ Podvodník sa neprizná. Overovať treba inou cestou, nie u toho, kto správu poslal."},
-    verify:{cls:"best",label:"Prípad vyriešený",text:"Lea otvorí Kryptoriu vlastnou cestou. V hre žiadna výhra nie je. Účet v Bzuku nahlási a zablokuje. Tieň tentoraz odchádza naprázdno."}
+    verify:{cls:"best",label:"Prípad vyriešený",text:"Lea otvorí Kryštálovo vlastnou cestou. V hre žiadna výhra nie je. Účet v Bzuku nahlási a zablokuje. Tieň tentoraz odchádza naprázdno."}
   };
   Array.prototype.forEach.call(document.querySelectorAll(".choice"),function(b){
     b.onclick=function(){var c=b.getAttribute("data-c"),o=outcomes[c];state.choice=c;
@@ -271,11 +271,11 @@ ul,ol{margin:0;padding-left:1.25em;display:flex;flex-direction:column;gap:4px}
   });
 
   var items=[
-    {src:"Launcher Pixelbrána · upozornenie v aplikácii",t:"Nová aktualizácia Kryptorie je pripravená. Spusti ju tlačidlom Aktualizovať.",a:"safe",why:"Prišlo to priamo v launcheri, ktorý máš nainštalovaný, a nepýta to heslo."},
+    {src:"Launcher Pixelbrána · upozornenie v aplikácii",t:"Nová aktualizácia Kryštálova je pripravená. Spusti ju tlačidlom Aktualizovať.",a:"safe",why:"Prišlo to priamo v launcheri, ktorý máš nainštalovaný, a nepýta to heslo."},
     {src:"Bzuk · kamarát Tomáš",t:"čau, prišiel ti teraz SMS kód? pošli mi ho prosím, potrebujem ho na turnaj",a:"trap",why:"Kód zo SMS je kľúč k tvojmu účtu. Nedávaj ho nikomu, ani najlepšiemu kamarátovi. Jeho účet mohol niekto ukradnúť."},
     {src:"Video · komentár pod videom",t:"GENERÁTOR KRYŠTÁLOV ZADARMO. Stiahni si program z kryst-gen.example a spusti ho.",a:"trap",why:"Generátory zadarmo nefungujú. Takéto programy často kradnú heslá z počítača."},
-    {src:"Kryptoria · obchod v hre",t:"Víkendová akcia: skin Mesačná líška za 200 kryštálov.",a:"safe",why:"Je to v obchode priamo v hre. Ak by išlo o skutočné peniaze, poraď sa najprv s rodičom."},
-    {src:"E-mail · podpora-kryptoria@ucet.example",t:"Váš účet bude dnes zrušený. Overte heslo tu: kryptoria-support.example",a:"trap",why:"Strašenie a odkaz, ktorý pýta heslo. Otvor hru vlastnou cestou a pozri, či je s účtom niečo v neporiadku."}
+    {src:"Kryštálovo · obchod v hre",t:"Víkendová akcia: skin Mesačná líška za 200 kryštálov.",a:"safe",why:"Je to v obchode priamo v hre. Ak by išlo o skutočné peniaze, poraď sa najprv s rodičom."},
+    {src:"E-mail · podpora-krystalovo@ucet.example",t:"Váš účet bude dnes zrušený. Overte heslo tu: krystalovo-support.example",a:"trap",why:"Strašenie a odkaz, ktorý pýta heslo. Otvor hru vlastnou cestou a pozri, či je s účtom niečo v neporiadku."}
   ];
   function renderDots(){var d=$("dots");d.innerHTML="";items.forEach(function(it,i){var e=document.createElement("i");if(it.r===true)e.className="y";else if(it.r===false)e.className="n";else if(i===state.ttIdx)e.className="c";d.appendChild(e)})}
   function showItem(){var it=items[state.ttIdx];$("ttSrc").textContent=it.src;$("ttText").textContent=it.t;$("ttTip").textContent="Je to v poriadku, alebo je to pasca?";$("ttTip").className="tip";$("ttBtns").hidden=false;$("tt-next").hidden=true;renderDots()}
