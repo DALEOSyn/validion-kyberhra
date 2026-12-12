@@ -153,7 +153,7 @@ VALIDION is the publisher, so its real mark may appear where the game names who 
 | „O hre“ / „Prevádzkovateľ hry“ | without tagline | 120–240 CSS px wide | waits for the no-tagline vector; until then text only |
 | Certificates (`docs/ucitel/certifikat-*.svg`) | without tagline, vector | 25–45 mm wide, bottom edge, smaller than the game logo | waits for the vector |
 | Store listing graphics (feature graphic, screenshot frames) | without tagline, vector | small, in a bottom corner, never larger than the Validko logo | waits for the vector; app icons carry only the Validko mark, never VALIDION's |
-| Teacher docs, pilot letters, invitations (for adults) | full logo with tagline allowed | screen at most 320 CSS px, print at most 54 mm wide with this PNG | the supplied PNG, once Roman records the permission in DECISIONS |
+| Teacher docs, pilot letters, invitations (for adults) | full logo with tagline allowed | screen at most 320 CSS px, print at most 54 mm wide with this PNG | the supplied PNG may be used now (DECISIONS 2026-12-12) |
 
 **Rules**
 - **Light backgrounds only:** white or near white (`#ffffff`, `#fffdf7`, `#fffaf0`). The navy wordmark falls to 1.20 : 1 on the teen desk `#1c2026`, and the cyan half of the „V“ is 1.34 : 1 on the start desk `#d9dee5`. On the teen theme or any mid or dark background, put the file on a plain white plate that includes the clear space. Dark use needs VALIDION's own reversed (white) version.
