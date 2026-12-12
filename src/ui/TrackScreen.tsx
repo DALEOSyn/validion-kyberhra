@@ -146,7 +146,7 @@ export function TrackScreen({ track, cases, progress, onOpen, onCompletion, onRe
                 <span>{c.summary}</span>
                 {cp?.closed ? (
                   <span class="status">
-                    {track.kind === 'episodes' ? 'Pozretý' : 'Uzavretý'} · <Stars count={cp.stars} max={maxStars(c)} />
+                    {track.kind === 'episodes' ? 'Prejdený' : 'Uzavretý'} · <Stars count={cp.stars} max={maxStars(c)} />
                   </span>
                 ) : (
                   <span class="status">{open ? (track.kind === 'episodes' ? 'Pripravený' : 'Otvorený spis') : track.kind === 'episodes' ? 'Zamknutý. Najprv pozri predchádzajúci diel.' : 'Zamknutý. Najprv uzavri predchádzajúci prípad.'}</span>

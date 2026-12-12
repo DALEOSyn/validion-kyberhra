@@ -101,6 +101,7 @@ Examples (native check pending):
 3. Junior: *Vyskočí okno: „Máš vírus, stiahni opravu.“* (download / close it and tell an adult ✔ / call the number in the window). Teen: *Ponuka: „200 € týždenne, stačí požičať účet.“* (accept / refuse and tell an adult ✔ / ask for more money first)
 4. Junior: *Aké heslo je najbezpečnejšie?* (meno a rok narodenia / rovnaké heslo všade / dlhá veta, pre každý účet iná ✔). Teen: *Mobil zrazu nemá signál a profil „podpory“ pýta kód na obnovenie účtu.* (send the code / do not send it, contact the operator and the service through their official app or number ✔ / wait a day). Changed by the producer on 2026-11-25: MFA push spam has no SK/EU source, so it is not taught.
 5. Self-efficacy, 1–4: *Keď sa niečo pokazí na internete, viem, čo urobiť ako prvé.*
+Family track (9–11, items 1–4 replace the above; item 5 unchanged; learning-psychologist 2026-12-12): 1 PIN request from a classmate, 2 fake game admin wants name and password in 10 minutes, 3 prize SMS from an unknown number with a link, 4 „tu mama, nové číslo“ asks for the SMS code (near transfer from D4, roles swapped). Items 1–3 sit close to the in-game wording, so they measure recall; item 4 measures near transfer. Items 3–4 are counted only after lesson 2. Wording in `docs/pilot/LISTOK.md`.
 VALIDION reports only class-level percentages. Items 1–4 measure recognition and choice, and item 5 measures confidence. That is a fair claim; do not claim it proves behaviour change.
 
 ## 5. Review checklist (PASS or FAIL per case or screen)

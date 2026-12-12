@@ -71,10 +71,11 @@ the dialog) and „Zrušiť“ return focus without closing „O hre“, axe, no
 
 ## 2. Kids-category rules, summary (from memory; re-check each)
 
-The audience is 11–15, so the junior track's players are under 13. Every store treats that as a children's app.
+The audience is 9–15 (family track 9–11 with a parent, junior 11–12, teen 13–15), so most players are under 13.
+Every store treats that as a children's app.
 
 **Google Play, Families policy** (target audience includes under-13 → the Families rules apply):
-- Target audience and content form: tick the age bands honestly (9–12 and 13–15; 13–15 alone would misstate the junior track).
+- Target audience and content form: tick the age bands honestly (9–12 and 13–15; 13–15 alone would misstate the family and junior tracks).
 - No ads (none). No collection of personal data from children; no device identifiers, location or contacts (none).
 - Privacy policy URL required, also for apps that collect nothing.
 - Any SDK must be on Google's Families self-certified list; the store build has no third-party SDK at all.
@@ -82,7 +83,7 @@ The audience is 11–15, so the junior track's players are under 13. Every store
 - Links out of the app in content for children should sit behind an adult check: the parental gate.
 
 **Apple App Store, Kids category** (guideline 1.3 and the Kids section of 5.1.4, from memory):
-- Choose one age band: 9–11 fits the junior track (11–12) only partly and **misstates the teen track (13–15)**:
+- Choose one age band: 9–11 fits the family track, the junior track (11–12) only partly, and **misstates the teen track (13–15)**:
   Apple shows the band on the listing, so parents and teachers of 13–15-year-olds would read it as a children's app
   below their age. The age band cannot be changed easily later.
 - No third-party analytics or advertising; no data sent off the device (store build: none).
@@ -90,7 +91,7 @@ The audience is 11–15, so the junior track's players are under 13. Every store
 - Privacy policy required; App Privacy label "Data Not Collected".
 - Alternative: list outside the Kids category with an age rating of 9+ (no Kids-category review, but no Kids badge).
   Trade-off for Roman: Kids 9–11 (Kids badge and review, teen track misstated) or a normal listing at 9+ with the
-  description naming both age ranges (honest for both tracks, no Kids badge). Roman decides.
+  description naming the three age ranges (honest for every track, no Kids badge). Roman decides.
 
 **Microsoft Store:**
 - No separate kids programme in the same sense; age rating through the IARC questionnaire in Partner Center.

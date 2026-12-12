@@ -65,6 +65,8 @@ export const TrackSchema = z.strictObject({
   title: text,
   tagline: text,
   age: text,
+  /** Optional pill on the start card, above the title, e.g. „Doma spolu s rodičom“: who and where, never a rank. */
+  start_here: text.optional(),
   theme: z.enum(TRACK_IDS),
   /**
    * `cases` (default): detective cases in content/cases/<track>/. `episodes`: family episodes in

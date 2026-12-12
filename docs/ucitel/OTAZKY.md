@@ -1,6 +1,6 @@
 # Otázky na rozhovor v triede
 
-Pre učiteľa: otázky sú len o postavách a situáciách z hry. Nepýtajte sa, čo sa komu stalo, a nezbierajte osobné príbehy. Ak dieťa samo povie niečo osobné, postupujte podľa `../pilot/UCITEL.md`. Vyberte 1 až 2 otázky k prípadu, ktorý hrala väčšina triedy. Možnosti rozhodnutia majú v hre pevné poradie, preto sa dá hovoriť aj o „možnosti B“.
+Pre učiteľa: otázky sú len o postavách a situáciách z hry. Nepýtajte sa, čo sa komu stalo, a nezbierajte osobné príbehy. Ak dieťa samo povie niečo osobné, postupujte podľa `../pilot/UCITEL.md`. Vyberte 1 až 2 otázky k prípadu, ktorý hrala väčšina triedy. Možnosti rozhodnutia majú v hre pevné poradie, preto sa dá hovoriť aj o „možnosti B“. Otázky k trase Môj prvý telefón sa hodia aj doma: rodič ich číta po dieli.
 
 Otázky čítate deťom, preto sú v tvare *ty*, bez rodových tvarov o hráčovi a bez výkričníkov. Pravidlo je presne také, ako ho ukazuje debrief v hre.
 
@@ -55,3 +55,31 @@ Pravidlo: *Keď známy píše z nového čísla o peniaze, tak mu zavolaj na sta
 1. **Hlas v správe znel ako Sára a mal aj jej fotku. Prečo to nestačí?** Návyk: hlas ani fotka nie sú dôkaz (LO-T4, LO-X4). Dobrá odpoveď: fotku si vezme ktokoľvek z profilu a hlas sa dá napodobniť z nahrávok. Sleduj, čo správa chce: peniaze, rýchlo, cez nové číslo.
 2. **Sára nedvíha. Ako to mama overí, keď nové číslo písať nechce?** Návyk: overiť inou cestou (LO-X1). Dobrá odpoveď: skúšať staré číslo, zavolať škole alebo kamarátke na čísla, ktoré už má. Kým sa to neoverí, neplatiť a neodpisovať.
 3. **Čo je rodinné heslo a ako môže pomôcť?** Návyk: dohoda vopred (LO-T4). Dobrá odpoveď: slovo, ktoré pozná len rodina. Keď niekto „z rodiny“ pýta peniaze, opýtaj sa ho naň. Je to doplnok k hovoru na staré číslo, nie náhrada. Heslo sa nikde nezverejňuje. Pozor: nikto v triede nehovorí, aké heslo má jeho rodina.
+
+## Môj prvý telefón
+
+D znamená diel. Pozor pri všetkých dieloch: nikto nehovorí svoj skutočný PIN ani heslo. Nepýtajte sa, kto má telefón.
+
+### D1 Zámok
+Pravidlo: *Keď niekto chce tvoj PIN, tak ho nedaj. Číslo dávaj len tým, ktorých poznáš.*
+1. **Ema uhádla PIN 1234. Prečo je lepší PIN zo šiestich čísel bez súvisu?** Návyk: PIN, ktorý sa nedá uhádnuť. Dobrá odpoveď: rad čísel aj dátum narodenín sa dajú ľahko uhádnuť. Čísla bez súvisu pozná len ten, kto ich má.
+2. **Nina je kamarátka. Prečo jej Kubo PIN nepovie, ani pošepky?** Návyk: PIN je tajomstvo. Dobrá odpoveď: s PIN-om by videla správy aj fotky. Tajomstvo, ktoré pozná niekto ďalší, už nie je celkom tvoje. Hru jej Kubo ukáže na svojom telefóne.
+3. **Súťaž v komentároch sľubovala 1 000 kryštálov za telefónne číslo. Čo s tým Kubo urobí?** Návyk: stopou je to, čo správa chce (LO-X2, LO-X4). Dobrá odpoveď: číslo nenapíše a komentár ukáže mame. Komentár vidí ktokoľvek. Číslo dávame len tým, ktorých poznáme.
+
+### D2 Kryštály zadarmo
+Pravidlo: *Keď niekto pýta heslo, tak ho nedaj. Každý účet má inú dlhú vetu.*
+1. **Správa prišla od „Krystalovo_Admin2026“. Dokazuje to meno, že píše správca?** Návyk: meno nie je dôkaz (LO-X4). Dobrá odpoveď: nie. Slovo Admin si do mena môže dať hocikto, preto je to stopa. Ďalšie stopy sú výhra, o ktorú nikto nežiadal, žiadosť o heslo a zhon na 10 minút.
+2. **Prečo nestačí opýtať sa „správcu“, či je to pravda?** Návyk: overiť inou cestou (LO-X1). Dobrá odpoveď: podvodník vždy povie, že je to pravda. Treba otvoriť hru priamo v aplikácii a ukázať správu dospelému.
+3. **Otec mal kedysi jedno heslo na všetko. Čo sa stalo a ako to robí teraz?** Návyk: pre každý účet iné heslo. Dobrá odpoveď: niekto ho zistil z jednej starej stránky a skúsil ho aj na e-mailový účet. Teraz má každé heslo iné, z dlhej čudnej vety.
+
+### D3 Neznáme číslo
+Pravidlo: *Keď píše alebo volá neznáme číslo, tak nič neťukaj a ukáž to dospelému.*
+1. **Z piatich upozornení boli dve v poriadku. Podľa čoho sa to dalo spoznať?** Návyk: kto píše a čo chce (LO-X4). Dobrá odpoveď: mama píše z uloženého čísla a Nina je spolužiačka. Nechcú adresu, kód ani prihlásenie. Pasce chceli adresu, kód z SMS alebo prihlásenie cez odkaz.
+2. **Zvoní neznáme číslo. Prečo je najlepšie nechať zvoniť a zavolať mame?** Návyk: overiť na čísle, ktoré poznáš (LO-X1, LO-X2). Dobrá odpoveď: neznáme číslo dvíhať nemusíš. Keď je to dôležité, ozve sa znova alebo napíše. Mamu Kubo zastihne na uloženom čísle.
+3. **Čo robiť, keď už niekto na odkaz ťukne alebo cudziemu človeku niečo o sebe povie?** Návyk: Ak sa to už stalo (LO-X3). Dobrá odpoveď: hneď to povedať dospelému, ktorému dôveruješ. Ak tam bolo heslo, spolu ho zmeniť. Číslo spolu zablokovať.
+
+### D4 Babka má nový telefón
+Pravidlo: *Keď niekto pýta kód z SMS, tak ho nedaj, ani rodine.*
+1. **V správe stálo: „Babi, tu Kubo. Mám nové číslo.“ Čo babke prezradilo, že to nie je on?** Návyk: stopou je to, čo správa chce (LO-X4). Dobrá odpoveď: chcela kód z SMS, súrila a prišla z neznámeho čísla. Meno v správe nič nedokazuje. Tu to bolo ľahké, lebo Kubo sedel vedľa nej. Keď vedľa teba nesedí, zavolaj mu na staré, uložené číslo.
+2. **Babka sa pýta: „Ani vnukovi?“ Prečo kód nedať ani rodine?** Návyk: kód z SMS je ako kľúč od účtu (LO-X1). Dobrá odpoveď: kto má kód, môže sa dostať do účtu. Pravý Kubo ho nikdy nepýta. Keď píše niekto z rodiny z nového čísla, zavolaj mu na staré, uložené číslo.
+3. **Babka kód poslala a nejdú jej správy. Čo teraz?** Návyk: Ak sa to už stalo (LO-X2, LO-X3). Dobrá odpoveď: hneď to povedať dospelému, ktorému dôveruješ. Spolu odhlásiť cudzie zariadenie, zapnúť overenie v dvoch krokoch a varovať známych. Ak sa do účtu nedá dostať, spolu napísať podpore aplikácie a obnoviť účet.

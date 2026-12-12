@@ -9,8 +9,9 @@ each console: `store/README.md` §4. Every limit and questionnaire wording here 
   shown (Red Line 1). Help services are described generically („linky pomoci pre deti“); their names and numbers
   appear only inside the game's help screen. No exclamation marks, no fear, no gendered forms about the player
   (Red Lines 5 and 9). No „certifikované“, „schválené ministerstvom“ or similar claims.
-- **Facts used:** two tracks, Kancelária STOPA (11–12) and Ozvena (13–15), four cases each, about 5 minutes per case,
-  one track fits a 45-minute lesson; teacher pack in docs/ucitel/ (not published yet, so the description says "na vyžiadanie od VALIDION" until it is). If content changes before submission, update here.
+- **Facts used:** three tracks: Môj prvý telefón (about 9–11, at home with a parent, four episodes), Kancelária
+  STOPA (11–12) and Ozvena (13–15), four cases each; about 7–9 minutes per case or episode, so one track is two
+  45-minute lessons (Roman, 2026-12-11); teacher pack in docs/ucitel/ (not published yet, so the description says "na vyžiadanie od VALIDION" until it is). If content changes before submission, update here.
 - Native Slovak read needed before submission (like every new text; docs/RELEASE.md condition 3).
 
 ---
@@ -30,9 +31,9 @@ Validko · internetové prípady
 Subtitle (App Store, limit 30). Recommended: 1.
 
 ```text
-Detektívka o bezpečí na nete
+Prípady o bezpečí na internete
 ```
-28 characters.
+30 characters.
 
 ```text
 Odhaľ podvod skôr, než klikneš
@@ -42,44 +43,47 @@ Odhaľ podvod skôr, než klikneš
 ## 2. Short description (Google Play, limit 80)
 
 ```text
-Detektívna hra o podvodoch na internete pre deti od 11 do 15 rokov. Bez reklám.
+Hra o bezpečnosti na internete pre deti od 9 do 15 rokov. Bez reklám a účtov.
 ```
-79 characters.
+77 characters.
 
 ## 3. Promotional text (App Store, limit 170) and short description (Microsoft Store)
 
 ```text
-Bezplatná detektívna hra pre deti od 11 do 15 rokov. Deti riešia internetové prípady, hľadajú stopy a overujú si veci inou cestou. Bez reklám, účtov a zberu údajov.
+Bezplatná hra pre deti od 9 do 15 rokov. Deti riešia internetové prípady, hľadajú stopy a overujú si veci inou cestou. Bez reklám, účtov a zberu údajov.
 ```
-164 characters.
+152 characters.
 
 ## 4. Full description (all three stores, limit 4000)
 
 Plain text (no store renders Markdown); headings in capitals, bullets „•“.
 
 ```text
-Validko · internetové prípady je bezplatná detektívna hra o bezpečnosti na internete pre deti od 11 do 15 rokov. Vydáva ju VALIDION ako súčasť programu o kybernetickej bezpečnosti.
+Validko · internetové prípady je bezplatná hra o bezpečnosti na internete pre deti od 9 do 15 rokov. Vydáva ju VALIDION ako súčasť programu o kybernetickej bezpečnosti.
 
-V meste Lipovec sa dejú zvláštne veci. Niekto rozosiela falošné výhry, kradne účty a nastražuje podvodné odkazy. Deti riešia prípad za prípadom: prezrú správy, nájdu stopy a vyberú bezpečný krok.
+Deti prezrú správy, nájdu stopy a vyberú bezpečný krok. Niekde je to falošná výhra, inde ukradnutý účet alebo podvodný odkaz.
 
-DVE TRASY
-• Kancelária STOPA (odporúčame 11 – 12 rokov): detektívny klub spolužiakov, jedna stopa za druhou, jedno pravidlo v každom prípade.
+TRI TRASY
+• Môj prvý telefón (odporúčame 9 – 11 rokov, doma spolu s rodičom): Kubov prvý týždeň s telefónom v štyroch dieloch. Zámok, falošný správca hry, neznáme číslo a babkin prvý telefón.
+• Kancelária STOPA (odporúčame 11 – 12 rokov): detektívny klub spolužiakov v meste Lipovec, jedna stopa za druhou, jedno pravidlo v každom prípade.
 • Ozvena (odporúčame 13 – 15 rokov): školský podcast a jeho overovací stôl. Lepšie urobené podvrhy, viac dôkazov a následky, ktoré na seba nadväzujú.
 
 ČO SI DETI V HRE PRECVIČIA
+• zamknúť telefón PIN-om, ktorý nikto neuhádne, a nepovedať ho kamarátom
+• ukázať dospelému správu alebo hovor z neznámeho čísla
 • spoznať falošnú výhru, podvodný odkaz a správu, ktorá súri
 • nikomu nedávať kód z SMS ani heslo
 • čo robiť pri vyskakovacom okne, ktoré straší
 • spoznať ponuku „ľahkej brigády“, ktorá je v skutočnosti podvod
 • prečo je „cheat zadarmo“ riziko pre účet
-• čo môže znamenať, keď mobil bez zjavného dôvodu stratí signál
+• čo robiť, keď mobil stratí signál a príde nečakaná obnova hesla
 • ako overiť správu „to som ja, mám nové číslo“
 • povedať to dospelému, ktorému dôverujú
 
 Hra učí len obranu: hľadať stopy, overiť si vec inou cestou a požiadať o pomoc. Po každom prípade nasleduje zhrnutie: stopy, jedno pravidlo a čo robiť, ak sa to už stalo. Pomýliť sa je v poriadku. Hra vysvetlí, čo pomôže nabudúce.
 
 DO ŠKOLY
-Jeden prípad trvá asi 5 minút, celá trasa sa zmestí do jednej vyučovacej hodiny. Plán hodiny, otázky do diskusie a diplom na vytlačenie sú pre učiteľov na vyžiadanie od VALIDION.
+Jeden prípad alebo diel trvá asi 7 až 9 minút, celá trasa sa zmestí do dvoch vyučovacích hodín. Trasu Môj prvý telefón hrajú deti doma spolu s rodičom alebo v škole spolu s učiteľom. Plány hodín, otázky do diskusie a diplom na vytlačenie sú pre učiteľov na vyžiadanie od VALIDION.
 
 SÚKROMIE
 • Hra nezbiera žiadne údaje a nič neodosiela.
@@ -93,20 +97,20 @@ Na obrazovke „Kde nájsť pomoc“ sú kontakty na linky pomoci pre deti. Sú 
 
 Všetky aplikácie, hry, mená a adresy v hre sú vymyslené. Kód hry má licenciu MIT, texty licenciu CC BY-SA 4.0.
 ```
-2,133 characters.
+2,482 characters.
 
 ## 5. Product features (Microsoft Store, up to 20 lines, 200 each)
 
 ```text
-Osem detektívnych prípadov o podvodoch na internete
+Osem prípadov a štyri diely o bezpečí na internete
 ```
 
 ```text
-Dve trasy: pre 11 až 12 a pre 13 až 15 rokov
+Tri trasy: 9 až 11 rokov doma s rodičom, 11 až 12 a 13 až 15 rokov
 ```
 
 ```text
-Jeden prípad za asi 5 minút, trasa za jednu vyučovaciu hodinu
+Jeden prípad alebo diel asi za 7 až 9 minút, trasa za dve vyučovacie hodiny
 ```
 
 ```text
@@ -126,9 +130,9 @@ Hrá sa aj bez internetu
 App Store keywords (limit 100, comma-separated, no spaces after commas; words from the name left out):
 
 ```text
-kyberbezpečnosť,podvod,phishing,heslo,detektív,škola,bezpečnosť,deti,hra,učenie,SMS,účet,podcast
+kyberbezpečnosť,podvod,phishing,heslo,detektív,škola,bezpečnosť,deti,hra,učenie,SMS,telefón,rodič
 ```
-96 characters.
+97 characters.
 
 Microsoft Store search terms (up to 7, one per line, from memory): `kyberbezpečnosť`, `podvod na internete`,
 `phishing`, `detektívna hra`, `bezpečnosť detí`, `škola`, `heslá`.
@@ -163,9 +167,9 @@ The same facts for every questionnaire:
 | Ads | No | – |
 | Medical / health information | No | Help cards list helplines only. If the console counts helpline listings here, answer Yes with „contacts only“. |
 
-- **Google Play, Target audience and content:** age groups **9–12 and 13–15** (the junior track is 11–12). „Appeals to
+- **Google Play, Target audience and content:** age groups **9–12 and 13–15** (the family track starts at 9, the teen track ends at 15). „Appeals to
   children“: Yes. That brings the app under the **Families policy** (README §2). Ads: No.
-- **App Store:** Kids category, age band **9–11**, or, outside Kids, an age rating of 9+ (trade-off in README §2: 9–11 misstates the teen track); Made for Kids → parental
+- **App Store:** Kids category, age band **9–11**, or, outside Kids, an age rating of 9+ (trade-off in README §2: 9–11 fits the family track but misstates the teen track); Made for Kids → parental
   gate present: Yes.
 - **Microsoft Store / IARC:** same answers as above; expected result the lowest or second-lowest band (e.g. PEGI 3 or
   PEGI 7). If the result is higher, an answer was misread.
@@ -209,13 +213,14 @@ and none shows the comment box or the parental gate (adult-only parts). Every br
 
 | # | Screen | Caption (Slovak) |
 |---|---|---|
-| 1 | Start screen with both tracks | Dve trasy, osem prípadov |
+| 1 | Start screen with the three tracks | Tri trasy pre deti od 9 do 15 rokov |
 | 2 | Junior case J1, evidence with clues marked | Nájdi stopy v správe |
 | 3 | Junior decision with the „povedz to dospelému“ option | Vyber bezpečný krok |
 | 4 | Debrief: clues, the one rule, „Ak sa to už stalo“ | Po každom prípade jedno pravidlo |
 | 5 | Teen case (Ozvena), verification step | Over si to inou cestou |
 | 6 | Track completion screen with the four rules | Štyri pravidlá na záver |
 | 7 | „O hre“, the privacy section only (above the comment box) | Bez reklám, bez účtov, bez zberu údajov |
+| 8 | Family episode d1 „Zámok“, the PIN game on Kubo's phone | Prvý telefón, doma s rodičom |
 
 | Store | Size (pixels) | Viewport × scale |
 |---|---|---|

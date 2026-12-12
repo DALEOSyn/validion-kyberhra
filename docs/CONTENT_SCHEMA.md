@@ -40,10 +40,11 @@ To add a case: write `content/cases/<track>/<id>.yaml`, then add the id to `case
 
 ```yaml
 tracks:
-  - id: junior                 # junior | teen
+  - id: junior                 # junior | teen | telefon; listed in start-screen order
     title: Kancelária STOPA
     tagline: Detektívny klub · Lipovec
     age: 11 – 12 rokov
+    start_here: Doma spolu s rodičom   # optional context pill above the title on the start card: who and where, never a rank
     theme: junior              # junior (warm comic) | teen (dark investigation desk)
     intro: >-                  # sticky note on the case list
       V meste niekto rozposiela falošné výhry ...

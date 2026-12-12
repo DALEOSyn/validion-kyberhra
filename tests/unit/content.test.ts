@@ -15,7 +15,8 @@ describe('content/', () => {
 
   it('has the three tracks, each with at least one case or episode', () => {
     const ids = res.content?.tracks.map((t) => t.id);
-    expect(ids).toEqual(['junior', 'teen', 'telefon']);
+    // Start-screen order: the home track first (design review P0-3), then junior and teen.
+    expect(ids).toEqual(['telefon', 'junior', 'teen']);
     for (const t of res.content?.tracks ?? []) expect(t.cases.length).toBeGreaterThan(0);
   });
 
