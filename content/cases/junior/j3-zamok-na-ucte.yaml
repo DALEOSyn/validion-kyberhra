@@ -27,7 +27,7 @@ intro:
   stamp: Prípad č. 3 · Zámok na účte
   lines:
     - speaker: simkova
-      text: Náš klubový účet píše deťom čudné výhry, s drakom. My sme to nepísali.
+      text: Náš klubový účet posiela deťom čudné správy o výhrach, s drakom. My sme to nepísali.
     - speaker: fuzik
       text: Haf. Z fóra Kotol unikli heslá. Kotol je vymyslený, úniky nie.
     - speaker: mira
@@ -56,7 +56,7 @@ evidence:
           - text: "Dvojstupňové overenie: vypnuté"
             clue:
               id: no2fa
-              hint: "Slabé miesto: chýba druhý zámok. S ním samotné heslo nestačí."
+              hint: "Slabé miesto: chýba druhý zámok. Keď je zapnutý, samotné heslo Tieňovi nestačí."
 
   - kind: profile
     label: Dôkaz B · Lístok v klubovni
@@ -138,7 +138,7 @@ trust_or_trap:
     - source: Prihlásenie do Kryštálova
       text: Okrem hesla chce aj kód z aplikácie v telefóne.
       answer: trust
-      why: To je druhý zámok. Kód z aplikácie je silnejší ako SMS. Aj SMS je lepšia ako nič.
+      why: To je druhý zámok. Kód z aplikácie je bezpečnejší ako SMS. Aj SMS je lepšia ako nič.
 
 lock_up:
   title: Zamkni klubový účet
@@ -179,7 +179,7 @@ debrief:
       clue: shared
     - text: Chýba druhý zámok.
       clue: no2fa
-  note: Dobré heslo má aspoň 12 znakov. Zapamätať ich pomôže správca hesiel.
+  note: Dobré heslo má aspoň 12 znakov. Zapamätať si heslá pomôže aplikácia na heslá.
   if_it_happened:
     - Povedz to dospelému, ktorému dôveruješ.
     - Zmeň heslo, najprv k e-mailu, potom všade, kde bolo rovnaké. Každé iné.

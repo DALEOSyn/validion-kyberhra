@@ -58,7 +58,7 @@ beats:
         options:
           - { id: ask, text: "Zdvihni a opýtaj sa, odkiaľ má tvoje číslo." }
           - { id: ring, text: "Nemusíš. Keď je to dôležité, ozve sa znova. A povedz to nám.", correct: true, tells_adult: true }
-          - { id: back, text: "Nezdvihni, ale hneď mu zavolaj späť." }
+          - { id: back, text: "Nedvíhaj, ale hneď mu zavolaj späť." }
         feedback: Neznáme číslo dvíhať nemusíš. Keď váhaš, opýtaj sa niekoho, komu dôveruješ.
 
   - type: scene
@@ -88,9 +88,9 @@ beats:
           kind: notification
           header: Bzuk
           meta: "13:09"
-          aria_label: Upozornenie, že babkin účet sa prihlásil na inom telefóne
+          aria_label: Upozornenie, že do babkinho účtu sa niekto prihlásil na inom telefóne
           lines:
-            - Tvoj účet sa prihlásil na inom telefóne.
+            - Do tvojho účtu sa niekto prihlásil na inom telefóne.
         result:
           - { speaker: babka, text: "Poslala som ho. A teraz mi nejdú správy." }
           - { speaker: otec, text: "Niekto sa dostal do babkinho účtu. Nič sa nebojte, opravíme to spolu." }
@@ -132,6 +132,6 @@ beats:
 rule: Keď niekto pýta kód z SMS, tak ho nedaj, ani rodine.
 if_it_happened:
   - Toto sa môže stať komukoľvek. Nie je to hanba.
-  - Keď už kód niekto má, povedz to hneď dospelému, ktorému dôveruješ. Spolu odhláste cudzie zariadenie, zapnite overenie v dvoch krokoch a varujte známych.
+  - Keď už kód niekto má, povedz to hneď dospelému, ktorému dôveruješ. Spolu odhláste cudzie zariadenie, zapnite dvojstupňové overenie a varujte známych.
   - Keď píše niekto z rodiny z nového čísla, zavolaj mu na staré, uložené číslo.
 reward: { item: Kód z SMS nikomu, wallpaper: hviezdy }

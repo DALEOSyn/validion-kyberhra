@@ -99,7 +99,7 @@ evidence:
           - text: Pošli fotku občianky a prihlasovacie údaje do bankovej appky, nastavím to za teba.
             clue:
               id: login
-              hint: "Stopa: prihlasovacie údaje do banky nepatria nikomu. Ani zamestnávateľovi."
+              hint: "Stopa: prihlasovacie údaje do banky nedávaj nikomu. Ani zamestnávateľovi."
       - speaker: Dax
         segments:
           - text: Výplata každý piatok.
@@ -154,7 +154,7 @@ verify:
   title: Ako zistiť, či komentár naozaj napísal Patrik?
   prompt:
     - speaker: sara
-      text: Patrik z 9.B pod príspevkom píše, že výplata vždy prišla. Kristián ho pozná.
+      text: Patrik z 9. B pod príspevkom píše, že výplata vždy prišla. Kristián ho pozná.
   next_button: "Ďalej: Oto už povedal áno"
   options:
     - id: reply-comment
@@ -227,7 +227,7 @@ debrief:
       clue: online
   note: >-
     Posielať ďalej cudzie peniaze cez svoj účet môže byť trestný čin. Platí to, aj keď si to človek neuvedomuje.
-    Ak sa to už stalo alebo ťa niekto tlačí pokračovať, ešte dnes to povedz dospelému. Pomoc nájdeš aj v časti Pomoc.
+    Ak sa to už stalo alebo ťa niekto núti pokračovať, ešte dnes to povedz dospelému. Pomoc nájdeš aj v časti Pomoc.
   if_it_happened:
     - "Prestaň: cez svoj účet už žiadne peniaze neposielaj a neodpovedaj."
     - Ešte dnes to povedz rodičovi alebo inému dospelému, ktorému dôveruješ.

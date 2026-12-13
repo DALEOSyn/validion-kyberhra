@@ -31,7 +31,9 @@ intro:
     - speaker: babi-zora
       text: Deti, tablet kričal, že má vírusy. Ťukla som na Stiahnuť a teraz sa ma na niečo pýta.
     - speaker: mira
-      text: Ešte nič nepovoľujte. Nájdi aspoň 3 stopy na oboch obrazovkách.
+      text: Babi, ešte nič nepovoľujte.
+    - speaker: mira
+      text: Nájdi aspoň 3 stopy na oboch obrazovkách.
   button: Vziať lupu
 
 evidence:
@@ -39,7 +41,7 @@ evidence:
     label: Dôkaz A · Okno na stránke s receptom
     header: Prehliadač · recepty-lipovec.example
     meta: "10:12"
-    aria_label: Vyskakovacie okno cez stránku s receptom
+    aria_label: Vyskakovacie okno na stránke s receptom
     lines:
       - style: title
         segments:
@@ -49,7 +51,7 @@ evidence:
           - text: "⚠ VÁŠ TABLET JE NAKAZENÝ (5 VÍRUSOV) · Do 00:59 sa poškodia fotky"
             clue:
               id: scare
-              hint: "Stopa: strach a odpočítavanie. Okno ženie do inštalácie."
+              hint: "Stopa: strach a odpočítavanie. Okno tlačí na rýchlu inštaláciu."
       - style: button
         segments:
           - text: "STIAHNUŤ Čistič PRO · cistic-pro.example"

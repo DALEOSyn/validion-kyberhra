@@ -42,7 +42,7 @@ Owner: `learning-psychologist` · Status: v0.1 draft (2026-11-25) · Related: `C
 - The story character is a **target, never a criminal**. They stop, or come forward early, and end safe and supported.
 - The consequence appears **once**, factually and calmly, and the next step always follows in the same panel. Draft: *Požičať niekomu svoj účet na posielanie peňazí je trestný čin a zodpovednosť môže niesť majiteľ účtu. Ak sa to už stalo, čím skôr to povieš dospelému, tým lepšie.* `fraud-researcher` must verify this wording against Slovak sources.
 - **Never on screen:** prison imagery, ages of criminal responsibility or sentences, threats from recruiters, how money moves, "you won't be in trouble" (nobody can promise that).
-- Pressure line, used once: *Ak ťa niekto tlačí pokračovať, je to dôvod hľadať pomoc hneď.*
+- Pressure line, used once: *Ak ťa niekto núti pokračovať, je to dôvod hľadať pomoc hneď.*
 - "Ak sa to už stalo" order: stop replying and sending → tell a trusted adult today → call the bank with them on the number on the card → change login details → police with an adult → warn friends.
 
 **Infostealers and account takeover.** The cue is visible: a cheat or crack that asks you to turn off the antivirus, a password-protected archive, a "join our private server to get the download" step (fictional platforms only). Recovery steps: from another, clean device, change passwords (email first), log out of all sessions, turn on 2FA, and tell a parent so the infected computer gets cleaned. The player is never told they "deserved" it for cheating.
@@ -53,7 +53,7 @@ Owner: `learning-psychologist` · Status: v0.1 draft (2026-11-25) · Related: `C
 
 **No shame.** Fixed lines (word for word, both tracks):
 - After a slip: **Toto sa môže stať komukoľvek.** + one fixing step.
-- Teen add-on for a reveal: **Podvod bol pripravený tak, aby vyzeral pravý.**
+- Teen add-on for a reveal: **Podvod bol pripravený tak, aby vyzeral ako pravý.**
 - "Next time" never stands alone: *Toto sa môže stať komukoľvek. Nabudúce: over si to inou cestou.*
 - Never: *naletieť, naivný, hlúpy, mal si vedieť, obeť*, counts of mistakes, or gendered past tense about the player.
 

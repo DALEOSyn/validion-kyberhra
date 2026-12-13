@@ -63,7 +63,7 @@ beats:
       - source: SMS · neznáme číslo
         text: "Tvoj účet v Kryštálove treba ešte dnes overiť. Prihlás sa tu: krystalovo-ucet.example"
         answer: trap
-        why: Súri a posiela odkaz na prihlásenie. Neťukaj. Hru otvor priamo v aplikácii.
+        why: Ponáhľa ťa a posiela odkaz na prihlásenie. Neťukaj. Hru otvor priamo v aplikácii.
 
   - type: scene
     title: Zvoní telefón
@@ -111,7 +111,7 @@ beats:
         result:
           - { speaker: mama, text: "Dobre, že voláš. Neznáme číslo dvíhať nemusíš." }
           - { speaker: mama, text: "Keď je to dôležité, ozve sa znova alebo napíše. Pozrieme sa na to spolu." }
-          - { speaker: kubo, text: "Ukážem ti aj tú výhru telefónu." }
+          - { speaker: kubo, text: "Ukážem ti aj tú správu o výhre." }
           - { speaker: mama, text: "Dobre. A zmrzlinu kupujem dve." }
 
   - type: scene
@@ -125,7 +125,7 @@ beats:
       - { speaker: mama, text: "Zablokujeme aj číslo, ktoré volalo. Dobre, že ste to ukázali." }
       - { speaker: otec, text: "A keby ti cudzí písal alebo sľuboval darčeky, hneď to ukáž nám. Alebo volaj 116 111." }
 
-rule: Keď píše alebo volá neznáme číslo, tak nič neťukaj a ukáž to dospelému.
+rule: Keď píše alebo volá neznáme číslo, tak na nič neťukaj a ukáž to dospelému.
 if_it_happened:
   - Toto sa môže stať komukoľvek. Nie je to hanba.
   - Keď už niečo o sebe cudziemu prezradíš, povedz to hneď dospelému, ktorému dôveruješ.

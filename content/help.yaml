@@ -22,7 +22,7 @@ entries:
     name: Viac ako NI(c)K
     url: https://www.viacakonick.gov.sk/
     url_label: viacakonick.gov.sk (chat, formulár, aplikácia)
-    text: Chat pre deti a mladých, nonstop a anonymne. Je zvlášť pre deti do 12 rokov a od 12 rokov. Nemá telefón. Ak ti hrozí nebezpečenstvo, privolajú pomoc.
+    text: Chat pre deti a mladých, nonstop a anonymne. Má zvlášť chat pre deti mladšie ako 12 rokov a pre starších. Nemá telefón. Ak ti hrozí nebezpečenstvo, privolajú pomoc.
   # sk-ipcko-home, sk-minedu-krizove-linky-2025, sk-nks-kontakty-pomoci
   - id: ipcko
     name: IPčko
@@ -89,8 +89,8 @@ entries:
     topic: grooming
     name: Cudzí človek mi píše a chce, aby to zostalo tajomstvo
     text: >-
-      Nie je to tvoja chyba. Ak ťa niekto cudzí online žiada o tajnosť, fotky alebo stretnutie,
-      povedz to dospelému, ktorému dôveruješ, alebo zavolaj na 116 111. Nikto ťa tam nesúdi a nemusíš povedať meno.
+      Nie je to tvoja chyba. Niekto cudzí online ťa prosí, aby to ostalo medzi vami? Alebo chce fotky či stretnutie?
+      Povedz to dospelému, ktorému dôveruješ. Alebo zavolaj na 116 111. Nikto ťa tam nesúdi a nemusíš povedať meno.
     contacts: [linka-detskej-istoty, viac-ako-nick, ochran-ma]
   - id: pomoc-kybersikana
     topic: kybersikana

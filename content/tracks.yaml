@@ -83,7 +83,7 @@ tracks:
     age: odporúčame 11 – 12 rokov
     theme: junior
     intro: >-
-      V meste niekto rozposiela falošné výhry, kradne účty a nastražuje podvodné odkazy.
+      V meste niekto rozposiela falošné výhry, kradne účty a rozhadzuje pasce s podvodnými odkazmi.
       Podpisuje sa ako Tieň. Naša kancelária rieši prípad za prípadom. Pridáš sa?
     planned_cases: 4
     # Ranks are badges, not role nouns (GDD §7, Red Line 9). The label is „Lupa“, so it does not clash with the
@@ -170,7 +170,7 @@ tracks:
       if_it_happened: >-
         Toto sa môže stať komukoľvek. Ak sa ti niečo z toho už stalo, povedz to hneď dospelému, ktorému dôveruješ.
         Ak ide o účet, zmeň heslo z iného zariadenia a odhlás sa zo všetkých zariadení.
-        Ak išlo o peniaze, rodič volá banke na číslo z karty alebo z aplikácie. Kontakty nájdeš pod tlačidlom Pomoc.
+        Ak išlo o peniaze, rodič volá do banky na číslo z karty alebo z aplikácie. Kontakty nájdeš pod tlačidlom Pomoc.
     cast:
       - id: sara
         name: Sára
@@ -186,7 +186,7 @@ tracks:
         avatar: { kind: person, skin: "#e8c3a0", hair: "#8a8f99", hair_style: bun, band: "#f0c060" }
       - id: kristian
         name: Kristián
-        role: 9.B
+        role: 9. B
         avatar: { kind: person, skin: "#c98f6b", hair: "#2b2118", hair_style: short }
       - id: lackova
         name: pani Lacková

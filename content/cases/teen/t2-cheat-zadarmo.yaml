@@ -48,7 +48,7 @@ evidence:
           - text: KOVOBOJ aim helper ZADARMO · funguje 2026
             clue:
               id: cheat
-              hint: "Stopa: cheat z neznámeho zdroja. Za cheaty môže prísť aj zákaz účtu."
+              hint: "Stopa: cheat z neznámeho zdroja. Za cheaty môže prísť aj zablokovanie účtu."
       - style: meta
         segments:
           - text: 1,2 mil. zhliadnutí
@@ -149,13 +149,13 @@ decision:
       label: Nové heslá, starý problém
       consequence: Matej mení heslá na počítači, na ktorom bol cheat.
       later: O hodinu je cudzie prihlásenie späť, aj s novým heslom.
-      calm: "Toto sa môže stať komukoľvek. Podvod bol pripravený tak, aby vyzeral pravý. Ďalší krok: heslá meniť z iného, čistého zariadenia."
+      calm: "Toto sa môže stať komukoľvek. Podvod bol pripravený tak, aby vyzeral ako pravý. Ďalší krok: heslá meniť z iného, čistého zariadenia."
     - id: uninstall
       text: Cheat odinštalovať, spustiť antivírus a zmeniť heslo k hre.
       outcome: bad
       label: Upratané len navonok
       consequence: Cheat zmizne zo zoznamu programov a heslo k hre je nové.
-      later: Heslo sa menilo na napadnutom počítači, e-mail ostal starý. V noci odídu z Matejovho Bzuku ďalšie odkazy.
+      later: Heslo sa menilo na napadnutom počítači, heslo k e-mailu ostalo staré. V noci odídu z Matejovho Bzuku ďalšie odkazy.
       calm: "Toto sa môže stať komukoľvek. Ďalší krok: povedať to dospelému a z čistého zariadenia zmeniť heslá."
     - id: warn-tomorrow
       text: Varovať kamarátov a zajtra to povedať otcovi.
@@ -227,7 +227,7 @@ lock_up:
     - id: reset-pc
       text: Napadnutý počítač nechať dospelým obnoviť do pôvodného stavu.
       rank: 5
-      hint: Počítač príde na rad nakoniec. Účty sú prednejšie.
+      hint: Počítač príde na rad nakoniec. Účty majú prednosť.
   distractors:
     - id: same-pc
       text: Zmeniť heslá rovno na napadnutom počítači, je to rýchlejšie.

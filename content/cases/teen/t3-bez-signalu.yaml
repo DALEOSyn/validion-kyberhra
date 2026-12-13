@@ -28,7 +28,7 @@ intro:
   stamp: Spis č. 3 · Bez signálu
   lines:
     - speaker: sara
-      text: "Píšem z notebooku. Mobil nemá signál desať minút, mama vedľa mňa ho má. A teraz píše nejaká obnova účtu."
+      text: "Píšem z notebooku. Mobil už desať minút nemá signál, hoci mamin mobil vedľa mňa signál má. A teraz píše nejaká obnova účtu."
     - speaker: matej
       text: Nič im neposielaj. Pošli screenshoty.
   button: Otvoriť spis
@@ -165,7 +165,7 @@ verify:
       text: Opýtať sa v správe na meno a číslo zamestnanca.
       outcome: bad
       label: Odpoveď od nich
-      consequence: Meno aj číslo si dá vymyslieť.
+      consequence: Meno aj číslo si vymyslí ktokoľvek.
       calm: Overuje sa inou cestou.
     - id: their-number
       text: Zavolať na číslo uvedené v ich profile.
@@ -203,11 +203,11 @@ trust_or_trap:
     - source: Záber · Nastavenia, ktoré otváraš ty
       text: Zapnúť overenie cez aplikáciu namiesto SMS?
       answer: trust
-      why: Overenie cez aplikáciu je silnejšie ako SMS. Ponuka prišla v nastaveniach, ktoré otváraš ty.
+      why: Overenie cez aplikáciu je bezpečnejšie ako SMS. Ponuka prišla v nastaveniach, ktoré otváraš ty.
     - source: Tvoj mobil
       text: Už hodinu „Bez služby“ a v e-maile je obnova hesla, ktorú nerobíš.
       answer: trap
-      why: Spolu to môže byť prvý znak prenesenia čísla. Povedz to hneď rodičovi, nech zavolá operátorovi z iného telefónu.
+      why: Spolu to môže byť prvý znak, že tvoje číslo prevzal niekto iný. Povedz to hneď rodičovi, nech zavolá operátorovi z iného telefónu.
 
 debrief:
   rule: Keď zmizne signál a príde nečakaná obnova hesla, tak s rodičom hneď volaj operátorovi.
@@ -230,7 +230,7 @@ debrief:
     - Otvor oficiálne obnovenie účtu vlastnou cestou v aplikácii.
     - Zmeň heslá a odstráň zariadenia, ktoré nepoznáš.
     - Daj vedieť kamarátom, nech na správy z tvojho účtu nereagujú.
-    - Prihlasuj sa cez aplikáciu namiesto SMS. Dátum narodenia a číslo do verejného profilu nepatria.
+    - Ak sa dá, na druhý krok prihlásenia používaj aplikáciu namiesto SMS. Dátum narodenia a číslo do verejného profilu nepatria.
     - "Pri peniazoch alebo účte: s rodičom kontaktujte banku a podvod nahláste polícii. Kontakty sú v časti Pomoc."
   story_clue:
     title: "Do spisu: 3"

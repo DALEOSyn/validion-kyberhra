@@ -110,7 +110,7 @@ decision:
       label: Peniaze odišli
       consequence: 290 € odíde na cudzí účet.
       later: "O desať minút nové číslo píše znova: „ešte 150 € za poplatok“."
-      calm: "Toto sa môže stať komukoľvek. Podvod bol pripravený tak, aby vyzeral pravý. Ďalší krok: už neplatiť, novému číslu neodpisovať a hneď to oznámiť banke."
+      calm: "Toto sa môže stať komukoľvek. Podvod bol pripravený tak, aby vyzeral ako pravý. Ďalší krok: už neplatiť, novému číslu neodpisovať a hneď to oznámiť banke."
     - id: pay-half
       text: Poslať polovicu, pre istotu.
       outcome: bad
@@ -126,7 +126,7 @@ decision:
       later: Odpoveď na otázku sa dá nájsť aj na sociálnych sieťach.
       calm: "Toto sa môže stať komukoľvek. Ďalší krok: overiť cez staré číslo alebo osobne."
     - id: wait-old
-      text: Neplatiť, neodpisovať, povedať to otcovi a čakať na Sárino staré číslo.
+      text: Neplatiť, neodpisovať, povedať to otcovi a skúšať Sárino staré číslo.
       outcome: best
       tells_adult: true
       label: Peniaze ostali doma
@@ -151,7 +151,7 @@ verify:
       consequence: Fotky sú na Sárinom profile. Poslať ich vie ktokoľvek.
       calm: Overuje sa inou cestou.
     - id: known-numbers
-      text: Skúšať staré číslo a volať škole či kamarátke na čísla, ktoré už má.
+      text: Skúšať staré číslo a volať do školy alebo kamarátke na čísla, ktoré už má.
       outcome: best
       label: Známe čísla
       consequence: Pani Lacková volá do školy na číslo, ktoré pozná. Škola potvrdí, že Sára je v budove.
@@ -198,7 +198,7 @@ debrief:
     - text: Hovor vraj „nejde“.
       clue: nocall
     - Hlas ani fotka nie sú dôkaz. Umelá inteligencia vie napodobniť známy hlas.
-  note: Dohodnite si doma rodinné heslo. Je to doplnok k hovoru na staré číslo, nie náhrada.
+  note: Dohodni sa doma na rodinnom hesle. Je to doplnok k hovoru na staré číslo, nie náhrada.
   if_it_happened:
     - Ak správa prišla tebe, najprv to povedz dospelému, ktorému dôveruješ.
     - Už neplať a s novým číslom prestaň komunikovať.
@@ -217,7 +217,7 @@ arc_scene:
     - speaker: matej
       text: Daxova fotka v spätnom vyhľadávaní obrázkov. Tá istá tvár, štyri profily, štyri mená.
     - speaker: sara
-      text: "Spájame špendlíky. @kvapka_desk pri brigáde aj pri cheate. Moje verejné číslo a dátum narodenia. Môj hlas z podcastu."
+      text: "Spájame stopy. @kvapka_desk pri brigáde aj pri cheate. Moje verejné číslo a dátum narodenia. Môj hlas z podcastu."
     - speaker: bielikova
       text: Spis odovzdáme polícii. Spolu s rodičmi. To je ich práca, nie naša.
     - speaker: sara
