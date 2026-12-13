@@ -53,7 +53,7 @@ beats:
       - { id: random, code: "385172", label: "385172, šesť čísel bez súvisu", why: "Čísla bez súvisu sa ťažko hádajú. Tento kód je len z hry, svoj si vymysli iný." }
     weak_phone:
       kind: notification
-      header: Bzuk · Trieda 5.B
+      header: Bzuk · Trieda 5. B
       meta: práve teraz
       aria_label: Upozornenie, že z Kubovho telefónu odišla do triednej skupiny správa s jednorožcami
       lines:
@@ -86,7 +86,7 @@ beats:
         result:
           - { speaker: nina, text: "Super. Wau, máš tu aj fotky z narodenín." }
           - { speaker: kubo, text: "Hej, tie nie sú pre teba." }
-          - { speaker: nina, text: "Prepáč. Ani ja by som nechcela, aby niekto pozeral moje." }
+          - { speaker: nina, text: "Prepáč. Ani ja by som nechcela, aby si niekto prezeral moje." }
         calm: Toto sa môže stať komukoľvek. Keď už PIN niekto pozná, s dospelým si ho zmeň.
       - id: whisper
         text: Pošepkám jej ho, nech ho nikto iný nepočuje.
@@ -150,7 +150,7 @@ beats:
         outcome: best
         tells_adult: true
         result:
-          - { speaker: mama, text: "Dobre, že ukazuješ. Súťaž, ktorá chce číslo v komentári, je pasca." }
+          - { speaker: mama, text: "Dobre, že mi to ukazuješ. Súťaž, ktorá chce číslo v komentári, je pasca." }
           - { speaker: otec, text: "Číslo dávame rodine a kamarátom, ktorých poznáme. Nie celému internetu." }
           - { speaker: kubo, text: "Tak si kryštály zarobím v hre. Normálne." }
 
@@ -167,5 +167,5 @@ rule: Keď niekto chce tvoj PIN, tak ho nedaj. Číslo dávaj len tým, ktorých
 if_it_happened:
   - Toto sa môže stať komukoľvek. Nie je to hanba.
   - Keď už niekto pozná tvoj PIN, povedz to dospelému, ktorému dôveruješ. Spolu ho hneď zmeníte.
-  - Keď ti po zverejnení čísla píšu cudzí, neodpisuj, nič nemaž a ukáž to dospelému alebo zavolaj na 116 111.
+  - Keď ti cudzí ľudia píšu, lebo videli tvoje číslo na internete, neodpisuj a nič nemaž. Ukáž to dospelému alebo zavolaj na 116 111.
 reward: { item: Zámok obrazovky, wallpaper: oblaky }

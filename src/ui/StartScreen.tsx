@@ -12,7 +12,7 @@ export function StartScreen({ title, tracks, progress, onPick, pilot = null }: {
       {/* An eyebrow line, not a heading: the h1 comes first in the outline (QA F18). */}
       <p class="stamp">{title}</p>
       <h1 class="logo">Vyber si trasu</h1>
-      <p class="note">Na internete sa skrývajú falošné ponuky, ukradnuté účty a nastražené odkazy. Vyber si trasu.</p>
+      <p class="note">Na internete sú falošné ponuky, podvodné odkazy aj ľudia, ktorí kradnú účty. Tu sa naučíš, ako ich spoznať.</p>
       <div class="tracks">
         {tracks.map((t) => {
           const closed = t.cases.filter((id) => progress.cases[id]?.closed).length;

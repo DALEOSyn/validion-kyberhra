@@ -12,7 +12,7 @@ Po hodine dieťa vie:
 - **LO-X3** vymenovať prvé dva kroky „Ak sa to už stalo“;
 - **LO-X4** odlíšiť neutrálne detaily (logo, meno, fotka, slušný tón, chýbajúca diakritika) od skutočných stôp (čo správa chce, zhon, cesta, ktorou prišla);
 - **LO-J1** prihlasovať sa do hry len cez hru alebo jej aplikáciu (J1 Drak zadarmo);
-- **LO-J2** nikomu neposlať prihlasovacie údaje ani kód zo SMS, ani kamarátovi (J2 Kód pre kamaráta);
+- **LO-J2** nikomu neposlať prihlasovacie údaje ani kód z SMS, ani kamarátovi (J2 Kód pre kamaráta);
 - **LO-J3** vytvoriť dlhé heslo, pre každý účet iné, a zapnúť druhý zámok (J3 Zámok na účte);
 - **LO-J4** inštalovať aplikácie len z oficiálneho obchodu, pozrieť, kto ich vyrobil a aké povolenia chcú, aj keď straší okno (J4 Kričiaca obrazovka).
 

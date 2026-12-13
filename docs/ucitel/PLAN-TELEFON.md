@@ -23,7 +23,7 @@ Ciele jednotlivých dielov sú v GDD §6a.2 ako LO-F1 až LO-F4:
 | --- | --- | --- |
 | D1 Zámok (Deň 1) | Kubo nastaví PIN a sestra Ema ho skúša uhádnuť. Spolužiačka Nina chce PIN. Súťaž v komentároch sľubuje kryštály za telefónne číslo. | *Keď niekto chce tvoj PIN, tak ho nedaj. Číslo dávaj len tým, ktorých poznáš.* |
 | D2 Kryštály zadarmo (Deň 3) | „Krystalovo_Admin2026“ sľubuje výhru za meno a heslo. Dieťa hľadá v správe aspoň tri stopy. Otec sa prizná k jednému heslu na všetko a s Kubom poskladá heslo z vety. | *Keď niekto pýta heslo, tak ho nedaj. Každý účet má inú dlhú vetu.* |
-| D3 Neznáme číslo (Deň 5) | Kubo je doma s Emou. Päť upozornení treba roztriediť na „V poriadku“ a „Pasca“. Potom zvoní neznáme číslo. | *Keď píše alebo volá neznáme číslo, tak nič neťukaj a ukáž to dospelému.* |
+| D3 Neznáme číslo (Deň 5) | Kubo je doma s Emou. Päť upozornení treba roztriediť na „V poriadku“ a „Pasca“. Potom zvoní neznáme číslo. | *Keď píše alebo volá neznáme číslo, tak na nič neťukaj a ukáž to dospelému.* |
 | D4 Babka má nový telefón (Deň 7) | Kubo učí babku Vieru, čo za týždeň zistil. Babke príde SMS „Babi, tu Kubo. Mám nové číslo.“, ktorá chce kód. Kubo pritom sedí vedľa nej. | *Keď niekto pýta kód z SMS, tak ho nedaj, ani rodine.* |
 
 Ďalší diel sa odomkne, keď je predošlý dohraný. Po štvrtom dieli hra ukáže záverečnú kartu a „Odznak Bezpečný telefón“. Na odznak stačí prejsť všetky štyri diely, na počte hviezd nezáleží.

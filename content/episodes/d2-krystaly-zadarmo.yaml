@@ -21,7 +21,7 @@ risk: [stranger]
 
 beats:
   - type: scene
-    title: Drak na leveli 12
+    title: Drak na úrovni 12
     setting: Streda poobede. Kubo hrá Kryštálovo, Ema sa pozerá.
     phone:
       kind: notification
@@ -114,7 +114,7 @@ beats:
         outcome: best
         tells_adult: true
         result:
-          - { speaker: otec, text: "Dobre, že ukazuješ. Heslo nikto z hry nepotrebuje." }
+          - { speaker: otec, text: "Dobre, že mi to ukazuješ. Heslo nikto z hry nepotrebuje." }
           - { speaker: otec, text: "Otvoríme hru priamo v aplikácii. Pozri, žiadna výhra tam nie je." }
           - { speaker: kubo, text: "Tak ho nahlásim a zablokujem." }
 
@@ -156,5 +156,5 @@ rule: Keď niekto pýta heslo, tak ho nedaj. Každý účet má inú dlhú vetu.
 if_it_happened:
   - Toto sa môže stať komukoľvek. Dá sa to napraviť.
   - Povedz to dospelému, ktorému dôveruješ, čo najskôr. Spolu heslo zmeníte a skontrolujete účet.
-  - Ak máš rovnaké heslo aj inde, zmeňte ho aj tam.
+  - Ak máš rovnaké heslo aj inde, zmeňte ho spolu aj tam.
 reward: { item: Silné heslá, wallpaper: krystaly }

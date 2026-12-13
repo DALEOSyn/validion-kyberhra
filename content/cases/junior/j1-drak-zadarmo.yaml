@@ -88,7 +88,7 @@ decision:
       outcome: bad
       label: Účet je preč
       consequence: Stránka vyzerá ako Kryštálovo, ale patrí Tieňovi. Po zadaní hesla sa do Leinho účtu prihlási niekto iný. Žiadny drak.
-      calm: "Toto sa môže stať komukoľvek. Ďalší krok: otvoriť hru priamo a zmeniť heslo."
+      calm: "Toto sa môže stať komukoľvek. Ďalší krok: otvoriť hru vlastnou cestou a zmeniť heslo."
     - id: ask
       text: Odpísať tomu účtu a opýtať sa, či je to naozaj pravé.
       outcome: ok
@@ -96,7 +96,7 @@ decision:
       consequence: Účet hneď odpíše „Áno, je to 100 % pravé, ponáhľaj sa.“ Podvodník sa neprizná.
       calm: "Toto sa môže stať komukoľvek. Ďalší krok: overovať inou cestou, nie u toho, kto správu poslal."
     - id: verify
-      text: Neklikať, otvoriť Kryštálovo priamo, účet nahlásiť a ukázať to dospelému.
+      text: Neklikať, otvoriť Kryštálovo vlastnou cestou, účet nahlásiť a ukázať to dospelému.
       outcome: best
       tells_adult: true
       label: Prípad vyriešený
@@ -105,14 +105,14 @@ decision:
 
 trust_or_trap:
   items:
-    - source: Launcher Pixelbrána · upozornenie v aplikácii
+    - source: Pixelbrána, aplikácia na spúšťanie hier · upozornenie
       text: Nová aktualizácia Kryštálova je pripravená. Spusti ju tlačidlom Aktualizovať.
       answer: trust
-      why: Prišlo to v launcheri, ktorý máš nainštalovaný, a nepýta heslo.
+      why: Prišlo to v aplikácii na hry, ktorú máš nainštalovanú, a nepýta heslo.
     - source: Bzuk · kamarát Tomáš
       text: čau, prišiel ti teraz SMS kód? pošli mi ho prosím, potrebujem ho na turnaj
       answer: trap
-      why: Kód zo SMS je kľúč k tvojmu účtu. Nedávaj ho nikomu, ani kamarátovi.
+      why: Kód z SMS je kľúč k tvojmu účtu. Nedávaj ho nikomu, ani kamarátovi.
     - source: Video · komentár pod videom
       text: GENERÁTOR KRYŠTÁLOV ZADARMO. Choď na kryst-gen.example a zadaj meno a heslo do Kryštálova.
       answer: trap

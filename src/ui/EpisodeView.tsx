@@ -481,7 +481,7 @@ function PasswordStep({ b, cast, onDone }: BeatProps<PasswordBeat>) {
         <b aria-hidden="true">{METER[level]}</b>
       </div>
       <p class={`tip${msg ? ' flag' : ''}`} aria-live="polite">
-        {msg || `Sila hesla: ${METER[level]}. Aspoň ${b.min_words} slová, ktoré o tebe nikto nevie.`}
+        {msg || `Sila hesla: ${METER[level]}. Aspoň ${b.min_words} ${b.min_words >= 5 ? 'slov' : 'slová'}, ktoré s tebou nesúvisia.`}
       </p>
       <div class="row">
         <button type="button" class="btn" disabled={picked.length === 0} onClick={check}>
