@@ -2,8 +2,13 @@
 
 A Cloudflare Worker that serves the game's static build (`dist/`) only to devices that entered a valid **school access
 code**. It is the access control for the school licence (`LICENSE-CONTENT.md`, `docs/legal/LICENCIA-SKOLA.md`). The
-free home edition stays public at the game's normal address. **Nothing here is deployed by agents:** creating the
+free home edition stays public at the game's normal address. **Deploying needs Roman's go-ahead:** creating the
 Worker, its domain (for example `skola.validion.sk`) and its secrets is a gated step for Roman.
+
+**Deployed 2026-12-13** (Roman's go-ahead) from 37397f6 by Claude Code (Remote Control) on Roman's laptop, under his Cloudflare sign-in, with wrangler 4.173.1, on the temporary
+address `skola.daleosynergydemo.cc` (custom domain via `wrangler deploy --domain`), with one pilot licence
+`pilot-2027` until 2028-08-31. Move to `skola.validion.sk` once the validion.sk zone is in Cloudflare: deploy again
+with `--domain skola.validion.sk`, then remove the demo domain.
 
 ## What it does
 

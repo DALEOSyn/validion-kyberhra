@@ -8,6 +8,8 @@
  * SCHOOL_LICENCES secret, which holds only the code's SHA-256 hash. The licence id names the licence, never a person.
  */
 import { randomInt } from 'node:crypto';
+import { realpathSync } from 'node:fs';
+import { pathToFileURL } from 'node:url';
 import { normaliseCode, parseLicences, sha256, type Licence } from '../server/school/src/core.ts';
 
 /** Crockford base32 without I, L, O, U: easy to read aloud and to type on a classroom device. */
@@ -24,7 +26,17 @@ export async function licenceFor(id: string, until: string, code: string): Promi
   return entry;
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+// pathToFileURL encodes spaces and other characters the same way import.meta.url does (a plain `file://` + path
+// never matched in a folder such as "claude workspace", so the script printed nothing).
+function runDirectly(): boolean {
+  try {
+    return !!process.argv[1] && import.meta.url === pathToFileURL(realpathSync(process.argv[1])).href;
+  } catch {
+    return false;
+  }
+}
+
+if (runDirectly()) {
   const [id, until] = process.argv.slice(2);
   if (!id || !until) {
     console.error('Usage: npx tsx scripts/school-code.ts <licence-id> <until YYYY-MM-DD>');
