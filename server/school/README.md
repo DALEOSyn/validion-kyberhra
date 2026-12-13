@@ -11,11 +11,15 @@ Worker, its domain (for example `skola.validion.sk`) and its secrets is a gated 
    (`/_skola`, Slovak, formal *vy*, for teachers) and every other file gets 401. No game file leaves without a cookie.
 2. `POST /_skola/vstup` with `kod`: the code is normalised (upper case, no spaces or dashes), hashed with SHA-256 and
    compared with the licences in `SCHOOL_LICENCES`. A match whose licence has not ended sets the cookie and redirects to
-   the game. Wrong code: 401. Ended licence: 401 with a note. More than 10 attempts in 10 minutes from one client: 429.
+   the game. Wrong code: 401. Ended licence: 401 with a note. After 10 wrong codes in 10 minutes from one client: 429.
+   Right codes are not counted, so a whole class behind one school address can sign in. The limit is kept in memory
+   per running Worker instance, best effort. Posts from another site (Origin header) get 403.
 3. The cookie `vk_skola` holds only `licence-id.end-date.HMAC` (signed with `SESSION_SECRET`), `HttpOnly; Secure;
-   SameSite=Lax`, and expires when the licence ends. Every request re-checks the signature, the end date and that the
-   licence is still listed, so removing a licence from `SCHOOL_LICENCES` revokes it at once.
-4. `POST /_skola/odhlasit` clears the cookie (for shared devices).
+   SameSite=Lax`, and expires when the licence ends. Every request to the server re-checks the signature, the end date
+   and that the licence is still listed, so removing a licence from `SCHOOL_LICENCES` stops new downloads at once.
+   A device that has already cached the game keeps playing from its service-worker cache (cache-first), also after
+   revocation or sign-out; the licence contract covers that.
+4. `POST /_skola/odhlasit` clears the cookie. Nothing in the game links to it yet; a teacher button is a later step.
 5. After the first visit the game's service worker keeps the game playable offline, as in the home edition. A device
    that already cached the game keeps working offline after the licence ends; the licence contract covers that.
 

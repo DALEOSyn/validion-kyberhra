@@ -126,16 +126,21 @@ function readCookie(request: Request, name: string): string | undefined {
 let salt: string | null = null;
 const attempts = new Map<string, { n: number; since: number }>();
 
-async function limited(ip: string | null | undefined, now: number): Promise<boolean> {
+async function clientKey(ip: string | null | undefined): Promise<string> {
   salt ??= crypto.getRandomValues(new Uint8Array(16)).join('.');
-  const key = await sha256(`${salt}|${ip ?? 'unknown'}`);
+  return sha256(`${salt}|${ip ?? 'unknown'}`);
+}
+
+/** Too many wrong codes from this client in the window? Only wrong codes count, so a class behind one school address can sign in. */
+function blocked(key: string, now: number): boolean {
+  for (const [k, a] of attempts) if (now - a.since > WINDOW_MS) attempts.delete(k);
+  return (attempts.get(key)?.n ?? 0) >= MAX_ATTEMPTS;
+}
+
+function countFailure(key: string, now: number): void {
   const a = attempts.get(key);
-  if (!a || now - a.since > WINDOW_MS) {
-    attempts.set(key, { n: 1, since: now });
-    return false;
-  }
-  a.n += 1;
-  return a.n > MAX_ATTEMPTS;
+  if (!a || now - a.since > WINDOW_MS) attempts.set(key, { n: 1, since: now });
+  else a.n += 1;
 }
 
 /** For tests: forget all attempts. */
@@ -162,7 +167,8 @@ const MESSAGES: Record<Exclude<GateMessage, 'none'>, string> = {
 };
 
 export function gatePage(message: GateMessage): string {
-  const note = message === 'none' ? '' : `<p role="alert" class="note">${MESSAGES[message]}</p>`;
+  const note = message === 'none' ? '' : `<p role="alert" id="chyba" class="note">${MESSAGES[message]}</p>`;
+  const invalid = message === 'wrong' || message === 'expired' || message === 'busy' ? ' aria-invalid="true" aria-describedby="chyba" autofocus' : '';
   return `<!DOCTYPE html>
 <html lang="sk">
 <head>
@@ -175,8 +181,8 @@ body{font-family:system-ui,sans-serif;max-width:32rem;margin:3rem auto;padding:0
 h1{font-size:1.5rem}label{display:block;font-weight:600;margin-top:1rem}
 input{font:inherit;font-size:1.25rem;letter-spacing:.1em;padding:.5rem;width:100%;box-sizing:border-box;border:2px solid #14213d;border-radius:.4rem}
 button{font:inherit;margin-top:1rem;padding:.6rem 1.2rem;border:0;border-radius:.4rem;background:#14213d;color:#fff;min-height:44px}
-input:focus,button:focus{outline:3px solid #f2a900;outline-offset:2px}.note{border-left:4px solid #b00020;padding-left:.75rem}
-@media (prefers-color-scheme:dark){body{background:#10141f;color:#eef}input{background:#10141f;color:#eef;border-color:#eef}button{background:#eef;color:#10141f}}
+input:focus,button:focus{outline:3px solid #14213d;outline-offset:2px}.note{border-left:4px solid #b00020;padding-left:.75rem}
+@media (prefers-color-scheme:dark){body{background:#10141f;color:#eef}input{background:#10141f;color:#eef;border-color:#eef}button{background:#eef;color:#10141f}input:focus,button:focus{outline-color:#f2a900}.note{border-left-color:#ff6b81}}
 </style>
 </head>
 <body>
@@ -186,14 +192,20 @@ input:focus,button:focus{outline:3px solid #f2a900;outline-offset:2px}.note{bord
 ${note}
 <form method="post" action="${ENTER_PATH}">
 <label for="kod">Prístupový kód školy</label>
-<input id="kod" name="kod" autocomplete="off" autocapitalize="characters" spellcheck="false" required maxlength="40">
+<input id="kod" name="kod" autocomplete="off" autocapitalize="characters" spellcheck="false" required maxlength="40"${invalid}>
 <button type="submit">Pokračovať</button>
 </form>
 <p>Kód neobsahuje údaje o žiakoch ani učiteľoch. Zariadenie si zapamätá len označenie licencie a dátum jej konca.</p>
-<p>Doma sa hrá zadarmo na verejnej adrese hry.</p>
+<p>Doma sa hrá zadarmo na adrese hra.validion.sk.</p>
 </main>
 </body>
 </html>`;
+}
+
+/** Form posts must come from this site (a browser sends Origin on POST); blocks sign-in and sign-out from other sites. */
+function sameOrigin(request: Request, url: URL): boolean {
+  const origin = request.headers.get('origin');
+  return origin === null || origin === url.origin;
 }
 
 function gate(message: GateMessage, status: number): Response {
@@ -213,13 +225,18 @@ export async function handleSchool(request: Request, env: SchoolEnv, deps: Schoo
 
   if (url.pathname === ENTER_PATH) {
     if (request.method !== 'POST') return new Response(null, { status: 303, headers: { location: GATE_PATH } });
-    if (await limited(deps.ip, now)) return gate('busy', 429);
+    if (!sameOrigin(request, url)) return new Response('Neplatná požiadavka.', { status: 403, headers: { 'cache-control': 'no-store' } });
+    const key = await clientKey(deps.ip);
+    if (blocked(key, now)) return gate('busy', 429);
+    if (Number(request.headers.get('content-length') ?? '0') > MAX_BODY) return gate('wrong', 413);
     const text = (await request.text()).slice(0, MAX_BODY);
     const code = normaliseCode(new URLSearchParams(text).get('kod') ?? '');
-    if (!code) return gate('wrong', 401);
-    const hash = await sha256(code);
-    const l = licences.find((x) => sameString(x.hash, hash));
-    if (!l) return gate('wrong', 401);
+    const hash = code ? await sha256(code) : '';
+    const l = code ? licences.find((x) => sameString(x.hash, hash)) : undefined;
+    if (!l) {
+      countFailure(key, now);
+      return gate('wrong', 401);
+    }
     if (now >= endOf(l.until)) return gate('expired', 401);
     return new Response(null, {
       status: 303,
@@ -229,6 +246,7 @@ export async function handleSchool(request: Request, env: SchoolEnv, deps: Schoo
 
   if (url.pathname === LEAVE_PATH) {
     if (request.method !== 'POST') return new Response(null, { status: 303, headers: { location: GATE_PATH } });
+    if (!sameOrigin(request, url)) return new Response('Neplatná požiadavka.', { status: 403, headers: { 'cache-control': 'no-store' } });
     return new Response(gatePage('left'), { status: 200, headers: { ...GATE_HEADERS, 'set-cookie': cookieHeader('', 0) } });
   }
 

@@ -34,5 +34,6 @@ Gates and producer decisions. A task that depends on an open gate is not started
 
 ## Open gates
 - **G-Licence** (Roman, with a Slovak lawyer): content and art move from CC BY-SA 4.0 to proprietary terms (`LICENSE-CONTENT.md`: free home use, paid school licence, `docs/legal/LICENCIA-SKOLA.md`) for versions after 0.2.0. Preconditions: Roman's written exclusive licence with the right to sublicense to DALEO Synergy s. r. o.; lawyer review of both texts. Plan: "Validko for Slovak schools: licensing and go-to-market plan" (2026-12-13). Until approved, CC BY-SA 4.0 applies.
+- **G-School-gate** (Roman): the school edition (`server/school/`) sends the school's access code once and keeps a cookie that holds only the licence id and its end date. Neither carries personal data, but Red Line 7 ("Nothing leaves the device", no cookies) has no exception for them yet. Needs Roman's ruling and a Red Line 7 amendment before the school edition is deployed. Tied to G-Licence.
 - **G-v1.0** (Roman): remove the pilot label and `noindex`. Conditions and steps: docs/RELEASE.md §1 and §5.
 - **Store release** (Roman): Microsoft Store, Google Play, App Store; not started.

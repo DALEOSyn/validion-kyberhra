@@ -72,12 +72,23 @@ describe('school gate (server/school)', () => {
     expect(served).toHaveLength(0);
   });
 
-  it('limits code attempts per client and answers busy after 10 tries in 10 minutes', async () => {
+  it('limits wrong codes per client (busy after 10 in 10 minutes) but never right ones, so a class can sign in', async () => {
     const e = await env();
+    for (let i = 0; i < 30; i++) expect((await handleSchool(enter(CODE), e, deps())).status).toBe(303);
     for (let i = 0; i < 10; i++) expect((await handleSchool(enter('WRONG'), e, deps())).status).toBe(401);
-    const busy = await handleSchool(enter(CODE), e, deps());
-    expect(busy.status).toBe(429);
+    expect((await handleSchool(enter(CODE), e, deps())).status).toBe(429);
     expect((await handleSchool(enter(CODE), e, deps('198.51.100.7'))).status).toBe(303);
+    const later = new Date(NOW.getTime() + 11 * 60 * 1000);
+    expect((await handleSchool(enter(CODE), e, deps('203.0.113.5', later))).status).toBe(303);
+  });
+
+  it('refuses sign-in and sign-out posted from another site', async () => {
+    const cross = { origin: 'https://evil.example' };
+    const r = req(ENTER_PATH, { method: 'POST', body: `kod=${CODE}`, headers: { ...cross, 'content-type': 'application/x-www-form-urlencoded' } });
+    expect((await handleSchool(r, await env(), deps())).status).toBe(403);
+    expect((await handleSchool(req(LEAVE_PATH, { method: 'POST', headers: cross }), await env(), deps())).status).toBe(403);
+    const same = req(ENTER_PATH, { method: 'POST', body: `kod=${CODE}`, headers: { origin: 'https://skola.example', 'content-type': 'application/x-www-form-urlencoded' } });
+    expect((await handleSchool(same, await env(), deps())).status).toBe(303);
   });
 
   it('logging out clears the cookie; the gate path redirects when already signed in', async () => {
@@ -101,6 +112,8 @@ describe('school gate (server/school)', () => {
     expect(page).not.toMatch(/<script|https?:\/\//);
     expect(page.replace('<!DOCTYPE html>', '')).not.toContain('!');
     expect(page).toContain('lang="sk"');
+    expect(page).toContain('aria-describedby="chyba"');
+    expect(gatePage('none')).not.toContain('aria-invalid');
   });
 
   it('licence entries are validated and codes are 12 readable characters', async () => {
