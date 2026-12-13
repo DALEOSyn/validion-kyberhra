@@ -22,4 +22,4 @@ Súbory sú samostatné: nemajú externé písma ani obrázky a fungujú aj bez 
 ## Kedy ho rozdať
 Na konci poslednej hodiny, keď trieda prešla všetky štyri prípady, alebo aj keď ich prešla len časť. Doma ho rodič môže dať po štvrtom dieli trasy Môj prvý telefón, keď hra ukáže „Odznak Bezpečný telefón“. Certifikát nezávisí od počtu hviezd. Hra nerobí poradie a ani certifikát nemá porovnávať deti medzi sebou.
 
-© 2026 DALEO Synergy s. r. o. (VALIDION). Škola s licenciou smie certifikát tlačiť pre svojich žiakov (`LICENSE-CONTENT.md`).
+© 2026 DALEO Synergy s. r. o. (VALIDION). Rodič smie certifikát vytlačiť pre svoje dieťa doma. Škola ho smie tlačiť pre svojich žiakov, ak má licenciu (`LICENSE-CONTENT.md`).
