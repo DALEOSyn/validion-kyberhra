@@ -42,6 +42,11 @@ T1 Ľahká brigáda · T2 Cheat zadarmo · T3 Bez signálu · T4 Nové číslo
 
 **Použili by ste hru znova?** Áno · Možno, po úpravách · Nie
 
+**Školská licencia** (nepovinné). Pilot je bezplatný a hrať doma zostane zadarmo. Koľko by vaša škola mohla zaplatiť za ročnú licenciu
+s plánmi hodín a podporou? Nevieme posúdiť · Len bezplatne · Do 100 € · 100 až 250 € · 250 až 400 € · Viac ako 400 €
+
+**Kto by o kúpe rozhodol** (nepovinné, bez mien; napríklad riaditeľ, zriaďovateľ, rodičovské združenie, projekt): ____________
+
 **Vstupný lístok** (ak ste ho použili): súčty za triedu z verzie A (na začiatku hodiny). Súčty z verzie B pošlite
 koordinátorovi o týždeň, stačí e-mailom.
 

@@ -41,6 +41,8 @@ export const F = {
   upset: 'Bol niekto rozrušený',
   again: 'Použili by ste hru znova',
   listok: 'Vstupný lístok (nepovinné)',
+  price: 'Školská licencia (nepovinné)',
+  decider: 'Kto by o kúpe rozhodol (nepovinné)',
   role: 'Odbornosť',
   area: 'Oblasť',
   severity: 'Závažnosť',

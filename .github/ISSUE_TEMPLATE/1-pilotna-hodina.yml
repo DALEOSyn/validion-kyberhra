@@ -107,6 +107,23 @@ body:
         - Áno
         - Možno, po úpravách
         - Nie
+  - type: dropdown
+    id: price
+    attributes:
+      label: Školská licencia (nepovinné)
+      description: Pilot je bezplatný a hrať doma zostane zadarmo. Koľko by vaša škola mohla zaplatiť za ročnú licenciu s plánmi hodín a podporou?
+      options:
+        - Nevieme posúdiť
+        - Len bezplatne
+        - Do 100 € ročne
+        - 100 až 250 € ročne
+        - 250 až 400 € ročne
+        - Viac ako 400 € ročne
+  - type: input
+    id: decider
+    attributes:
+      label: Kto by o kúpe rozhodol (nepovinné)
+      description: Napríklad riaditeľ, zriaďovateľ, rodičovské združenie, projekt. Bez mien.
   - type: textarea
     id: comment
     attributes:
