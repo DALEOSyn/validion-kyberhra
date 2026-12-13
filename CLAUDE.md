@@ -29,4 +29,4 @@ TypeScript, Vite, Preact, CSS modules or plain CSS, static site, installable PWA
 - `docs/STATUS.md` is the single source of truth (done, in progress, next). Update it at the end of every task.
 - Every change passes `sceptic-reviewer`; content also passes `fraud-researcher`; UI also passes `qa-playtester`; story and UI also pass `learning-psychologist`.
 - Art (Roman, 2026-12-11) is made and checked by the art team: `art-director` (plans and approves), `svg-illustrator` (draws), `art-checker` (mechanical checks), `art-integrator` (wires it in). Every art batch, including art VALIDION supplies, also passes `sceptic-reviewer` and `learning-psychologist`. Brief: `docs/art/BRIEF.md`.
-- Licence: code MIT; content and art proprietary, © DALEO Synergy s. r. o. (VALIDION), see `LICENSE-CONTENT.md` (versions up to 0.2.0 stay CC BY-SA 4.0).
+- Licence: code MIT; content and art proprietary, © DALEO Synergy s. r. o. (VALIDION), see `LICENSE-CONTENT.md` (content as of 0.2.0 stays CC BY-SA 4.0).

@@ -1,11 +1,12 @@
 # Licencia obsahu hry Validko · Content licence
 
-> **Návrh bez právnej kontroly (13. 12. 2026).** Pripravil vývojový tím. Platí až po tom, čo (1) Roman písomne
-> prevedie majetkové práva k hre na DALEO Synergy s. r. o. a (2) text skontroluje slovenský advokát. Dovtedy platí
+> **Návrh bez právnej kontroly (13. 12. 2026).** Pripravil vývojový tím. Platí až po tom, čo (1) Roman udelí
+> DALEO Synergy s. r. o. písomne výhradnú licenciu s právom udeľovať sublicencie (majetkové práva autora sa podľa
+> Autorského zákona medzi živými neprevádzajú) a (2) text skontroluje slovenský advokát. Dovtedy platí
 > doterajšia licencia CC BY-SA 4.0 (pozri „Staršie verzie“).
 >
-> **Draft without legal review.** Takes effect only once Roman has assigned the economic rights to DALEO Synergy
-> s. r. o. in writing and a Slovak lawyer has reviewed it. Until then the CC BY-SA 4.0 terms below still apply.
+> **Draft without legal review.** Takes effect only once Roman has granted DALEO Synergy s. r. o. a written
+> exclusive licence with the right to sublicense and a Slovak lawyer has reviewed it. Until then the CC BY-SA 4.0 terms below still apply.
 
 ## Čo táto licencia pokrýva
 
@@ -37,9 +38,10 @@ DPO@daleosynergy.eu.
 
 ## Staršie verzie
 
-Verzie hry vydané do commitu `35bb633` (verzia 0.2.0, 12. 12. 2026) vrátane boli zverejnené pod licenciou
-Creative Commons Attribution-ShareAlike 4.0 (CC BY-SA 4.0). Pre tieto verzie táto licencia platí naďalej a nedá sa
-odvolať. Táto licencia sa vzťahuje len na obsah pridaný alebo zmenený neskôr.
+Verzie hry vydané do commitu `35bb633` (verzia 0.2.0, 13. 12. 2026) vrátane boli zverejnené pod licenciou
+Creative Commons Attribution-ShareAlike 4.0 (CC BY-SA 4.0). Tento obsah zostáva pod CC BY-SA 4.0 pre každého,
+aj na komerčné a školské použitie, a to aj vtedy, keď sa nezmenený objaví v novších verziách. Licenciu nemožno
+odvolať. Táto licencia (Validko) sa vzťahuje len na obsah pridaný alebo zmenený od verzie 0.3.0.
 
 Značka VALIDION v `docs/art/supplied/` (a neskôr `public/art/partner/`) nikdy nebola pod licenciou CC BY-SA
 a nie je ani pod touto licenciou (pozri `NOTICE.md` tam).
@@ -55,4 +57,5 @@ a nie je ani pod touto licenciou (pozri `NOTICE.md` tam).
   - **School use:** use in organised teaching, school clubs or school events needs a school licence from VALIDION
     (draft terms: `docs/legal/LICENCIA-SKOLA.md`). Schools in the 2026/27 pilot may use it free until 31 Aug 2028.
 - **Earlier versions:** everything released up to and including commit `35bb633` (version 0.2.0) stays under
-  CC BY-SA 4.0; that grant cannot be withdrawn.
+  CC BY-SA 4.0 for everyone, commercial and school use included, even where it reappears unchanged in later
+  versions; that grant cannot be withdrawn. These terms cover only content added or changed from version 0.3.0.

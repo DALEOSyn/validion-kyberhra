@@ -1,6 +1,6 @@
 # Validko · internetové prípady
 
-A short, free browser game in Slovak that teaches children aged 9–15 to recognise online scams and to respond
+A short browser game in Slovak, free to play at home and licensed to schools, that teaches children aged 9–15 to recognise online scams and to respond
 safely, for VALIDION's cybersecurity awareness programme. Three tracks, chosen on the start screen:
 **Môj prvý telefón** (family, about 9–11, played at home with a parent, four episodes), **Kancelária STOPA**
 (junior, 11–12, warm comic detective club) and **Ozvena** (teen, 13–15, investigation desk).
@@ -80,6 +80,7 @@ prototypes/         the approved HTML prototypes
 ## Licence
 
 Code: MIT (`LICENSE`). Content and art (`content/`, `docs/`, `public/art/`): © DALEO Synergy s. r. o. (VALIDION), free
-for home play, school use under a school licence; see `LICENSE-CONTENT.md` (draft, pending legal review and a rights
-assignment). Versions up to and including 0.2.0 (commit `35bb633`) stay under CC BY-SA 4.0. VALIDION's own mark in
+for home play, school use under a school licence; see `LICENSE-CONTENT.md` (draft, pending legal review and an
+exclusive licence from Roman). This covers content added or changed from 0.3.0; everything in 0.2.0 (commit `35bb633`)
+stays under CC BY-SA 4.0 for everyone. VALIDION's own mark in
 `docs/art/supplied/` (and later `public/art/partner/`) was never under either licence (see the `NOTICE.md` there).

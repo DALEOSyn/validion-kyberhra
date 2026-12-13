@@ -1,7 +1,7 @@
 # Zmluva o školskej licencii k hre „Validko · internetové prípady“ (návrh)
 
 > **Návrh bez právnej kontroly (13. 12. 2026).** Pripravil vývojový tím ako podklad pre advokáta. Nepoužívať so
-> školami, kým ho advokát neschváli a kým Roman nepodpíše prevod majetkových práv na poskytovateľa. Plán, z ktorého
+> školami, kým ho advokát neschváli a kým Roman neudelí poskytovateľovi výhradnú licenciu s právom sublicencie. Plán, z ktorého
 > vychádza: dokument „Validko for Slovak schools: licensing and go-to-market plan“ (13. 12. 2026). Hranaté zátvorky
 > doplní VALIDION pri každej objednávke.
 
@@ -60,8 +60,8 @@ v cene.
 
 ## 6. Ochrana osobných údajov
 
-6.1 Pri používaní hry poskytovateľ nespracúva osobné údaje žiakov ani pedagógov. Prístupový kód označuje školu,
-nie osobu. Poskytovateľ preto nie je sprostredkovateľom nadobúdateľa podľa čl. 28 GDPR.
+6.1 Pri používaní hry poskytovateľ nespracúva osobné údaje žiakov. O pedagógoch spracúva len údaje podľa 6.2 a 6.3;
+server školskej verzie nezapisuje IP adresy ani údaje o prehliadači. Prístupový kód označuje školu, nie osobu. Poskytovateľ preto nie je sprostredkovateľom nadobúdateľa podľa čl. 28 GDPR.
 
 6.2 Kontaktné a fakturačné údaje nadobúdateľa spracúva poskytovateľ ako prevádzkovateľ na plnenie zmluvy
 a účtovné povinnosti.
@@ -96,3 +96,5 @@ zriaďovateľovi), 3. Cenník.
 3. Obmedzenie zodpovednosti (čl. 7.2) voči verejnej škole.
 4. Formulácia pre zriaďovateľa, ktorý uzatvára zmluvu za viac škôl.
 5. Ako zohľadniť, že veľkú časť obsahu vytvorila AI pod vedením autora (čl. 7.1, záruka práv).
+6. Obsah verzie 0.2.0 zostáva pod CC BY-SA 4.0: ako to uviesť v zmluve, aby škola vedela, za čo platí.
+7. Vzťahuje sa na hru alebo na objednávkový web zákon č. 351/2022 Z. z. o prístupnosti a kto je orgán dohľadu?
