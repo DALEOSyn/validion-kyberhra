@@ -133,7 +133,7 @@ test.describe('preview build (e-mail build with VITE_LEGAL_DRAFT_PREVIEW)', () =
     await openAbout(page);
     await page.locator('[data-legal-open="sukromie"]').click();
     const view = page.locator('[data-legal="sukromie"]');
-    await expect(view).toContainText('Táto verzia hry neodosiela nič, ani pripomienky.');
+    await expect(view).toContainText('Okrem kódu školy v školskej verzii táto verzia hry neodosiela nič, ani pripomienky.');
     await expect(view).not.toContainText('Odoslať');
     await expect(view).toContainText('Úrad na ochranu osobných údajov Slovenskej republiky, Hraničná 12, 820 07 Bratislava 27');
   });
@@ -184,7 +184,7 @@ test.describe('build with „Odoslať“', () => {
     await expect(view).toContainText('kto píše, prípad, hodnotenie a text pripomienky');
     await expect(view).toContainText('Cloudflare');
     await expect(view).toContainText('súkromnom repozitári na službe GitHub');
-    await expect(view).not.toContainText('Táto verzia hry neodosiela nič');
+    await expect(view).not.toContainText('táto verzia hry neodosiela nič');
     await axe(page);
   });
 });
