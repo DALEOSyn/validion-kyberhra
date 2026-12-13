@@ -25,12 +25,14 @@ Worker, its domain (for example `skola.validion.sk`) and its secrets is a gated 
 
 ## Privacy (Red Line 7)
 
+Roman allowed this as the second exception to Red Line 7 on 2026-12-13, for the school address only (CLAUDE.md, docs/DECISIONS.md).
+
 - Nothing about a child or a teacher is read or stored. The code names a licence, not a person; licence ids are short
   labels such as `zs-lipova-2027`, never names.
 - No logs: `[observability] enabled = false`. The client IP is used only for the in-memory attempt limit, as a salted
   hash, and is never written anywhere. Do not turn on Workers Logs or Logpush.
-- The cookie is strictly necessary for the licensed service, so no consent banner is needed. The school edition's
-  privacy text must mention it before launch (lawyer check, plan §GDPR).
+- The cookie is strictly necessary for the licensed service, so no consent banner is needed. The privacy page
+  (`content/legal.yaml`, „Čo zostáva v zariadení“) describes it; the lawyer checks that text before launch.
 
 ## Making a code
 
