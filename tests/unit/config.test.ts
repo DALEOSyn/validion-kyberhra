@@ -7,10 +7,10 @@ const root = resolve(import.meta.dirname, '../..');
 const html = readFileSync(resolve(root, 'index.html'), 'utf8');
 
 describe('pilot switch (src/config.ts)', () => {
-  it('is on for the 0.2.0 public pilot', () => {
+  it('is on for the public pilot (0.3.0: licence cut-off, pilot continues)', () => {
     expect(PILOT).toBe(true);
     const pkg = JSON.parse(readFileSync(resolve(root, 'package.json'), 'utf8')) as { version: string };
-    expect(pkg.version).toBe('0.2.0');
+    expect(pkg.version).toBe('0.3.0');
   });
   it('labels the start screen only while the pilot is on', () => {
     expect(pilotLabel('0.2.0', true)).toBe('Pilotná verzia 0.2.0');
