@@ -144,7 +144,7 @@ test.describe('build with VITE_FEEDBACK_EMAIL', () => {
     await expect(box.getByText('Otvorí sa vaša e-mailová aplikácia. Hra sama nič neodošle.')).toBeVisible();
     const mail = box.getByRole('link', { name: 'Poslať e-mailom' });
     const href = (await mail.getAttribute('href')) ?? '';
-    expect(href.startsWith(`mailto:${FEEDBACK_EMAIL}?subject=Pripomienka%20k%20hre%200.2.0&body=`)).toBe(true);
+    expect(href.startsWith(`mailto:${FEEDBACK_EMAIL}?subject=Pripomienka%20k%20hre%200.3.0&body=`)).toBe(true);
     expect(decodeURIComponent(href.split('&body=')[1] ?? '')).toBe(EXPECTED.replace(/\n/g, '\r\n'));
     // the one link in the game
     await expect(page.locator('a')).toHaveCount(1);

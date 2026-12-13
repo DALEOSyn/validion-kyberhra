@@ -78,7 +78,7 @@ test('„Odoslať“ posts only the comment, then confirms calmly and clears the
   await expect(box.getByRole('status')).toHaveText('Ďakujeme. Pripomienka je odoslaná. Na pripomienky neodpovedáme. Ak niekto potrebuje pomoc hneď, volajte Linku detskej istoty 116 111.');
   const post = seen.find((r) => r.method() === 'POST');
   expect(post).toBeDefined();
-  expect(post?.postDataJSON()).toEqual({ v: 1, app_version: '0.2.0', role: 'Zo školy', case: 'T1 Ľahká brigáda', rating: 4, text: 'Deti pochopili pravidlo.', hp: '' });
+  expect(post?.postDataJSON()).toEqual({ v: 1, app_version: '0.3.0', role: 'Zo školy', case: 'T1 Ľahká brigáda', rating: 4, text: 'Deti pochopili pravidlo.', hp: '' });
   const headers = (await post?.allHeaders()) ?? {};
   expect(headers['cookie']).toBeUndefined();
   expect(headers['referer']).toBeUndefined();

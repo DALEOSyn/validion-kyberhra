@@ -5,7 +5,7 @@ Source: ux-artist whole-game review, 2026-12-11. Owned by `art-director`; change
 ## 1 General requirements
 - **Format:** SVG (flat vectors, optimised with SVGO (pinned devDependency, `npx --no-install svgo --config svgo.config.mjs` with the repo config, STYLE.md §11), no embedded rasters, no text baked in), because the target bundle is
   under 1 MB and the art must stay sharp on projectors. If a piece needs painterly texture, also deliver WebP at 1× and 2×. Deliver layered
-  source files (Figma, AI or Affinity) under CC BY-SA 4.0-compatible terms (content licence) or a licence that allows that.
+  source files (Figma, AI or Affinity) with a written transfer of rights or an exclusive licence to DALEO Synergy s. r. o., so they can be licensed to schools (`LICENSE-CONTENT.md`).
 - **Budget:** about 1 MB raw (about 350 KB compressed) for all art (Roman, 2026-12-12; was 400 KB). Portrait ≤ 15 KB SVG, scene ≤ 60 KB SVG or ≤ 80 KB WebP.
 - **No text in images**, except in-world signage that has no teaching role. All teaching text stays in YAML for screen readers and
   future translation. Writers supply the alt text.

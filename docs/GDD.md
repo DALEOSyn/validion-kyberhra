@@ -7,7 +7,7 @@
 
 ## 1. One-paragraph pitch
 
-A short, free, Slovak browser game for children aged 9–15. On the start screen the player picks one of three tracks. **Môj prvý telefón** (about 9–11, played at home with a parent) follows Kubo through his first week with a phone in four episodes (§6a). **Kancelária STOPA** (11–12) is a warm comic detective club in the fictional town of Lipovec that chases a scammer called Tieň. **Ozvena** (13–15) is a more grown-up, thriller-light investigation by a school podcast team in the same town, who find out that the friendly recruiter "Dax" is a mask. Each track has 4 cases or episodes of about 7–9 minutes, so one track is planned as two 45-minute lessons (Roman, 2026-12-11). The player only ever defends: spot the clues, choose the safe action, verify another way, tell a trusted adult, and know what to do if it already happened.
+A short Slovak browser game for children aged 9–15, free at home and licensed to schools (Roman, 2026-12-13). On the start screen the player picks one of three tracks. **Môj prvý telefón** (about 9–11, played at home with a parent) follows Kubo through his first week with a phone in four episodes (§6a). **Kancelária STOPA** (11–12) is a warm comic detective club in the fictional town of Lipovec that chases a scammer called Tieň. **Ozvena** (13–15) is a more grown-up, thriller-light investigation by a school podcast team in the same town, who find out that the friendly recruiter "Dax" is a mask. Each track has 4 cases or episodes of about 7–9 minutes, so one track is planned as two 45-minute lessons (Roman, 2026-12-11). The player only ever defends: spot the clues, choose the safe action, verify another way, tell a trusted adult, and know what to do if it already happened.
 
 ## 2. Design pillars
 

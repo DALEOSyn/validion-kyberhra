@@ -1,8 +1,8 @@
 {
   "name": "kancelaria-stopa",
   "private": true,
-  "version": "0.2.0",
-  "description": "Validko · internetové prípady: a free Slovak browser game that teaches children aged 9-15 to spot online scams. Code MIT, content CC BY-SA 4.0.",
+  "version": "0.3.0",
+  "description": "Validko · internetové prípady: a Slovak browser game that teaches children aged 9-15 to spot online scams, free at home and licensed to schools. Code MIT, content proprietary (LICENSE-CONTENT.md).",
   "type": "module",
   "license": "MIT",
   "engines": {

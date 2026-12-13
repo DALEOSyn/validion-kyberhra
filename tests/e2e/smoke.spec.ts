@@ -110,7 +110,7 @@ test('help is reachable from every screen and returns to the same place', async 
 
 test('pilot build: the start screen shows the pilot label and the page is noindex', async ({ page, request }) => {
   await page.goto('./');
-  await expect(page.getByTestId('pilot-label')).toHaveText('Pilotná verzia 0.2.0');
+  await expect(page.getByTestId('pilot-label')).toHaveText('Pilotná verzia 0.3.0');
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex');
   // the built index.html itself carries the tag (search engines read the HTML, not the running app)
   const html = await (await request.get('./index.html')).text();
