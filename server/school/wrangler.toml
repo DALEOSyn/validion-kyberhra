@@ -1,0 +1,18 @@
+# School edition: the game's static build behind a school access code (README.md). Nothing is deployed by agents.
+# Secrets: `wrangler secret put SESSION_SECRET` and `wrangler secret put SCHOOL_LICENCES`.
+name = "validko-skola"
+main = "src/worker.ts"
+compatibility_date = "2026-11-01"
+workers_dev = false
+preview_urls = false
+
+[assets]
+directory = "../../dist"
+binding = "ASSETS"
+run_worker_first = true
+# Serve index.html as itself: the default would redirect /index.html to /, and the service worker cannot use a redirected
+# response for a page load (the reload fails with ERR_FAILED).
+html_handling = "none"
+
+[observability]
+enabled = false
