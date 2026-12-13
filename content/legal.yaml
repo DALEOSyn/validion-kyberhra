@@ -11,7 +11,7 @@ note: Táto stránka je pre rodičov a učiteľov. Do hry sa vrátiš tlačidlom
 pages:
   - id: sukromie
     title: Zásady ochrany súkromia
-    updated: "Posledná úprava: 30. novembra 2026"
+    updated: "Posledná úprava: 13. decembra 2026"
     intro: Táto stránka vysvetľuje, aké údaje hra spracúva. O dieťati hra nezbiera nič.
     sections:
       - id: prevadzkovatel
@@ -27,11 +27,13 @@ pages:
           - Postup v hre (hviezdy, uzavreté prípady a diely, posledná trasa, tapeta telefónu a nastavenie zvuku) sa ukladá len v úložisku prehliadača (localStorage) v tomto zariadení. Nikam sa neodosiela a VALIDION ho nevidí.
           - Tlačidlo „Vymazať postup“ na stránke trasy vymaže hviezdy, uzavreté prípady a diely na všetkých trasách aj tapetu telefónu. Všetko vrátane nastavenia zvuku vymažete vymazaním údajov stránky v nastaveniach prehliadača.
           - Aby hra fungovala aj bez internetu, prehliadač si uloží jej súbory. Nie sú v nich žiadne údaje o dieťati.
-          - Hra nepoužíva cookies, analytické nástroje, reklamu ani sledovanie.
+          - Hra nepoužíva analytické nástroje, reklamu ani sledovanie. Na bezplatnej adrese pre domácnosti nepoužíva ani cookies.
+          - "Školskú verziu na samostatnej adrese používajú len školy s licenciou. Používa jeden nevyhnutný súbor cookie (vk_skola). Vznikne, keď sa na zariadení zadá kód školy, a platí do konca licencie. Obsahuje len označenie licencie školy, dátum jej konca a kontrolný podpis, podľa ktorého server spozná, že súbor je pravý. Nie sú v ňom údaje o dieťati ani o učiteľovi. Vymažete ho vymazaním údajov stránky v prehliadači."
+          - "Kód školy sa odošle na náš server, aby overil licenciu. Samotný kód sa neukladá. Server si neukladá IP adresu ani údaje o prehliadači. Aby sa kód nedal uhádnuť skúšaním, server počíta nesprávne pokusy za posledných 10 minút. Namiesto IP adresy pritom používa len jej jednosmerný odtlačok (hash). Tento záznam je len v pamäti servera a nikam sa nezapisuje. Po 10 minútach ho server zmaže pri ďalšom pokuse alebo pri reštarte."
       - id: pripomienky
         heading: Pripomienky od dospelých
         text:
-          - text: Hra o dieťati neodosiela nič. Jediné, čo môže odoslať, je pripomienka, ktorú dospelý napíše do rámčeka „Pripomienka pre dospelých“ a sám odošle tlačidlom „Odoslať“.
+          - text: Hra o dieťati neodosiela nič. Okrem kódu školy v školskej verzii (pozri vyššie) môže odoslať len pripomienku, ktorú dospelý napíše do rámčeka „Pripomienka pre dospelých“ a sám odošle tlačidlom „Odoslať“.
             when_send: true
           - text: "Odošle sa len to, čo vyberiete a napíšete: kto píše, prípad, hodnotenie a text pripomienky. K tomu sa pridá verzia hry. Neodosiela sa postup, žiadne identifikátory, cookies ani údaje o zariadení."
             when_send: true
@@ -46,7 +48,7 @@ pages:
             when_send: true
           - text: Server pred uložením nahradí e-mailové adresy, telefónne čísla, odkazy a čísla účtov v texte slovom „[odstránené]“. Napriek tomu, prosím, nepíšte do pripomienky mená detí ani iné osobné údaje.
             when_send: true
-          - text: Táto verzia hry neodosiela nič, ani pripomienky. Pripomienku z rámčeka „Pripomienka pre dospelých“ môžete skopírovať alebo poslať zo svojho e-mailu.
+          - text: Okrem kódu školy v školskej verzii táto verzia hry neodosiela nič, ani pripomienky. Pripomienku z rámčeka „Pripomienka pre dospelých“ môžete skopírovať alebo poslať zo svojho e-mailu.
             when_send: false
           - Ak nám pripomienku pošlete e-mailom, dostaneme aj vašu e-mailovú adresu. Pripomienku po kontrole prepíšeme bez adresy do verejného záznamu v repozitári hry a e-mail vymažeme.
           - "Účel: zlepšovanie hry. Právny základ: oprávnený záujem prevádzkovateľa zlepšovať hru (čl. 6 ods. 1 písm. f) GDPR)."
@@ -63,6 +65,7 @@ pages:
         text:
           - Hra je uložená na službe GitHub Pages (GitHub, Inc., USA). Ako pri každej webovej stránke, služba pri načítaní hry vidí bežné údaje o spojení, napríklad IP adresu a typ prehliadača.
           - VALIDION tieto údaje od služby nedostáva a nepoužíva ich.
+          - "Školská verzia na adrese pre školy beží na službe Cloudflare Workers (Cloudflare, Inc., USA). Cloudflare pri spojení vidí IP adresu a bežné údaje o spojení. Záruky prenosu do USA: EU-U.S. Data Privacy Framework."
       - id: prava
         heading: Vaše práva
         text:
@@ -77,7 +80,7 @@ pages:
 
   - id: prevadzkovatel
     title: Prevádzkovateľ hry
-    updated: "Posledná úprava: 30. novembra 2026"
+    updated: "Posledná úprava: 13. decembra 2026"
     sections:
       - id: vydavatel
         heading: Kto hru vydáva
