@@ -79,5 +79,7 @@ prototypes/         the approved HTML prototypes
 
 ## Licence
 
-Code: MIT (`LICENSE`). Content (`content/`, `docs/`): CC BY-SA 4.0, except VALIDION's own mark in `docs/art/supplied/`
-(and later `public/art/partner/`), which is not licensed for reuse (see the `NOTICE.md` there).
+Code: MIT (`LICENSE`). Content and art (`content/`, `docs/`, `public/art/`): © DALEO Synergy s. r. o. (VALIDION), free
+for home play, school use under a school licence; see `LICENSE-CONTENT.md` (draft, pending legal review and a rights
+assignment). Versions up to and including 0.2.0 (commit `35bb633`) stay under CC BY-SA 4.0. VALIDION's own mark in
+`docs/art/supplied/` (and later `public/art/partner/`) was never under either licence (see the `NOTICE.md` there).

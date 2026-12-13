@@ -95,9 +95,9 @@ SÚKROMIE
 POMOC
 Na obrazovke „Kde nájsť pomoc“ sú kontakty na linky pomoci pre deti. Sú tam aj rady, čo robiť pri vydieraní, pri šikanovaní alebo keď cudzí človek žiada, aby niečo zostalo tajomstvom. Kontakty na pomoc sú v hre vždy dostupné, bez otázky pre dospelého.
 
-Všetky aplikácie, hry, mená a adresy v hre sú vymyslené. Kód hry má licenciu MIT, texty licenciu CC BY-SA 4.0.
+Všetky aplikácie, hry, mená a adresy v hre sú vymyslené. Kód hry má licenciu MIT.
 ```
-2,482 characters.
+2,453 characters.
 
 ## 5. Product features (Microsoft Store, up to 20 lines, 200 each)
 

@@ -3,7 +3,7 @@
 Every Claude Code session and every agent in `.claude/agents/` in this repo obeys this file. The agent definitions were copied from the Scam Atlas project; where they mention Scam Atlas, cities, chapters or `docs/PLAN.md` of that project, read them as this game, its tracks and cases, and this repo's docs.
 
 ## What we are building
-A short, free browser game in **Slovak** that introduces children aged **9 to 15** to cybersecurity, for VALIDION's cybersecurity awareness programme. Three tracks, chosen on the start screen:
+A short browser game in **Slovak**, free to play at home and licensed to schools by VALIDION (Roman, 2026-12-13), that introduces children aged **9 to 15** to cybersecurity, for VALIDION's cybersecurity awareness programme. Three tracks, chosen on the start screen:
 
 - **Junior track (11–12): "Kancelária STOPA".** A detective club of classmates in the fictional town of Lipovec solves internet cases. Warm comic style, simple evidence, one trick per case. A mystery scammer "Tieň" (signs with a small dragon) is unmasked at the end.
 - **Teen track (13–15):** harder cases and a different, more grown-up storyline (designed in `docs/GDD.md`): several pieces of evidence per case, better-made fakes, chained consequences, and threats teens actually meet (money-mule "easy job" offers, cracked-game infostealers, SIM swap and account recovery, MFA push spam, cloned voice / "new number", investment and crypto ads, data-breach follow-ups).
@@ -29,4 +29,4 @@ TypeScript, Vite, Preact, CSS modules or plain CSS, static site, installable PWA
 - `docs/STATUS.md` is the single source of truth (done, in progress, next). Update it at the end of every task.
 - Every change passes `sceptic-reviewer`; content also passes `fraud-researcher`; UI also passes `qa-playtester`; story and UI also pass `learning-psychologist`.
 - Art (Roman, 2026-12-11) is made and checked by the art team: `art-director` (plans and approves), `svg-illustrator` (draws), `art-checker` (mechanical checks), `art-integrator` (wires it in). Every art batch, including art VALIDION supplies, also passes `sceptic-reviewer` and `learning-psychologist`. Brief: `docs/art/BRIEF.md`.
-- Licence: code MIT, content CC BY-SA 4.0.
+- Licence: code MIT; content and art proprietary, © DALEO Synergy s. r. o. (VALIDION), see `LICENSE-CONTENT.md` (versions up to 0.2.0 stay CC BY-SA 4.0).

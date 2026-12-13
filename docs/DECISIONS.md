@@ -33,5 +33,6 @@ Gates and producer decisions. A task that depends on an open gate is not started
 | 2026-12-12 | Skin tones of the named cast | Roman | **No deeper skin tone for one named character.** Named cast keep their current skin values; deeper tones stay for other figures in key art and scenes. Closes the open question from the art team. |
 
 ## Open gates
+- **G-Licence** (Roman, with a Slovak lawyer): content and art move from CC BY-SA 4.0 to proprietary terms (`LICENSE-CONTENT.md`: free home use, paid school licence, `docs/legal/LICENCIA-SKOLA.md`) for versions after 0.2.0. Preconditions: Roman's written assignment of economic rights to DALEO Synergy s. r. o.; lawyer review of both texts. Plan: "Validko for Slovak schools: licensing and go-to-market plan" (2026-12-13). Until approved, CC BY-SA 4.0 applies.
 - **G-v1.0** (Roman): remove the pilot label and `noindex`. Conditions and steps: docs/RELEASE.md §1 and §5.
 - **Store release** (Roman): Microsoft Store, Google Play, App Store; not started.

@@ -96,9 +96,11 @@ pages:
       - id: hra
         heading: O obsahu
         text:
-          - Hra je bezplatná a nemá reklamu.
+          - Hrať doma je bezplatné a hra nemá reklamu.
+          - Škola, ktorá hru používa na vyučovaní, potrebuje školskú licenciu od VALIDION.
           - Všetky aplikácie, hry, firmy, mená a adresy v prípadoch sú vymyslené. Skutočné organizácie sa spomínajú len na obrazovke „Pomoc“, na obrazovke „O hre“ a na týchto stránkach.
-          - Kód hry má licenciu MIT. Texty hry majú licenciu CC BY-SA 4.0. Zdrojový kód je na tejto adrese.
+          - Kód hry má licenciu MIT. Texty a obrázky hry patria spoločnosti DALEO Synergy s. r. o.
+          - Verzie do 0.2.0 vrátane majú licenciu CC BY-SA 4.0. Podmienky a zdrojový kód sú na tejto adrese.
         address: github.com/DALEOSyn/validion-kyberhra
 
   - id: pristupnost
