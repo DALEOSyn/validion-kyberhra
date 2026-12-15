@@ -304,17 +304,19 @@ export function completionIssues(t: Track, cases: Record<string, TrackItem>): st
  */
 export function syncIssues(tracks: Track[], items: Record<string, TrackItem>, about: About): string[] {
   const out: string[] = [];
+  const optionFor = (id: string, item: TrackItem) => `${(id.split('-')[0] ?? id).toUpperCase()} ${item.title}`;
   const aboutText = about.sections.flatMap((s) => [...aboutLines(s.text, true), ...aboutLines(s.text, false)]).join(' ');
+  const known = new Set<string>();
   for (const t of tracks) {
     if (!aboutText.includes(t.title)) out.push(`about.yaml: does not name the track „${t.title}“; describe every track on „O hre“`);
     for (const id of t.cases) {
       const item = items[id];
       if (!item) continue;
-      const option = `${(id.split('-')[0] ?? id).toUpperCase()} ${item.title}`;
+      const option = optionFor(id, item);
+      known.add(option);
       if (!(CASE_OPTIONS as readonly string[]).includes(option)) out.push(`${t.kind === 'episodes' ? 'episode' : 'case'} ${id}: „${option}“ is missing from CASE_OPTIONS in src/feedback/comment.ts (also add it to server/feedback/src/core.ts and the issue forms)`);
     }
   }
-  const known = new Set(tracks.flatMap((t) => t.cases.map((id) => { const it = items[id]; return it ? `${(id.split('-')[0] ?? id).toUpperCase()} ${it.title}` : ''; })));
   for (const o of CASE_OPTIONS) if (!known.has(o)) out.push(`src/feedback/comment.ts: CASE_OPTIONS lists „${o}“, which is no case or episode in tracks.yaml`);
   return out;
 }
