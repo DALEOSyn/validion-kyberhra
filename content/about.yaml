@@ -8,8 +8,16 @@ sections:
     heading: Čo je táto hra
     text:
       - Validko · internetové prípady je bezplatná hra od VALIDION pre deti od 9 do 15 rokov.
-      - Učí spoznať podvody na internete a chrániť svoje účty. Je o kybernetickej bezpečnosti.
-      - Má tri trasy. Môj prvý telefón je pre 9 až 11 rokov spolu s rodičom. Kancelária STOPA je pre 11 až 12 rokov, Ozvena pre 13 až 15 rokov.
+      - Učí spoznať podvody na internete, chrániť svoje účty a poradiť sa s dospelým. Je o kybernetickej bezpečnosti.
+      - Hra má tri trasy. Každá má štyri časti a končí záverečnou kartou s odznakom.
+      - Môj prvý telefón je pre 9 až 11 rokov, doma spolu s rodičom. V štyroch dieloch prežije Kubo prvý týždeň s telefónom.
+      - Kubo si nastaví PIN a postaví heslo z vety. Stretne falošného správcu hry a neznáme číslo. Nakoniec učí babku.
+      - Kancelária STOPA je pre 11 až 12 rokov. Detektívny klub z Lipovca rieši štyri prípady a pátra po Tieňovi.
+      - Prípady sú o falošnej výhre, kóde z SMS, ukradnutom účte a falošnom varovaní pred vírusmi.
+      - Ozvena je pre 13 až 15 rokov. Tím školského podcastu overuje štyri ťažšie prípady.
+      - Sú o ľahkej brigáde, cheate zadarmo, strate signálu a správe z nového čísla.
+      - Jeden prípad alebo diel trvá asi 7 až 9 minút. Celá trasa sa zmestí do dvoch vyučovacích hodín.
+      - Hra funguje aj bez internetu. Kontakty na pomoc nájdeš pod tlačidlom Pomoc.
       - Toto je pilotná verzia. Hru ešte vylepšujeme.
       - Kód hry má licenciu MIT. Texty hry majú licenciu CC BY-SA 4.0.
   - id: sukromie
@@ -27,7 +35,7 @@ sections:
   - id: pripomienky
     heading: "Pre dospelých: pripomienky a chyby"
     text:
-      - Pripomienky zbierame cez učiteľov a rodičov, nie priamo od detí.
+      - Pripomienky zbierame cez učiteľov a rodičov, nie priamo od detí. Môžu sa týkať celej hry alebo jedného prípadu či dielu na ktorejkoľvek trase.
       - Učiteľ alebo rodič môže pripomienku alebo chybu zapísať na tejto adrese.
       - Bez účtu GitHub môže učiteľ poslať pripomienku koordinátorovi pilotu od VALIDION.
       - Pripomienku z rámčeka nižšie môžete aj skopírovať alebo poslať zo svojho vlastného e-mailu.

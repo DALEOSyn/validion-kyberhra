@@ -27,6 +27,7 @@ TypeScript, Vite, Preact, CSS modules or plain CSS, static site, installable PWA
 
 ## How work is run
 - `docs/STATUS.md` is the single source of truth (done, in progress, next). Update it at the end of every task.
+- **Keep the adults' texts in step (Roman, 2026-12-15).** Whenever a change being prepared for deployment adds, removes, renames or reorders a track, case or episode, or changes what the game does, the same PR updates „O hre“ (`content/about.yaml`), the feedback case list (`CASE_OPTIONS` in `src/feedback/comment.ts` and `server/feedback/src/core.ts`, then redeploy the feedback server before the game), the three issue forms in `.github/ISSUE_TEMPLATE/`, and the pilot papers in `docs/pilot/`. Content validation fails when a track is not named on „O hre“ or a case or episode is missing from `CASE_OPTIONS` (`syncIssues` in `scripts/lib/content.ts`); the rest is checked by the reviewers.
 - Every change passes `sceptic-reviewer`; content also passes `fraud-researcher`; UI also passes `qa-playtester`; story and UI also pass `learning-psychologist`.
 - Art (Roman, 2026-12-11) is made and checked by the art team: `art-director` (plans and approves), `svg-illustrator` (draws), `art-checker` (mechanical checks), `art-integrator` (wires it in). Every art batch, including art VALIDION supplies, also passes `sceptic-reviewer` and `learning-psychologist`. Brief: `docs/art/BRIEF.md`.
 - Licence: code MIT, content CC BY-SA 4.0.

@@ -25,6 +25,10 @@ body:
       label: Prípad
       options:
         - Celá hra
+        - D1 Zámok
+        - D2 Kryštály zadarmo
+        - D3 Neznáme číslo
+        - D4 Babka má nový telefón
         - J1 Drak zadarmo
         - J2 Kód pre kamaráta
         - J3 Zámok na účte

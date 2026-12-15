@@ -15,6 +15,10 @@ import { z } from 'zod';
 /** Same lists as src/feedback/comment.ts (a unit test checks they match; this folder deploys on its own). */
 export const ROLE_OPTIONS = ['Zo školy', 'Z rodiny', 'Odborná verejnosť', 'Iné'] as const;
 export const CASE_OPTIONS = [
+  'D1 Zámok',
+  'D2 Kryštály zadarmo',
+  'D3 Neznáme číslo',
+  'D4 Babka má nový telefón',
   'J1 Drak zadarmo',
   'J2 Kód pre kamaráta',
   'J3 Zámok na účte',

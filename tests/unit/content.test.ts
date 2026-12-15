@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { resolve } from 'node:path';
 import { aboutLines } from '../../src/content/about.ts';
-import { aboutIssues, caseIssues, completionIssues, episodeIssues, helpIssues, loadContent, trackIssues } from '../../scripts/lib/content.ts';
+import { aboutIssues, syncIssues, caseIssues, completionIssues, episodeIssues, helpIssues, loadContent, trackIssues } from '../../scripts/lib/content.ts';
 import { AboutFileSchema, CaseSchema, ChoiceBeatSchema, EpisodeSchema, PinBeatSchema, HelpEntrySchema, QuizQuestionSchema, RecallSchema, TrackSchema } from '../../src/content/schema.ts';
 
 const CONTENT = resolve(import.meta.dirname, '../../content');
@@ -180,6 +180,20 @@ describe('about.yaml („O hre“)', () => {
     const fb = about.sections.find((s) => s.address);
     expect(fb?.address).toBe('github.com/DALEOSyn/validion-kyberhra/issues');
     expect(fb?.address_note).toMatch(/verejné/);
+  });
+  it('stays in step with the tracks and the feedback case list (Roman, 2026-12-15)', () => {
+    const c = res.content;
+    if (!c) throw new Error('content missing');
+    const items = { ...c.cases, ...c.episodes };
+    expect(syncIssues(c.tracks, items, c.about)).toEqual([]);
+    const noTelefon = { ...c.about, sections: c.about.sections.map((s) => ({ ...s, text: s.text.filter((t) => !(typeof t === 'string' ? t : t.text).includes('Môj prvý telefón')) })) };
+    expect(syncIssues(c.tracks, items, noTelefon).join('\n')).toMatch(/does not name the track „Môj prvý telefón“/);
+    const d1 = c.episodes['d1-zamok'];
+    if (!d1) throw new Error('d1 missing');
+    const renamed = { ...items, 'd1-zamok': { ...d1, title: 'Nový zámok' } };
+    const msg = syncIssues(c.tracks, renamed, c.about).join('\n');
+    expect(msg).toMatch(/„D1 Nový zámok“ is missing from CASE_OPTIONS/);
+    expect(msg).toMatch(/lists „D1 Zámok“, which is no case or episode/);
   });
   it('rejects unknown keys, a help line without 116 111, duplicate ids and linked addresses', () => {
     if (!about) throw new Error('about missing');

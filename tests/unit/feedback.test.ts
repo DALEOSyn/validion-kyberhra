@@ -42,15 +42,22 @@ describe('issue forms', () => {
       }
     }
   });
-  it('the case list matches content/cases titles', () => {
+  it('the case list matches content/cases and content/episodes titles', () => {
     for (const opt of CASE_OPTIONS) {
       const [code, ...title] = opt.split(' ');
-      const track = code?.startsWith('J') ? 'junior' : 'teen';
-      const file = readdirSync(resolve(root, 'content/cases', track)).find((f) => f.startsWith(`${code?.toLowerCase()}-`));
+      const dir = code?.startsWith('D') ? resolve(root, 'content/episodes') : resolve(root, 'content/cases', code?.startsWith('J') ? 'junior' : 'teen');
+      const file = readdirSync(dir).find((f) => f.startsWith(`${code?.toLowerCase()}-`));
       expect(file, opt).toBeDefined();
-      const c = parse(readFileSync(resolve(root, 'content/cases', track, file ?? ''), 'utf8')) as { title: string };
+      const c = parse(readFileSync(resolve(dir, file ?? ''), 'utf8')) as { title: string };
       expect(c.title).toBe(title.join(' '));
     }
+  });
+  it('the case list covers every case and episode of every track', () => {
+    const tracks = parse(readFileSync(resolve(root, 'content/tracks.yaml'), 'utf8')) as { tracks: { cases: string[] }[] };
+    const codes = CASE_OPTIONS.map((o) => o.split(' ')[0]?.toLowerCase());
+    const ids = tracks.tracks.flatMap((t) => t.cases);
+    expect(codes).toEqual(expect.arrayContaining(ids.map((id) => id.split('-')[0])));
+    expect(codes).toHaveLength(ids.length);
   });
 });
 
