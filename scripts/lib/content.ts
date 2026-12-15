@@ -7,6 +7,7 @@ import { basename, join, relative } from 'node:path';
 import { parse } from 'yaml';
 import { aboutLines } from '../../src/content/about.ts';
 import { PILOT } from '../../src/config.ts';
+import { CASE_OPTIONS } from '../../src/feedback/comment.ts';
 import { PLACEHOLDER_RE } from '../../src/content/legal.ts';
 import { strings } from './redline.ts';
 import type { z } from 'zod';
@@ -295,6 +296,31 @@ export function completionIssues(t: Track, cases: Record<string, TrackItem>): st
   return out;
 }
 
+/**
+ * Keeps „O hre“ and the adults' feedback lists in step with the content (Roman, 2026-12-15: they must be updated with
+ * every change prepared for deployment). Every track title is named in about.yaml, and every case and episode has
+ * its option „<ID prefix> <title>“ (e.g. „D1 Zámok“) in CASE_OPTIONS of src/feedback/comment.ts, which the issue
+ * forms and the feedback server must match (tests/unit/feedback.test.ts, feedback-server.test.ts).
+ */
+export function syncIssues(tracks: Track[], items: Record<string, TrackItem>, about: About): string[] {
+  const out: string[] = [];
+  const optionFor = (id: string, item: TrackItem) => `${(id.split('-')[0] ?? id).toUpperCase()} ${item.title}`;
+  const aboutText = about.sections.flatMap((s) => [...aboutLines(s.text, true), ...aboutLines(s.text, false)]).join(' ');
+  const known = new Set<string>();
+  for (const t of tracks) {
+    if (!aboutText.includes(t.title)) out.push(`about.yaml: does not name the track „${t.title}“; describe every track on „O hre“`);
+    for (const id of t.cases) {
+      const item = items[id];
+      if (!item) continue;
+      const option = optionFor(id, item);
+      known.add(option);
+      if (!(CASE_OPTIONS as readonly string[]).includes(option)) out.push(`${t.kind === 'episodes' ? 'episode' : 'case'} ${id}: „${option}“ is missing from CASE_OPTIONS in src/feedback/comment.ts (also add it to server/feedback/src/core.ts and the issue forms)`);
+    }
+  }
+  for (const o of CASE_OPTIONS) if (!known.has(o)) out.push(`src/feedback/comment.ts: CASE_OPTIONS lists „${o}“, which is no case or episode in tracks.yaml`);
+  return out;
+}
+
 /** `pilot` defaults to src/config.ts PILOT; with false, `[DOPLNIŤ` placeholders are errors (placeholderIssues). */
 export function loadContent(root: string, pilot: boolean = PILOT): LoadResult {
   const errors: string[] = [];
@@ -362,6 +388,8 @@ export function loadContent(root: string, pilot: boolean = PILOT): LoadResult {
   for (const e of Object.values(episodes)) {
     if (!tracks.some((t) => t.kind === 'episodes' && t.cases.includes(e.id))) errors.push(`episode ${e.id}: not listed in tracks.yaml under track ${e.track}`);
   }
+
+  if (about) errors.push(...syncIssues(tracks, { ...cases, ...episodes }, about));
 
   const checked: [string, unknown][] = [['tracks.yaml', tracksFile], ['sources.yaml', sourcesFile], ['help.yaml', help], ['about.yaml', about], ['legal.yaml', legal]];
   for (const c of Object.values(cases)) checked.push([`cases/${c.track}/${c.id}.yaml`, c]);

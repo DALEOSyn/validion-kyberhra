@@ -1,5 +1,5 @@
 name: Pilotná hodina (učiteľ)
-description: Záznam z jednej vyučovacej hodiny, v ktorej trieda hrala Kanceláriu STOPA alebo Ozvenu.
+description: Záznam z jednej vyučovacej hodiny, v ktorej deti hrali Môj prvý telefón, Kanceláriu STOPA alebo Ozvenu.
 title: "Pilotná hodina: "
 labels: [spatna-vazba, lekcia]
 body:
@@ -17,6 +17,7 @@ body:
     attributes:
       label: Trasa
       options:
+        - Môj prvý telefón (9–11 rokov)
         - Kancelária STOPA (11–12 rokov)
         - Ozvena (13–15 rokov)
     validations:
@@ -25,9 +26,13 @@ body:
     id: cases
     attributes:
       label: Prípady
-      description: Ktoré prípady trieda hrala.
+      description: Ktoré prípady alebo diely trieda hrala.
       multiple: true
       options:
+        - D1 Zámok
+        - D2 Kryštály zadarmo
+        - D3 Neznáme číslo
+        - D4 Babka má nový telefón
         - J1 Drak zadarmo
         - J2 Kód pre kamaráta
         - J3 Zámok na účte
@@ -49,12 +54,13 @@ body:
     id: finished
     attributes:
       label: Koľko detí dokončilo aspoň jeden prípad
+      description: Pri trase Môj prvý telefón aspoň jeden diel.
       placeholder: "22"
   - type: input
     id: minutes
     attributes:
       label: Koľko minút trval jeden prípad (zvyčajne)
-      description: Iba číslo. Pomôže nám rozhodnúť, či prípady skrátiť.
+      description: Pri trase Môj prvý telefón jeden diel. Iba číslo. Pomôže nám rozhodnúť, či prípady skrátiť.
       placeholder: "8"
     validations:
       required: true

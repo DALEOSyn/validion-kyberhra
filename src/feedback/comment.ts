@@ -12,8 +12,12 @@
 export const ROLE_OPTIONS = ['Zo školy', 'Z rodiny', 'Odborná verejnosť', 'Iné'] as const;
 export type Role = (typeof ROLE_OPTIONS)[number];
 
-/** Case titles, the same list as the issue forms (scripts/lib/feedback.ts re-exports it; a test checks the titles). */
+/** Case and episode titles (family track D1–D4 first, as on the start screen), the same list as the issue forms (scripts/lib/feedback.ts re-exports it; a test checks the titles). */
 export const CASE_OPTIONS = [
+  'D1 Zámok',
+  'D2 Kryštály zadarmo',
+  'D3 Neznáme číslo',
+  'D4 Babka má nový telefón',
   'J1 Drak zadarmo',
   'J2 Kód pre kamaráta',
   'J3 Zámok na účte',
@@ -74,7 +78,7 @@ export const TEXTS = {
   openForm: 'Formulár pre dospelých',
   childNote: 'Si dieťa a niečo ťa trápi? Nepíš to sem. Povedz to dospelému, ktorému dôveruješ, alebo zavolaj na Linku detskej istoty 116 111.',
   role: 'Kto píše',
-  case: 'Ku ktorému prípadu',
+  case: 'Ku ktorému prípadu alebo dielu',
   rating: 'Hodnotenie (nepovinné)',
   ratingHint: '1 je najmenej, 5 je najviac.',
   noRating: 'Bez hodnotenia',

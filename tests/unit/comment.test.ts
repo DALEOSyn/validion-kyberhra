@@ -56,7 +56,7 @@ describe('comment box (src/feedback/comment.ts)', () => {
   it('offers the same roles and cases the exporter knows', () => {
     expect([...ROLE_OPTIONS]).toEqual(['Zo školy', 'Z rodiny', 'Odborná verejnosť', 'Iné']);
     expect(commentBody({ role: 'Odborná verejnosť', case: WHOLE_GAME, rating: null, text: 'x' }).split('\n')[2]).toBe('Odborná verejnosť');
-    expect(CASE_OPTIONS).toHaveLength(8);
+    expect(CASE_OPTIONS).toHaveLength(12);
   });
   it('its texts pass the red-line rules for teaching text (gender, exclamation marks)', () => {
     const m = denyMatchers(parseDenylist(readFileSync(resolve(root, 'scripts/redline-denylist.txt'), 'utf8')));
