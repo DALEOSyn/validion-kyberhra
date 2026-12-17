@@ -90,8 +90,9 @@ decision:
       consequence: Stránka vyzerá ako Kryštálovo, ale patrí Tieňovi. Po zadaní hesla sa do Leinho účtu prihlási niekto iný. Žiadny drak.
       calm: "Toto sa môže stať komukoľvek. Ďalší krok: otvoriť hru priamo a zmeniť heslo."
     - id: ask
-      text: Odpísať tomu účtu a opýtať sa, či je to naozaj pravé.
+      text: Spolu s mamou odpísať tomu účtu a opýtať sa, či je výhra pravá.
       outcome: ok
+      tells_adult: true
       label: Skoro
       consequence: Účet hneď odpíše „Áno, je to 100 % pravé, ponáhľaj sa.“ Podvodník sa neprizná.
       calm: "Toto sa môže stať komukoľvek. Ďalší krok: overovať inou cestou, nie u toho, kto správu poslal."

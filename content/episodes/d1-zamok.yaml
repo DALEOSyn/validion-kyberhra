@@ -120,7 +120,7 @@ beats:
 
   - type: choice
     title: Číslo za kryštály
-    question: Čo Kubo urobí so svojím číslom?
+    question: Čo Kubo urobí?
     options:
       - id: post
         text: Napíšem ho do komentára. Veď je to len číslo.
@@ -138,13 +138,13 @@ beats:
           - { speaker: mama, text: "Neodpisuj im. Ukáž mi to a číslo spolu zablokujeme." }
         calm: Toto sa môže stať komukoľvek. Na odkaz neťukaj a ukáž správy dospelému, ktorému dôveruješ.
       - id: dm
-        text: Pošlem číslo len tomu, kto súťaž robí, do súkromnej správy.
+        text: Svoje nie. Do súkromnej správy mu pošlem radšej mamino číslo.
         outcome: bad
         result:
-          - { speaker: kubo, text: "Odpísal mi. Vraj mám poslať ešte celé meno a mamino číslo." }
-          - { speaker: mama, text: "Počkaj. Meno a telefónne čísla sú osobné údaje." }
+          - { speaker: kubo, text: "Odpísal mi. Vraj mám poslať ešte celé meno a adresu." }
+          - { speaker: mama, text: "Počkaj. Moje číslo je tiež osobný údaj. Meno a adresa tiež." }
           - { speaker: mama, text: "Ďalej mu nepíš. Ukáž mi celú správu a spolu ho zablokujeme." }
-        calm: Toto sa môže stať komukoľvek. Cudzím neodpisuj a ukáž správu dospelému, ktorému dôveruješ.
+        calm: Toto sa môže stať komukoľvek. Cudzím neodpisuj, čísla iných ľudí nedávaj a ukáž správu dospelému, ktorému dôveruješ.
       - id: ask
         text: Číslo nenapíšem. Ukážem komentár mame.
         outcome: best

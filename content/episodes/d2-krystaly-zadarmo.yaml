@@ -80,7 +80,7 @@ beats:
     question: Čo Kubo urobí?
     options:
       - id: send
-        text: Pošlem meno a heslo, kým výhra neprepadne.
+        text: Pozriem jeho profil. Ak je to naozaj správca, heslo pošlem.
         outcome: bad
         phone:
           kind: notification
@@ -90,8 +90,8 @@ beats:
           lines:
             - Prihlásenie z nového zariadenia.
         result:
-          - { speaker: kubo, text: "Neviem sa prihlásiť. A drak je preč." }
-          - { speaker: otec, text: "Niekto má tvoje heslo. Nehanbi sa, vyriešime to spolu." }
+          - { speaker: kubo, text: "Profil vyzeral pravý. Teraz sa neviem prihlásiť a drak je preč." }
+          - { speaker: otec, text: "Taký profil si vyrobí hocikto. Niekto má tvoje heslo. Nehanbi sa, vyriešime to spolu." }
           - { speaker: mama, text: "Zmeníme heslo a napíšeme podpore priamo v aplikácii hry." }
         calm: Toto sa môže stať komukoľvek. Hneď to povedz dospelému a spolu heslo zmeňte.
       - id: ask-admin

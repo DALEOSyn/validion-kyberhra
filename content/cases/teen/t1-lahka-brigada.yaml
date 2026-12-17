@@ -136,12 +136,13 @@ decision:
       later: Dax začne tlačiť, nech ich pošle ďalej, a píše čoraz častejšie.
       calm: "Toto sa môže stať komukoľvek. Ďalší krok: Daxovi neodpovedať a povedať to dospelému."
     - id: contract
-      text: Vyžiadať si od Daxa zmluvu, názov firmy a overiť ich na internete.
+      text: S rodičom si od Daxa vyžiadať zmluvu a firmu overiť na internete.
       outcome: ok
+      tells_adult: true
       label: Papier nič nezmení
       consequence: Dax pošle pekné PDF so zmluvou a logom.
       later: Vyrobiť zmluvu aj stránku firmy je ľahké. A o Kristiánov účet tu ide stále.
-      calm: "Toto sa môže stať komukoľvek. Ďalší krok: overovať mimo Daxa a povedať to dospelému."
+      calm: "Toto sa môže stať komukoľvek. Ďalší krok: overovať mimo Daxa a ponuku s dospelým odmietnuť."
     - id: refuse
       text: Odmietnuť, Daxa nahlásiť a povedať to dospelému. Varovať Ota.
       outcome: best

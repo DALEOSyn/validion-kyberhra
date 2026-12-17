@@ -124,19 +124,19 @@ decision:
       consequence: Milý hlas chce, aby Babi nainštalovala ešte jednu aplikáciu.
       calm: "Toto sa môže stať komukoľvek. Ďalší krok: zložiť a nič neinštalovať."
     - id: wait
-      text: Nechať okno otvorené a večer sa na to opýtať syna.
+      text: Nechať tablet tak, nič neťukať a večer to povedať synovi.
       outcome: ok
       tells_adult: true
       label: Skoro
       consequence: Nič zlé sa nestalo. Ale otázka na obrazovke ostáva.
-      calm: "Toto sa môže stať komukoľvek. Ďalší krok: inštaláciu zrušiť a okno zavrieť."
+      calm: "Toto sa môže stať komukoľvek. Ďalší krok: inštaláciu zrušiť a stránku zavrieť."
     - id: cancel
-      text: Zrušiť inštaláciu, okno zavrieť a tablet ukázať niekomu z rodiny.
+      text: Zrušiť inštaláciu, stránku zavrieť a tablet ukázať niekomu z rodiny.
       outcome: best
       tells_adult: true
       label: Prípad vyriešený
-      consequence: Babi ťukne na Zrušiť a zavrie okno. Nič sa nenainštalovalo. Večer tablet ukáže synovi.
-      calm: Presne tak. Okno zavrieť a nič neinštalovať.
+      consequence: Babi ťukne na Zrušiť a zavrie stránku. Nič sa nenainštalovalo. Večer tablet ukáže synovi.
+      calm: Presne tak. Stránku zavrieť a nič neinštalovať.
 
 trust_or_trap:
   title: Veľký výcvik · Dôvera alebo pasca
