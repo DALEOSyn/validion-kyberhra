@@ -97,7 +97,7 @@ beats:
         result:
           - { speaker: ema, text: "A načo? Keď je to dôležité, ozve sa." }
           - { speaker: kubo, text: "Pravda. Mame to ukážem, ale cudziemu volať netreba." }
-        calm: Neznáme číslo nemusíš dvíhať ani mu volať späť. Keď je to dôležité, ozve sa znova alebo napíše.
+        calm: Toto sa môže stať komukoľvek. Neznáme číslo nemusíš dvíhať ani mu volať späť. Keď je to dôležité, ozve sa znova alebo napíše.
       - id: ring
         text: Nechám zvoniť a zavolám mame na jej uložené číslo.
         outcome: best

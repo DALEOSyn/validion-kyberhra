@@ -695,11 +695,11 @@ sources:
     title: "Zneužitie osobných údajov"
     url: https://www.zodpovedne.sk/index.php/sk/ohrozenia/zneuzitie-osobnych-udajov
     published: n/d
-    accessed: 2026-11-25
+    accessed: 2026-12-17
     region: SK
     tier: 4
     used_for: [J3, D1, D3]
-    notes: "Opened 2026-11-25. UNDATED and partly OUTDATED. 'nepoužívajte jedno heslo na všetky stránky a služby na internete'; 'Svoje heslá nikdy neprezrádzajte nikomu inému' (incl. friends); 'Ak máte pocit, že sa niekto dostal k vášmu heslu, radšej si ho zmeňte'; keep evidence. Its 'at least 7 characters' rule is OUTDATED: never teach it (SK-CERT: a sentence of 12+ characters). No two-step login for general accounts."
+    notes: "Re-opened 2026-12-17 for D1 option dm (mama: her number is personal data; 'čísla iných ľudí nedávaj'): lists '**Osobné údaje:** meno, bydlisko, telefónne číslo, škola'; 'Dohodni sa s kamarátmi, že bez tvojho súhlasu nezverejnia žiadne informácie, ktoré sa ťa týkajú.' and 'Rovnako ani ty nezverejňuj ich informácie bez ich súhlasu'. No official SK/EU page naming a phone number as personal data in plain words was found that day (ÚOOÚ SR, EDPB 'Súkromie pre deti', Your Europe, Council of Europe SK leaflet checked): this tier-4 page is the only source for that line. Opened 2026-11-25. UNDATED and partly OUTDATED. 'nepoužívajte jedno heslo na všetky stránky a služby na internete'; 'Svoje heslá nikdy neprezrádzajte nikomu inému' (incl. friends); 'Ak máte pocit, že sa niekto dostal k vášmu heslu, radšej si ho zmeňte'; keep evidence. Its 'at least 7 characters' rule is OUTDATED: never teach it (SK-CERT: a sentence of 12+ characters). No two-step login for general accounts."
 
   - id: sk-eset-kb-fake-virus-android
     publisher: ESET (SK support knowledge base)

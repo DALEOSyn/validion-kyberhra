@@ -91,7 +91,8 @@ beats:
             - Prihlásenie z nového zariadenia.
         result:
           - { speaker: kubo, text: "Profil vyzeral pravý. Teraz sa neviem prihlásiť a drak je preč." }
-          - { speaker: otec, text: "Taký profil si vyrobí hocikto. Niekto má tvoje heslo. Nehanbi sa, vyriešime to spolu." }
+          - { speaker: otec, text: "Taký profil si vyrobí hocikto. Ani pravý správca heslo nepýta." }
+          - { speaker: otec, text: "Niekto má tvoje heslo. Nehanbi sa, vyriešime to spolu." }
           - { speaker: mama, text: "Zmeníme heslo a napíšeme podpore priamo v aplikácii hry." }
         calm: Toto sa môže stať komukoľvek. Hneď to povedz dospelému a spolu heslo zmeňte.
       - id: ask-admin
