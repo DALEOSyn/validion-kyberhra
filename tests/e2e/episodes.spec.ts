@@ -4,7 +4,7 @@ import { loadContent } from '../../scripts/lib/content.ts';
 import type { Beat, Episode } from '../../src/content/schema.ts';
 import { maxStars } from '../../src/engine/scoring.ts';
 import { displayOrder } from '../../src/engine/flow.ts';
-import { axe } from './play.ts';
+import { axe, clue, expectNoAnswerLeak } from './play.ts';
 
 /**
  * „Môj prvý telefón“ (rework, package C): Kubo's first week. Every beat type on its best path, the retry paths, the
@@ -55,7 +55,8 @@ async function playBeat(page: Page, b: Beat) {
       break;
     }
     case 'clues':
-      for (const l of b.evidence.lines) for (const s of l.segments) if (s.clue) await page.locator(`[data-clue="${s.clue.id}"]`).click();
+      await expectNoAnswerLeak(page, b.evidence);
+      for (const l of b.evidence.lines) for (const s of l.segments) if (s.clue) await page.locator(clue(b.evidence, s.clue.id)).click();
       break;
     case 'swipe':
       for (const [i, it] of b.items.entries()) {
@@ -195,7 +196,7 @@ test('day 3: a personal word weakens the password; the clue scan can be revealed
   await open(page, e.id);
   await playBeat(page, e.beats[0] as Beat);
   await page.getByRole('button', { name: 'Ukáž mi stopy' }).click();
-  await expect(page.locator('[data-clue][aria-pressed="true"]')).toHaveCount(4);
+  await expect(page.locator('.evidence .tap[aria-pressed="true"]')).toHaveCount(4);
   await expect(page.locator('.clue-list li')).toHaveCount(4);
   await next(page).click();
   for (const b of e.beats.slice(2, 4)) await playBeat(page, b);

@@ -2,8 +2,18 @@ import { expect, test, type Page } from '@playwright/test';
 import { resolve } from 'node:path';
 import { loadContent } from '../../scripts/lib/content.ts';
 import { displayOrder } from '../../src/engine/flow.ts';
-import { axe, playBestPath } from './play.ts';
+import { axe, clue, playBestPath } from './play.ts';
 import { startOwnServer } from './own-server.ts';
+
+const loaded = loadContent(resolve(import.meta.dirname, '../../content'));
+/** Evidence of a case, for the clue selectors (the DOM does not tell clues from decoys). */
+const ev = (caseId: string) => {
+  const c = loaded.content?.cases[caseId];
+  if (!c) throw new Error(`${caseId} missing`);
+  return c.evidence;
+};
+/** Content id of the first clue of a case. */
+const firstClue = (caseId: string) => ev(caseId).flatMap((e) => e.lines.flatMap((l) => l.segments.flatMap((sg) => (sg.clue ? [sg.clue.id] : []))))[0] ?? '';
 
 const consoleErrors = new WeakMap<Page, string[]>();
 
@@ -43,7 +53,7 @@ test('J1 "Drak zadarmo" plays from the start screen to the closed case file', as
   await expect(page.locator('.tip')).toContainText('Toto samo osebe stopa nie je');
   // the sender is the worked example from the brief (pre_found), so the count starts at 1
   await expect(page.getByTestId('clue-count')).toHaveText('1/5');
-  for (const id of ['prize', 'hurry', 'link']) await page.locator(`[data-clue="${id}"]`).click();
+  for (const id of ['prize', 'hurry', 'link']) await page.locator(clue(ev('j1-drak-zadarmo'), id)).click();
   await expect(page.getByTestId('clue-count')).toHaveText('4/5');
   await axe(page);
 
@@ -97,7 +107,7 @@ test('help is reachable from every screen and returns to the same place', async 
   await page.locator('[data-track="junior"]').click();
   await page.locator('[data-case="j1-drak-zadarmo"]').click();
   await page.getByRole('button', { name: 'Vziať lupu' }).click();
-  await page.locator('[data-clue="sender"]').click();
+  await page.locator(clue(ev('j1-drak-zadarmo'), 'sender')).click();
   await page.getByRole('button', { name: 'Pomoc' }).click();
   await expect(page.getByText('116 111').first()).toBeVisible();
   await page.getByRole('button', { name: 'Späť do hry' }).click();
@@ -185,8 +195,7 @@ test('after a clue tap the hint and the count are on screen without scrolling (Q
       await page.locator('section.screen .btn').last().click();
     }
     await page.locator('section.screen .btn').first().click();
-    const clue = page.locator('[data-clue]').first();
-    await clue.click();
+    await page.locator(clue(ev(caseId), firstClue(caseId))).click();
     await expect(page.locator('.scan-bar .tip')).toBeInViewport({ ratio: 1 });
     await expect(page.getByTestId('clue-count')).toBeInViewport();
     await expect(page.getByTestId('clue-count')).toHaveText(/^1\//);
@@ -229,7 +238,7 @@ test('leaving a case mid-play asks first, with the Úvod button and with browser
   await page.locator('[data-track="junior"]').click();
   await page.locator('[data-case="j1-drak-zadarmo"]').click();
   await page.getByRole('button', { name: 'Vziať lupu' }).click();
-  await page.locator('[data-clue="sender"]').click();
+  await page.locator(clue(ev('j1-drak-zadarmo'), 'sender')).click();
 
   await page.goBack();
   await expect(page.getByRole('alertdialog')).toBeVisible();
@@ -240,7 +249,7 @@ test('leaving a case mid-play asks first, with the Úvod button and with browser
   // QA F17: the dialog is modal (the case behind it is inert) and Escape means "Zostať"
   await page.getByRole('button', { name: 'Úvod' }).click();
   await expect(page.getByRole('alertdialog')).toHaveAttribute('aria-modal', 'true');
-  expect(await page.locator('[data-clue]').first().evaluate((el) => el.closest('[inert]') !== null)).toBe(true);
+  expect(await page.locator('.evidence .tap').first().evaluate((el) => el.closest('[inert]') !== null)).toBe(true);
   await page.keyboard.press('Escape');
   await expect(page.getByRole('alertdialog')).toHaveCount(0);
   await expect(page.getByRole('button', { name: 'Úvod' })).toBeFocused();
@@ -268,7 +277,7 @@ test('teen track renders in its own theme and plays T1 to the debrief', async ({
   await page.getByRole('button', { name: 'Otvoriť spis' }).click();
   await page.getByRole('button', { name: 'Tip' }).click();
   await expect(page.locator('.tip')).toContainText('Dôkaz A');
-  for (const id of ['pay', 'noexp', 'account', 'forward', 'login']) await page.locator(`[data-clue="${id}"]`).click();
+  for (const id of ['pay', 'noexp', 'account', 'forward', 'login']) await page.locator(clue(ev('t1-lahka-brigada'), id)).click();
   await axe(page);
   await page.getByRole('button', { name: 'Rozhodnúť' }).click();
   await page.locator('[data-option="refuse"]').click();
@@ -340,7 +349,6 @@ test('works offline after the first load', async ({ page, context, browserName }
 });
 
 // Every case's best path, data-driven from content/ (sceptic 13e).
-const loaded = loadContent(resolve(import.meta.dirname, '../../content'));
 for (const t of loaded.content?.tracks ?? []) {
   for (const id of t.cases) {
     const c = loaded.content?.cases[id];
@@ -383,7 +391,7 @@ test('decision options: seeded order on the first play, letters A–D follow it,
   const isBest = (o: { outcome: string }) => o.outcome === 'best';
   const toDecision = async () => {
     await page.getByRole('button', { name: c.intro.button, exact: true }).click();
-    for (const ev of c.evidence) for (const l of ev.lines) for (const sg of l.segments) if (sg.clue && !c.scan.pre_found.includes(sg.clue.id)) await page.locator(`[data-clue="${sg.clue.id}"]`).click();
+    for (const ev of c.evidence) for (const l of ev.lines) for (const sg of l.segments) if (sg.clue && !c.scan.pre_found.includes(sg.clue.id)) await page.locator(clue(c.evidence, sg.clue.id)).click();
     await page.getByRole('button', { name: c.scan.button, exact: true }).click();
   };
   const shown = () => page.locator('[data-option]').evaluateAll((els) => els.map((e) => `${e.querySelector('.k')?.textContent ?? ''}:${e.getAttribute('data-option') ?? ''}`));

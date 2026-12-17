@@ -153,6 +153,44 @@ describe('flow', () => {
     expect(new Set(main.map((m) => m.slot)).size).toBeGreaterThanOrEqual(3);
   });
 
+  it('answer order on the first play: within each track the key option never sits in one slot 3 times in a row, nor last in over half the steps', () => {
+    if (!content) throw new Error('content missing');
+    // Every answered step in play order: recall, decision, verify per case; choice and teach questions per episode.
+    const report: string[] = [];
+    for (const t of content.tracks) {
+      const steps: { id: string; slot: number; last: boolean }[] = [];
+      const push = <T,>(id: string, o: T[], isKey: (x: T) => boolean) => steps.push({ id, slot: o.findIndex(isKey), last: isKey(o.at(-1) as T) });
+      for (const itemId of t.cases) {
+        const c = content.cases[itemId];
+        if (c) {
+          if (c.recall) push(`${c.id}:recall`, displayOrder(c.recall.options, c.id, 'recall', 0, (x) => x.correct), (x) => x.correct);
+          push(`${c.id}:decision`, displayOrder(c.decision.options, c.id, 'decision', 0, (x) => x.outcome === 'best'), (x) => x.outcome === 'best');
+          if (c.verify) push(`${c.id}:verify`, displayOrder(c.verify.options, c.id, 'verify', 0, (x) => x.outcome === 'best'), (x) => x.outcome === 'best');
+          continue;
+        }
+        const e = content.episodes[itemId];
+        if (!e) throw new Error(`${t.id}: ${itemId} missing`);
+        e.beats.forEach((b, i) => {
+          if (b.type === 'choice') push(`${e.id}:b${i}`, displayOrder(b.options, e.id, `b${i}`, 0, (x) => x.outcome === 'best'), (x) => x.outcome === 'best');
+          if (b.type === 'teach') b.questions.forEach((q, k) => push(`${e.id}:b${i}-q${k}`, displayOrder(q.options, e.id, `b${i}-q${k}`, 0, (x) => x.correct), (x) => x.correct));
+        });
+      }
+      expect(steps.length, t.id).toBeGreaterThan(3);
+      for (let k = 2; k < steps.length; k++) {
+        const [a, b, c] = [steps[k - 2], steps[k - 1], steps[k]];
+        if (a && b && c && a.slot === b.slot && b.slot === c.slot) report.push(`${t.id}: slot ${c.slot + 1} three times in a row (${a.id}, ${b.id}, ${c.id})`);
+      }
+      const last = steps.filter((s) => s.last).length;
+      if (last > steps.length / 2) report.push(`${t.id}: key option last in ${last} of ${steps.length} steps`);
+    }
+    // Known content finding (2026-12-17, reported to Roman, content not changed in this PR): the family track's
+    // first four choices all show the best option in slot 1. Empty this list once the content or seeds are adjusted.
+    expect(report).toEqual([
+      'telefon: slot 1 three times in a row (d1-zamok:b3, d1-zamok:b5, d2-krystaly-zadarmo:b2)',
+      'telefon: slot 1 three times in a row (d1-zamok:b5, d2-krystaly-zadarmo:b2, d3-nezname-cislo:b3)',
+    ]);
+  });
+
   it('lock-up: places by rank, treats equal ranks as interchangeable, counts errors and distractors', () => {
     const l = {
       steps: [

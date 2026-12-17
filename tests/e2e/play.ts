@@ -1,12 +1,47 @@
 import { expect, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
-import type { Case } from '../../src/content/schema.ts';
+import type { Case, Evidence } from '../../src/content/schema.ts';
 
 /** axe-core WCAG 2.1 AA check, after the stamp and clue animations have finished. */
 export async function axe(page: Page) {
   await page.waitForFunction(() => document.getAnimations().every((a) => a.playState !== 'running'));
   const r = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
   expect(r.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`)).toEqual([]);
+}
+
+/**
+ * Selector of a clue button by its content id. The DOM keeps clues and decoys indistinguishable (neutral `data-seg`
+ * position ids), so the tests look the position up in the content YAML.
+ */
+export function clue(evidence: Evidence | readonly Evidence[], id: string): string {
+  const list: readonly Evidence[] = 'lines' in evidence ? [evidence] : evidence;
+  for (const [i, ev] of list.entries())
+    for (const [li, l] of ev.lines.entries())
+      for (const [si, sg] of l.segments.entries()) if (sg.clue?.id === id) return `.evidence [data-seg="${i}-${li}-${si}"]`;
+  throw new Error(`clue ${id} not in the evidence`);
+}
+
+/**
+ * Answer-leak check (before any tap): every clue and decoy button has the same attribute names and values, apart
+ * from the neutral `data-seg` position id. `pre` are clues already marked found by the brief (they show as tapped).
+ */
+export async function expectNoAnswerLeak(page: Page, evidence: Evidence | readonly Evidence[], pre: readonly string[] = []) {
+  const list: readonly Evidence[] = 'lines' in evidence ? [evidence] : evidence;
+  const skip = new Set(pre.map((id) => clue(list, id)));
+  const decoys = list.flatMap((ev) => ev.lines.flatMap((l) => l.segments.filter((sg) => sg.decoy))).length;
+  const taps = page.locator('.evidence .tap');
+  const n = await taps.count();
+  const seen = new Map<string, string>();
+  for (let k = 0; k < n; k++) {
+    const t = taps.nth(k);
+    const seg = await t.getAttribute('data-seg');
+    if (skip.has(`.evidence [data-seg="${seg}"]`)) continue;
+    const attrs = await t.evaluate((el) => [...el.attributes].filter((a) => a.name !== 'data-seg').map((a) => `${a.name}=${a.value}`).sort().join(' '));
+    seen.set(attrs, seg ?? '');
+    expect(seg).toMatch(/^\d+-\d+-\d+$/);
+  }
+  expect([...seen.keys()]).toEqual(['aria-pressed=false class=tap type=button']);
+  expect(n).toBeGreaterThanOrEqual(decoys + 1);
 }
 
 /** Plays an open case on its best path, from the case card click to the first debrief page (all stars). */
@@ -18,7 +53,8 @@ export async function playBestPath(page: Page, c: Case) {
     await page.getByRole('button', { name: c.recall.button, exact: true }).click();
   }
   await page.getByRole('button', { name: c.intro.button, exact: true }).click();
-  for (const ev of c.evidence) for (const l of ev.lines) for (const sg of l.segments) if (sg.clue && !c.scan.pre_found.includes(sg.clue.id)) await page.locator(`[data-clue="${sg.clue.id}"]`).click();
+  await expectNoAnswerLeak(page, c.evidence, c.scan.pre_found);
+  for (const ev of c.evidence) for (const l of ev.lines) for (const sg of l.segments) if (sg.clue && !c.scan.pre_found.includes(sg.clue.id)) await page.locator(clue(c.evidence, sg.clue.id)).click();
   await page.getByRole('button', { name: c.scan.button, exact: true }).click();
 
   const best = c.decision.options.find((o) => o.outcome === 'best');
