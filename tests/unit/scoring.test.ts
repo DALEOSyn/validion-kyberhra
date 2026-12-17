@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { resolve } from 'node:path';
 import { loadContent } from '../../scripts/lib/content.ts';
 import { beatMaxDecoys, computeStars, decoyCount, defaultMaxDecoys, emptyRun, episodeStars, maxStars, rankFor, ruleLabel, scoredBeats } from '../../src/engine/scoring.ts';
-import { checkPassword, clueIds, emptyLockUp, firstStage, inProgress, nextAllowed, nextEpisodeStage, nextStage, displayOrder, firstPlaySlots, optionSeed, passwordLevel, pinAttempt, seededShuffle, slotKey, shuffledOrder, stagesFor, tapLockUp, type EpisodeStage } from '../../src/engine/flow.ts';
+import { answerSteps, checkPassword, clueIds, emptyLockUp, firstStage, inProgress, nextAllowed, nextEpisodeStage, nextStage, displayOrder, firstPlaySlots, optionSeed, passwordLevel, pinAttempt, replaySlot, seededShuffle, slotKey, shuffledOrder, stagesFor, tapLockUp, type EpisodeStage } from '../../src/engine/flow.ts';
 
 const content = loadContent(resolve(import.meta.dirname, '../../content')).content;
 const j1 = content?.cases['j1-drak-zadarmo'];
@@ -120,17 +120,56 @@ describe('flow', () => {
     const first = displayOrder(opts, 't1', 'decision', 0, isKey);
     expect(first).toEqual(displayOrder(opts, 't1', 'decision', 0, isKey));
     const slots: number[] = [];
-    for (let plays = 0; plays < 8; plays++) {
+    for (let plays = 0; plays < 9; plays++) {
       const o = displayOrder(opts, 't1', 'decision', plays, isKey);
       expect(o.map((x) => x.id).sort()).toEqual(['a', 'b', 'best', 'c']);
       slots.push(o.findIndex(isKey));
     }
-    // consecutive plays never show the best option in the same slot, and 4 plays visit all 4 slots
+    // consecutive plays never show the best option in the same slot, and every 4 replays visit all 4 slots
     for (let k = 1; k < slots.length; k++) expect(slots[k]).not.toBe(slots[k - 1]);
-    expect(new Set(slots.slice(0, 4)).size).toBe(4);
+    expect(new Set(slots.slice(1, 5)).size).toBe(4);
+    expect(new Set(slots.slice(5, 9)).size).toBe(4);
     expect(displayOrder(opts, 't1', 'decision', 1, isKey)).not.toEqual(first);
-    // the step is part of the seed; without a key it is a plain seeded shuffle
-    expect(displayOrder(opts, 't1', 'verify', 0)).toEqual(seededShuffle(opts, 't1|verify|0'));
+    // the step is part of the seed; without a key it is a seeded shuffle
+    const plain = seededShuffle(opts, 't1|verify|0');
+    expect(displayOrder(opts, 't1', 'verify', 0)).toEqual(plain.every((x, i) => x === opts[i]) ? [...plain.slice(1), plain[0]] : plain);
+  });
+
+  it('answer order on replays: the key never stays put and does not just step one slot on', () => {
+    for (const n of [3, 4]) {
+      const steps = new Set<number>();
+      for (const item of ['a1', 'b2', 'c3', 'd4']) {
+        for (let first = 0; first < n; first++) {
+          let prev = first;
+          for (let plays = 1; plays <= 4 * n + 1; plays++) {
+            const s = replaySlot(n, first, item, 'decision', plays);
+            expect(s).toBeGreaterThanOrEqual(0);
+            expect(s).toBeLessThan(n);
+            expect(s, `${item} n=${n} first=${first} plays=${plays}`).not.toBe(prev);
+            steps.add((s - prev + n) % n);
+            prev = s;
+          }
+        }
+      }
+      // the move from one play to the next is not a fixed +1
+      expect(steps.size).toBeGreaterThan(1);
+    }
+    expect(replaySlot(2, 1, 'x', 'decision', 3)).toBe(0);
+    expect(replaySlot(4, 2, 'x', 'decision', 0)).toBe(2);
+    expect(replaySlot(4, 2, 'x', 'decision', 1_000_000)).toBeLessThan(4);
+  });
+
+  it('answer order: with 3+ options the display order is never the YAML order', () => {
+    const opts = ['a', 'b', 'c', 'd'];
+    for (let k = 0; k < 200; k++) {
+      for (const n of [3, 4]) {
+        const o = opts.slice(0, n);
+        for (let slot = 0; slot < n; slot++) {
+          expect(displayOrder(o, `x${k}`, 'decision', k % 5, (x) => x === o[slot], slot)).not.toEqual(o);
+        }
+        expect(displayOrder(o, `x${k}`, 'verify', k % 5)).not.toEqual(o);
+      }
+    }
   });
 
   // First-play key slots of every track, as the app computes them (`FIRST_SLOTS` in src/app.tsx).
@@ -159,7 +198,8 @@ describe('flow', () => {
       });
     }
     expect(main.length).toBe(13);
-    // In the YAML the best option is last in all 13 main decisions; on screen at most a third may stay last.
+    // Writers tend to list the best option last in the YAML (not checked here, the content may change), so the
+    // screen must not keep that pattern: whatever the YAML order, at most a third of the main decisions show it last.
     expect(main.filter((m) => m.last).length).toBeLessThanOrEqual(Math.floor(main.length / 3));
     expect(new Set(main.map((m) => m.slot)).size).toBeGreaterThanOrEqual(3);
   });
@@ -169,10 +209,10 @@ describe('flow', () => {
     // Every answered step in play order: recall, decision, verify per case; choice, PIN and teach questions per episode.
     const report: string[] = [];
     for (const t of content.tracks) {
-      const steps: { id: string; slot: number; last: boolean }[] = [];
+      const steps: { id: string; slot: number; last: boolean; yaml: boolean }[] = [];
       const push = <T,>(itemId: string, step: string, options: readonly T[], isKey: (x: T) => boolean) => {
         const o = first(options, itemId, step, isKey);
-        steps.push({ id: `${itemId}:${step}`, slot: o.findIndex(isKey), last: isKey(o.at(-1) as T) });
+        steps.push({ id: `${itemId}:${step}`, slot: o.findIndex(isKey), last: isKey(o.at(-1) as T), yaml: options.length >= 3 && o.every((x, i) => x === options[i]) });
       };
       for (const itemId of t.cases) {
         const c = content.cases[itemId];
@@ -199,6 +239,13 @@ describe('flow', () => {
       }
       const last = steps.filter((s) => s.last).length;
       if (last > steps.length / 2) report.push(`${t.id}: key option last in ${last} of ${steps.length} steps`);
+      // no visible cycle: the slots are not (k + c) mod n for every step k, for any start c
+      for (let c = 0; c < 4; c++) {
+        const counts = answerSteps(t, content.cases, content.episodes).map((s) => s.count);
+        if (steps.every((s, k) => s.slot === (k + c) % (counts[k] ?? 1))) report.push(`${t.id}: slots cycle (k + ${c}) mod n`);
+      }
+      // the YAML order is never the display order on the first play (steps with 3+ options)
+      for (const s of steps) if (s.yaml) report.push(`${t.id}: ${s.id} shows the YAML order`);
     }
     expect(report).toEqual([]);
   });

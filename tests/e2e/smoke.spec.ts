@@ -407,9 +407,14 @@ test('decision options: seeded order on the first play, letters A–D follow it,
   await toDecision();
   const first = expected(0);
   expect(await shown()).toEqual(first);
-  // the YAML order is not the display order here, and the best option is not last
+  // a screen reader hears the letter that „Správne je B“ refers to, once (the visible letter is aria-hidden)
+  for (const [i, shownId] of first.map((x) => x.slice(2)).entries()) {
+    const text = c.decision.options.find((x) => x.id === shownId)?.text ?? '';
+    await expect(page.locator(`[data-option="${shownId}"]`)).toHaveAccessibleName(`${'ABCD'[i]}: ${text}`);
+  }
+  // the YAML order is not the display order, and the best option sits in its balanced first-play slot
   expect(first.map((x) => x.slice(2))).not.toEqual(c.decision.options.map((o) => o.id));
-  expect(first.at(-1)?.slice(2)).not.toBe(c.decision.options.find(isBest)?.id);
+  expect(first[slot ?? -1]?.slice(2)).toBe(c.decision.options.find(isBest)?.id);
 
   await page.goto('./');
   await page.locator('[data-track="junior"]').click();

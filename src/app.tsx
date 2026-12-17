@@ -16,10 +16,10 @@ import { StartScreen } from './ui/StartScreen.tsx';
 import { currentWallpaper, TrackScreen } from './ui/TrackScreen.tsx';
 import { setSound } from './ui/sound.ts';
 
-/** Neutral game title on the start screen; each track keeps its own name and look inside it. */
 /** First-play slot of every step's key option, per track (balanced from content, see `firstPlaySlots`). */
 const FIRST_SLOTS = new Map(content.tracks.map((t) => [t.id, firstPlaySlots(t, content.cases, content.episodes)]));
 
+/** Neutral game title on the start screen; each track keeps its own name and look inside it. */
 export const START_TITLE = 'Validko · internetové prípady';
 
 type Screen =

@@ -44,6 +44,7 @@ function DecisionStep({ decision, options, cast, onChoose }: { decision: Decisio
             <span class="k" aria-hidden="true">
               {LETTERS[i]}
             </span>
+            <span class="sr-only">{LETTERS[i]}: </span>
             <span>{o.text}</span>
           </button>
         ))}
@@ -349,6 +350,7 @@ function RecallStep({ recall, options, onNext }: { recall: Recall; options: Reca
             <span class="k" aria-hidden="true">
               {LETTERS[i]}
             </span>
+            <span class="sr-only">{LETTERS[i]}: </span>
             <span>{o.text}</span>
           </button>
         ))}

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import type { WallpaperId } from '../content/ids.ts';
 import type { Beat, CastMember, PhoneView as PhoneViewData, ChoiceBeat, CluesBeat, Episode, Help, PasswordBeat, PinBeat, SceneBeat, SwipeBeat, TeachBeat, Track } from '../content/schema.ts';
 import { checkPassword, displayOrder, nextEpisodeStage, passwordLevel, pinAttempt, slotKey, type EpisodeStage, type PasswordCheck } from '../engine/flow.ts';
@@ -44,10 +44,10 @@ interface BeatProps<B extends Beat> {
 
 /** The options of one beat (or one teach question, `sub`) in display order, stable while the beat is shown. */
 function useOrder<T>(options: readonly T[], order: BeatProps<Beat>['order'], isKey: (o: T) => boolean): T[] {
-  // `isKey` only picks which option is the key one; it never changes while a beat is shown, so it is no dependency.
+  // Callers pass a stable `isKey` (a module constant or memoised), so the order stays the same while the beat is shown.
   return useMemo(
     () => displayOrder(options, order.itemId, order.step, order.plays, isKey, order.firstSlots?.get(slotKey(order.itemId, order.step))),
-    [options, order.itemId, order.step, order.plays, order.firstSlots],
+    [options, order.itemId, order.step, order.plays, order.firstSlots, isKey],
   );
 }
 
@@ -148,6 +148,7 @@ function ChoiceStep({ b, cast, wallpaper, onDone, order }: BeatProps<ChoiceBeat>
               <span class="k" aria-hidden="true">
                 {LETTERS[i]}
               </span>
+              <span class="sr-only">{LETTERS[i]}: </span>
               <span>{o.text}</span>
               {done && <span class="quiz-mark">✗ Už vyskúšané</span>}
             </button>
@@ -300,7 +301,8 @@ function SwipeStep({ b, wallpaper, onDone }: BeatProps<SwipeBeat>) {
 function PinStep({ b, cast, wallpaper, onDone, order }: BeatProps<PinBeat>) {
   // The PINs are independent picks, not a sequence: they are shuffled like any answer options, the first strong PIN
   // (not in `guesses`) taking the key slot.
-  const options = useOrder(b.options, order, (o) => !b.guesses.includes(o.code));
+  const opensLock = useCallback((o: PinBeat['options'][number]) => !b.guesses.includes(o.code), [b.guesses]);
+  const options = useOrder(b.options, order, opensLock);
   const [first, setFirst] = useState<string | null>(null);
   const [tried, setTried] = useState<string[]>([]);
   const [pick, setPick] = useState<string | null>(null);
@@ -409,6 +411,7 @@ function PinStep({ b, cast, wallpaper, onDone, order }: BeatProps<PinBeat>) {
               <span class="k" aria-hidden="true">
                 {LETTERS[i]}
               </span>
+              <span class="sr-only">{LETTERS[i]}: </span>
               <span>{o.label}</span>
               {done && <span class="quiz-mark">✗ Už vyskúšané</span>}
             </button>
@@ -570,6 +573,7 @@ function TeachStep({ b, cast, onDone, order }: BeatProps<TeachBeat>) {
             <span class="k" aria-hidden="true">
               {LETTERS[k]}
             </span>
+            <span class="sr-only">{LETTERS[k]}: </span>
             <span>{o.text}</span>
             {picked !== null && o.correct && <span class="quiz-mark">✓ Správna odpoveď</span>}
             {picked === o.id && !o.correct && <span class="quiz-mark">✗ Tvoja odpoveď</span>}
