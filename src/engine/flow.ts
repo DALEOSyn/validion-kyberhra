@@ -36,25 +36,68 @@ export function clueIds(c: Case): string[] {
   return out;
 }
 
+/** A small deterministic PRNG (FNV-1a hash of the seed, then a 32-bit mixer), values in [0, 1). */
+function seededRandom(seed: string): () => number {
+  let h = 2166136261;
+  for (let i = 0; i < seed.length; i++) h = Math.imul(h ^ seed.charCodeAt(i), 16777619);
+  return () => {
+    h = Math.imul(h ^ (h >>> 15), 2246822507);
+    h = Math.imul(h ^ (h >>> 13), 3266489909);
+    h ^= h >>> 16;
+    return (h >>> 0) / 4294967296;
+  };
+}
+
+/** Deterministic Fisher-Yates shuffle: the same seed always gives the same order; every item is kept. Pure. */
+export function seededShuffle<T>(items: readonly T[], seed: string): T[] {
+  const out = [...items];
+  if (out.length < 2) return out;
+  const rand = seededRandom(seed);
+  for (let i = out.length - 1; i > 0; i--) {
+    const j = Math.floor(rand() * (i + 1));
+    [out[i], out[j]] = [out[j] as T, out[i] as T];
+  }
+  return out;
+}
+
+/**
+ * Seed for the display order of answer options (plan package 1 „Fair answer order“): the case or episode id and the
+ * step (e.g. `decision`, `verify`, `recall`, `b3`, `b5-q1`), plus how many times the player has finished the case.
+ */
+export function optionSeed(itemId: string, step: string, plays: number): string {
+  return `${itemId}|${step}|${plays}`;
+}
+
+/**
+ * Answer options in display order for one step. Pure; the UI memoises it so the order is stable within a play.
+ *
+ * The YAML order is never the display order. On the first play (`plays` 0) the order depends only on the case and the
+ * step, so a whole class sees the same order (the projector vote). The `key` option (the best or correct one) gets a
+ * seeded slot that moves one place on every replay, so a replay never shows it where the previous play did (with 2+
+ * options) and over `n` replays it visits every slot; the other options are shuffled with a seed that includes `plays`.
+ * Without a key item (no match) it is a plain seeded shuffle.
+ */
+export function displayOrder<T>(options: readonly T[], itemId: string, step: string, plays: number, isKey?: (o: T) => boolean): T[] {
+  const n = options.length;
+  const k = isKey ? options.findIndex(isKey) : -1;
+  if (n < 2 || k < 0) return seededShuffle(options, optionSeed(itemId, step, plays));
+  const rest = seededShuffle(
+    options.filter((_, i) => i !== k),
+    optionSeed(itemId, step, plays),
+  );
+  const base = Math.floor(seededRandom(`${itemId}|${step}|slot`)() * n);
+  const slot = (base + Math.max(0, Math.floor(plays))) % n;
+  rest.splice(slot, 0, options[k] as T);
+  return rest;
+}
+
 /**
  * Deterministic shuffle (seeded by the case id) that never returns the original order, so the lock-up puzzle
  * is the same for a whole class and is never solved before it starts.
  */
 export function shuffledOrder<T>(items: T[], seed: string): T[] {
   if (items.length < 2) return [...items];
-  let h = 2166136261;
-  for (let i = 0; i < seed.length; i++) h = Math.imul(h ^ seed.charCodeAt(i), 16777619);
-  const rand = () => {
-    h = Math.imul(h ^ (h >>> 15), 2246822507);
-    h = Math.imul(h ^ (h >>> 13), 3266489909);
-    h ^= h >>> 16;
-    return (h >>> 0) / 4294967296;
-  };
-  const out = [...items];
-  for (let i = out.length - 1; i > 0; i--) {
-    const j = Math.floor(rand() * (i + 1));
-    [out[i], out[j]] = [out[j] as T, out[i] as T];
-  }
+  const out = seededShuffle(items, seed);
   if (out.every((x, i) => x === items[i])) out.push(out.shift() as T);
   return out;
 }

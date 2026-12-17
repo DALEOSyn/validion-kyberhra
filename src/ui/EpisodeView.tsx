@@ -1,8 +1,8 @@
-import { useEffect, useRef, useState } from 'preact/hooks';
+import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import type { WallpaperId } from '../content/ids.ts';
 import type { Beat, CastMember, PhoneView as PhoneViewData, ChoiceBeat, CluesBeat, Episode, Help, PasswordBeat, PinBeat, SceneBeat, SwipeBeat, TeachBeat, Track } from '../content/schema.ts';
-import { checkPassword, nextEpisodeStage, passwordLevel, pinAttempt, type EpisodeStage, type PasswordCheck } from '../engine/flow.ts';
-import { isTrackComplete, recordCase, trackStars, type Progress } from '../engine/progress.ts';
+import { checkPassword, displayOrder, nextEpisodeStage, passwordLevel, pinAttempt, type EpisodeStage, type PasswordCheck } from '../engine/flow.ts';
+import { isTrackComplete, recordCase, timesPlayed, trackStars, type Progress } from '../engine/progress.ts';
 import { beatMaxDecoys, episodeStars, maxStars, rankFor } from '../engine/scoring.ts';
 import { Dialogue } from './CaseView.tsx';
 import { Evidence, type TapResult } from './Evidence.tsx';
@@ -35,7 +35,18 @@ interface BeatProps<B extends Beat> {
   wallpaper: WallpaperId;
   /** Ends the beat. `scored` is the star result of a scored beat (first try), undefined for a scene. */
   onDone: (scored?: boolean) => void;
+  /** Seeds the display order of this beat's answer options: episode id, beat step (`b<index>`), finished plays. */
+  order: { itemId: string; step: string; plays: number };
 }
+
+/** The options of one beat (or one teach question, `sub`) in display order, stable while the beat is shown. */
+function useOrder<T>(options: readonly T[], order: BeatProps<Beat>['order'], isKey: (o: T) => boolean): T[] {
+  // `isKey` only picks which option is the key one; it never changes while a beat is shown, so it is no dependency.
+  return useMemo(() => displayOrder(options, order.itemId, order.step, order.plays, isKey), [options, order.itemId, order.step, order.plays]);
+}
+
+const isBestChoice = (o: ChoiceBeat['options'][number]) => o.outcome === 'best';
+const isCorrect = (o: { correct: boolean }) => o.correct;
 
 function Setting({ text }: { text?: string | undefined }) {
   return text ? <p class="scene-setting">{text}</p> : null;
@@ -67,7 +78,8 @@ function SceneStep({ b, cast, wallpaper, onDone }: BeatProps<SceneBeat>) {
 }
 
 /** A choice: a pick that is not best plays its result and lets the player try again; the first pick scores. */
-function ChoiceStep({ b, cast, wallpaper, onDone }: BeatProps<ChoiceBeat>) {
+function ChoiceStep({ b, cast, wallpaper, onDone, order }: BeatProps<ChoiceBeat>) {
+  const options = useOrder(b.options, order, isBestChoice);
   const [tried, setTried] = useState<string[]>([]);
   const [shown, setShown] = useState<string | null>(null);
   const nextRef = useRef<HTMLButtonElement>(null);
@@ -123,10 +135,10 @@ function ChoiceStep({ b, cast, wallpaper, onDone }: BeatProps<ChoiceBeat>) {
       </div>
       <p class="question">{b.question}</p>
       <div class="choices">
-        {b.options.map((o, i) => {
+        {options.map((o, i) => {
           const done = tried.includes(o.id);
           return (
-            <button key={o.id} type="button" class={`choice${done ? ' wrong' : ''}`} data-choice={o.id} aria-disabled={done} ref={i === b.options.findIndex((x) => !tried.includes(x.id)) ? firstRef : undefined} onClick={() => !done && pick(o.id)}>
+            <button key={o.id} type="button" class={`choice${done ? ' wrong' : ''}`} data-choice={o.id} aria-disabled={done} ref={i === options.findIndex((x) => !tried.includes(x.id)) ? firstRef : undefined} onClick={() => !done && pick(o.id)}>
               <span class="k" aria-hidden="true">
                 {LETTERS[i]}
               </span>
@@ -279,7 +291,10 @@ function SwipeStep({ b, wallpaper, onDone }: BeatProps<SwipeBeat>) {
 }
 
 /** PIN game: pick a PIN, then the guesser tries codes on the lock screen. A weak PIN opens; pick again. */
-function PinStep({ b, cast, wallpaper, onDone }: BeatProps<PinBeat>) {
+function PinStep({ b, cast, wallpaper, onDone, order }: BeatProps<PinBeat>) {
+  // The PINs are independent picks, not a sequence: they are shuffled like any answer options, the first strong PIN
+  // (not in `guesses`) taking the key slot.
+  const options = useOrder(b.options, order, (o) => !b.guesses.includes(o.code));
   const [first, setFirst] = useState<string | null>(null);
   const [tried, setTried] = useState<string[]>([]);
   const [pick, setPick] = useState<string | null>(null);
@@ -367,7 +382,7 @@ function PinStep({ b, cast, wallpaper, onDone }: BeatProps<PinBeat>) {
       {b.prompt.length > 0 && <Dialogue lines={b.prompt} cast={cast} />}
       <p class="question">{b.question}</p>
       <div class="choices pin-options">
-        {b.options.map((o, i) => {
+        {options.map((o, i) => {
           const done = tried.includes(o.id);
           return (
             <button
@@ -376,7 +391,7 @@ function PinStep({ b, cast, wallpaper, onDone }: BeatProps<PinBeat>) {
               class={`choice${done ? ' wrong' : ''}`}
               data-pin={o.id}
               aria-disabled={done}
-              ref={i === b.options.findIndex((x) => !tried.includes(x.id)) ? firstOptRef : undefined}
+              ref={i === options.findIndex((x) => !tried.includes(x.id)) ? firstOptRef : undefined}
               onClick={() => {
                 if (done) return;
                 if (first === null) setFirst(o.id);
@@ -506,13 +521,16 @@ function PasswordStep({ b, cast, onDone }: BeatProps<PasswordBeat>) {
 }
 
 /** The hero teaches someone: the student asks, the player picks the hero's answer. */
-function TeachStep({ b, cast, onDone }: BeatProps<TeachBeat>) {
+function TeachStep({ b, cast, onDone, order }: BeatProps<TeachBeat>) {
   const [i, setI] = useState(0);
+  // Each question has its own order (step `b<index>-q<question>`); "Správne je B" uses the displayed letters.
+  const orders = useMemo(() => b.questions.map((qq, k) => displayOrder(qq.options, order.itemId, `${order.step}-q${k}`, order.plays, isCorrect)), [b, order.itemId, order.step, order.plays]);
   const [answers, setAnswers] = useState<(string | null)[]>(() => b.questions.map(() => null));
   const nextRef = useRef<HTMLButtonElement>(null);
   const countRef = useRef<HTMLParagraphElement>(null);
   const q = b.questions[i];
-  if (!q) return null;
+  const options = orders[i];
+  if (!q || !options) return null;
   const picked = answers[i] ?? null;
   const right = q.options.find((o) => o.correct);
   const ok = picked !== null && picked === right?.id;
@@ -527,7 +545,7 @@ function TeachStep({ b, cast, onDone }: BeatProps<TeachBeat>) {
       <Dialogue key={i} lines={[{ speaker: b.student, text: q.question }]} cast={cast} />
       <p class="question">{b.question}</p>
       <div class="choices">
-        {q.options.map((o, k) => (
+        {options.map((o, k) => (
           <button
             key={o.id}
             type="button"
@@ -551,7 +569,7 @@ function TeachStep({ b, cast, onDone }: BeatProps<TeachBeat>) {
         ))}
       </div>
       <p class="tip" aria-live="polite">
-        {picked === null ? 'Vyber jednu odpoveď.' : `${ok ? 'Správne.' : `Tentoraz nie. Správne je ${LETTERS[q.options.findIndex((o) => o.correct)] ?? ''}.`} ${q.feedback}`}
+        {picked === null ? 'Vyber jednu odpoveď.' : `${ok ? 'Správne.' : `Tentoraz nie. Správne je ${LETTERS[options.findIndex((o) => o.correct)] ?? ''}.`} ${q.feedback}`}
       </p>
       {picked !== null && (
         <button type="button" class="btn" ref={nextRef} onClick={() => {
@@ -614,6 +632,8 @@ export function EpisodeView(props: Props) {
   const [stage, setStage] = useState<EpisodeStage>({ kind: 'beat', i: 0 });
   const [results, setResults] = useState<(boolean | undefined)[]>(() => e.beats.map(() => undefined));
   const [info, setInfo] = useState<{ stars: number; rankBefore: string; rankAfter: string } | null>(null);
+  // Finished plays when the episode opened: seeds the answer order for this whole play (plan package 1).
+  const [plays] = useState(() => timesPlayed(props.progress, e.id));
   const { busyRef } = props;
   if (busyRef) busyRef.current = stage.kind === 'beat' && results.some((r) => r !== undefined);
   useEffect(
@@ -655,7 +675,7 @@ export function EpisodeView(props: Props) {
             <li key={k} aria-hidden="true" class={`${k < stage.i ? 'done' : k === stage.i ? 'now' : ''}${x.type === 'scene' ? '' : ' star'}`} />
           ))}
         </ol>
-        <BeatStep key={stage.i} b={b} cast={track.cast} wallpaper={props.wallpaper} onDone={finishBeat} />
+        <BeatStep key={stage.i} b={b} cast={track.cast} wallpaper={props.wallpaper} onDone={finishBeat} order={{ itemId: e.id, step: `b${stage.i}`, plays }} />
       </section>
     );
   }

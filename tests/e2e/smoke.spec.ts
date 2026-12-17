@@ -1,6 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import { resolve } from 'node:path';
 import { loadContent } from '../../scripts/lib/content.ts';
+import { displayOrder } from '../../src/engine/flow.ts';
 import { axe, playBestPath } from './play.ts';
 import { startOwnServer } from './own-server.ts';
 
@@ -373,3 +374,41 @@ for (const t of loaded.content?.tracks ?? []) {
     });
   }
 }
+
+// Plan package 1 „Fair answer order“ (Roman, 2026-12-17): options appear in a seeded order, letters follow it, and a
+// replay („Hrať znova“) shows a new order.
+test('decision options: seeded order on the first play, letters A–D follow it, a replay shows a new order', async ({ page }) => {
+  const c = loaded.content?.cases['j1-drak-zadarmo'];
+  if (!c) throw new Error('j1 missing');
+  const isBest = (o: { outcome: string }) => o.outcome === 'best';
+  const toDecision = async () => {
+    await page.getByRole('button', { name: c.intro.button, exact: true }).click();
+    for (const ev of c.evidence) for (const l of ev.lines) for (const sg of l.segments) if (sg.clue && !c.scan.pre_found.includes(sg.clue.id)) await page.locator(`[data-clue="${sg.clue.id}"]`).click();
+    await page.getByRole('button', { name: c.scan.button, exact: true }).click();
+  };
+  const shown = () => page.locator('[data-option]').evaluateAll((els) => els.map((e) => `${e.querySelector('.k')?.textContent ?? ''}:${e.getAttribute('data-option') ?? ''}`));
+  const expected = (plays: number) => displayOrder(c.decision.options, c.id, 'decision', plays, isBest).map((o, i) => `${'ABCD'[i]}:${o.id}`);
+
+  await page.goto('./');
+  await page.locator('[data-track="junior"]').click();
+  await page.locator(`[data-case="${c.id}"]`).click();
+  await toDecision();
+  const first = expected(0);
+  expect(await shown()).toEqual(first);
+  // the YAML order is not the display order here, and the best option is not last
+  expect(first.map((x) => x.slice(2))).not.toEqual(c.decision.options.map((o) => o.id));
+  expect(first.at(-1)?.slice(2)).not.toBe(c.decision.options.find(isBest)?.id);
+
+  await page.goto('./');
+  await page.locator('[data-track="junior"]').click();
+  await page.locator(`[data-case="${c.id}"]`).click();
+  await playBestPath(page, c);
+  const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('stopa.progress.v1') ?? '{}') as { cases: Record<string, { plays?: number }> });
+  expect(saved.cases[c.id]?.plays).toBe(1);
+  for (const next of ['Stopy', 'Ak sa to už stalo', 'Stopa v príbehu']) await page.getByRole('button', { name: `Ďalej: ${next}` }).click();
+  await page.getByRole('button', { name: 'Hrať znova', exact: true }).click();
+  await toDecision();
+  const replay = expected(1);
+  expect(replay).not.toEqual(first);
+  expect(await shown()).toEqual(replay);
+});

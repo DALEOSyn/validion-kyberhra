@@ -36,6 +36,8 @@ export interface LoadResult {
   content: GameContent | null;
   sources: Source[];
   errors: string[];
+  /** Problems that do not fail the build (printed by `npm run validate`), e.g. `optionLengthWarnings`. */
+  warnings: string[];
   /** Every file read, for the dev server to watch. */
   files: string[];
 }
@@ -101,11 +103,68 @@ export function caseIssues(c: Case, track: Track | undefined, sources: Map<strin
     const opts = [...c.decision.options, ...(c.verify?.options ?? [])];
     if (!opts.some((o) => o.tells_adult && o.outcome !== 'bad')) out.push(`${where}: risk (${c.risk.join(', ')}) needs a best or ok option with tells_adult: true (Red Line 8)`);
   }
+  out.push(...adultOptionIssues(c));
   for (const dc of c.debrief.clues) if (dc.clue && !clueIds.includes(dc.clue)) out.push(`${where}: debrief clue "${dc.clue}" is not a clue id in the evidence`);
   if (c.trust_or_trap) {
     const kinds = new Set(c.trust_or_trap.items.map((i) => i.answer));
     if (kinds.size < 2) out.push(`${where}: trust_or_trap needs both trust and trap items (GDD §4.5)`);
   }
+  return out;
+}
+
+/**
+ * Red Line 8 („tell a trusted adult“ is always a valid, rewarded choice): no option with `tells_adult: true` may have
+ * outcome `bad` (case decision and verify, episode choice beats) or be a wrong answer of a teach question. Pure.
+ */
+export function adultOptionIssues(item: Case | Episode): string[] {
+  const out: string[] = [];
+  const bad = (where: string, ids: string[]) => {
+    for (const oid of ids) out.push(`${where}: option "${oid}" has tells_adult: true but is not a valid, rewarded choice (Red Line 8)`);
+  };
+  if ('decision' in item) {
+    const where = `case ${item.id}`;
+    bad(`${where} decision`, item.decision.options.filter((o) => o.tells_adult && o.outcome === 'bad').map((o) => o.id));
+    if (item.verify) bad(`${where} verify`, item.verify.options.filter((o) => o.tells_adult && o.outcome === 'bad').map((o) => o.id));
+    return out;
+  }
+  item.beats.forEach((b, i) => {
+    const where = `episode ${item.id} beat ${i + 1} „${b.title}“`;
+    if (b.type === 'choice') bad(where, b.options.filter((o) => o.tells_adult && o.outcome === 'bad').map((o) => o.id));
+    if (b.type === 'teach') b.questions.forEach((q, k) => bad(`${where} question ${k + 1}`, q.options.filter((o) => o.tells_adult && !o.correct).map((o) => o.id)));
+  });
+  return out;
+}
+
+/** The best option's text may be at most this many times the average length of the others (plan package 1). */
+export const LENGTH_RATIO = 1.5;
+
+/**
+ * Warnings, not errors (plan package 1 „Fair answer order“): the best or correct option of a step is much longer than
+ * the others (more than LENGTH_RATIO × their average length), which gives the answer away. For the scenario writer.
+ */
+export function optionLengthWarnings(item: Case | Episode): string[] {
+  const out: string[] = [];
+  const check = (where: string, opts: { id: string; text: string; key: boolean }[]) => {
+    const key = opts.find((o) => o.key);
+    const others = opts.filter((o) => !o.key);
+    if (!key || others.length === 0) return;
+    const avg = others.reduce((n, o) => n + o.text.trim().length, 0) / others.length;
+    const len = key.text.trim().length;
+    if (len > LENGTH_RATIO * avg) out.push(`${where}: best option "${key.id}" is ${len} characters, ${(len / avg).toFixed(1)}× the average ${Math.round(avg)} of the others`);
+  };
+  if ('decision' in item) {
+    const where = `case ${item.id}`;
+    if (item.recall) check(`${where} recall`, item.recall.options.map((o) => ({ id: o.id, text: o.text, key: o.correct })));
+    check(`${where} decision`, item.decision.options.map((o) => ({ id: o.id, text: o.text, key: o.outcome === 'best' })));
+    if (item.verify) check(`${where} verify`, item.verify.options.map((o) => ({ id: o.id, text: o.text, key: o.outcome === 'best' })));
+    return out;
+  }
+  item.beats.forEach((b, i) => {
+    const where = `episode ${item.id} beat ${i + 1} „${b.title}“`;
+    if (b.type === 'choice') check(where, b.options.map((o) => ({ id: o.id, text: o.text, key: o.outcome === 'best' })));
+    if (b.type === 'pin') check(where, b.options.map((o) => ({ id: o.id, text: o.label, key: !b.guesses.includes(o.code) })));
+    if (b.type === 'teach') b.questions.forEach((q, k) => check(`${where} question ${k + 1}`, q.options.map((o) => ({ id: o.id, text: o.text, key: o.correct }))));
+  });
   return out;
 }
 
@@ -141,6 +200,7 @@ export function episodeIssues(e: Episode, track: Track | undefined, sources: Map
   if (e.risk.length > 0 && !adultOk) {
     out.push(`${where}: risk (${e.risk.join(', ')}) needs a best choice option or a right teach answer with tells_adult: true (Red Line 8)`);
   }
+  out.push(...adultOptionIssues(e));
   for (const b of e.beats) {
     if (b.type !== 'clues') continue;
     const clues = b.evidence.lines.flatMap((l) => l.segments.filter((sg) => sg.clue)).length;
@@ -396,6 +456,8 @@ export function loadContent(root: string, pilot: boolean = PILOT): LoadResult {
   for (const e of Object.values(episodes)) checked.push([`episodes/${e.id}.yaml`, e]);
   for (const [file, value] of checked) errors.push(...placeholderIssues(file, value, pilot));
 
+  const warnings = [...Object.values(cases), ...Object.values(episodes)].flatMap(optionLengthWarnings);
+
   const ok = errors.length === 0 && tracksFile && help && about && legal;
-  return { content: ok ? { tracks, cases, episodes, help, about, legal } : null, sources, errors, files };
+  return { content: ok ? { tracks, cases, episodes, help, about, legal } : null, sources, errors, warnings, files };
 }

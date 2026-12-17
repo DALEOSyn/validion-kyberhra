@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { resolve } from 'node:path';
 import { loadContent } from '../../scripts/lib/content.ts';
 import { beatMaxDecoys, computeStars, decoyCount, defaultMaxDecoys, emptyRun, episodeStars, maxStars, rankFor, ruleLabel, scoredBeats } from '../../src/engine/scoring.ts';
-import { checkPassword, clueIds, emptyLockUp, firstStage, inProgress, nextAllowed, nextEpisodeStage, nextStage, passwordLevel, pinAttempt, shuffledOrder, stagesFor, tapLockUp, type EpisodeStage } from '../../src/engine/flow.ts';
+import { checkPassword, clueIds, emptyLockUp, firstStage, inProgress, nextAllowed, nextEpisodeStage, nextStage, displayOrder, optionSeed, passwordLevel, pinAttempt, seededShuffle, shuffledOrder, stagesFor, tapLockUp, type EpisodeStage } from '../../src/engine/flow.ts';
 
 const content = loadContent(resolve(import.meta.dirname, '../../content')).content;
 const j1 = content?.cases['j1-drak-zadarmo'];
@@ -99,6 +99,58 @@ describe('flow', () => {
     expect(s).not.toEqual(ids);
     expect([...s].sort()).toEqual(ids);
     for (const seed of ['a', 'b', 'c', 'x', 'yy', 'zzz']) expect(shuffledOrder(['p', 'q', 'r'], seed)).not.toEqual(['p', 'q', 'r']);
+  });
+
+  it('seeded shuffle: deterministic per seed, keeps every item, and different seeds give different orders', () => {
+    const items = ['a', 'b', 'c', 'd'];
+    const s = seededShuffle(items, 'x|decision|0');
+    expect(s).toEqual(seededShuffle(items, 'x|decision|0'));
+    expect([...s].sort()).toEqual(items);
+    expect(items).toEqual(['a', 'b', 'c', 'd']);
+    const orders = new Set(Array.from({ length: 20 }, (_, k) => seededShuffle(items, `x|decision|${k}`).join('')));
+    expect(orders.size).toBeGreaterThan(5);
+    expect(seededShuffle([], 's')).toEqual([]);
+    expect(seededShuffle(['only'], 's')).toEqual(['only']);
+  });
+
+  it('answer order: same on the first play for everyone, new on every replay, the best option moves each time', () => {
+    const opts = [{ id: 'a' }, { id: 'b' }, { id: 'c' }, { id: 'best' }];
+    const isKey = (o: { id: string }) => o.id === 'best';
+    expect(optionSeed('t1', 'decision', 0)).toBe('t1|decision|0');
+    const first = displayOrder(opts, 't1', 'decision', 0, isKey);
+    expect(first).toEqual(displayOrder(opts, 't1', 'decision', 0, isKey));
+    const slots: number[] = [];
+    for (let plays = 0; plays < 8; plays++) {
+      const o = displayOrder(opts, 't1', 'decision', plays, isKey);
+      expect(o.map((x) => x.id).sort()).toEqual(['a', 'b', 'best', 'c']);
+      slots.push(o.findIndex(isKey));
+    }
+    // consecutive plays never show the best option in the same slot, and 4 plays visit all 4 slots
+    for (let k = 1; k < slots.length; k++) expect(slots[k]).not.toBe(slots[k - 1]);
+    expect(new Set(slots.slice(0, 4)).size).toBe(4);
+    expect(displayOrder(opts, 't1', 'decision', 1, isKey)).not.toEqual(first);
+    // the step is part of the seed; without a key it is a plain seeded shuffle
+    expect(displayOrder(opts, 't1', 'verify', 0)).toEqual(seededShuffle(opts, 't1|verify|0'));
+  });
+
+  it('answer order on the first play: the best option is no longer always last across the game', () => {
+    if (!content) throw new Error('content missing');
+    const main: { id: string; last: boolean; slot: number }[] = [];
+    for (const c of Object.values(content.cases)) {
+      const o = displayOrder(c.decision.options, c.id, 'decision', 0, (x) => x.outcome === 'best');
+      main.push({ id: c.id, slot: o.findIndex((x) => x.outcome === 'best'), last: o.at(-1)?.outcome === 'best' });
+    }
+    for (const e of Object.values(content.episodes)) {
+      e.beats.forEach((b, i) => {
+        if (b.type !== 'choice') return;
+        const o = displayOrder(b.options, e.id, `b${i}`, 0, (x) => x.outcome === 'best');
+        main.push({ id: `${e.id}:b${i}`, slot: o.findIndex((x) => x.outcome === 'best'), last: o.at(-1)?.outcome === 'best' });
+      });
+    }
+    expect(main.length).toBe(13);
+    // In the YAML the best option is last in all 13 main decisions; on screen at most a third may stay last.
+    expect(main.filter((m) => m.last).length).toBeLessThanOrEqual(Math.floor(main.length / 3));
+    expect(new Set(main.map((m) => m.slot)).size).toBeGreaterThanOrEqual(3);
   });
 
   it('lock-up: places by rank, treats equal ranks as interchangeable, counts errors and distractors', () => {
