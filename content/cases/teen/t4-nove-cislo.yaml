@@ -112,21 +112,22 @@ decision:
       later: "O desať minút nové číslo píše znova: „ešte 150 € za poplatok“."
       calm: "Toto sa môže stať komukoľvek. Podvod bol pripravený tak, aby vyzeral pravý. Ďalší krok: už neplatiť, novému číslu neodpisovať a hneď to oznámiť banke."
     - id: pay-half
-      text: Poslať polovicu, pre istotu.
+      text: Poslať zatiaľ polovicu a zvyšok až po overení.
       outcome: bad
       label: Polovica je tiež priveľa
       consequence: 145 € odíde na cudzí účet.
       later: Nové číslo ďakuje a pýta zvyšok.
       calm: "Toto sa môže stať komukoľvek. Ďalší krok: zavolať do banky a novému číslu neodpisovať."
     - id: quiz
-      text: Opýtať sa nového čísla na niečo, čo vie len Sára, a potom rozhodnúť.
+      text: S otcom sa opýtať nového čísla na niečo, čo vie len Sára.
       outcome: ok
+      tells_adult: true
       label: Otázka nestačí
       consequence: "Odpoveď: „mami, nemám čas na kvízy, ponáhľam sa“."
       later: Odpoveď na otázku sa dá nájsť aj na sociálnych sieťach.
       calm: "Toto sa môže stať komukoľvek. Ďalší krok: overiť cez staré číslo alebo osobne."
     - id: wait-old
-      text: Neplatiť, neodpisovať, povedať to otcovi a čakať na Sárino staré číslo.
+      text: Neplatiť, povedať to otcovi a čakať na Sárino staré číslo.
       outcome: best
       tells_adult: true
       label: Peniaze ostali doma
@@ -157,7 +158,7 @@ verify:
       consequence: Pani Lacková volá do školy na číslo, ktoré pozná. Škola potvrdí, že Sára je v budove.
       calm: Presne tak. Overuje sa cez čísla, ktoré už poznáš.
     - id: profile-photo
-      text: Pozrieť, či je na profile Sárina fotka.
+      text: Pozrieť, či je na profile nového čísla Sárina fotka.
       outcome: bad
       label: Fotka nič neoverí
       consequence: Fotku vezme ktokoľvek z jej profilu.

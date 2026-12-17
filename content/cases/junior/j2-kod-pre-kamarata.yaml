@@ -98,7 +98,7 @@ decision:
   next_button: "Rýchly výcvik: Dôvera alebo pasca"
   options:
     - id: send
-      text: Poslať kód. Veď je to Tomáš a turnaj o chvíľu začína.
+      text: Najprv pozrieť, či je to naozaj Tomášov profil. Ak áno, kód poslať.
       outcome: bad
       label: Účet je preč
       consequence: Do tvojho Bzuku sa prihlási niekto cudzí. O chvíľu z neho idú rovnaké správy tvojim kamarátom.
@@ -110,7 +110,7 @@ decision:
       consequence: Odpoveď príde hneď, „jasné, že som to ja, rýchlo“. Kto ukradol účet, sa neprizná.
       calm: "Toto sa môže stať komukoľvek. Ďalší krok: overiť to inou cestou, napríklad hovorom."
     - id: verify
-      text: Kód neposlať, Tomášovi zavolať na známe číslo, povedať to Babi Zore.
+      text: Kód neposlať, Tomášovi zavolať a povedať to Babi Zore.
       outcome: best
       tells_adult: true
       label: Prípad vyriešený

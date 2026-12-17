@@ -124,8 +124,9 @@ decision:
       consequence: Milý hlas chce, aby Babi nainštalovala ešte jednu aplikáciu.
       calm: "Toto sa môže stať komukoľvek. Ďalší krok: zložiť a nič neinštalovať."
     - id: wait
-      text: Nechať tablet tak a počkať, kým sa to samo vyrieši.
+      text: Nechať okno otvorené a večer sa na to opýtať syna.
       outcome: ok
+      tells_adult: true
       label: Skoro
       consequence: Nič zlé sa nestalo. Ale otázka na obrazovke ostáva.
       calm: "Toto sa môže stať komukoľvek. Ďalší krok: inštaláciu zrušiť a okno zavrieť."

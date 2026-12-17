@@ -43,7 +43,7 @@ Prípady trvajú v pilote 7 až 9 minút, preto sa všetky štyri do jednej hodi
 
 ## Keď zlyhá technika
 - **Málo funkčných zariadení:** hrajte v dvojiciach alebo trojiciach.
-- **Hra sa nenačíta na žiadnom zariadení:** premietnite jeden prípad na tabuľu a hrajte ho spoločne. Možnosti A až D majú pevné poradie, trieda hlasuje zdvihnutím ruky.
+- **Hra sa nenačíta na žiadnom zariadení:** premietnite jeden prípad na tabuľu a hrajte ho spoločne. Pri prvom hraní majú možnosti A až D poradie rovnaké pre celú triedu, trieda hlasuje zdvihnutím ruky. Pri opakovaní prípadu sa poradie zmení.
 - **Bez projektora aj bez zariadení:** urobte rozhovor podľa `OTAZKY.md` a štyroch pravidiel z certifikátu. Hru presuňte na ďalšiu hodinu.
 - **Zariadenie zamrzne uprostred prípadu:** obnovte stránku. Prípad sa začne odznova, hotové prípady zostávajú.
 

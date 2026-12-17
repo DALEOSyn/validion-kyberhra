@@ -107,8 +107,9 @@ decision:
       consequence: Tieň skúsi podobné heslá. O deň je v účte znova.
       calm: "Toto sa môže stať komukoľvek. Ďalší krok: dlhé heslo z viacerých slov."
     - id: only-game
-      text: Dať klubovému účtu nové dlhé heslo a zapnúť druhý zámok. E-mail a fórum nechať tak.
+      text: S pani učiteľkou dať klubovému účtu dlhé heslo a druhý zámok. E-mail nechať tak.
       outcome: ok
+      tells_adult: true
       label: Skoro
       consequence: Hra je bezpečnejšia. Ale kto má e-mail, vie zmeniť aj ostatné heslá.
       calm: "Toto sa môže stať komukoľvek. Ďalší krok: začať e-mailom."
