@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import type { WallpaperId } from '../content/ids.ts';
 import type { Beat, CastMember, PhoneView as PhoneViewData, ChoiceBeat, CluesBeat, Episode, Help, PasswordBeat, PinBeat, SceneBeat, SwipeBeat, TeachBeat, Track } from '../content/schema.ts';
-import { checkPassword, displayOrder, nextEpisodeStage, passwordLevel, pinAttempt, type EpisodeStage, type PasswordCheck } from '../engine/flow.ts';
+import { checkPassword, displayOrder, nextEpisodeStage, passwordLevel, pinAttempt, slotKey, type EpisodeStage, type PasswordCheck } from '../engine/flow.ts';
 import { isTrackComplete, recordCase, timesPlayed, trackStars, type Progress } from '../engine/progress.ts';
 import { beatMaxDecoys, episodeStars, maxStars, rankFor } from '../engine/scoring.ts';
 import { Dialogue } from './CaseView.tsx';
@@ -35,14 +35,20 @@ interface BeatProps<B extends Beat> {
   wallpaper: WallpaperId;
   /** Ends the beat. `scored` is the star result of a scored beat (first try), undefined for a scene. */
   onDone: (scored?: boolean) => void;
-  /** Seeds the display order of this beat's answer options: episode id, beat step (`b<index>`), finished plays. */
-  order: { itemId: string; step: string; plays: number };
+  /**
+   * Seeds the display order of this beat's answer options: episode id, beat step (`b<index>`), finished plays, and the
+   * track's first-play key slots (`firstPlaySlots`, keyed by `slotKey`).
+   */
+  order: { itemId: string; step: string; plays: number; firstSlots?: ReadonlyMap<string, number> | undefined };
 }
 
 /** The options of one beat (or one teach question, `sub`) in display order, stable while the beat is shown. */
 function useOrder<T>(options: readonly T[], order: BeatProps<Beat>['order'], isKey: (o: T) => boolean): T[] {
   // `isKey` only picks which option is the key one; it never changes while a beat is shown, so it is no dependency.
-  return useMemo(() => displayOrder(options, order.itemId, order.step, order.plays, isKey), [options, order.itemId, order.step, order.plays]);
+  return useMemo(
+    () => displayOrder(options, order.itemId, order.step, order.plays, isKey, order.firstSlots?.get(slotKey(order.itemId, order.step))),
+    [options, order.itemId, order.step, order.plays, order.firstSlots],
+  );
 }
 
 const isBestChoice = (o: ChoiceBeat['options'][number]) => o.outcome === 'best';
@@ -524,7 +530,9 @@ function PasswordStep({ b, cast, onDone }: BeatProps<PasswordBeat>) {
 function TeachStep({ b, cast, onDone, order }: BeatProps<TeachBeat>) {
   const [i, setI] = useState(0);
   // Each question has its own order (step `b<index>-q<question>`); "Správne je B" uses the displayed letters.
-  const orders = useMemo(() => b.questions.map((qq, k) => displayOrder(qq.options, order.itemId, `${order.step}-q${k}`, order.plays, isCorrect)), [b, order.itemId, order.step, order.plays]);
+  const orders = useMemo(() => b.questions.map((qq, k) => displayOrder(qq.options, order.itemId, `${order.step}-q${k}`, order.plays, isCorrect, order.firstSlots?.get(slotKey(order.itemId, `${order.step}-q${k}`)))),
+    [b, order.itemId, order.step, order.plays, order.firstSlots],
+  );
   const [answers, setAnswers] = useState<(string | null)[]>(() => b.questions.map(() => null));
   const nextRef = useRef<HTMLButtonElement>(null);
   const countRef = useRef<HTMLParagraphElement>(null);
@@ -611,6 +619,8 @@ function BeatStep(props: BeatProps<Beat>) {
 interface Props {
   e: Episode;
   track: Track;
+  /** First-play slot of each step's key option (`firstPlaySlots` of the track, keyed by `slotKey`). */
+  firstSlots?: ReadonlyMap<string, number> | undefined;
   progress: Progress;
   help: Help;
   /** The wallpaper of the hero's phone. */
@@ -675,7 +685,7 @@ export function EpisodeView(props: Props) {
             <li key={k} aria-hidden="true" class={`${k < stage.i ? 'done' : k === stage.i ? 'now' : ''}${x.type === 'scene' ? '' : ' star'}`} />
           ))}
         </ol>
-        <BeatStep key={stage.i} b={b} cast={track.cast} wallpaper={props.wallpaper} onDone={finishBeat} order={{ itemId: e.id, step: `b${stage.i}`, plays }} />
+        <BeatStep key={stage.i} b={b} cast={track.cast} wallpaper={props.wallpaper} onDone={finishBeat} order={{ itemId: e.id, step: `b${stage.i}`, plays, firstSlots: props.firstSlots }} />
       </section>
     );
   }

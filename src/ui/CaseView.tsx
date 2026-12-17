@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import type { Case, CastMember, Decision, DialogueLine, Option, Recall, Track } from '../content/schema.ts';
-import { clueIds, displayOrder, emptyLockUp, firstStage, inProgress, nextAllowed, nextStage, shuffledOrder, tapLockUp, type Stage } from '../engine/flow.ts';
+import { clueIds, displayOrder, emptyLockUp, firstStage, inProgress, nextAllowed, nextStage, shuffledOrder, slotKey, tapLockUp, type Stage } from '../engine/flow.ts';
 import { bestOptionId, computeStars, emptyRun, maxDecoysFor, maxStars, rankFor, ruleMet, ruleLabel, type CaseRun } from '../engine/scoring.ts';
 import { isTrackComplete, recordCase, timesPlayed, trackStars, type Progress } from '../engine/progress.ts';
 import { Avatar } from './Avatar.tsx';
@@ -534,6 +534,8 @@ function DebriefStep(props: { c: Case; track: Track; run: CaseRun; info: Debrief
 export interface CaseViewProps {
   c: Case;
   track: Track;
+  /** First-play slot of each step's key option (`firstPlaySlots` of the track, keyed by `slotKey`). */
+  firstSlots?: ReadonlyMap<string, number> | undefined;
   progress: Progress;
   help: Help;
   nextCase: Case | null;
@@ -558,14 +560,15 @@ export function CaseView(props: CaseViewProps) {
   // Answer order (plan package 1): seeded by the case id, the step and the finished plays counted when the case opened,
   // so it stays the same for this whole play (the debrief raises the count only for the next one).
   const [plays] = useState(() => timesPlayed(props.progress, c.id));
-  const order = useMemo(
-    () => ({
-      recall: c.recall ? displayOrder(c.recall.options, c.id, 'recall', plays, (o) => o.correct) : [],
-      decision: displayOrder(c.decision.options, c.id, 'decision', plays, isBest),
-      verify: c.verify ? displayOrder(c.verify.options, c.id, 'verify', plays, isBest) : [],
-    }),
-    [c, plays],
-  );
+  const { firstSlots } = props;
+  const order = useMemo(() => {
+    const first = (step: string) => firstSlots?.get(slotKey(c.id, step));
+    return {
+      recall: c.recall ? displayOrder(c.recall.options, c.id, 'recall', plays, (o) => o.correct, first('recall')) : [],
+      decision: displayOrder(c.decision.options, c.id, 'decision', plays, isBest, first('decision')),
+      verify: c.verify ? displayOrder(c.verify.options, c.id, 'verify', plays, isBest, first('verify')) : [],
+    };
+  }, [c, plays, firstSlots]);
   const { busyRef } = props;
   // Offered only on the track's last case, once every case is closed (GDD §7): replaying an earlier case of a
   // completed track ends as usual.

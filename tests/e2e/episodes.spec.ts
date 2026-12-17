@@ -3,7 +3,7 @@ import { resolve } from 'node:path';
 import { loadContent } from '../../scripts/lib/content.ts';
 import type { Beat, Episode } from '../../src/content/schema.ts';
 import { maxStars } from '../../src/engine/scoring.ts';
-import { displayOrder } from '../../src/engine/flow.ts';
+import { displayOrder, firstPlaySlots, slotKey } from '../../src/engine/flow.ts';
 import { axe, clue, expectNoAnswerLeak } from './play.ts';
 
 /**
@@ -293,7 +293,9 @@ test('teach: answers in the seeded order, and the feedback letter follows the di
   if (!teach || teach.type !== 'teach') throw new Error('d4 has no teach beat');
   const q = teach.questions[0];
   if (!q) throw new Error('no question');
-  const order = displayOrder(q.options, e.id, `b${ti}-q0`, 0, (o) => o.correct);
+  const slot = firstPlaySlots(track, loaded.content?.cases ?? {}, episodes).get(slotKey(e.id, `b${ti}-q0`));
+  expect(slot).toBeDefined();
+  const order = displayOrder(q.options, e.id, `b${ti}-q0`, 0, (o) => o.correct, slot);
   const shown = await page.locator('[data-quiz-option]').evaluateAll((els) => els.map((el) => el.getAttribute('data-quiz-option')));
   expect(shown).toEqual(order.map((o) => o.id));
   const wrong = order.find((o) => !o.correct);

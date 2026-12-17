@@ -1,7 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import { resolve } from 'node:path';
 import { loadContent } from '../../scripts/lib/content.ts';
-import { displayOrder } from '../../src/engine/flow.ts';
+import { displayOrder, firstPlaySlots, slotKey } from '../../src/engine/flow.ts';
 import { axe, clue, playBestPath } from './play.ts';
 import { startOwnServer } from './own-server.ts';
 
@@ -395,7 +395,11 @@ test('decision options: seeded order on the first play, letters A–D follow it,
     await page.getByRole('button', { name: c.scan.button, exact: true }).click();
   };
   const shown = () => page.locator('[data-option]').evaluateAll((els) => els.map((e) => `${e.querySelector('.k')?.textContent ?? ''}:${e.getAttribute('data-option') ?? ''}`));
-  const expected = (plays: number) => displayOrder(c.decision.options, c.id, 'decision', plays, isBest).map((o, i) => `${'ABCD'[i]}:${o.id}`);
+  const junior = loaded.content?.tracks.find((t) => t.id === 'junior');
+  if (!junior || !loaded.content) throw new Error('junior missing');
+  const slot = firstPlaySlots(junior, loaded.content.cases, loaded.content.episodes).get(slotKey(c.id, 'decision'));
+  expect(slot).toBeDefined();
+  const expected = (plays: number) => displayOrder(c.decision.options, c.id, 'decision', plays, isBest, slot).map((o, i) => `${'ABCD'[i]}:${o.id}`);
 
   await page.goto('./');
   await page.locator('[data-track="junior"]').click();

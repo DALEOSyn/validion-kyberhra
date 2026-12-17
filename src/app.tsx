@@ -3,6 +3,7 @@ import { content } from './content/content.ts';
 import type { LegalPageId, TrackId, TrackItem } from './content/schema.ts';
 import { clearProgress, isUnlocked, loadProgress, saveProgress, trackStars, type Progress } from './engine/progress.ts';
 import { rankFor } from './engine/scoring.ts';
+import { firstPlaySlots } from './engine/flow.ts';
 import { pilotLabel } from './config.ts';
 import { type Draft, EMPTY_DRAFT } from './feedback/comment.ts';
 import { AboutScreen } from './ui/About.tsx';
@@ -16,6 +17,9 @@ import { currentWallpaper, TrackScreen } from './ui/TrackScreen.tsx';
 import { setSound } from './ui/sound.ts';
 
 /** Neutral game title on the start screen; each track keeps its own name and look inside it. */
+/** First-play slot of every step's key option, per track (balanced from content, see `firstPlaySlots`). */
+const FIRST_SLOTS = new Map(content.tracks.map((t) => [t.id, firstPlaySlots(t, content.cases, content.episodes)]));
+
 export const START_TITLE = 'Validko · internetové prípady';
 
 type Screen =
@@ -262,6 +266,7 @@ export function App() {
           key={screen.play}
           e={e}
           track={track}
+          firstSlots={FIRST_SLOTS.get(track.id)}
           progress={progress}
           help={content.help}
           wallpaper={currentWallpaper(track, content.episodes, progress) ?? 'oblaky'}
@@ -285,6 +290,7 @@ export function App() {
           key={screen.play}
           c={c}
           track={track}
+          firstSlots={FIRST_SLOTS.get(track.id)}
           progress={progress}
           help={content.help}
           nextCase={next ?? null}

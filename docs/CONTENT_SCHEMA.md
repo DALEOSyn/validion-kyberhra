@@ -195,7 +195,10 @@ decision:
 **Option order (Roman, 2026-12-17, plan package 1).** The order of options in YAML is **not** the order on screen.
 The game shuffles the options of every decision, verify, recall, choice beat, PIN beat and teach question with a seed
 made of the case or episode id, the step and how many times the case was finished: on the first play a whole class sees
-the same order (the projector vote), and every replay shows a new one. Letters A–D follow the displayed order. So the
+the same order (the projector vote), and every replay shows a new one. Where the best or correct option first appears
+is worked out from the track's content, not chance: taking every answered step of the track in play order, it cycles
+through the slots, never sits in the same slot three steps in a row and is last in at most half the steps (a unit test
+checks every track). On each replay it moves one slot on. Letters A–D follow the displayed order. So the
 best option must not stand out by length or wording: `npm run validate` prints a **warning** when the best or correct
 option is more than 1.5× the average length of the others. An option with `tells_adult: true` must be a valid,
 rewarded choice: never `outcome: bad`, never a wrong teach answer (Red Line 8; the validator fails on it).
