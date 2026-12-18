@@ -15,7 +15,7 @@ Hra **Validko · internetové prípady** od VALIDION (trasy Môj prvý telefón,
 | Čas | Čo robíte |
 | --- | --- |
 | 5 min | Krátky úvod. Môj prvý telefón: „Kubo dostal prvý telefón. Pozrieme sa, čo s ním zažije za týždeň.“ STOPA: „Dnes budeme detektívi a budeme hľadať stopy podvodov na internete.“ Ozvena: „Dnes si ukážeme, ako vyzerajú podvody, ktoré chodia aj ľuďom v našom veku, a čo vtedy urobiť.“ Nestrašte. Podvod sa môže stať komukoľvek. |
-| 30 min | Deti hrajú samostatne alebo vo dvojiciach, ideálne 2 prípady. Kto skončí skôr, hrá ďalší prípad. Pomôžte, keď sa zaseknú, ale neprezrádzajte odpoveď. Poznačte si, kde sa zasekli a koľko minút trval jeden prípad. |
+| 30 min | Deti hrajú samostatne alebo vo dvojiciach, ideálne 2 prípady. Kto skončí skôr, hrá ďalší prípad. Pomôžte, keď sa zaseknú, ale neprezrádzajte odpoveď. Poznačte si, kde sa zasekli a koľko minút trval jeden prípad. Pri prvom hraní prípadu vidia všetky deti možnosti v rovnakom poradí, takže sa dá hlasovať podľa písmena (A, B, C). Keď niekto prípad hrá znova, poradie má iné. |
 | 5 min | Rozhovor: Akú stopu ste našli? Čo urobíte, keď vám niečo podobné príde naozaj? Nepýtajte sa, čo sa komu už stalo. Hovorte o prípadoch z hry. Pripomeňte: povedať to dospelému, ktorému dôverujú, a Linka detskej istoty **116 111**. |
 | 5 min | Hlasovanie naslepo: deti zatvoria oči alebo položia hlavu na lavicu a zdvihnú ruku. Alebo lístky bez mien do krabice. Otázky: „Bavilo vás to?“ (áno, veľmi / trochu / nie) a „Bolo to zrozumiteľné?“ (áno / niekde nie / nie). Spočítajte hlasy. |
 

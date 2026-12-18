@@ -149,7 +149,7 @@ decision:
       later: Pýta kód a heslo. Signál sa nevráti.
       calm: "Toto sa môže stať komukoľvek. Ďalší krok: operátorovi volá mama na číslo zo zmluvy alebo z jeho aplikácie."
     - id: tell-mum
-      text: Hneď to povedať mame, nech volá operátorovi. Záber otvoriť len vlastnou cestou.
+      text: Hneď to povedať mame, nech volá operátorovi. Záber otvoriť vlastnou cestou.
       outcome: best
       tells_adult: true
       label: Číslo aj účet ostali Sárine

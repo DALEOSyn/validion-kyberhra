@@ -3,6 +3,11 @@ import { resolve } from 'node:path';
 import { loadContent } from './lib/content.ts';
 
 const res = loadContent(resolve(import.meta.dirname, '..', 'content'));
+// Warnings never fail the build: they list things a writer should fix (e.g. a best option much longer than the rest).
+if (res.warnings.length > 0) {
+  for (const w of res.warnings) console.warn(`warning: ${w}`);
+  console.warn(`content validation: ${res.warnings.length} warning(s).\n`);
+}
 if (res.errors.length > 0) {
   for (const e of res.errors) console.error(e);
   console.error(`\ncontent validation: ${res.errors.length} problem(s).`);

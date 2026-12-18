@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { resolve } from 'node:path';
 import { loadContent } from '../../scripts/lib/content.ts';
 import { beatMaxDecoys, computeStars, decoyCount, defaultMaxDecoys, emptyRun, episodeStars, maxStars, rankFor, ruleLabel, scoredBeats } from '../../src/engine/scoring.ts';
-import { checkPassword, clueIds, emptyLockUp, firstStage, inProgress, nextAllowed, nextEpisodeStage, nextStage, passwordLevel, pinAttempt, shuffledOrder, stagesFor, tapLockUp, type EpisodeStage } from '../../src/engine/flow.ts';
+import { answerSteps, checkPassword, clueIds, emptyLockUp, firstStage, inProgress, nextAllowed, nextEpisodeStage, nextStage, displayOrder, firstPlaySlots, optionSeed, passwordLevel, pinAttempt, replaySlot, seededShuffle, slotKey, shuffledOrder, stagesFor, tapLockUp, type EpisodeStage } from '../../src/engine/flow.ts';
 
 const content = loadContent(resolve(import.meta.dirname, '../../content')).content;
 const j1 = content?.cases['j1-drak-zadarmo'];
@@ -99,6 +99,155 @@ describe('flow', () => {
     expect(s).not.toEqual(ids);
     expect([...s].sort()).toEqual(ids);
     for (const seed of ['a', 'b', 'c', 'x', 'yy', 'zzz']) expect(shuffledOrder(['p', 'q', 'r'], seed)).not.toEqual(['p', 'q', 'r']);
+  });
+
+  it('seeded shuffle: deterministic per seed, keeps every item, and different seeds give different orders', () => {
+    const items = ['a', 'b', 'c', 'd'];
+    const s = seededShuffle(items, 'x|decision|0');
+    expect(s).toEqual(seededShuffle(items, 'x|decision|0'));
+    expect([...s].sort()).toEqual(items);
+    expect(items).toEqual(['a', 'b', 'c', 'd']);
+    const orders = new Set(Array.from({ length: 20 }, (_, k) => seededShuffle(items, `x|decision|${k}`).join('')));
+    expect(orders.size).toBeGreaterThan(5);
+    expect(seededShuffle([], 's')).toEqual([]);
+    expect(seededShuffle(['only'], 's')).toEqual(['only']);
+  });
+
+  it('answer order: same on the first play for everyone, new on every replay, the best option moves each time', () => {
+    const opts = [{ id: 'a' }, { id: 'b' }, { id: 'c' }, { id: 'best' }];
+    const isKey = (o: { id: string }) => o.id === 'best';
+    expect(optionSeed('t1', 'decision', 0)).toBe('t1|decision|0');
+    const first = displayOrder(opts, 't1', 'decision', 0, isKey);
+    expect(first).toEqual(displayOrder(opts, 't1', 'decision', 0, isKey));
+    const slots: number[] = [];
+    for (let plays = 0; plays < 9; plays++) {
+      const o = displayOrder(opts, 't1', 'decision', plays, isKey);
+      expect(o.map((x) => x.id).sort()).toEqual(['a', 'b', 'best', 'c']);
+      slots.push(o.findIndex(isKey));
+    }
+    // consecutive plays never show the best option in the same slot, and every 4 replays visit all 4 slots
+    for (let k = 1; k < slots.length; k++) expect(slots[k]).not.toBe(slots[k - 1]);
+    expect(new Set(slots.slice(1, 5)).size).toBe(4);
+    expect(new Set(slots.slice(5, 9)).size).toBe(4);
+    expect(displayOrder(opts, 't1', 'decision', 1, isKey)).not.toEqual(first);
+    // the step is part of the seed; without a key it is a seeded shuffle
+    const plain = seededShuffle(opts, 't1|verify|0');
+    expect(displayOrder(opts, 't1', 'verify', 0)).toEqual(plain.every((x, i) => x === opts[i]) ? [...plain.slice(1), plain[0]] : plain);
+  });
+
+  it('answer order on replays: the key never stays put and does not just step one slot on', () => {
+    for (const n of [3, 4]) {
+      const steps = new Set<number>();
+      for (const item of ['a1', 'b2', 'c3', 'd4']) {
+        for (let first = 0; first < n; first++) {
+          let prev = first;
+          for (let plays = 1; plays <= 4 * n + 1; plays++) {
+            const s = replaySlot(n, first, item, 'decision', plays);
+            expect(s).toBeGreaterThanOrEqual(0);
+            expect(s).toBeLessThan(n);
+            expect(s, `${item} n=${n} first=${first} plays=${plays}`).not.toBe(prev);
+            steps.add((s - prev + n) % n);
+            prev = s;
+          }
+        }
+      }
+      // the move from one play to the next is not a fixed +1
+      expect(steps.size).toBeGreaterThan(1);
+    }
+    expect(replaySlot(2, 1, 'x', 'decision', 3)).toBe(0);
+    expect(replaySlot(4, 2, 'x', 'decision', 0)).toBe(2);
+    expect(replaySlot(4, 2, 'x', 'decision', 1_000_000)).toBeLessThan(4);
+  });
+
+  it('answer order: with 3+ options the display order is never the YAML order', () => {
+    const opts = ['a', 'b', 'c', 'd'];
+    for (let k = 0; k < 200; k++) {
+      for (const n of [3, 4]) {
+        const o = opts.slice(0, n);
+        for (let slot = 0; slot < n; slot++) {
+          expect(displayOrder(o, `x${k}`, 'decision', k % 5, (x) => x === o[slot], slot)).not.toEqual(o);
+        }
+        expect(displayOrder(o, `x${k}`, 'verify', k % 5)).not.toEqual(o);
+      }
+    }
+  });
+
+  // First-play key slots of every track, as the app computes them (`FIRST_SLOTS` in src/app.tsx).
+  const firstSlot = (itemId: string, step: string): number | undefined => {
+    if (!content) throw new Error('content missing');
+    for (const t of content.tracks) {
+      const s = firstPlaySlots(t, content.cases, content.episodes).get(slotKey(itemId, step));
+      if (s !== undefined) return s;
+    }
+    return undefined;
+  };
+  const first = <T,>(options: readonly T[], itemId: string, step: string, isKey: (x: T) => boolean) => displayOrder(options, itemId, step, 0, isKey, firstSlot(itemId, step));
+
+  it('answer order on the first play: the best option is no longer always last across the game', () => {
+    if (!content) throw new Error('content missing');
+    const main: { id: string; last: boolean; slot: number }[] = [];
+    for (const c of Object.values(content.cases)) {
+      const o = first(c.decision.options, c.id, 'decision', (x) => x.outcome === 'best');
+      main.push({ id: c.id, slot: o.findIndex((x) => x.outcome === 'best'), last: o.at(-1)?.outcome === 'best' });
+    }
+    for (const e of Object.values(content.episodes)) {
+      e.beats.forEach((b, i) => {
+        if (b.type !== 'choice') return;
+        const o = first(b.options, e.id, `b${i}`, (x) => x.outcome === 'best');
+        main.push({ id: `${e.id}:b${i}`, slot: o.findIndex((x) => x.outcome === 'best'), last: o.at(-1)?.outcome === 'best' });
+      });
+    }
+    expect(main.length).toBe(13);
+    // Writers tend to list the best option last in the YAML (not checked here, the content may change), so the
+    // screen must not keep that pattern: whatever the YAML order, at most a third of the main decisions show it last.
+    expect(main.filter((m) => m.last).length).toBeLessThanOrEqual(Math.floor(main.length / 3));
+    expect(new Set(main.map((m) => m.slot)).size).toBeGreaterThanOrEqual(3);
+  });
+
+  it('answer order on the first play: within each track the key option never sits in one slot 3 times in a row, nor last in over half the steps', () => {
+    if (!content) throw new Error('content missing');
+    // Every answered step in play order: recall, decision, verify per case; choice, PIN and teach questions per episode.
+    const report: string[] = [];
+    for (const t of content.tracks) {
+      const steps: { id: string; slot: number; last: boolean; yaml: boolean }[] = [];
+      const push = <T,>(itemId: string, step: string, options: readonly T[], isKey: (x: T) => boolean) => {
+        const o = first(options, itemId, step, isKey);
+        steps.push({ id: `${itemId}:${step}`, slot: o.findIndex(isKey), last: isKey(o.at(-1) as T), yaml: options.length >= 3 && o.every((x, i) => x === options[i]) });
+      };
+      for (const itemId of t.cases) {
+        const c = content.cases[itemId];
+        if (c) {
+          if (c.recall) push(c.id, 'recall', c.recall.options, (x) => x.correct);
+          push(c.id, 'decision', c.decision.options, (x) => x.outcome === 'best');
+          if (c.verify) push(c.id, 'verify', c.verify.options, (x) => x.outcome === 'best');
+          continue;
+        }
+        const e = content.episodes[itemId];
+        if (!e) throw new Error(`${t.id}: ${itemId} missing`);
+        e.beats.forEach((b, i) => {
+          if (b.type === 'choice') push(e.id, `b${i}`, b.options, (x) => x.outcome === 'best');
+          if (b.type === 'pin') push(e.id, `b${i}`, b.options, (x) => !b.guesses.includes(x.code));
+          if (b.type === 'teach') b.questions.forEach((q, k) => push(e.id, `b${i}-q${k}`, q.options, (x) => x.correct));
+        });
+      }
+      expect(steps.length, t.id).toBeGreaterThan(3);
+      // every step got a balanced first-play slot from content (none falls back to the hash)
+      for (const s of steps) expect(firstSlot(...(s.id.split(':') as [string, string])), s.id).not.toBeUndefined();
+      for (let k = 2; k < steps.length; k++) {
+        const [a, b, c] = [steps[k - 2], steps[k - 1], steps[k]];
+        if (a && b && c && a.slot === b.slot && b.slot === c.slot) report.push(`${t.id}: slot ${c.slot + 1} three times in a row (${a.id}, ${b.id}, ${c.id})`);
+      }
+      const last = steps.filter((s) => s.last).length;
+      if (last > steps.length / 2) report.push(`${t.id}: key option last in ${last} of ${steps.length} steps`);
+      // no visible cycle: the slots are not (k + c) mod n for every step k, for any start c
+      for (let c = 0; c < 4; c++) {
+        const counts = answerSteps(t, content.cases, content.episodes).map((s) => s.count);
+        if (steps.every((s, k) => s.slot === (k + c) % (counts[k] ?? 1))) report.push(`${t.id}: slots cycle (k + ${c}) mod n`);
+      }
+      // the YAML order is never the display order on the first play (steps with 3+ options)
+      for (const s of steps) if (s.yaml) report.push(`${t.id}: ${s.id} shows the YAML order`);
+    }
+    expect(report).toEqual([]);
   });
 
   it('lock-up: places by rank, treats equal ranks as interchangeable, counts errors and distractors', () => {

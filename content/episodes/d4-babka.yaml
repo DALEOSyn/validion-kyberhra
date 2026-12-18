@@ -44,22 +44,22 @@ beats:
     questions:
       - question: Kubko, aký PIN si mám dať? Myslím, že 1234. To si zapamätám.
         options:
-          - { id: easy, text: "Daj si 1234, ten je dobrý." }
+          - { id: easy, text: "Daj si 1234. Ten si zapamätáš aj bez papierika." }
           - { id: random, text: "Daj si čísla bez súvisu a nikomu ich nehovor.", correct: true }
           - { id: birthday, text: "Daj si dátum narodenín, ten nezabudneš." }
         feedback: Rad čísel a dátum narodenín sa dajú ľahko uhádnuť. PIN bez súvisu pozná len ten, kto ho má.
       - question: A heslá? Môžem mať jedno na všetko? Nechce sa mi ich pamätať.
         options:
-          - { id: one, text: "Áno, jedno heslo stačí." }
+          - { id: one, text: "Áno, jedno dlhé heslo stačí na všetko." }
           - { id: note, text: "Napíš si ho na papierik a nalep na telefón." }
-          - { id: sentences, text: "Každý účet iné heslo, z dlhej vety. Pomôžeme ti s aplikáciou na heslá.", correct: true }
-        feedback: Keď niekto zistí jedno heslo, skúša ho aj inde. Preto má každý účet iné.
+          - { id: sentences, text: "Pre každý účet iné heslo, z dlhej vety.", correct: true }
+        feedback: Keď niekto zistí jedno heslo, skúša ho aj inde. Preto má každý účet iné. Pamätať si ich pomôže aplikácia na heslá.
       - question: Zvoní mi neznáme číslo. Mám zdvihnúť?
         options:
           - { id: ask, text: "Zdvihni a opýtaj sa, odkiaľ má tvoje číslo." }
-          - { id: ring, text: "Nemusíš. Keď je to dôležité, ozve sa znova. A povedz to nám.", correct: true, tells_adult: true }
+          - { id: ring, text: "Nemusíš. Nechaj zvoniť a povedz to nám.", correct: true, tells_adult: true }
           - { id: back, text: "Nezdvihni, ale hneď mu zavolaj späť." }
-        feedback: Neznáme číslo dvíhať nemusíš. Keď váhaš, opýtaj sa niekoho, komu dôveruješ.
+        feedback: Neznáme číslo dvíhať nemusíš. Neznámemu číslu netreba ani volať späť. Keď je to dôležité, ozve sa znova. Keď váhaš, opýtaj sa niekoho, komu dôveruješ.
 
   - type: scene
     title: Správa pre babku
@@ -97,7 +97,7 @@ beats:
           - { speaker: mama, text: "Kód z SMS je ako kľúč od účtu. Ten nedávame nikomu." }
         calm: Toto sa môže stať komukoľvek. Hneď to povedz dospelému, ktorému dôveruješ, a spolu účet zabezpečte.
       - id: reply
-        text: Odpíš mu a opýtaj sa, či je to naozaj on.
+        text: Najprv mu odpíš a opýtaj sa, či je to naozaj on.
         outcome: bad
         phone:
           kind: sms
@@ -111,14 +111,14 @@ beats:
           - { speaker: kubo, text: "Podvodník povie vždy áno. Overuje sa to inou cestou." }
         calm: Toto sa môže stať komukoľvek. Neodpisuj, kód nedávaj a ukáž správu dospelému.
       - id: verify
-        text: Kód nikomu. Ukážeme správu mame a overíme to na čísle, ktoré poznáme.
+        text: Kód nikomu. Overíme to s mamou na známom čísle.
         outcome: best
         tells_adult: true
         result:
+          - { speaker: kubo, text: "Babka, zavolaj na moje uložené číslo. Počuješ? Zvoní mi vo vrecku." }
           - { speaker: mama, text: "Ukáž. Kód z SMS je ako kľúč od účtu. Nikomu ho nedávame." }
           - { speaker: babka, text: "Ani vnukovi?" }
-          - { speaker: kubo, text: "Ani mne, babka. Pravý Kubo ho nikdy nepýta." }
-          - { speaker: babka, text: "Tak toto číslo zablokujem. Ukáž mi, kde sa to robí." }
+          - { speaker: kubo, text: "Ani mne, babka. Pravý Kubo ho nepýta. To nové číslo spolu zablokujeme." }
 
   - type: scene
     title: Telefón pripravený

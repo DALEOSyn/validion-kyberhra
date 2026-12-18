@@ -238,6 +238,7 @@ Spätná väzba: Toto sa môže stať komukoľvek. Čím skôr to povieš, tým 
 | PIN / kód telefónu nikomu, ani kamarátovi | `sk-skcert-tipy-deti-2018`, `sk-skcert-rodicovska-kontrola-2018`, `sk-zodpovedne-osobne-udaje` (heslá ani kamarátom) |
 | Cudzím neodpisovať, správy ukázať dospelému | `sk-nks-prvy-smartfon-2025` |
 | Číslo len ľuďom, ktorých poznáš | `sk-skcert-rodicovska-kontrola-2018`, `sk-zodpovedne-osobne-udaje` |
+| Telefónne číslo je osobný údaj; čísla iných ľudí nedávaj (D1 `dm`) | `sk-zodpovedne-osobne-udaje` („meno, bydlisko, telefónne číslo, škola“; „ani ty nezverejňuj ich informácie bez ich súhlasu“), znovu otvorené 2026-12-17; iba zdroj tier 4 |
 | „Neznáme číslo nemusíš dvíhať“ | žiadny zdroj; ponechané len ako mäkká rada rodičov („nemusíš“), nie ako tvrdenie o podvode |
 | Linka detskej istoty 116 111, zadarmo | `eu-youreurope-emergency-faq-sk` |
 | Výhra cez odkaz zo správy | `eu-bik-ie-scams-young-2026`, `sk-skcert-online-games-2020` |

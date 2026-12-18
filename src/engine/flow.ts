@@ -1,5 +1,5 @@
 /** The order of a case's stages. Optional stages (verify, lock_up) are skipped when the case has none. */
-import type { Case, Episode } from '../content/schema.ts';
+import type { Case, Episode, Track } from '../content/schema.ts';
 
 export type Stage = 'recall' | 'intro' | 'scan' | 'decision' | 'decision-result' | 'verify' | 'verify-result' | 'trust-or-trap' | 'lock-up' | 'debrief' | 'arc-scene';
 
@@ -36,25 +36,179 @@ export function clueIds(c: Case): string[] {
   return out;
 }
 
+/** A small deterministic PRNG (FNV-1a hash of the seed, then a 32-bit mixer), values in [0, 1). */
+function seededRandom(seed: string): () => number {
+  let h = 2166136261;
+  for (let i = 0; i < seed.length; i++) h = Math.imul(h ^ seed.charCodeAt(i), 16777619);
+  return () => {
+    h = Math.imul(h ^ (h >>> 15), 2246822507);
+    h = Math.imul(h ^ (h >>> 13), 3266489909);
+    h ^= h >>> 16;
+    return (h >>> 0) / 4294967296;
+  };
+}
+
+/** Deterministic Fisher-Yates shuffle: the same seed always gives the same order; every item is kept. Pure. */
+export function seededShuffle<T>(items: readonly T[], seed: string): T[] {
+  const out = [...items];
+  if (out.length < 2) return out;
+  const rand = seededRandom(seed);
+  for (let i = out.length - 1; i > 0; i--) {
+    const j = Math.floor(rand() * (i + 1));
+    [out[i], out[j]] = [out[j] as T, out[i] as T];
+  }
+  return out;
+}
+
+/**
+ * Seed for the display order of answer options (plan package 1 „Fair answer order“): the case or episode id and the
+ * step (e.g. `decision`, `verify`, `recall`, `b3`, `b5-q1`), plus how many times the player has finished the case.
+ */
+export function optionSeed(itemId: string, step: string, plays: number): string {
+  return `${itemId}|${step}|${plays}`;
+}
+
+/**
+ * Slot of the key option on play `plays` (0 = first play). Pure and O(1) in `plays`.
+ *
+ * Play 0 uses `first`. Later plays go in blocks of `n`: each block is a seeded permutation of the slots, so a replay
+ * never shows the key where the previous play did (with 2+ options), every `n` replays visit every slot, and the step
+ * from one play to the next is not a fixed +1. If a block would start in the slot where the previous play ended, its
+ * first two entries swap (with 3+ options that leaves the block's last entry, which the next block checks, unchanged).
+ */
+export function replaySlot(n: number, first: number, itemId: string, step: string, plays: number): number {
+  const p = Math.max(0, Math.floor(plays));
+  if (n < 2) return 0;
+  if (p === 0) return first;
+  if (n === 2) return (first + p) % 2;
+  const block = (b: number): number[] => seededShuffle(
+    Array.from({ length: n }, (_, i) => i),
+    `${itemId}|${step}|replay|${b}`,
+  );
+  const fixed = (b: number): number[] => {
+    const perm = block(b);
+    const prev = b === 0 ? first : (block(b - 1)[n - 1] as number);
+    if (perm[0] === prev) [perm[0], perm[1]] = [perm[1] as number, perm[0] as number];
+    return perm;
+  };
+  const b = Math.floor((p - 1) / n);
+  return fixed(b)[(p - 1) % n] as number;
+}
+
+/** True when `order` is `options` in their original (YAML) order. */
+const sameOrder = <T>(order: readonly T[], options: readonly T[]): boolean => order.every((x, i) => x === options[i]);
+
+/**
+ * Answer options in display order for one step. Pure; the UI memoises it so the order is stable within a play.
+ *
+ * On the first play (`plays` 0) the order depends only on the content, so a whole class sees the same order (the
+ * projector vote). The `key` option (the best or correct one) goes to `firstSlot` (from `firstPlaySlots`, balanced per
+ * track) on the first play and to `replaySlot` on later plays, so a replay never shows it where the previous play did;
+ * the other options are shuffled with a seed that includes `plays`. Without `firstSlot` the first-play slot is seeded
+ * by the item id and step. Without a key item (no match) it is a plain seeded shuffle.
+ *
+ * With 3 or more options the display order is never the YAML order: if it would be, the non-key options rotate by one
+ * place (the key keeps its slot). With 2 options the key slot decides the order, so it may match the YAML.
+ */
+export function displayOrder<T>(options: readonly T[], itemId: string, step: string, plays: number, isKey?: (o: T) => boolean, firstSlot?: number): T[] {
+  const n = options.length;
+  const k = isKey ? options.findIndex(isKey) : -1;
+  if (n < 2 || k < 0) {
+    const out = seededShuffle(options, optionSeed(itemId, step, plays));
+    if (n >= 3 && sameOrder(out, options)) out.push(out.shift() as T);
+    return out;
+  }
+  const rest = seededShuffle(
+    options.filter((_, i) => i !== k),
+    optionSeed(itemId, step, plays),
+  );
+  const base = firstSlot ?? Math.floor(seededRandom(`${itemId}|${step}|slot`)() * n);
+  const slot = replaySlot(n, ((base % n) + n) % n, itemId, step, plays);
+  const out = [...rest];
+  out.splice(slot, 0, options[k] as T);
+  if (n >= 3 && sameOrder(out, options)) {
+    rest.push(rest.shift() as T);
+    rest.splice(slot, 0, options[k] as T);
+    return rest;
+  }
+  return out;
+}
+
+/** One answered step with a key option: the item, its step name (as in `optionSeed`) and how many options it shows. */
+export interface AnswerStep {
+  itemId: string;
+  step: string;
+  count: number;
+  /** True for a main decision (a case's `decision`, an episode's `choice` beat), where the YAML puts the best option last. */
+  main: boolean;
+}
+
+/** The key of a step in the `firstPlaySlots` map. */
+export const slotKey = (itemId: string, step: string): string => `${itemId}|${step}`;
+
+/**
+ * Every answered step of a track in play order: per case recall, decision, verify; per episode its choice, PIN and
+ * teach-question beats (step `b<index>`, `b<index>-q<question>`). Only steps with a key option count.
+ */
+export function answerSteps(track: Pick<Track, 'cases'>, cases: Readonly<Record<string, Case>>, episodes: Readonly<Record<string, Episode>>): AnswerStep[] {
+  const out: AnswerStep[] = [];
+  for (const itemId of track.cases) {
+    const c = cases[itemId];
+    if (c) {
+      if (c.recall) out.push({ itemId, step: 'recall', count: c.recall.options.length, main: false });
+      out.push({ itemId, step: 'decision', count: c.decision.options.length, main: true });
+      if (c.verify) out.push({ itemId, step: 'verify', count: c.verify.options.length, main: false });
+      continue;
+    }
+    const e = episodes[itemId];
+    if (!e) continue;
+    e.beats.forEach((b, i) => {
+      if (b.type === 'choice' || b.type === 'pin') out.push({ itemId, step: `b${i}`, count: b.options.length, main: b.type === 'choice' });
+      if (b.type === 'teach') b.questions.forEach((q, k) => out.push({ itemId, step: `b${i}-q${k}`, count: q.options.length, main: false }));
+    });
+  }
+  return out;
+}
+
+/**
+ * First-play slot of the key option for every answered step of a track (key `slotKey(itemId, step)`), from content
+ * only, so a whole class sees the same. Each step starts at a slot hashed from the track id, item id and step (no
+ * visible cycle); it moves on to the next slot when that one would put the key in the same slot three steps in a row,
+ * last in more than half of the track's steps, or last in more than a third of the track's main decisions (where the
+ * YAML puts the best option last).
+ */
+export function firstPlaySlots(track: Pick<Track, 'id' | 'cases'>, cases: Readonly<Record<string, Case>>, episodes: Readonly<Record<string, Episode>>): Map<string, number> {
+  const steps = answerSteps(track, cases, episodes);
+  const maxLast = Math.floor(steps.length / 2);
+  const maxMainLast = Math.floor(steps.filter((s) => s.main).length / 3);
+  const slots = new Map<string, number>();
+  const placed: number[] = [];
+  let last = 0;
+  let mainLast = 0;
+  for (const s of steps) {
+    const n = s.count;
+    const tripled = (slot: number) => placed.length >= 2 && placed.at(-1) === slot && placed.at(-2) === slot;
+    const lastOk = last < maxLast && (!s.main || mainLast < maxMainLast);
+    const base = Math.floor(seededRandom(`${track.id}|${s.itemId}|${s.step}|first`)() * n);
+    const candidates = Array.from({ length: n }, (_, j) => (base + j) % n);
+    const pick = candidates.find((c) => !tripled(c) && (c !== n - 1 || lastOk)) ?? candidates.find((c) => !tripled(c)) ?? (candidates[0] as number);
+    if (pick === n - 1) {
+      last++;
+      if (s.main) mainLast++;
+    }
+    placed.push(pick);
+    slots.set(slotKey(s.itemId, s.step), pick);
+  }
+  return slots;
+}
+
 /**
  * Deterministic shuffle (seeded by the case id) that never returns the original order, so the lock-up puzzle
  * is the same for a whole class and is never solved before it starts.
  */
 export function shuffledOrder<T>(items: T[], seed: string): T[] {
   if (items.length < 2) return [...items];
-  let h = 2166136261;
-  for (let i = 0; i < seed.length; i++) h = Math.imul(h ^ seed.charCodeAt(i), 16777619);
-  const rand = () => {
-    h = Math.imul(h ^ (h >>> 15), 2246822507);
-    h = Math.imul(h ^ (h >>> 13), 3266489909);
-    h ^= h >>> 16;
-    return (h >>> 0) / 4294967296;
-  };
-  const out = [...items];
-  for (let i = out.length - 1; i > 0; i--) {
-    const j = Math.floor(rand() * (i + 1));
-    [out[i], out[j]] = [out[j] as T, out[i] as T];
-  }
+  const out = seededShuffle(items, seed);
   if (out.every((x, i) => x === items[i])) out.push(out.shift() as T);
   return out;
 }

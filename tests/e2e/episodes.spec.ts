@@ -3,7 +3,8 @@ import { resolve } from 'node:path';
 import { loadContent } from '../../scripts/lib/content.ts';
 import type { Beat, Episode } from '../../src/content/schema.ts';
 import { maxStars } from '../../src/engine/scoring.ts';
-import { axe } from './play.ts';
+import { displayOrder, firstPlaySlots, slotKey } from '../../src/engine/flow.ts';
+import { axe, clue, expectNoAnswerLeak } from './play.ts';
 
 /**
  * „Môj prvý telefón“ (rework, package C): Kubo's first week. Every beat type on its best path, the retry paths, the
@@ -54,7 +55,8 @@ async function playBeat(page: Page, b: Beat) {
       break;
     }
     case 'clues':
-      for (const l of b.evidence.lines) for (const s of l.segments) if (s.clue) await page.locator(`[data-clue="${s.clue.id}"]`).click();
+      await expectNoAnswerLeak(page, b.evidence);
+      for (const l of b.evidence.lines) for (const s of l.segments) if (s.clue) await page.locator(clue(b.evidence, s.clue.id)).click();
       break;
     case 'swipe':
       for (const [i, it] of b.items.entries()) {
@@ -194,7 +196,7 @@ test('day 3: a personal word weakens the password; the clue scan can be revealed
   await open(page, e.id);
   await playBeat(page, e.beats[0] as Beat);
   await page.getByRole('button', { name: 'Ukáž mi stopy' }).click();
-  await expect(page.locator('[data-clue][aria-pressed="true"]')).toHaveCount(4);
+  await expect(page.locator('.evidence .tap[aria-pressed="true"]')).toHaveCount(4);
   await expect(page.locator('.clue-list li')).toHaveCount(4);
   await next(page).click();
   for (const b of e.beats.slice(2, 4)) await playBeat(page, b);
@@ -276,4 +278,29 @@ test('after the last episode the completion screen lists every rule and the refr
   await page.getByRole('button', { name: 'Späť na diely' }).click();
   await expect(page.getByTestId('track-done')).toBeVisible();
   await expect(page.getByTestId('phone-panel')).toContainText(track.phone?.ready ?? 'x');
+});
+
+// Plan package 1 „Fair answer order“: teach answers appear in a seeded order, and „Správne je …“ names the letter shown.
+test('teach: answers in the seeded order, and the feedback letter follows the displayed order', async ({ page }) => {
+  const e = episodes['d4-babka'];
+  if (!e || !track) throw new Error('fixtures missing');
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await setProgress(page, Object.fromEntries(track.cases.filter((x) => x !== e.id).map((x) => [x, { stars: 0, closed: true }])));
+  await open(page, e.id);
+  const ti = e.beats.findIndex((b) => b.type === 'teach');
+  for (const b of e.beats.slice(0, ti)) await playBeat(page, b);
+  const teach = e.beats[ti];
+  if (!teach || teach.type !== 'teach') throw new Error('d4 has no teach beat');
+  const q = teach.questions[0];
+  if (!q) throw new Error('no question');
+  const slot = firstPlaySlots(track, loaded.content?.cases ?? {}, episodes).get(slotKey(e.id, `b${ti}-q0`));
+  expect(slot).toBeDefined();
+  const order = displayOrder(q.options, e.id, `b${ti}-q0`, 0, (o) => o.correct, slot);
+  const shown = await page.locator('[data-quiz-option]').evaluateAll((els) => els.map((el) => el.getAttribute('data-quiz-option')));
+  expect(shown).toEqual(order.map((o) => o.id));
+  const wrong = order.find((o) => !o.correct);
+  await page.locator(`[data-quiz-option="${wrong?.id}"]`).click();
+  const letter = 'ABCD'[order.findIndex((o) => o.correct)];
+  await expect(page.locator('.tip')).toContainText(`Tentoraz nie. Správne je ${letter}.`);
+  await expect(page.locator('[data-quiz-option].right .k')).toHaveText(letter ?? 'x');
 });

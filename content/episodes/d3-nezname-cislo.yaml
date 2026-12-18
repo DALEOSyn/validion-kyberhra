@@ -91,12 +91,13 @@ beats:
           - { speaker: kubo, text: "Zložil som. Hneď volám mame." }
         calm: Toto sa môže stať komukoľvek. Zavolaj dospelému, ktorému dôveruješ, a povedz, čo sa stalo.
       - id: call-back
-        text: Nezdvihnem, ale potom mu zavolám späť a zistím, kto to je.
+        text: Nezdvihnem. Večer s mamou zavoláme späť a zistíme, kto to je.
         outcome: ok
+        tells_adult: true
         result:
           - { speaker: ema, text: "A načo? Keď je to dôležité, ozve sa." }
-          - { speaker: kubo, text: "Pravda. Cudziemu volať nemusím." }
-        calm: Neznáme číslo nemusíš dvíhať ani mu volať späť. Keď je to dôležité, ozve sa znova alebo napíše.
+          - { speaker: kubo, text: "Pravda. Mame to ukážem, ale cudziemu volať netreba." }
+        calm: Toto sa môže stať komukoľvek. Neznáme číslo nemusíš dvíhať ani mu volať späť. Keď je to dôležité, ozve sa znova alebo napíše.
       - id: ring
         text: Nechám zvoniť a zavolám mame na jej uložené číslo.
         outcome: best

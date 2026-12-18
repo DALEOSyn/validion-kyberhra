@@ -144,7 +144,7 @@ decision:
   next_button: "Ďalej: ako to overiť"
   options:
     - id: same-pc
-      text: Na tom istom počítači hneď zmeniť všetky heslá.
+      text: Na tom istom počítači hneď zmeniť všetky heslá, aj k e-mailu.
       outcome: bad
       label: Nové heslá, starý problém
       consequence: Matej mení heslá na počítači, na ktorom bol cheat.
@@ -165,7 +165,7 @@ decision:
       later: Celú noc je cudzí človek v Matejových účtoch. Môže zmeniť aj heslo k e-mailu.
       calm: "Toto sa môže stať komukoľvek. Ďalší krok: ešte dnes začať heslom k e-mailu."
     - id: clean-start
-      text: Povedať to dospelému a heslá meniť z iného, čistého zariadenia, najprv e-mail.
+      text: Povedať to dospelému a heslá meniť z čistého zariadenia, najprv e-mail.
       outcome: best
       tells_adult: true
       label: Čistý štart

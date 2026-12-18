@@ -8,6 +8,7 @@ import {
   parseProgress,
   recordCase,
   saveProgress,
+  timesPlayed,
   isTrackComplete,
   trackRules,
   trackStars,
@@ -62,7 +63,22 @@ describe('progress', () => {
   it('keeps the best stars when a case is replayed', () => {
     let p = recordCase(emptyProgress(), 'c1', 3);
     p = recordCase(p, 'c1', 1);
-    expect(p.cases['c1']).toEqual({ stars: 3, closed: true });
+    expect(p.cases['c1']).toEqual({ stars: 3, closed: true, plays: 2 });
+  });
+
+  it('counts finished plays for the answer order; older saves without plays count a closed case as one play', () => {
+    expect(timesPlayed(emptyProgress(), 'c1')).toBe(0);
+    const old = parseProgress('{"version":1,"cases":{"c1":{"stars":2,"closed":true},"c2":{"stars":0,"closed":false}}}');
+    expect(old.cases['c1']).toEqual({ stars: 2, closed: true });
+    expect(timesPlayed(old, 'c1')).toBe(1);
+    expect(timesPlayed(old, 'c2')).toBe(0);
+    expect(timesPlayed(recordCase(old, 'c1', 1), 'c1')).toBe(2);
+    expect(timesPlayed(recordCase(old, 'c3', 1), 'c3')).toBe(1);
+    const p = parseProgress('{"version":1,"cases":{"a":{"stars":1,"closed":true,"plays":5},"b":{"stars":1,"closed":true,"plays":-1},"c":{"stars":1,"closed":true,"plays":"9"},"d":{"stars":1,"closed":true,"plays":2.7}}}');
+    expect(p.cases['a']?.plays).toBe(5);
+    expect(p.cases['b']?.plays).toBeUndefined();
+    expect(p.cases['c']?.plays).toBeUndefined();
+    expect(p.cases['d']?.plays).toBe(2);
   });
 
   it('unlocks the next case only when the previous one is closed', () => {

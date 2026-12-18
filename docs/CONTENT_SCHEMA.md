@@ -182,7 +182,7 @@ decision:
   prompt:                            # optional dialogue above the options
     - { speaker: lea, text: tak čo mám spraviť? }
   next_button: "Rýchly výcvik: Dôvera alebo pasca"   # optional; button on the consequence screen
-  options:                           # 3–4, shown A–D in this order, exactly one best
+  options:                           # 3–4, exactly one best; the YAML order is not the display order
     - id: click
       text: Kliknúť na odkaz a rýchlo sa prihlásiť.  # infinitive or imperative
       outcome: bad                   # best | ok | bad
@@ -191,6 +191,17 @@ decision:
       later: O dva dni banka účet zablokuje.          # optional second beat, "Neskôr:" (teen chained consequence)
       calm: "Toto sa môže stať komukoľvek. Ďalší krok: otvoriť hru priamo a zmeniť heslo."
 ```
+
+**Option order (Roman, 2026-12-17, plan package 1).** The order of options in YAML is **not** the order on screen.
+The game shuffles the options of every decision, verify, recall, choice beat, PIN beat and teach question with a seed
+made of the case or episode id, the step and how many times the case was finished: on the first play a whole class sees
+the same order (the projector vote), and every replay shows a new one. Where the best or correct option first appears
+is worked out from the track's content, not chance: taking every answered step of the track in play order, it cycles
+through the slots, never sits in the same slot three steps in a row and is last in at most half the steps (a unit test
+checks every track). On each replay it moves one slot on. Letters A–D follow the displayed order. So the
+best option must not stand out by length or wording: `npm run validate` prints a **warning** when the best or correct
+option is more than 1.5× the average length of the others. An option with `tells_adult: true` must be a valid,
+rewarded choice: never `outcome: bad`, never a wrong teach answer (Red Line 8; the validator fails on it).
 
 `verify` has the same shape. In verify, a non-`best` pick shows its consequence and a „Vybrať iný spôsob overenia“
 button; the player picks again until `best`. Write wrong-channel `calm` lines as a short nudge („Overuje sa inou cestou.“).

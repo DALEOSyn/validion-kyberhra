@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import type { Case, CastMember, Decision, DialogueLine, Option, Recall, Track } from '../content/schema.ts';
-import { clueIds, emptyLockUp, firstStage, inProgress, nextAllowed, nextStage, shuffledOrder, tapLockUp, type Stage } from '../engine/flow.ts';
+import { clueIds, displayOrder, emptyLockUp, firstStage, inProgress, nextAllowed, nextStage, shuffledOrder, slotKey, tapLockUp, type Stage } from '../engine/flow.ts';
 import { bestOptionId, computeStars, emptyRun, maxDecoysFor, maxStars, rankFor, ruleMet, ruleLabel, type CaseRun } from '../engine/scoring.ts';
-import { isTrackComplete, recordCase, trackStars, type Progress } from '../engine/progress.ts';
+import { isTrackComplete, recordCase, timesPlayed, trackStars, type Progress } from '../engine/progress.ts';
 import { Avatar } from './Avatar.tsx';
 import { Evidence, type TapResult } from './Evidence.tsx';
 import { StageHeading, Stars } from './Heading.tsx';
@@ -11,6 +11,7 @@ import { HelpLine } from './Help.tsx';
 import type { Help } from '../content/schema.ts';
 
 const LETTERS = ['A', 'B', 'C', 'D'];
+const isBest = (o: Option) => o.outcome === 'best';
 
 export function Dialogue({ lines, cast }: { lines: DialogueLine[]; cast: CastMember[] }) {
   return (
@@ -31,17 +32,19 @@ export function Dialogue({ lines, cast }: { lines: DialogueLine[]; cast: CastMem
   );
 }
 
-function DecisionStep({ decision, cast, onChoose }: { decision: Decision; cast: CastMember[]; onChoose: (o: Option) => void }) {
+/** `options` are the decision's options in display order (seeded shuffle, see `displayOrder`). */
+function DecisionStep({ decision, options, cast, onChoose }: { decision: Decision; options: Option[]; cast: CastMember[]; onChoose: (o: Option) => void }) {
   return (
     <section class="screen" aria-labelledby="stage-h">
       <StageHeading>{decision.title}</StageHeading>
       {decision.prompt.length > 0 && <Dialogue lines={decision.prompt} cast={cast} />}
       <div class="choices">
-        {decision.options.map((o, i) => (
+        {options.map((o, i) => (
           <button key={o.id} type="button" class="choice" data-option={o.id} onClick={() => onChoose(o)}>
             <span class="k" aria-hidden="true">
               {LETTERS[i]}
             </span>
+            <span class="sr-only">{LETTERS[i]}: </span>
             <span>{o.text}</span>
           </button>
         ))}
@@ -319,7 +322,7 @@ function LockUpStep({ c, run, setRun, onDone }: { c: Case; run: CaseRun; setRun:
 }
 
 /** "Pamätáš si?" (GDD §4): one unscored retrieval question before the brief. */
-function RecallStep({ recall, onNext }: { recall: Recall; onNext: () => void }) {
+function RecallStep({ recall, options, onNext }: { recall: Recall; options: Recall['options']; onNext: () => void }) {
   const [picked, setPicked] = useState<string | null>(null);
   const nextRef = useRef<HTMLButtonElement>(null);
   const right = recall.options.find((o) => o.correct);
@@ -335,7 +338,7 @@ function RecallStep({ recall, onNext }: { recall: Recall; onNext: () => void }) 
       <StageHeading>{recall.title}</StageHeading>
       <p>{recall.question}</p>
       <div class="choices">
-        {recall.options.map((o, i) => (
+        {options.map((o, i) => (
           <button
             key={o.id}
             type="button"
@@ -347,6 +350,7 @@ function RecallStep({ recall, onNext }: { recall: Recall; onNext: () => void }) 
             <span class="k" aria-hidden="true">
               {LETTERS[i]}
             </span>
+            <span class="sr-only">{LETTERS[i]}: </span>
             <span>{o.text}</span>
           </button>
         ))}
@@ -532,6 +536,8 @@ function DebriefStep(props: { c: Case; track: Track; run: CaseRun; info: Debrief
 export interface CaseViewProps {
   c: Case;
   track: Track;
+  /** First-play slot of each step's key option (`firstPlaySlots` of the track, keyed by `slotKey`). */
+  firstSlots?: ReadonlyMap<string, number> | undefined;
   progress: Progress;
   help: Help;
   nextCase: Case | null;
@@ -553,6 +559,18 @@ export function CaseView(props: CaseViewProps) {
   const [run, setRun] = useState<CaseRun>(() => ({ ...emptyRun(), found: [...c.scan.pre_found] }));
   const [info, setInfo] = useState<DebriefInfo | null>(null);
   const [debriefPage, setDebriefPage] = useState(0);
+  // Answer order (plan package 1): seeded by the case id, the step and the finished plays counted when the case opened,
+  // so it stays the same for this whole play (the debrief raises the count only for the next one).
+  const [plays] = useState(() => timesPlayed(props.progress, c.id));
+  const { firstSlots } = props;
+  const order = useMemo(() => {
+    const first = (step: string) => firstSlots?.get(slotKey(c.id, step));
+    return {
+      recall: c.recall ? displayOrder(c.recall.options, c.id, 'recall', plays, (o) => o.correct, first('recall')) : [],
+      decision: displayOrder(c.decision.options, c.id, 'decision', plays, isBest, first('decision')),
+      verify: c.verify ? displayOrder(c.verify.options, c.id, 'verify', plays, isBest, first('verify')) : [],
+    };
+  }, [c, plays, firstSlots]);
   const { busyRef } = props;
   // Offered only on the track's last case, once every case is closed (GDD §7): replaying an earlier case of a
   // completed track ends as usual.
@@ -597,7 +615,7 @@ export function CaseView(props: CaseViewProps) {
 
   switch (stage) {
     case 'recall':
-      return c.recall ? <RecallStep recall={c.recall} onNext={() => advance()} /> : null;
+      return c.recall ? <RecallStep recall={c.recall} options={order.recall} onNext={() => advance()} /> : null;
     case 'intro':
       return (
         <section class="screen">
@@ -617,14 +635,14 @@ export function CaseView(props: CaseViewProps) {
     case 'scan':
       return <ScanStep c={c} run={run} setRun={setRun} onNext={() => advance()} />;
     case 'decision':
-      return <DecisionStep decision={c.decision} cast={track.cast} onChoose={choose('decision')} />;
+      return <DecisionStep decision={c.decision} options={order.decision} cast={track.cast} onChoose={choose('decision')} />;
     case 'decision-result': {
       const o = chosen(c.decision, run.decision);
       const button = c.decision.next_button ?? (c.verify ? 'Ďalej: ako to overiť' : (c.trust_or_trap?.start_button ?? 'Ďalej'));
       return o ? <ResultStep option={o} button={button} onNext={() => advance()} /> : null;
     }
     case 'verify':
-      return c.verify ? <DecisionStep decision={c.verify} cast={track.cast} onChoose={choose('verify')} /> : null;
+      return c.verify ? <DecisionStep decision={c.verify} options={order.verify} cast={track.cast} onChoose={choose('verify')} /> : null;
     case 'verify-result': {
       const o = chosen(c.verify, lastVerify);
       if (!o) return null;

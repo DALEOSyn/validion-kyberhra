@@ -84,19 +84,20 @@ decision:
   next_button: "Rýchly výcvik: Dôvera alebo pasca"
   options:
     - id: click
-      text: Kliknúť na odkaz a rýchlo sa prihlásiť, kým výhra o 15 minút neprepadne.
+      text: Kliknúť, ale heslo zadať, len ak stránka vyzerá presne ako Kryštálovo.
       outcome: bad
       label: Účet je preč
       consequence: Stránka vyzerá ako Kryštálovo, ale patrí Tieňovi. Po zadaní hesla sa do Leinho účtu prihlási niekto iný. Žiadny drak.
       calm: "Toto sa môže stať komukoľvek. Ďalší krok: otvoriť hru priamo a zmeniť heslo."
     - id: ask
-      text: Odpísať tomu účtu a opýtať sa, či je to naozaj pravé.
+      text: Spolu s mamou odpísať tomu účtu a opýtať sa, či je výhra pravá.
       outcome: ok
+      tells_adult: true
       label: Skoro
       consequence: Účet hneď odpíše „Áno, je to 100 % pravé, ponáhľaj sa.“ Podvodník sa neprizná.
       calm: "Toto sa môže stať komukoľvek. Ďalší krok: overovať inou cestou, nie u toho, kto správu poslal."
     - id: verify
-      text: Neklikať, otvoriť Kryštálovo priamo, účet nahlásiť a ukázať to dospelému.
+      text: Neklikať, otvoriť Kryštálovo priamo a správu ukázať dospelému.
       outcome: best
       tells_adult: true
       label: Prípad vyriešený

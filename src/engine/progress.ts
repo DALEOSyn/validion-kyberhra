@@ -11,6 +11,11 @@ const VERSION = 1;
 export interface CaseProgress {
   stars: number;
   closed: boolean;
+  /**
+   * How many times the case or episode was played to the end. Only seeds the answer order of the next play (a replay
+   * gets a new order). Optional: saves from before 2026-12-17 lack it and count as one play when closed.
+   */
+  plays?: number;
 }
 
 export interface Progress {
@@ -54,7 +59,10 @@ export function parseProgress(raw: string | null): Progress {
         if (typeof v !== 'object' || v === null) continue;
         const cp = v as Record<string, unknown>;
         const stars = typeof cp['stars'] === 'number' && Number.isFinite(cp['stars']) ? Math.max(0, Math.min(4, Math.floor(cp['stars']))) : 0;
-        out.cases[id] = { stars, closed: cp['closed'] === true };
+        const entry: CaseProgress = { stars, closed: cp['closed'] === true };
+        const plays = cp['plays'];
+        if (typeof plays === 'number' && Number.isFinite(plays) && plays >= 0) entry.plays = Math.min(Math.floor(plays), 1_000_000);
+        out.cases[id] = entry;
       }
     }
     const last = d['lastTrack'];
@@ -96,10 +104,17 @@ export function clearProgress(storage: StorageLike | null = defaultStorage()): P
   return emptyProgress();
 }
 
-/** Closes a case, keeping the best star count. Returns a new object. */
+/** How many times a case or episode was finished: `plays` when saved, else 1 for a closed one (older saves), else 0. */
+export function timesPlayed(p: Progress, caseId: string): number {
+  const cp = p.cases[caseId];
+  if (!cp) return 0;
+  return cp.plays ?? (cp.closed ? 1 : 0);
+}
+
+/** Closes a case, keeping the best star count and counting the play. Returns a new object. */
 export function recordCase(p: Progress, caseId: string, stars: number): Progress {
   const prev = p.cases[caseId];
-  return { ...p, cases: { ...p.cases, [caseId]: { stars: Math.max(prev?.stars ?? 0, stars), closed: true } } };
+  return { ...p, cases: { ...p.cases, [caseId]: { stars: Math.max(prev?.stars ?? 0, stars), closed: true, plays: timesPlayed(p, caseId) + 1 } } };
 }
 
 export function trackStars(p: Progress, track: Track): number {

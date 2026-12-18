@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { resolve } from 'node:path';
 import { aboutLines } from '../../src/content/about.ts';
-import { aboutIssues, syncIssues, caseIssues, completionIssues, episodeIssues, helpIssues, loadContent, trackIssues } from '../../scripts/lib/content.ts';
+import { aboutIssues, adultOptionIssues, syncIssues, caseIssues, completionIssues, episodeIssues, helpIssues, loadContent, optionLengthWarnings, trackIssues } from '../../scripts/lib/content.ts';
 import { AboutFileSchema, CaseSchema, ChoiceBeatSchema, EpisodeSchema, PinBeatSchema, HelpEntrySchema, QuizQuestionSchema, RecallSchema, TrackSchema } from '../../src/content/schema.ts';
 
 const CONTENT = resolve(import.meta.dirname, '../../content');
@@ -345,5 +345,53 @@ describe('„Môj prvý telefón“ episodes', () => {
     const junior = res.content?.tracks.find((t) => t.id === 'junior');
     if (!junior) throw new Error('fixtures missing');
     expect(trackIssues({ ...junior, refrain: 'x' }).join('\n')).toMatch(/refrain is for episodes tracks only/);
+  });
+});
+
+describe('fair answer options (plan package 1, Roman 2026-12-17)', () => {
+  const c = res.content;
+  if (!c) throw new Error('content missing');
+  const items = [...Object.values(c.cases), ...Object.values(c.episodes)];
+  const tracks = c.tracks;
+  const sourceMap = new Map(res.sources.map((s) => [s.id, s]));
+
+  it('current content: no tells_adult option is bad or a wrong teach answer (Red Line 8)', () => {
+    for (const it of items) expect(adultOptionIssues(it), it.id).toEqual([]);
+  });
+
+  it('a tells_adult option with outcome bad is an error in a case decision, a verify step and a choice beat', () => {
+    const t1 = c.cases['t1-lahka-brigada'];
+    const d2 = c.episodes['d2-krystaly-zadarmo'];
+    if (!t1?.verify || !d2) throw new Error('fixtures missing');
+    const teen = tracks.find((t) => t.id === 'teen');
+    const telefon = tracks.find((t) => t.id === 'telefon');
+    const badDecision = { ...t1, decision: { ...t1.decision, options: t1.decision.options.map((o) => (o.outcome === 'bad' ? { ...o, tells_adult: true } : o)) } };
+    expect(caseIssues(badDecision, teen, sourceMap).join('\n')).toMatch(/case t1-lahka-brigada decision: option ".+" has tells_adult: true but is not a valid, rewarded choice \(Red Line 8\)/);
+    const badVerify = { ...t1, verify: { ...t1.verify, options: t1.verify.options.map((o) => (o.outcome === 'bad' ? { ...o, tells_adult: true } : o)) } };
+    expect(adultOptionIssues(badVerify).join('\n')).toMatch(/case t1-lahka-brigada verify: option/);
+    // an ok option may tell an adult (it is a valid choice)
+    const okAdult = { ...t1, decision: { ...t1.decision, options: t1.decision.options.map((o) => (o.outcome === 'ok' ? { ...o, tells_adult: true } : o)) } };
+    expect(adultOptionIssues(okAdult)).toEqual([]);
+    const badChoice = { ...d2, beats: d2.beats.map((b) => (b.type === 'choice' ? { ...b, options: b.options.map((o) => (o.outcome === 'bad' ? { ...o, tells_adult: true } : o)) } : b)) };
+    expect(episodeIssues(badChoice, telefon, sourceMap).join('\n')).toMatch(/episode d2-krystaly-zadarmo beat \d+ „.+“: option ".+" has tells_adult: true/);
+  });
+
+  it('a tells_adult answer that is not correct in a teach question is an error', () => {
+    const d4 = c.episodes['d4-babka'];
+    if (!d4) throw new Error('fixture missing');
+    const broken = { ...d4, beats: d4.beats.map((b) => (b.type === 'teach' ? { ...b, questions: b.questions.map((q) => ({ ...q, options: q.options.map((o) => (o.correct ? o : { ...o, tells_adult: true })) })) } : b)) };
+    expect(adultOptionIssues(broken).join('\n')).toMatch(/question 1: option ".+" has tells_adult: true/);
+  });
+
+  it('warns (without failing) when the best option is much longer than the others', () => {
+    const j1 = c.cases['j1-drak-zadarmo'];
+    if (!j1) throw new Error('fixture missing');
+    const long = { ...j1, decision: { ...j1.decision, options: j1.decision.options.map((o) => ({ ...o, text: o.outcome === 'best' ? 'x'.repeat(80) : 'y'.repeat(40) })) } };
+    expect(optionLengthWarnings(long)).toEqual(['case j1-drak-zadarmo decision: best option "verify" is 80 characters, 2.0× the average 40 of the others']);
+    const even = { ...long, decision: { ...long.decision, options: long.decision.options.map((o) => ({ ...o, text: 'z'.repeat(o.outcome === 'best' ? 60 : 40) })) } };
+    expect(optionLengthWarnings(even)).toEqual([]);
+    // the loader collects warnings for every case and episode, and they never become errors
+    expect(res.warnings).toEqual(items.flatMap(optionLengthWarnings));
+    expect(res.errors).toEqual([]);
   });
 });
