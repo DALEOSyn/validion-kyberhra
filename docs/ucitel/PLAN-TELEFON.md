@@ -7,7 +7,7 @@ Dieťa prežije s Kubom jeho prvý týždeň s telefónom a rozhoduje, čo Kubo 
 
 ## Ciele učenia (GDD §6a.2 a §10)
 Po štyroch dieloch dieťa vie:
-- **LO-X1** overiť si správu cestou, ktorú už pozná: otvoriť hru priamo v aplikácii, zavolať na uložené číslo;
+- **LO-X1** overiť si správu cestou, ktorú už pozná: otvoriť hru cez jej ikonu, nie cez správu, zavolať na uložené číslo;
 - **LO-X2** ukázať správu dospelému, ktorému dôveruje, keď niekto chce PIN, heslo, kód alebo osobné údaje;
 - **LO-X3** vymenovať prvé dva kroky „Ak sa to už stalo“;
 - **LO-X4** (len naznačené, nehodnotí sa): meno v správe (Admin, Kubo) nedokazuje, kto píše. Meno, ktoré sa robí správcom, je stopa. Hlavnou stopou je to, čo správa chce, zhon a neznáme číslo.

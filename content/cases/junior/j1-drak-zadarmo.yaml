@@ -59,7 +59,7 @@ evidence:
           - text: krystalovo-odmeny.example/login
             clue:
               id: link
-              hint: "Stopa: cudzí odkaz. Do hry choď cez jej aplikáciu alebo stránku, ktorú otvoríš vlastnou cestou."
+              hint: "Stopa: cudzí odkaz. Otvor Kryštálovo cez jeho ikonu, nie cez odkaz zo správy."
       - segments:
           - text: Prihlás sa menom a heslom do hry, aby sme ti výhru poslali.
             clue:
@@ -88,7 +88,7 @@ decision:
       outcome: bad
       label: Účet je preč
       consequence: Stránka vyzerá ako Kryštálovo, ale patrí Tieňovi. Po zadaní hesla sa do Leinho účtu prihlási niekto iný. Žiadny drak.
-      calm: "Toto sa môže stať komukoľvek. Ďalší krok: otvoriť hru priamo a zmeniť heslo."
+      calm: "Toto sa môže stať komukoľvek. Ďalší krok: otvoriť Kryštálovo cez jeho ikonu a zmeniť heslo."
     - id: ask
       text: Spolu s mamou odpísať tomu účtu a opýtať sa, či je výhra pravá.
       outcome: ok
@@ -97,7 +97,7 @@ decision:
       consequence: Účet hneď odpíše „Áno, je to 100 % pravé, ponáhľaj sa.“ Podvodník sa neprizná.
       calm: "Toto sa môže stať komukoľvek. Ďalší krok: overovať inou cestou, nie u toho, kto správu poslal."
     - id: verify
-      text: Neklikať, otvoriť Kryštálovo priamo a správu ukázať dospelému.
+      text: Neklikať, otvoriť Kryštálovo cez jeho ikonu a správu ukázať dospelému.
       outcome: best
       tells_adult: true
       label: Prípad vyriešený

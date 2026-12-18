@@ -219,6 +219,8 @@ test('day 3: a personal word weakens the password; the clue scan can be revealed
   await page.getByRole('button', { name: 'Skontrolovať heslo' }).click();
   await expect(page.locator('.calm')).toHaveText(pw.strong);
   await next(page).click();
+  // The closing scene „Nebudete sa hnevať?“ (#19, #20) follows the password beat.
+  for (const b of e.beats.slice(5)) await playBeat(page, b);
   await expect(page.getByText(`Hviezdy: 1 z ${maxStars(e)}`)).toBeVisible();
 });
 

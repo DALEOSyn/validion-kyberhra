@@ -93,7 +93,7 @@ beats:
           - { speaker: kubo, text: "Profil vyzeral pravý. Teraz sa neviem prihlásiť a drak je preč." }
           - { speaker: otec, text: "Taký profil si vyrobí hocikto. Ani pravý správca heslo nepýta." }
           - { speaker: otec, text: "Niekto má tvoje heslo. Nehanbi sa, vyriešime to spolu." }
-          - { speaker: mama, text: "Zmeníme heslo a napíšeme podpore priamo v aplikácii hry." }
+          - { speaker: mama, text: "Zmeníme heslo a napíšeme podpore. Kryštálovo otvoríme cez jeho ikonu, nie cez správu." }
         calm: Toto sa môže stať komukoľvek. Hneď to povedz dospelému a spolu heslo zmeňte.
       - id: ask-admin
         text: Opýtam sa ho, či je to naozaj pravda.
@@ -108,7 +108,7 @@ beats:
         result:
           - { speaker: kubo, text: "Vraj je to pravda." }
           - { speaker: otec, text: "Podvodník vždy povie, že je to pravda. Overuje sa to inou cestou." }
-          - { speaker: otec, text: "Otvor hru priamo v aplikácii a pozri, či tam nejaká výhra je." }
+          - { speaker: otec, text: "Otvor Kryštálovo cez jeho ikonu, nie cez správu. Pozri, či tam nejaká výhra je." }
         calm: Toto sa môže stať komukoľvek. Neodpisuj mu a ukáž správu dospelému, ktorému dôveruješ.
       - id: show
         text: Neodpíšem. Správu ukážem otcovi.
@@ -116,7 +116,7 @@ beats:
         tells_adult: true
         result:
           - { speaker: otec, text: "Dobre, že ukazuješ. Heslo nikto z hry nepotrebuje." }
-          - { speaker: otec, text: "Otvoríme hru priamo v aplikácii. Pozri, žiadna výhra tam nie je." }
+          - { speaker: otec, text: "Otvoríme Kryštálovo cez jeho ikonu, nie cez správu. Pozri, žiadna výhra tam nie je." }
           - { speaker: kubo, text: "Tak ho nahlásim a zablokujem." }
 
   - type: scene
@@ -126,6 +126,7 @@ beats:
       - { speaker: otec, text: "Mám priznanie. Kedysi som mal jedno heslo na všetko." }
       - { speaker: kubo, text: "A čo sa stalo?" }
       - { speaker: otec, text: "Niekto ho zistil z jednej starej stránky. Potom ho skúšal aj na môj e-mail." }
+      - { speaker: mama, text: "E-mail patrí k najdôležitejším účtom. Preto ho chránime najviac." }
       - { speaker: mama, text: "Celý víkend sme menili heslá. Odvtedy má otec každé heslo iné." }
       - { speaker: otec, text: "Tak poď. Ukážem ti, ako sa robí heslo z vety." }
 
@@ -144,6 +145,7 @@ beats:
       - { id: na, text: Na }
       - { id: streche, text: Streche }
       - { id: potichu, text: Potichu }
+      - { id: tim, text: Ježkovia, personal: "Ježkovia sú Kubov obľúbený tím. Vidno to na profile, uhádne to aj niekto z triedy." }
     min_words: 4
     weak_short: Ešte je to krátke. Pridaj ďalšie slová, aspoň štyri.
     strong: Silné heslo. Dlhá veta, ktorú nikto nečaká, a ľahko sa pamätá. Tento príklad nepoužívaj, svoju vetu vymysli inú.
@@ -153,9 +155,18 @@ beats:
       - { speaker: ema, text: "Moja veta je: Ema je najlepšia." }
       - { speaker: kubo, text: "Ema, to je zlé heslo. Je v ňom tvoje meno." }
 
+  - type: scene
+    title: Nebudete sa hnevať?
+    setting: Večer pred spaním.
+    lines:
+      - { speaker: kubo, text: "A keby som raz heslo predsa poslal? Nebudete sa na mňa hnevať?" }
+      - { speaker: mama, text: "Vôbec nie. Dôležité je povedať nám to čo najskôr." }
+      - { speaker: otec, text: "Spolu zmeníme heslo a cudzie zariadenia v účte odhlásime." }
+      - { speaker: kubo, text: "Dobre. Poviem vám to hneď." }
+
 rule: Keď niekto pýta heslo, tak ho nedaj. Každý účet má inú dlhú vetu.
 if_it_happened:
   - Toto sa môže stať komukoľvek. Dá sa to napraviť.
-  - Povedz to dospelému, ktorému dôveruješ, čo najskôr. Spolu heslo zmeníte a skontrolujete účet.
+  - Povedz to dospelému, ktorému dôveruješ, čo najskôr. Spolu heslo zmeníte, odhlásite cudzie zariadenia a skontrolujete účet.
   - Ak máš rovnaké heslo aj inde, zmeňte ho aj tam.
 reward: { item: Silné heslá, wallpaper: krystaly }

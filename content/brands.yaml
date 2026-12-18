@@ -251,6 +251,18 @@
   not_like: A torch on navy is a common generic idea; no real flashlight app is known by this exact palette.
   mark: none
 
+- id: jezkovia
+  name: Ježkovia
+  kind: Kubo's favourite sports team (a weak-password tile in the D2 password builder, #18)
+  used_in: [d2-krystaly-zadarmo]
+  colours: { bg: "none", fg: "none", dot: "none" }
+  shape: No mark. A word on a tile only; no sport, league, city, crest or colours are named.
+  not_like: >-
+    A plain plural animal noun with no town, league, sport or colours attached, so it points at no real club.
+    Real club names and nicknames are kept out on purpose (Red Line 1).
+  mark: none
+  notes: Never give it a crest, a jersey or a town. It only shows that a favourite team is easy to find on a profile.
+
 # Scam addresses used in content. No mark for any of them: they exist as text in YAML only and must never get a
 # picture, a brand mark or a copy of a real brand's look. Recorded so that every .example stem that acts as a
 # brand is in this registry. Honest in-world addresses (krystalovo.example, kovoboj.example) are noted on their brands.
