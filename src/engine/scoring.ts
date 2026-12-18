@@ -111,10 +111,28 @@ export function cluesPhrase(n: number, accusative = false): string {
   return `${n} ${skPlural(n, accusative ? 'stopu' : 'stopa', 'stopy', 'stôp')}`;
 }
 
-/** „najviac 1 neutrálny detail“, „najviac 2 neutrálne detaily“, „žiadny neutrálny detail“. */
-function decoyPhrase(max: number): string {
+/**
+ * The decoy limit in words. Teen: „najviac 1 neutrálny detail“, „najviac 2 neutrálne detaily“, „žiadny neutrálny detail“.
+ * Junior and family (`plain`, learning-psychologist PR2 must-fix 2): „najviac 1 ťuknutie vedľa“, „najviac 2 ťuknutia vedľa“,
+ * „najviac 5 ťuknutí vedľa“, „ani jedno ťuknutie vedľa“.
+ */
+export function decoyPhrase(max: number, plain = false): string {
+  if (plain) {
+    if (max === 0) return 'ani jedno ťuknutie vedľa';
+    return `najviac ${max} ${skPlural(max, 'ťuknutie', 'ťuknutia', 'ťuknutí')} vedľa`;
+  }
   if (max === 0) return 'žiadny neutrálny detail';
   return `najviac ${max} ${skPlural(max, 'neutrálny detail', 'neutrálne detaily', 'neutrálnych detailov')}`;
+}
+
+/** Junior cases use the plain decoy words; teen cases keep „neutrálny detail“, which the teen track introduces (T1). */
+export function plainDecoyWords(c?: Pick<Case, 'track'>): boolean {
+  return c?.track === 'junior';
+}
+
+/** The debrief note under a missed clues star: „Ťuknutia vedľa: 3, najviac 1.“ or „Označené neutrálne detaily: 3, najviac 1.“ */
+export function decoyNote(c: Pick<Case, 'track'>, decoys: number, max: number): string {
+  return `${plainDecoyWords(c) ? 'Ťuknutia vedľa' : 'Označené neutrálne detaily'}: ${decoys}, najviac ${max}.`;
 }
 
 /** The first clues star of a case, if any. */
@@ -125,22 +143,19 @@ export function cluesStar(c: Case): Extract<StarRule, { type: 'clues' }> | undef
 /**
  * The line under the scan counter that states the clues star up front (Roman, 2026-12-18; QA2 item 2), built from
  * the case's own rule. Pre-found clues count towards both numbers, like the counter, so the line says „spolu“.
- * Before `min_clues` is reached it names only the star; from then on it also says the clues found are enough to go on.
- * Null when the case has no clues star.
+ * The line never changes during the scan (PR2 review: the bar already says when going on is possible), so it is read
+ * in order and needs no live region. Null when the case has no clues star.
  */
-export function scanStarHint(c: Case, reached: boolean): string | null {
+export function scanStarHint(c: Case): string | null {
   const rule = cluesStar(c);
   if (!rule) return null;
   const total = c.scan.pre_found.length > 0 ? 'spolu ' : '';
-  const star = `Na hviezdu: ${total}${cluesPhrase(rule.min)} a ${decoyPhrase(maxDecoysFor(c, rule))}.`;
-  if (!reached) return star;
-  const n = c.scan.min_clues;
-  return `${total ? 'Spolu ' : ''}${cluesPhrase(n)} ${skPlural(n, 'stačí', 'stačia', 'stačí')} na pokračovanie. ${star}`;
+  return `Na hviezdu: ${total}${cluesPhrase(rule.min)} a ${decoyPhrase(maxDecoysFor(c, rule), plainDecoyWords(c))}.`;
 }
 
-/** The star line of an episode clues beat. Going on needs the same `min_clues`, so the line names only the star. */
+/** The star line of an episode clues beat (family track, plain words). Going on needs the same `min_clues`. */
 export function beatStarHint(b: Parameters<typeof beatMaxDecoys>[0] & { min_clues: number }): string {
-  return `Na hviezdu: ${cluesPhrase(b.min_clues)} a ${decoyPhrase(beatMaxDecoys(b))}.`;
+  return `Na hviezdu: ${cluesPhrase(b.min_clues)} a ${decoyPhrase(beatMaxDecoys(b), true)}.`;
 }
 
 /** Default label of a star rule, shown in the debrief checklist. */
@@ -149,12 +164,14 @@ export function ruleLabel(rule: StarRule, c?: Case): string {
     // A clues star always names its decoy limit, so "neťukať na všetko" is not read as "I tapped everything" (QA L4).
     if (rule.type !== 'clues' || /najviac/.test(rule.label)) return rule.label;
     const max = rule.max_decoys ?? (c ? defaultMaxDecoys(c) : undefined);
-    return max === undefined ? rule.label : `${rule.label} (${decoyPhrase(max)})`;
+    return max === undefined ? rule.label : `${rule.label} (${decoyPhrase(max, plainDecoyWords(c))})`;
   }
   switch (rule.type) {
     case 'clues': {
       const max = rule.max_decoys ?? (c ? defaultMaxDecoys(c) : undefined);
-      return max === undefined ? `Nájsť aspoň ${cluesPhrase(rule.min, true)}` : `Nájsť aspoň ${cluesPhrase(rule.min, true)} a označiť ${decoyPhrase(max)}`;
+      if (max === undefined) return `Nájsť aspoň ${cluesPhrase(rule.min, true)}`;
+      // plain: „Nájsť aspoň 4 stopy a najviac 1 ťuknutie vedľa“, like the star line at the scan
+      return plainDecoyWords(c) ? `Nájsť aspoň ${cluesPhrase(rule.min, true)} a ${decoyPhrase(max, true)}` : `Nájsť aspoň ${cluesPhrase(rule.min, true)} a označiť ${decoyPhrase(max)}`;
     }
     case 'decision_best':
       return 'Vybrať najbezpečnejšie riešenie';

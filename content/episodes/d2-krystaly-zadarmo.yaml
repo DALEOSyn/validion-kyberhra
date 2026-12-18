@@ -15,6 +15,8 @@ sources:
   - sk-skcert-passwords-2018
   - sk-csirt-passwords-infographic-2024
   - sk-skcert-hacked-accounts-2018
+  - sk-skcert-co-robit-obet-2018
+  - de-bsi-hacked-email-2024
   - sk-skcert-nova-vlna-2025
   - sk-zodpovedne-hry
 risk: [stranger]
@@ -93,7 +95,7 @@ beats:
           - { speaker: kubo, text: "Profil vyzeral pravý. Teraz sa neviem prihlásiť a drak je preč." }
           - { speaker: otec, text: "Taký profil si vyrobí hocikto. Ani pravý správca heslo nepýta." }
           - { speaker: otec, text: "Niekto má tvoje heslo. Nehanbi sa, vyriešime to spolu." }
-          - { speaker: mama, text: "Zmeníme heslo a napíšeme podpore. Kryštálovo otvoríme cez jeho ikonu, nie cez správu." }
+          - { speaker: mama, text: "Zmeníme heslo. Kryštálovo otvoríme cez jeho ikonu a napíšeme podpore tam." }
         calm: Toto sa môže stať komukoľvek. Hneď to povedz dospelému a spolu heslo zmeňte.
       - id: ask-admin
         text: Opýtam sa ho, či je to naozaj pravda.
@@ -126,7 +128,7 @@ beats:
       - { speaker: otec, text: "Mám priznanie. Kedysi som mal jedno heslo na všetko." }
       - { speaker: kubo, text: "A čo sa stalo?" }
       - { speaker: otec, text: "Niekto ho zistil z jednej starej stránky. Potom ho skúšal aj na môj e-mail." }
-      - { speaker: mama, text: "E-mail patrí k najdôležitejším účtom. Preto ho chránime najviac." }
+      - { speaker: mama, text: "E-mail patrí k najdôležitejším účtom. Cez neho sa dajú zmeniť heslá aj inde." }
       - { speaker: mama, text: "Celý víkend sme menili heslá. Odvtedy má otec každé heslo iné." }
       - { speaker: otec, text: "Tak poď. Ukážem ti, ako sa robí heslo z vety." }
 
@@ -161,7 +163,7 @@ beats:
     lines:
       - { speaker: kubo, text: "A keby som raz heslo predsa poslal? Nebudete sa na mňa hnevať?" }
       - { speaker: mama, text: "Vôbec nie. Dôležité je povedať nám to čo najskôr." }
-      - { speaker: otec, text: "Spolu zmeníme heslo a cudzie zariadenia v účte odhlásime." }
+      - { speaker: otec, text: "Spolu zmeníme heslo a odhlásime cudzie zariadenia." }
       - { speaker: kubo, text: "Dobre. Poviem vám to hneď." }
 
 rule: Keď niekto pýta heslo, tak ho nedaj. Každý účet má inú dlhú vetu.

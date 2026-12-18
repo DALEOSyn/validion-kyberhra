@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { resolve } from 'node:path';
 import { loadContent } from '../../scripts/lib/content.ts';
-import { beatMaxDecoys, beatStarHint, cluesPhrase, computeStars, decoyCount, defaultMaxDecoys, emptyRun, episodeStars, maxStars, rankFor, ruleLabel, scanStarHint, scoredBeats, skPlural } from '../../src/engine/scoring.ts';
+import { beatMaxDecoys, beatStarHint, cluesPhrase, computeStars, decoyCount, decoyNote, decoyPhrase, defaultMaxDecoys, emptyRun, episodeStars, maxStars, rankFor, ruleLabel, scanStarHint, scoredBeats, skPlural } from '../../src/engine/scoring.ts';
 import { answerSteps, checkPassword, clueIds, emptyLockUp, firstStage, inProgress, nextAllowed, nextEpisodeStage, nextStage, displayOrder, firstPlaySlots, optionSeed, passwordLevel, pinAttempt, replaySlot, seededShuffle, slotKey, shuffledOrder, stagesFor, tapLockUp, type EpisodeStage } from '../../src/engine/flow.ts';
 
 const content = loadContent(resolve(import.meta.dirname, '../../content')).content;
@@ -55,11 +55,13 @@ describe('stars', () => {
   });
 
   it('has a readable default label for every rule', () => {
-    expect(ruleLabel({ type: 'clues', min: 3 }, j1)).toMatch(/najviac 1 neutrálny detail/);
+    expect(ruleLabel({ type: 'clues', min: 3 }, j1)).toBe('Nájsť aspoň 3 stopy a najviac 1 ťuknutie vedľa');
+    expect(ruleLabel({ type: 'clues', min: 3 }, t4)).toBe(`Nájsť aspoň 3 stopy a označiť najviac ${defaultMaxDecoys(t4)} ${defaultMaxDecoys(t4) === 1 ? 'neutrálny detail' : 'neutrálne detaily'}`);
     expect(ruleLabel({ type: 'clues', min: 3 })).toMatch(/3/);
     expect(ruleLabel({ type: 'lock_up', max_errors: 1, label: 'X' })).toBe('X');
     // QA L4: an authored clues label that does not name the decoy limit gets it appended
-    expect(ruleLabel({ type: 'clues', min: 4, label: 'Nájsť aspoň 4 stopy, neťukať na všetko' }, j1)).toBe('Nájsť aspoň 4 stopy, neťukať na všetko (najviac 1 neutrálny detail)');
+    expect(ruleLabel({ type: 'clues', min: 4, label: 'Nájsť aspoň 4 stopy, neťukať na všetko' }, j1)).toBe('Nájsť aspoň 4 stopy, neťukať na všetko (najviac 1 ťuknutie vedľa)');
+    expect(ruleLabel({ type: 'clues', min: 4, max_decoys: 2, label: 'Nájsť aspoň 4 stopy' }, t4)).toBe('Nájsť aspoň 4 stopy (najviac 2 neutrálne detaily)');
     expect(ruleLabel({ type: 'clues', min: 4, max_decoys: 2, label: 'Aspoň 4 stopy a najviac 2 neutrálne detaily' }, j1)).toBe('Aspoň 4 stopy a najviac 2 neutrálne detaily');
     expect(ruleLabel({ type: 'lock_up', max_errors: 2 })).toMatch(/2 chyby/);
   });
@@ -72,27 +74,35 @@ describe('star rule at the scan counter (Roman, 2026-12-18; QA2 item 2)', () => 
     expect(skPlural(3, 'a', 'b', 'c')).toBe('b');
   });
 
-  it('J1: names the star before the minimum, and adds the minimum once it is reached; the pre-found clue counts („spolu“)', () => {
-    expect(scanStarHint(j1, false)).toBe('Na hviezdu: spolu 4 stopy a najviac 1 neutrálny detail.');
-    expect(scanStarHint(j1, true)).toBe('Spolu 3 stopy stačia na pokračovanie. Na hviezdu: spolu 4 stopy a najviac 1 neutrálny detail.');
+  it('decoy limit: plain words (junior, family) with Slovak count forms; teen keeps „neutrálny detail“', () => {
+    expect([0, 1, 2, 4, 5].map((n) => decoyPhrase(n, true))).toEqual(['ani jedno ťuknutie vedľa', 'najviac 1 ťuknutie vedľa', 'najviac 2 ťuknutia vedľa', 'najviac 4 ťuknutia vedľa', 'najviac 5 ťuknutí vedľa']);
+    expect([0, 1, 2, 5].map((n) => decoyPhrase(n))).toEqual(['žiadny neutrálny detail', 'najviac 1 neutrálny detail', 'najviac 2 neutrálne detaily', 'najviac 5 neutrálnych detailov']);
+    expect(decoyNote(j1, 3, 1)).toBe('Ťuknutia vedľa: 3, najviac 1.');
+    expect(decoyNote(t4, 3, 2)).toBe('Označené neutrálne detaily: 3, najviac 2.');
+  });
+
+  it('J1: only the star clause, in plain words; the pre-found clue counts („spolu“)', () => {
+    expect(scanStarHint(j1)).toBe('Na hviezdu: spolu 4 stopy a najviac 1 ťuknutie vedľa.');
   });
 
   it('follows each case rule: max_decoys, default limit, no pre-found clue, 5+ forms, no clues star', () => {
-    expect(scanStarHint(t4, true)).toBe('3 stopy stačia na pokračovanie. Na hviezdu: 3 stopy a najviac 2 neutrálne detaily.');
+    expect(scanStarHint(t4)).toBe('Na hviezdu: 3 stopy a najviac 2 neutrálne detaily.');
     const custom = { ...t4, scan: { ...t4.scan, min_clues: 5, pre_found: [] }, stars: [{ type: 'clues' as const, min: 6, max_decoys: 5 }] };
-    expect(scanStarHint(custom, true)).toBe('5 stôp stačí na pokračovanie. Na hviezdu: 6 stôp a najviac 5 neutrálnych detailov.');
-    expect(scanStarHint({ ...custom, stars: [{ type: 'clues' as const, min: 1, max_decoys: 0 }] }, false)).toBe('Na hviezdu: 1 stopa a žiadny neutrálny detail.');
-    expect(scanStarHint({ ...custom, stars: [{ type: 'decision_best' as const }] }, true)).toBeNull();
+    expect(scanStarHint(custom)).toBe('Na hviezdu: 6 stôp a najviac 5 neutrálnych detailov.');
+    expect(scanStarHint({ ...custom, stars: [{ type: 'clues' as const, min: 1, max_decoys: 0 }] })).toBe('Na hviezdu: 1 stopa a žiadny neutrálny detail.');
+    expect(scanStarHint({ ...custom, track: 'junior' as const, stars: [{ type: 'clues' as const, min: 1, max_decoys: 0 }] })).toBe('Na hviezdu: 1 stopa a ani jedno ťuknutie vedľa.');
+    expect(scanStarHint({ ...custom, stars: [{ type: 'decision_best' as const }] })).toBeNull();
   });
 
   it('every case with a clues star gets a line that matches its scoring, with no exclamation mark', () => {
     for (const c of Object.values(content?.cases ?? {})) {
-      const line = scanStarHint(c, true);
+      const line = scanStarHint(c);
       const rule = c.stars.find((r) => r.type === 'clues');
       if (!rule || rule.type !== 'clues') continue;
-      expect(line).toContain(cluesPhrase(rule.min));
-      expect(line).toContain(`${c.scan.min_clues} `);
-      expect(line).toMatch(new RegExp(`najviac ${rule.max_decoys ?? defaultMaxDecoys(c)} `));
+      const max = rule.max_decoys ?? defaultMaxDecoys(c);
+      const limit = c.track === 'junior' ? (max === 0 ? 'ani jedno ťuknutie vedľa' : `najviac ${max} ${max === 1 ? 'ťuknutie' : max < 5 ? 'ťuknutia' : 'ťuknutí'} vedľa`) : decoyPhrase(max);
+      expect(line, c.id).toBe(`Na hviezdu: ${c.scan.pre_found.length > 0 ? 'spolu ' : ''}${cluesPhrase(rule.min)} a ${limit}.`);
+      if (c.track === 'junior') expect(line, c.id).not.toMatch(/neutráln/);
       expect(line).not.toContain('!');
     }
   });
@@ -100,8 +110,9 @@ describe('star rule at the scan counter (Roman, 2026-12-18; QA2 item 2)', () => 
   it('episode clues beats: one line from min_clues and the beat decoy limit', () => {
     const seg = (decoy?: string) => ({ text: 'x', ...(decoy ? { decoy } : {}) });
     const b = { min_clues: 3, evidence: { lines: [{ segments: [seg('a'), seg('b'), seg('c'), seg('d'), seg()] }] } };
-    expect(beatStarHint(b)).toBe('Na hviezdu: 3 stopy a najviac 2 neutrálne detaily.');
-    expect(beatStarHint({ ...b, min_clues: 1, max_decoys: 1 })).toBe('Na hviezdu: 1 stopa a najviac 1 neutrálny detail.');
+    expect(beatStarHint(b)).toBe('Na hviezdu: 3 stopy a najviac 2 ťuknutia vedľa.');
+    expect(beatStarHint({ ...b, min_clues: 1, max_decoys: 1 })).toBe('Na hviezdu: 1 stopa a najviac 1 ťuknutie vedľa.');
+    expect(beatStarHint({ ...b, min_clues: 5, max_decoys: 0 })).toBe('Na hviezdu: 5 stôp a ani jedno ťuknutie vedľa.');
   });
 });
 

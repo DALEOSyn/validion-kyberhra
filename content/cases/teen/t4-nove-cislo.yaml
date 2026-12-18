@@ -72,11 +72,10 @@ evidence:
           - text: "[hlasová správa 0:14] "
             decoy: Hlas sám nič nedokazuje. Sleduj, čo správa chce.
           - "„Mami, prosím ťa, "
-          - text: potrebujem rýchlo zaplatiť za opravu mobilu, inak mi ho nevrátia.
+          - text: potrebujem rýchlo zaplatiť za opravu mobilu, inak mi ho nevrátia.“
             clue:
               id: voicepay
               hint: "Stopa: aj hlasovka súri a pýta peniaze. Známy hlas na tom nič nemení."
-          - "“"
       - segments:
           - text: Pošli mi prosím 290 € na účet kamarátky, ja zatiaľ nemám appku. Mám to len do 15:00.
             clue:

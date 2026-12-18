@@ -204,7 +204,7 @@ test('after a clue tap the hint and the count are on screen without scrolling (Q
   }
 });
 
-test('J1: the clues star is stated at the counter from the start, and the minimum is added once reached (QA2 item 2)', async ({ page }) => {
+test('J1: the clues star is stated at the counter from the start in plain words, and does not change on reaching the minimum (QA2 item 2, PR2 review)', async ({ page }) => {
   const j1 = loaded.content?.cases['j1-drak-zadarmo'];
   if (!j1) throw new Error('j1 missing');
   for (const size of [{ width: 360, height: 740 }, { width: 640, height: 400 }]) {
@@ -214,14 +214,16 @@ test('J1: the clues star is stated at the counter from the start, and the minimu
     await page.locator('[data-case="j1-drak-zadarmo"]').click();
     await page.getByRole('button', { name: j1.intro.button, exact: true }).click();
     const line = page.getByTestId('star-rule');
-    await expect(line).toHaveText('Na hviezdu: spolu 4 stopy a najviac 1 neutrálny detail.');
-    await expect(line).toHaveAttribute('aria-live', 'polite');
+    const text = 'Na hviezdu: spolu 4 stopy a najviac 1 ťuknutie vedľa.';
+    await expect(line).toHaveText(text);
+    // static text, read in order; only the tip is a live region
+    await expect(line).not.toHaveAttribute('aria-live');
     await expect(line).toBeInViewport({ ratio: 1 });
     // Mira's pre-found clue counts: two more taps reach the minimum of 3
     const rest = j1.evidence.flatMap((e) => e.lines.flatMap((l) => l.segments.flatMap((sg) => (sg.clue && !j1.scan.pre_found.includes(sg.clue.id) ? [sg.clue.id] : []))));
     for (const id of rest.slice(0, j1.scan.min_clues - j1.scan.pre_found.length)) await page.locator(clue(j1.evidence, id)).click();
     await expect(page.getByTestId('clue-count')).toHaveText(/^3\//);
-    await expect(line).toHaveText('Spolu 3 stopy stačia na pokračovanie. Na hviezdu: spolu 4 stopy a najviac 1 neutrálny detail.');
+    await expect(line).toHaveText(text);
     await expect(page.getByRole('button', { name: j1.scan.button, exact: true })).toBeInViewport();
     // the sticky bar stays compact
     const barH = await page.locator('.scan-bar').evaluate((el) => el.getBoundingClientRect().height);
