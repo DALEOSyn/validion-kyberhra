@@ -195,7 +195,10 @@ test('day 3: a personal word weakens the password; the clue scan can be revealed
   await setProgress(page, { 'd1-zamok': { stars: 3, closed: true } });
   await open(page, e.id);
   await playBeat(page, e.beats[0] as Beat);
+  // the clues star is stated up front, and goes away once the clues are revealed (no star then)
+  await expect(page.getByTestId('star-rule')).toHaveText('Na hviezdu: 3 stopy a najviac 1 neutrálny detail.');
   await page.getByRole('button', { name: 'Ukáž mi stopy' }).click();
+  await expect(page.getByTestId('star-rule')).toHaveCount(0);
   await expect(page.locator('.evidence .tap[aria-pressed="true"]')).toHaveCount(4);
   await expect(page.locator('.clue-list li')).toHaveCount(4);
   await next(page).click();

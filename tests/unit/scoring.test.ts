@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { resolve } from 'node:path';
 import { loadContent } from '../../scripts/lib/content.ts';
-import { beatMaxDecoys, computeStars, decoyCount, defaultMaxDecoys, emptyRun, episodeStars, maxStars, rankFor, ruleLabel, scoredBeats } from '../../src/engine/scoring.ts';
+import { beatMaxDecoys, beatStarHint, cluesPhrase, computeStars, decoyCount, defaultMaxDecoys, emptyRun, episodeStars, maxStars, rankFor, ruleLabel, scanStarHint, scoredBeats, skPlural } from '../../src/engine/scoring.ts';
 import { answerSteps, checkPassword, clueIds, emptyLockUp, firstStage, inProgress, nextAllowed, nextEpisodeStage, nextStage, displayOrder, firstPlaySlots, optionSeed, passwordLevel, pinAttempt, replaySlot, seededShuffle, slotKey, shuffledOrder, stagesFor, tapLockUp, type EpisodeStage } from '../../src/engine/flow.ts';
 
 const content = loadContent(resolve(import.meta.dirname, '../../content')).content;
@@ -62,6 +62,46 @@ describe('stars', () => {
     expect(ruleLabel({ type: 'clues', min: 4, label: 'Nájsť aspoň 4 stopy, neťukať na všetko' }, j1)).toBe('Nájsť aspoň 4 stopy, neťukať na všetko (najviac 1 neutrálny detail)');
     expect(ruleLabel({ type: 'clues', min: 4, max_decoys: 2, label: 'Aspoň 4 stopy a najviac 2 neutrálne detaily' }, j1)).toBe('Aspoň 4 stopy a najviac 2 neutrálne detaily');
     expect(ruleLabel({ type: 'lock_up', max_errors: 2 })).toMatch(/2 chyby/);
+  });
+});
+
+describe('star rule at the scan counter (Roman, 2026-12-18; QA2 item 2)', () => {
+  it('Slovak count forms: 1 stopa, 2–4 stopy, 0 and 5+ stôp', () => {
+    expect([0, 1, 2, 4, 5, 11].map((n) => cluesPhrase(n))).toEqual(['0 stôp', '1 stopa', '2 stopy', '4 stopy', '5 stôp', '11 stôp']);
+    expect(cluesPhrase(1, true)).toBe('1 stopu');
+    expect(skPlural(3, 'a', 'b', 'c')).toBe('b');
+  });
+
+  it('J1: names the star before the minimum, and adds the minimum once it is reached; the pre-found clue counts („spolu“)', () => {
+    expect(scanStarHint(j1, false)).toBe('Na hviezdu: spolu 4 stopy a najviac 1 neutrálny detail.');
+    expect(scanStarHint(j1, true)).toBe('Spolu 3 stopy stačia na pokračovanie. Na hviezdu: spolu 4 stopy a najviac 1 neutrálny detail.');
+  });
+
+  it('follows each case rule: max_decoys, default limit, no pre-found clue, 5+ forms, no clues star', () => {
+    expect(scanStarHint(t4, true)).toBe('3 stopy stačia na pokračovanie. Na hviezdu: 3 stopy a najviac 2 neutrálne detaily.');
+    const custom = { ...t4, scan: { ...t4.scan, min_clues: 5, pre_found: [] }, stars: [{ type: 'clues' as const, min: 6, max_decoys: 5 }] };
+    expect(scanStarHint(custom, true)).toBe('5 stôp stačí na pokračovanie. Na hviezdu: 6 stôp a najviac 5 neutrálnych detailov.');
+    expect(scanStarHint({ ...custom, stars: [{ type: 'clues' as const, min: 1, max_decoys: 0 }] }, false)).toBe('Na hviezdu: 1 stopa a žiadny neutrálny detail.');
+    expect(scanStarHint({ ...custom, stars: [{ type: 'decision_best' as const }] }, true)).toBeNull();
+  });
+
+  it('every case with a clues star gets a line that matches its scoring, with no exclamation mark', () => {
+    for (const c of Object.values(content?.cases ?? {})) {
+      const line = scanStarHint(c, true);
+      const rule = c.stars.find((r) => r.type === 'clues');
+      if (!rule || rule.type !== 'clues') continue;
+      expect(line).toContain(cluesPhrase(rule.min));
+      expect(line).toContain(`${c.scan.min_clues} `);
+      expect(line).toMatch(new RegExp(`najviac ${rule.max_decoys ?? defaultMaxDecoys(c)} `));
+      expect(line).not.toContain('!');
+    }
+  });
+
+  it('episode clues beats: one line from min_clues and the beat decoy limit', () => {
+    const seg = (decoy?: string) => ({ text: 'x', ...(decoy ? { decoy } : {}) });
+    const b = { min_clues: 3, evidence: { lines: [{ segments: [seg('a'), seg('b'), seg('c'), seg('d'), seg()] }] } };
+    expect(beatStarHint(b)).toBe('Na hviezdu: 3 stopy a najviac 2 neutrálne detaily.');
+    expect(beatStarHint({ ...b, min_clues: 1, max_decoys: 1 })).toBe('Na hviezdu: 1 stopa a najviac 1 neutrálny detail.');
   });
 });
 
