@@ -1859,7 +1859,8 @@ a.btn {
  */
 html[data-board] {
   font-size: clamp(28px, 1.9vw + 4px, 44px);
-  scroll-padding-bottom: 12px;
+  /* focus never sits under the sticky action row */
+  scroll-padding-bottom: 4.5rem;
 }
 html[data-board] .hud,
 html[data-board] .folder,
@@ -1912,4 +1913,28 @@ html[data-board] .choice {
 }
 html[data-board] .tip:empty {
   display: none;
+}
+/* Board at 1280×720 (QA 8): the action row stays on screen while the evidence or the options scroll. */
+html[data-board] .board-pager,
+html[data-board] .board-ask .row,
+html[data-board] .board-vote > .btn[data-board-next] {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+}
+html[data-board] .board-pager,
+html[data-board] .board-ask .row {
+  background: var(--paper);
+  padding: 8px 0;
+  margin-bottom: 0;
+}
+html[data-board] .board-vote > .btn[data-board-next] {
+  bottom: 8px;
+}
+.board-recap p {
+  margin: 8px 0 4px;
+}
+.board-recap ul {
+  margin: 0 0 8px;
+  padding-left: 1.2em;
 }

@@ -22,6 +22,7 @@ Po hodine dieťa vie:
 - Rodičom pošlite vopred list `../pilot/RODICIA.md`.
 - Na tabuľu si pripravte štyri prázdne riadky na pravidlá.
 - Ak chcete rozdať certifikáty, vytlačte `certifikat-stopa.svg` (pozri `CERTIFIKAT.md`).
+- **Na tabuli (nepovinné):** v „Pre učiteľov“ vyberte prípad alebo hodinu a zvoľte „Spustiť na tabuli“. Hra sa spustí na vašom zariadení: väčšie písmo, jeden dôkaz na obrazovke. Na tabuli sa nič neukladá. Možnosti A až C (v J4 A až D) majú pre celú triedu rovnaké poradie. Na tabuli zostane rovnaké aj pri opakovaní. Trieda ukáže písmeno prstami (A jeden, B dva, C tri, D štyri), všetci naraz na povel, nie zdvihnutím ruky po jednom. Vy ťuknete na voľbu triedy. Pred odhalením sa opýtajte: „Ktorá stopa rozhodla?“ Nechajte dvojice chvíľu hovoriť o stope. Ak chce trieda, zmeňte voľbu. Až potom zvoľte „Odhaliť odpoveď“. Ak trieda zvolí riskantnú možnosť, povedzte pokojne: Toto sa môže stať komukoľvek. Pozrime sa, ktorá stopa to prezradila. Nezisťujte, kto za čo hlasoval. Pri krokoch bez hlasovania (PIN, heslo, triedenie kariet potiahnutím, dôvera alebo pasca, zamknutie účtu) hra ukáže výsledok hneď po ťuknutí. Najprv sa preto opýtajte triedy a až potom ťuknite. Strany dôkazov listujete aj klávesmi PageDown a PageUp alebo šípkami, teda aj prezentačným ovládačom. Späť sa dostanete cez „Ukončiť tabuľu“ alebo klávesom Escape.
 - Deti sa nikam neprihlasujú a nič o sebe nezadávajú.
 
 ## Priebeh (45 minút)
@@ -44,7 +45,7 @@ Prípady trvajú v pilote 7 až 9 minút, preto sa všetky štyri do jednej hodi
 
 ## Keď zlyhá technika
 - **Málo funkčných zariadení:** hrajte v dvojiciach alebo trojiciach.
-- **Hra sa nenačíta na žiadnom zariadení:** premietnite jeden prípad na tabuľu a hrajte ho spoločne. V „Pre učiteľov“ vyberte prípad alebo hodinu a zvoľte „Spustiť na tabuli“: väčšie písmo, jeden dôkaz na obrazovke, trieda hlasuje a odpoveď odhalíte vy tlačidlom „Odhaliť odpoveď“. Na tabuli sa nič neukladá. Pri prvom hraní majú možnosti A až C, v J4 A až D, poradie rovnaké pre celú triedu, trieda hlasuje zdvihnutím ruky. Pred odhalením sa opýtajte: „Ktorá stopa rozhodla?“ Na tabuli zostane poradie rovnaké aj pri opakovaní.
+- **Hra sa nenačíta na zariadeniach žiakov:** premietnite jeden prípad z vášho zariadenia na tabuľu a hrajte ho spoločne (pozri „Na tabuli“ v príprave).
 - **Bez projektora aj bez zariadení:** urobte rozhovor podľa `OTAZKY.md` a štyroch pravidiel z certifikátu. Hru presuňte na ďalšiu hodinu.
 - **Zariadenie zamrzne uprostred prípadu:** obnovte stránku. Prípad sa začne odznova, hotové prípady zostávajú.
 

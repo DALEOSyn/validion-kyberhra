@@ -20,7 +20,7 @@ import type { TeacherScreenProps } from './ui/TeacherScreen.tsx';
 import { StartScreen } from './ui/StartScreen.tsx';
 import { currentWallpaper, TrackScreen } from './ui/TrackScreen.tsx';
 import { setSound } from './ui/sound.ts';
-import { BOARD_TEXTS, BoardContext } from './ui/Board.tsx';
+import { BOARD_TEXTS, BoardContext, inTextField } from './ui/Board.tsx';
 
 /** First-play slot of every step's key option, per track (balanced from content, see `firstPlaySlots`). */
 const FIRST_SLOTS = new Map(content.tracks.map((t) => [t.id, firstPlaySlots(t, content.cases, content.episodes)]));
@@ -333,6 +333,8 @@ export function App() {
   const boardCancel = () => {
     setBoardGate(null);
     dropHash();
+    // focus back on the start screen's „Pre učiteľov“, where projector mode is meant to start (QA 2, WCAG 2.4.3)
+    requestAnimationFrame(() => teacherBtn.current?.focus());
   };
   /**
    * „Ukončiť tabuľu“, Escape and Back on the board: back to „Pre učiteľov“. The #tabula hash leaves this entry, so a
@@ -340,6 +342,9 @@ export function App() {
    */
   const exitBoard = () => {
     fetchTeacher();
+    // Anything changed on the board (the sound toggle) lived in memory only: back to what is stored, so the next
+    // ordinary save cannot write it (sceptic 2).
+    setProgress(loadProgress());
     busyRef.current = false;
     setRoute(null);
     setHelpOpen(false);
@@ -493,7 +498,8 @@ export function App() {
       }
       if (!helpOpenRef.current) {
         // On the board, Escape ends projector mode (back to „Pre učiteľov“).
-        if (boardRef.current) {
+        // Not while typing in a field (the episode password step): there Escape belongs to the field (sceptic 3).
+        if (boardRef.current && !inTextField(e.target)) {
           e.preventDefault();
           exitBoardRef.current();
         }

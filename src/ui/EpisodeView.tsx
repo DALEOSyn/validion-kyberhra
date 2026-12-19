@@ -144,7 +144,7 @@ function ChoiceStep({ b, cast, wallpaper, onDone, order }: BeatProps<ChoiceBeat>
       </div>
       <p class="question">{b.question}</p>
       {board ? (
-        <BoardVote options={options} question={BOARD_TEXTS.clue} attr="data-choice" done={tried} onReveal={pick} />
+        <BoardVote options={options} question={BOARD_TEXTS.clue} attr="data-choice" done={tried} firstRef={firstRef} onReveal={pick} />
       ) : (
       <div class="choices">
         {options.map((o, i) => {

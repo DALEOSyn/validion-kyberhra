@@ -9,7 +9,7 @@ import { StageHeading, Stars } from './Heading.tsx';
 import { beep } from './sound.ts';
 import { HelpLine } from './Help.tsx';
 import type { Help } from '../content/schema.ts';
-import { BOARD_TEXTS, BoardVote, evidenceCount, useBoard } from './Board.tsx';
+import { BOARD_TEXTS, BoardVote, evidenceCount, pagerKey, useBoard } from './Board.tsx';
 
 const LETTERS = ['A', 'B', 'C', 'D'];
 const isBest = (o: Option) => o.outcome === 'best';
@@ -33,11 +33,44 @@ export function Dialogue({ lines, cast }: { lines: DialogueLine[]; cast: CastMem
   );
 }
 
+/** The text of each found clue, in the order of the evidence; segments of one clue on one line are joined. */
+export function foundClueTexts(c: Pick<Case, 'evidence'>, found: readonly string[]): string[] {
+  const want = new Set(found);
+  const texts = new Map<string, string>();
+  const lastLine = new Map<string, unknown>();
+  for (const ev of c.evidence)
+    for (const l of ev.lines)
+      for (const sg of l.segments) {
+        const id = sg.clue?.id;
+        if (!id || !want.has(id)) continue;
+        const sep = texts.has(id) && lastLine.get(id) !== l ? ' ' : '';
+        texts.set(id, `${texts.get(id) ?? ''}${sep}${sg.text}`);
+        lastLine.set(id, l);
+      }
+  return [...texts.values()].map((t) => t.replace(/\s+/g, ' ').trim()).filter((t) => t.length > 0);
+}
+
 /**
  * `options` are the decision's options in display order (seeded shuffle, see `displayOrder`). In projector mode the
  * class votes first and the teacher reveals the outcome (src/ui/Board.tsx).
  */
-function DecisionStep({ decision, options, cast, onChoose }: { decision: Decision; options: Option[]; cast: CastMember[]; onChoose: (o: Option) => void }) {
+function DecisionStep({
+  decision,
+  options,
+  cast,
+  done,
+  recap,
+  onChoose,
+}: {
+  decision: Decision;
+  options: Option[];
+  cast: CastMember[];
+  /** Board only: verify options already tried, marked „✗ Už vyskúšané“ as in episodes (QA 3). */
+  done?: readonly string[];
+  /** Board only: the clues found, shown with „Ktorá stopa rozhodla?“. */
+  recap?: readonly string[];
+  onChoose: (o: Option) => void;
+}) {
   const board = !__STORE__ && useBoard();
   return (
     <section class="screen" aria-labelledby="stage-h">
@@ -48,6 +81,8 @@ function DecisionStep({ decision, options, cast, onChoose }: { decision: Decisio
           options={options}
           question={BOARD_TEXTS.clue}
           attr="data-option"
+          done={done}
+          recap={recap}
           onReveal={(id) => {
             const o = options.find((x) => x.id === id);
             if (o) onChoose(o);
@@ -127,6 +162,28 @@ function ScanStep({ c, run, setRun, onNext }: { c: Case; run: CaseRun; setRun: (
     setTip({ text: ev ? `Tip: pozri sa ešte raz na „${ev.label}“.${c.scan.tip ? ` ${c.scan.tip}` : ''}` : 'Všetky stopy sú nájdené. Môžeš pokračovať.', flag: false });
   };
   const n = found.size;
+  // A presentation clicker turns the evidence pages on the board (QA 9). At either end the key keeps its default.
+  const pageRef = useRef(page);
+  pageRef.current = page;
+  useEffect(() => {
+    if (!board || c.evidence.length < 2) return;
+    const onKey = (e: KeyboardEvent) => {
+      const d = pagerKey(e);
+      const to = pageRef.current + d;
+      if (d === 0 || to < 0 || to >= c.evidence.length) return;
+      e.preventDefault();
+      setPage(to);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [board, c.evidence.length]);
+  // On the board the next step sits in the sticky pager row, so it shows without scrolling at 1280×720 (QA 8).
+  const boardBar = board && c.evidence.length > 1;
+  const nextBtn = (
+    <button type="button" class="btn" onClick={onNext}>
+      {c.scan.button}
+    </button>
+  );
   // The star rule is for solo play; on the board the class discusses, and nothing is saved.
   const starHint = board ? null : scanStarHint(c);
   const barRef = useRef<HTMLDivElement>(null);
@@ -173,6 +230,7 @@ function ScanStep({ c, run, setRun, onNext }: { c: Case; run: CaseRun; setRun: (
           <button type="button" class="btn alt" disabled={page >= c.evidence.length - 1} onClick={() => setPage(page + 1)}>
             {BOARD_TEXTS.more}
           </button>
+          {n >= c.scan.min_clues && nextBtn}
         </div>
       )}
       {/* Sticky at the bottom of the viewport, so the hint and the count are visible right after a tap (QA F1). */}
@@ -200,9 +258,7 @@ function ScanStep({ c, run, setRun, onNext }: { c: Case; run: CaseRun; setRun: (
       </p>
       <div class="row">
         {n >= c.scan.min_clues ? (
-          <button type="button" class="btn" onClick={onNext}>
-            {c.scan.button}
-          </button>
+          !boardBar && nextBtn
         ) : (
           <p class="muted small">
             Nájdi ešte {c.scan.min_clues - n} {c.scan.min_clues - n === 1 ? 'stopu' : c.scan.min_clues - n < 5 ? 'stopy' : 'stôp'}.
@@ -665,10 +721,14 @@ export function CaseView(props: CaseViewProps) {
 
   // The verify step may be retried; the run keeps the first pick (for scoring) and `lastVerify` shows feedback.
   const [lastVerify, setLastVerify] = useState<string | null>(null);
+  const [triedVerify, setTriedVerify] = useState<string[]>([]);
+  // Board: the clues the class found, by clue id in the order of the evidence (the text as it stands in the evidence).
+  const recap = useMemo(() => (board ? foundClueTexts(c, run.found) : []), [board, c, run.found]);
   const choose = (field: 'decision' | 'verify') => (o: Option) => {
     if (field === 'decision') setRun({ ...run, decision: o.id });
     else {
       setLastVerify(o.id);
+      if (!triedVerify.includes(o.id)) setTriedVerify([...triedVerify, o.id]);
       if (run.verify === null) setRun({ ...run, verify: o.id });
     }
     beep(o.outcome === 'bad' ? 160 : o.outcome === 'ok' ? 440 : 990, 0.25);
@@ -698,14 +758,14 @@ export function CaseView(props: CaseViewProps) {
     case 'scan':
       return <ScanStep c={c} run={run} setRun={setRun} onNext={() => advance()} />;
     case 'decision':
-      return <DecisionStep decision={c.decision} options={order.decision} cast={track.cast} onChoose={choose('decision')} />;
+      return <DecisionStep decision={c.decision} options={order.decision} cast={track.cast} recap={recap} onChoose={choose('decision')} />;
     case 'decision-result': {
       const o = chosen(c.decision, run.decision);
       const button = c.decision.next_button ?? (c.verify ? 'Ďalej: ako to overiť' : (c.trust_or_trap?.start_button ?? 'Ďalej'));
       return o ? <ResultStep option={o} button={button} onNext={() => advance()} /> : null;
     }
     case 'verify':
-      return c.verify ? <DecisionStep decision={c.verify} options={order.verify} cast={track.cast} onChoose={choose('verify')} /> : null;
+      return c.verify ? <DecisionStep decision={c.verify} options={order.verify} cast={track.cast} done={board ? triedVerify : undefined} recap={recap} onChoose={choose('verify')} /> : null;
     case 'verify-result': {
       const o = chosen(c.verify, lastVerify);
       if (!o) return null;

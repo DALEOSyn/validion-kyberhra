@@ -15,7 +15,8 @@ const junior = content.tracks.find((t) => t.id === 'junior');
 const j1 = content.cases['j1-drak-zadarmo'];
 const j3 = content.cases['j3-zamok-na-ucte'];
 const d4 = content.episodes['d4-babka'];
-if (!junior || !j1 || !j3 || !d4) throw new Error('content missing');
+const t1 = content.cases['t1-lahka-brigada'];
+if (!junior || !j1 || !j3 || !d4 || !t1) throw new Error('content missing');
 
 const KEY = 'stopa.progress.v1';
 const HOME = JSON.stringify({ version: 1, cases: { [j1.id]: { stars: 2, closed: true, plays: 3 } }, lastTrack: 'junior', sound: false, wallpaper: null });
@@ -179,5 +180,131 @@ test('at 1920×1080 the board fits the width and the type grows; episodes vote a
   await vote(page, 'data-quiz-option', right.id, 'Prečo práve táto odpoveď?', '.choice.right');
   await expect(page.locator('.choice.right .quiz-mark')).toHaveText('✓ Správna odpoveď');
   await axe(page);
+  expect(await stored(page)).toBeNull();
+});
+
+/** In the viewport without scrolling (the sticky action row, QA 8). */
+async function onScreen(page: Page, selector: string) {
+  const box = await page.locator(selector).boundingBox();
+  if (!box) throw new Error(`${selector} not rendered`);
+  const h = page.viewportSize()?.height ?? 0;
+  expect(box.y).toBeGreaterThanOrEqual(0);
+  expect(box.y + box.height).toBeLessThanOrEqual(h + 1);
+}
+
+test('a whole board case to its debrief, with the sound toggled, saves nothing, also after „Ukončiť tabuľu“', async ({ page }) => {
+  await page.goto('./');
+  await page.evaluate(([k, v]) => localStorage.setItem(k as string, v as string), [KEY, HOME]);
+  await page.goto('./#tabula=j1');
+  await passGate(page, BOARD_GATE);
+  await opened(page, j1.title);
+  await inBoard(page);
+
+  // the sound changes on the board, in memory only
+  const sound = page.getByRole('button', { name: /^Zvuk:/ });
+  await expect(sound).toHaveAttribute('aria-pressed', 'false');
+  await sound.click();
+  await expect(sound).toHaveAttribute('aria-pressed', 'true');
+
+  await page.getByRole('button', { name: j1.intro.button, exact: true }).click();
+  // a presentation clicker turns the evidence pages; the pager row stays on screen
+  if (j1.evidence.length > 1) {
+    await page.keyboard.press('PageDown');
+    await expect(page.locator('[data-evidence-page="2"]')).toBeVisible();
+    await page.keyboard.press('PageUp');
+    await expect(page.locator('[data-evidence-page="1"]')).toBeVisible();
+    await page.keyboard.press('ArrowRight');
+    await expect(page.locator('[data-evidence-page="2"]')).toBeVisible();
+    await page.keyboard.press('ArrowLeft');
+    await expect(page.locator('[data-evidence-page="1"]')).toBeVisible();
+    await onScreen(page, '[data-board-pager]');
+  }
+  for (const [i, ev] of j1.evidence.entries()) {
+    for (const l of ev.lines) for (const sg of l.segments) if (sg.clue && !j1.scan.pre_found.includes(sg.clue.id)) await page.locator(clue(j1.evidence, sg.clue.id)).click();
+    if (i < j1.evidence.length - 1) await page.keyboard.press('PageDown');
+  }
+  if (j1.evidence.length > 1) await onScreen(page, '[data-board-pager]');
+  await page.getByRole('button', { name: j1.scan.button, exact: true }).click();
+
+  const best = j1.decision.options.find((o) => o.outcome === 'best');
+  if (!best) throw new Error('j1 best');
+  await page.locator(`[data-option="${best.id}"]`).click();
+  await onScreen(page, '[data-board-next]');
+  await page.locator('[data-board-next]').click();
+  // the clue question shows the clues found so far, and the action row stays on screen
+  await expect(page.locator('[data-board-recap] li')).not.toHaveCount(0);
+  await onScreen(page, '[data-board-reveal]');
+  await page.getByRole('button', { name: 'Odhaliť odpoveď' }).click();
+  await expect(page.locator('.result.best')).toBeVisible();
+  await page.locator('section.screen > .btn').first().click();
+  const tt = j1.trust_or_trap;
+  if (tt) {
+    for (const item of tt.items) {
+      await page.getByRole('button', { name: item.answer === 'trust' ? tt.trust_label : tt.trap_label, exact: true }).click();
+      await page.locator('section.screen > .btn, section.screen > .row > .btn').first().click();
+    }
+  }
+  await expect(page.locator('section.debrief')).toBeVisible();
+  expect(await stored(page)).toBe(HOME);
+
+  await page.getByRole('button', { name: 'Ukončiť tabuľu' }).click();
+  await expect(page.locator('[data-screen="teacher"]')).toBeVisible();
+  // the stored sound is back, so the next ordinary save cannot write the board's toggle
+  await expect(sound).toHaveAttribute('aria-pressed', 'false');
+  expect(await stored(page)).toBe(HOME);
+});
+
+test('board retries: a tried verify way is marked, „Skúsiť inak“ focuses the first open option, Zrušiť on the gate focuses „Pre učiteľov“', async ({ page }) => {
+  // Zrušiť (and Escape) on the projector gate: focus on the start screen's „Pre učiteľov“
+  await page.goto('./#tabula=t1');
+  await expect(page.getByRole('dialog', { name: 'Otázka pre dospelého' })).toContainText(BOARD_GATE);
+  await page.keyboard.press('Escape');
+  await expect(page.getByRole('button', { name: 'Pre učiteľov' })).toBeFocused();
+
+  await page.goto('./#tabula=t1');
+  await passGate(page, BOARD_GATE);
+  await page.getByRole('button', { name: t1.intro.button, exact: true }).click();
+  for (const [i, ev] of t1.evidence.entries()) {
+    for (const l of ev.lines) for (const sg of l.segments) if (sg.clue && !t1.scan.pre_found.includes(sg.clue.id)) await page.locator(clue(t1.evidence, sg.clue.id)).click();
+    if (i < t1.evidence.length - 1) await page.getByRole('button', { name: 'Ďalší dôkaz' }).click();
+  }
+  await page.getByRole('button', { name: t1.scan.button, exact: true }).click();
+  const best = t1.decision.options.find((o) => o.outcome === 'best');
+  const wrongWay = t1.verify?.options.find((o) => o.outcome !== 'best');
+  if (!best || !t1.verify || !wrongWay) throw new Error('t1 verify');
+  await vote(page, 'data-option', best.id, 'Ktorá stopa rozhodla?', '.result');
+  await page.locator('section.screen > .btn').first().click();
+  await vote(page, 'data-option', wrongWay.id, 'Ktorá stopa rozhodla?', '.result');
+  await page.getByRole('button', { name: 'Vybrať iný spôsob overenia' }).click();
+  const tried = page.locator(`[data-option="${wrongWay.id}"]`);
+  await expect(tried).toContainText('✗ Už vyskúšané');
+  await expect(tried).toHaveAttribute('aria-disabled', 'true');
+  await tried.click({ force: true });
+  await expect(page.locator('[data-board-next]')).toHaveCount(0);
+
+  // an episode choice: wrong, reveal, „Skúsiť inak“, focus on the first option not tried
+  await page.goto('./#tabula=d4');
+  await passGate(page, BOARD_GATE);
+  const choiceAt = d4.beats.findIndex((b) => b.type === 'choice');
+  const choice = d4.beats[choiceAt];
+  if (choice?.type !== 'choice') throw new Error('d4 choice');
+  for (let i = 0; i < choiceAt; i++) {
+    const b = d4.beats[i];
+    if (b?.type === 'teach') {
+      for (const q of b.questions) {
+        const right = q.options.find((o) => o.correct);
+        await page.locator(`[data-quiz-option="${right?.id}"]`).click();
+        await page.locator('[data-board-next]').click();
+        await page.locator('[data-board-reveal]').click();
+        await page.locator('section.episode > .btn').click();
+      }
+    } else await page.locator('section.episode > .btn').click();
+  }
+  const wrong = choice.options.find((o) => o.outcome !== 'best');
+  if (!wrong) throw new Error('d4 wrong');
+  await vote(page, 'data-choice', wrong.id, 'Ktorá stopa rozhodla?', '.calm.retry');
+  await page.getByRole('button', { name: 'Skúsiť inak' }).click();
+  const first = page.locator('[data-board-vote] .choice:not([aria-disabled="true"])').first();
+  await expect(first).toBeFocused();
   expect(await stored(page)).toBeNull();
 });

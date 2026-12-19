@@ -43,6 +43,7 @@ Ciele jednotlivých dielov sú v GDD §6a.2 ako LO-F1 až LO-F4:
 ### Príprava
 - Adresu hry dostanete od VALIDION. Otvorte ju na každom zariadení ešte pred hodinou. Po prvom načítaní hra spravidla beží aj bez internetu.
 - Zahrajte si sami diel D1. Trvá asi 7 až 9 minút.
+- **Na tabuli (nepovinné):** v „Pre učiteľov“ vyberte diel alebo hodinu a zvoľte „Spustiť na tabuli“. Hra sa spustí na vašom zariadení: väčšie písmo, jeden dôkaz na obrazovke. Na tabuli sa nič neukladá. Možnosti A až C majú pre celú triedu rovnaké poradie. Na tabuli zostane rovnaké aj pri opakovaní. Pri stopách v D2 a pri piatich upozorneniach v D3 hlasujte o každej časti zvlášť. Trieda ukáže písmeno prstami (A jeden, B dva, C tri, D štyri), všetci naraz na povel, nie zdvihnutím ruky po jednom. Vy ťuknete na voľbu triedy. Pred odhalením sa opýtajte: „Ktorá stopa rozhodla?“ Nechajte dvojice chvíľu hovoriť o stope. Ak chce trieda, zmeňte voľbu. Až potom zvoľte „Odhaliť odpoveď“. Ak trieda zvolí riskantnú možnosť, povedzte pokojne: Toto sa môže stať komukoľvek. Pozrime sa, ktorá stopa to prezradila. Nezisťujte, kto za čo hlasoval. Pri krokoch bez hlasovania (PIN, heslo, triedenie kariet potiahnutím, dôvera alebo pasca, zamknutie účtu) hra ukáže výsledok hneď po ťuknutí. Najprv sa preto opýtajte triedy a až potom ťuknite. Strany dôkazov listujete aj klávesmi PageDown a PageUp alebo šípkami, teda aj prezentačným ovládačom. Späť sa dostanete cez „Ukončiť tabuľu“ alebo klávesom Escape.
 - Rodičom pošlite vopred list `../pilot/RODICIA.md`.
 - Na tabuľu si pripravte štyri prázdne riadky na pravidlá.
 - Ak chcete rozdať certifikáty, vytlačte `certifikat-telefon.svg` (pozri `CERTIFIKAT.md`).
@@ -74,7 +75,7 @@ Ak používate lístky `../pilot/LISTOK.md` (trasa Môj prvý telefón): lístok
 
 ## Keď zlyhá technika
 - **Málo funkčných zariadení:** hrajte v dvojiciach alebo trojiciach.
-- **Hra sa nenačíta na žiadnom zariadení:** premietnite jeden diel na tabuľu a hrajte ho spoločne. V „Pre učiteľov“ vyberte diel alebo hodinu a zvoľte „Spustiť na tabuli“: väčšie písmo, jeden dôkaz na obrazovke, trieda hlasuje a odpoveď odhalíte vy tlačidlom „Odhaliť odpoveď“. Na tabuli sa nič neukladá. Pri prvom hraní majú možnosti A až C poradie rovnaké pre celú triedu, trieda hlasuje zdvihnutím ruky. Pred odhalením sa opýtajte: „Ktorá stopa rozhodla?“ Na tabuli zostane poradie rovnaké aj pri opakovaní. Pri stopách v D2 a pri piatich upozorneniach v D3 hlasujte o každej časti zvlášť.
+- **Hra sa nenačíta na zariadeniach žiakov:** premietnite jeden diel z vášho zariadenia na tabuľu a hrajte ho spoločne (pozri „Na tabuli“ v príprave).
 - **Bez projektora aj bez zariadení:** urobte rozhovor podľa `OTAZKY.md` a štyroch pravidiel z certifikátu. Hru presuňte na ďalšiu hodinu alebo ju odporučte na doma s rodičom.
 - **Zariadenie zamrzne uprostred dielu:** obnovte stránku. Diel sa začne odznova, hotové diely zostávajú.
 

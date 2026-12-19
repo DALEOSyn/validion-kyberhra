@@ -20,7 +20,8 @@ zaberie dve hodiny. Druhá hodina je dobrovoľná.
 - Beží v prehliadači na počítači, tablete aj mobile. Nič sa neinštaluje a netreba účty ani mená.
 - Hra o dieťati nič neodosiela. Postup sa ukladá iba v prehliadači zariadenia.
 - Učiteľ nájde v hre tlačidlo „Pre učiteľov“ s odkazom alebo QR kódom na vybranú hodinu. Druhú hodinu tak deti môžu
-  hrať aj na inom zariadení.
+  hrať aj na inom zariadení. Ak zariadenia nefungujú, tlačidlom „Spustiť na tabuli“ hráte prípad spoločne na projektore
+  a trieda hlasuje. Na tabuli sa nič neukladá.
 - Citlivé témy ako vydieranie či šikana sa v hre neprehrávajú. Sú len na obrazovke s kontaktmi na pomoc, napríklad
   Linka detskej istoty 116 111.
 
