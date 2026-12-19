@@ -40,7 +40,7 @@ export const F = {
   quotes: 'Čo povedali deti (bez mien)',
   upset: 'Bol niekto rozrušený',
   again: 'Použili by ste hru znova',
-  listok: 'Vstupný lístok (nepovinné)',
+  listok: 'Lístky A a B (nepovinné)',
   role: 'Odbornosť',
   area: 'Oblasť',
   severity: 'Závažnosť',
@@ -100,6 +100,9 @@ export interface Row {
 
 const NO_RESPONSE = '_No response_';
 
+/** Earlier question labels → current label, so issues filed with an older form still parse (renamed 2026-12-19). */
+export const LEGACY_LABELS: Readonly<Record<string, string>> = { 'Vstupný lístok (nepovinné)': F.listok };
+
 /**
  * Splits a rendered issue-form body ("### Label\n\nvalue", fields in form order) into label → value. `order` is the
  * form's question labels in order. Each header is taken as the LAST "### Label" line before the next field's header,
@@ -108,7 +111,10 @@ const NO_RESPONSE = '_No response_';
  * summary uses dropdown answers only). Empty answers become "".
  */
 export function parseFormBody(body: string, order: readonly string[]): Record<string, string> {
-  const lines = body.replace(/\r\n/g, '\n').split('\n');
+  const lines = body.replace(/\r\n/g, '\n').split('\n').map((l) => {
+    const old = l.trimEnd().startsWith('### ') ? LEGACY_LABELS[l.trimEnd().slice(4)] : undefined;
+    return old ? `### ${old}` : l;
+  });
   const found: [string, number][] = [];
   let limit = lines.length;
   for (const label of [...order].reverse()) {

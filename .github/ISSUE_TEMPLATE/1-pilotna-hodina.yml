@@ -93,11 +93,13 @@ body:
   - type: textarea
     id: listok
     attributes:
-      label: Vstupný lístok (nepovinné)
-      description: Iba súčty za triedu z docs/pilot/LISTOK.md. Súčty z verzie B o týždeň pridajte ako komentár k tomuto záznamu.
+      label: Lístky A a B (nepovinné)
+      description: Iba súčty za triedu z lístkov A a B v docs/pilot/LISTOK.md. Súčty z lístka v hodine 2 alebo o týždeň pridajte ako komentár k tomuto záznamu.
       value: |
-        Verzia A, otázky 1–4 (správne / nesprávne / bez odpovede):
-        Verzia A, otázka 5 (počet 1 / 2 / 3 / 4):
+        Lístok pred hraním (A / B / striedali sme), odovzdané lístky:
+        Úloha 1 (žiadny / jeden / oba prvky):
+        Úloha 2 (žiadny / jeden / oba prvky):
+        Úloha 3 (počet 1 / 2 / 3 / 4):
   - type: dropdown
     id: upset
     attributes:

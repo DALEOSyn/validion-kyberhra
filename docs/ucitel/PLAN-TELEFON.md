@@ -68,11 +68,13 @@ Ciele jednotlivých dielov sú v GDD §6a.2 ako LO-F1 až LO-F4:
 
 Postup sa ukladá len v prehliadači daného zariadenia. Nech deti v druhej hodine sedia pri tom istom zariadení a medzi hodinami nemažte údaje prehliadača.
 
-Ak používate vstupný lístok `../pilot/LISTOK.md` (lístok pre trasu Môj prvý telefón): verziu A dajte v hodine 1 v čase 5–8, hranie 8–35. Verziu B dajte až o týždeň po hodine 2, na začiatku ďalšej hodiny (3 minúty). Na začiatku hodiny 2 lístok nedávajte, diely D3 a D4 sa ešte nehrali.
+Ak používate lístky `../pilot/LISTOK.md` (trasa Môj prvý telefón): lístok A dajte v hodine 1 v čase 5–9 (4 minúty), hranie 9–35. Lístok B sa pýta len na diely D1 a D2. Dajte ho na začiatku hodiny 2 v čase 0–4, pred opakovaním, potom opakovanie 4–9 a hranie 9–35. Ak druhú hodinu nemáte, dajte lístok B o týždeň (4 minúty). Zadania čítajte nahlas a riešenia preberte až po odovzdaní lístkov. S lístkom B ostane v hodine 2 na hranie len 26 minút. Na D3, D4 a záverečná karta je to tesné. Ak čas nestačí, nech deti pri dlhom úvode ťuknú na „Preskočiť úvod“, alebo záver dohrajte na začiatku ďalšej hodiny.
+
+**„Ktorá stopa rozhodla?“** Pred ťuknutím na odpoveď si dvojica povie, ktorá stopa rozhodla. Pri hlasovaní v triede sa to opýtajte vy, až potom ťuknite. Je to krok pre učiteľa, hra na odpoveď nečaká.
 
 ## Keď zlyhá technika
 - **Málo funkčných zariadení:** hrajte v dvojiciach alebo trojiciach.
-- **Hra sa nenačíta na žiadnom zariadení:** premietnite jeden diel na tabuľu a hrajte ho spoločne. Pri prvom hraní majú možnosti A až C poradie rovnaké pre celú triedu, trieda hlasuje zdvihnutím ruky. Pri opakovaní dielu sa poradie zmení. Pri stopách v D2 a pri piatich upozorneniach v D3 hlasujte o každej časti zvlášť.
+- **Hra sa nenačíta na žiadnom zariadení:** premietnite jeden diel na tabuľu a hrajte ho spoločne. Pri prvom hraní majú možnosti A až C poradie rovnaké pre celú triedu, trieda hlasuje zdvihnutím ruky. Pred odhalením sa opýtajte: „Ktorá stopa rozhodla?“ Pri opakovaní dielu sa poradie zmení. Pri stopách v D2 a pri piatich upozorneniach v D3 hlasujte o každej časti zvlášť.
 - **Bez projektora aj bez zariadení:** urobte rozhovor podľa `OTAZKY.md` a štyroch pravidiel z certifikátu. Hru presuňte na ďalšiu hodinu alebo ju odporučte na doma s rodičom.
 - **Zariadenie zamrzne uprostred dielu:** obnovte stránku. Diel sa začne odznova, hotové diely zostávajú.
 

@@ -9,13 +9,13 @@ Hra **Validko · internetové prípady** od VALIDION (trasy Môj prvý telefón,
 - **Rodičia:** pošlite im vopred list `RODICIA.md` (alebo jeho text v Edupage).
 - **Vyskúšajte si jeden prípad sami.** Trvá asi 7 až 9 minút.
 - **Otvorte hru na zariadeniach ešte pred hodinou.**
-- **Vstupný lístok (nepovinné):** ak chcete zistiť, či deti po týždni spoznajú podvod a vyberú bezpečný krok, vytlačte lístok `LISTOK.md`. Deti vyplnia verziu A na začiatku hodiny (3 minúty, ubraté z hrania) a lístok s rovnakými otázkami (verzia B) o týždeň. Je bez mien a spočítate ho za celú triedu. Súčty z lístka o týždeň pošlite koordinátorovi pilotu alebo ich pridajte ako komentár k vášmu záznamu.
+- **Lístky A a B (nepovinné):** ak chcete zistiť, či deti použijú pravidlá v novej situácii, vytlačte lístky `LISTOK.md`. Deti odpovedajú vlastnými slovami na dve nové situácie k prvým dvom prípadom. Lístok A vyplnia pred hraním (4 minúty, ubraté z hrania), lístok B na začiatku hodiny 2 pred opakovaním alebo o týždeň (4 minúty). Lístky sú bez mien. Podľa kľúča spočítate odpovede za celú triedu, asi za 10 až 15 minút. Súčty z lístka B pošlite koordinátorovi pilotu alebo ich pridajte ako komentár k vášmu záznamu.
 
 ## Priebeh hodiny (45 minút)
 | Čas | Čo robíte |
 | --- | --- |
 | 5 min | Krátky úvod. Môj prvý telefón: „Kubo dostal prvý telefón. Pozrieme sa, čo s ním zažije za týždeň.“ STOPA: „Dnes budeme detektívi a budeme hľadať stopy podvodov na internete.“ Ozvena: „Dnes si ukážeme, ako vyzerajú podvody, ktoré chodia aj ľuďom v našom veku, a čo vtedy urobiť.“ Nestrašte. Podvod sa môže stať komukoľvek. |
-| 30 min | Deti hrajú samostatne alebo vo dvojiciach, ideálne 2 prípady. Kto skončí skôr, hrá ďalší prípad. Pomôžte, keď sa zaseknú, ale neprezrádzajte odpoveď. Poznačte si, kde sa zasekli a koľko minút trval jeden prípad. Pri prvom hraní prípadu vidia všetky deti možnosti v rovnakom poradí, takže sa dá hlasovať podľa písmena (A, B, C). Keď niekto prípad hrá znova, poradie má iné. |
+| 30 min | Deti hrajú samostatne alebo vo dvojiciach, ideálne 2 prípady. Kto skončí skôr, hrá ďalší prípad. Pomôžte, keď sa zaseknú, ale neprezrádzajte odpoveď. Poznačte si, kde sa zasekli a koľko minút trval jeden prípad. Pri prvom hraní prípadu vidia všetky deti možnosti v rovnakom poradí, takže sa dá hlasovať podľa písmena (A, B, C). Keď niekto prípad hrá znova, poradie má iné. Pred ťuknutím na odpoveď nech si dvojica povie, ktorá stopa rozhodla. |
 | 5 min | Rozhovor: Akú stopu ste našli? Čo urobíte, keď vám niečo podobné príde naozaj? Nepýtajte sa, čo sa komu už stalo. Hovorte o prípadoch z hry. Pripomeňte: povedať to dospelému, ktorému dôverujú, a Linka detskej istoty **116 111**. |
 | 5 min | Hlasovanie naslepo: deti zatvoria oči alebo položia hlavu na lavicu a zdvihnú ruku. Alebo lístky bez mien do krabice. Otázky: „Bavilo vás to?“ (áno, veľmi / trochu / nie) a „Bolo to zrozumiteľné?“ (áno / niekde nie / nie). Spočítajte hlasy. |
 
