@@ -165,9 +165,12 @@ function ScanStep({ c, run, setRun, onNext }: { c: Case; run: CaseRun; setRun: (
   // A presentation clicker turns the evidence pages on the board (QA 9). At either end the key keeps its default.
   const pageRef = useRef(page);
   pageRef.current = page;
+  const scanRef = useRef<HTMLElement>(null);
   useEffect(() => {
     if (!board || c.evidence.length < 2) return;
     const onKey = (e: KeyboardEvent) => {
+      // Not behind the help or „O hre“ screen or an open dialog (leave, gate): the key belongs there.
+      if (e.defaultPrevented || !scanRef.current?.offsetParent || document.querySelector('dialog[open], [aria-modal="true"]')) return;
       const d = pagerKey(e);
       const to = pageRef.current + d;
       if (d === 0 || to < 0 || to >= c.evidence.length) return;
@@ -212,7 +215,7 @@ function ScanStep({ c, run, setRun, onNext }: { c: Case; run: CaseRun; setRun: (
     if (r.bottom > bar.getBoundingClientRect().top || r.top < 0) el.scrollIntoView({ block: 'center' });
   };
   return (
-    <section class="screen" onFocusIn={onFocusIn}>
+    <section class="screen" ref={scanRef} onFocusIn={onFocusIn}>
       {c.evidence.map((ev, i) =>
         board && i !== page ? null : (
           <div key={i} class="screen" data-evidence-page={board ? i + 1 : undefined}>
