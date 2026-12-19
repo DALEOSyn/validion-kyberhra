@@ -181,7 +181,7 @@ test('„Pre učiteľov“ is behind the parental gate; it copies the class link
 
   await open.click();
   await passGate(page);
-  await expect(page.getByRole('heading', { name: 'Pre učiteľov', level: 2 })).toBeFocused();
+  await expect(page.getByRole('heading', { name: 'Pre učiteľov', level: 1 })).toBeFocused();
   await axe(page);
 
   // pick Kancelária STOPA, 2. hodina: the link is the game's own address and the hash, nothing else

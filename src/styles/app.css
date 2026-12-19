@@ -853,20 +853,20 @@ h1.logo:focus {
   padding: 0;
   margin: 0;
 }
-.dots li {
+.dots > span {
   flex: 1 1 18px;
   max-width: 64px;
   height: 6px;
   border-radius: 3px;
   background: var(--paper-line);
 }
-.dots li.y {
+.dots > span.y {
   background: var(--good);
 }
-.dots li.n {
+.dots > span.n {
   background: var(--bad);
 }
-.dots li.c {
+.dots > span.c {
   background: var(--focus);
 }
 
@@ -1400,7 +1400,7 @@ a.btn {
   .tt-btns button,
   .pw-tile,
   .case-progress .bar span,
-  .dots li {
+  .dots > span {
     transition: transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease), border-color var(--dur) var(--ease), background-color var(--dur) var(--ease);
   }
   @media (hover: hover) {
@@ -1554,20 +1554,20 @@ a.btn {
   padding: 0;
   margin: 0 0 12px;
 }
-.beat-dots li {
+.beat-dots > span {
   width: 12px;
   height: 12px;
   border-radius: 50%;
   background: var(--paper-line);
 }
-.beat-dots li.star {
+.beat-dots > span.star {
   border-radius: 2px;
   transform: rotate(45deg);
 }
-.beat-dots li.done {
+.beat-dots > span.done {
   background: var(--accent);
 }
-.beat-dots li.now {
+.beat-dots > span.now {
   background: var(--ink);
   outline: 2px solid var(--accent);
   outline-offset: 2px;

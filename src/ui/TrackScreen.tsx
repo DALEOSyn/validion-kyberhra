@@ -108,8 +108,11 @@ export function TrackScreen({ track, cases, progress, onOpen, canOpen, onComplet
           <img src={keyArtSrc(track.theme)} alt="" decoding="async" />
         </span>
         <div class="track-hero-copy">
-          <StageHeading>{track.tagline}</StageHeading>
-          <h1 class="logo">{track.title}</h1>
+          {/* The tagline is an eyebrow, the title the page's h1 and the focus target (h1 before any h2; QA 2026-12-19). */}
+          <p class="stamp">{track.tagline}</p>
+          <StageHeading level={1} cls="logo">
+            {track.title}
+          </StageHeading>
           {track.placeholder && <p class="placeholder-banner">PLACEHOLDER: príbeh tejto trasy ešte len vzniká.</p>}
           <p class="note">{track.intro}</p>
           <p class="rank">

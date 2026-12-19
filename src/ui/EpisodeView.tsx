@@ -261,12 +261,12 @@ function SwipeStep({ b, wallpaper, onDone }: BeatProps<SwipeBeat>) {
   return (
     <>
       <Setting text={b.setting} />
-      <ol class="dots" aria-label={`Upozornenie ${current + 1} z ${b.items.length}`}>
+      <div class="dots" role="img" aria-label={`Upozornenie ${current + 1} z ${b.items.length}`}>
         {b.items.map((_, i) => {
           const r = answers[i];
-          return <li key={i} class={r === true ? 'y' : r === false ? 'n' : i === current ? 'c' : ''} />;
+          return <span key={i} class={r === true ? 'y' : r === false ? 'n' : i === current ? 'c' : ''} />;
         })}
-      </ol>
+      </div>
       <div class="swipe-phone" tabIndex={-1} ref={cardRef} role="group" aria-label={`Upozornenie ${current + 1} z ${b.items.length}`}>
         <PhoneFrame wallpaper={wallpaper}>
           <div class="pv pv-notification" key={current}>
@@ -724,11 +724,11 @@ export function EpisodeView(props: Props) {
         <StageHeading key={`beat-${stage.i}`}>
           {track.item_label} {e.number} · {e.day} · {b.title}
         </StageHeading>
-        <ol class="beat-dots" aria-label={`Krok ${stage.i + 1} z ${e.beats.length}`}>
+        <div class="beat-dots" role="img" aria-label={`Krok ${stage.i + 1} z ${e.beats.length}`}>
           {e.beats.map((x, k) => (
-            <li key={k} aria-hidden="true" class={`${k < stage.i ? 'done' : k === stage.i ? 'now' : ''}${x.type === 'scene' ? '' : ' star'}`} />
+            <span key={k} class={`${k < stage.i ? 'done' : k === stage.i ? 'now' : ''}${x.type === 'scene' ? '' : ' star'}`} />
           ))}
-        </ol>
+        </div>
         <BeatStep key={stage.i} b={b} cast={track.cast} wallpaper={props.wallpaper} onDone={finishBeat} order={{ itemId: e.id, step: `b${stage.i}`, plays, firstSlots: props.firstSlots }} />
       </section>
     );

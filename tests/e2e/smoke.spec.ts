@@ -283,7 +283,7 @@ test('„O hre“ opens from the start screen and closes by keyboard like help',
   const aboutBtn = page.getByRole('button', { name: 'O hre' });
   await aboutBtn.focus();
   await page.keyboard.press('Enter');
-  await expect(page.getByRole('heading', { name: 'O hre', level: 2 })).toBeFocused();
+  await expect(page.getByRole('heading', { name: 'O hre', level: 1 })).toBeFocused();
   await expect(page.getByRole('heading', { name: 'Pre dospelých: pripomienky a chyby' })).toBeVisible();
   await expect(page.getByText('github.com/DALEOSyn/validion-kyberhra/issues')).toBeVisible();
   await expect(page.getByText('Ak ťa niečo trápi, povedz to dospelému, ktorému dôveruješ, alebo zavolaj na Linku detskej istoty 116 111.')).toBeVisible();
@@ -301,7 +301,7 @@ test('„O hre“ opens from the start screen and closes by keyboard like help',
   await page.keyboard.press('Enter');
   // the heading has focus at once, so focusing the back button next is not undone by a late heading focus
   // (read once, no waiting: a retrying assertion would hide the old late-focus race)
-  expect(await page.evaluate(() => `${document.activeElement?.tagName} ${document.activeElement?.textContent}`)).toBe('H2 O hre');
+  expect(await page.evaluate(() => `${document.activeElement?.tagName} ${document.activeElement?.textContent}`)).toBe('H1 O hre');
   // and still has it after a frame and a task, when a late (post-paint) focus call would have run
   expect(
     await page.evaluate(
@@ -310,7 +310,7 @@ test('„O hre“ opens from the start screen and closes by keyboard like help',
           requestAnimationFrame(() => setTimeout(() => done(`${document.activeElement?.tagName} ${document.activeElement?.textContent}`), 0)),
         ),
     ),
-  ).toBe('H2 O hre');
+  ).toBe('H1 O hre');
   const back = page.getByRole('button', { name: 'Späť do hry' });
   await back.focus();
   await page.keyboard.press('Enter');

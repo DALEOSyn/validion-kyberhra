@@ -118,7 +118,7 @@ export function TeacherScreen({ tracks, items, onLaunch, onBoard, onClose }: Tea
 
   return (
     <section class="screen teacher" data-screen="teacher">
-      <StageHeading>{TEACHER_TEXTS.title}</StageHeading>
+      <StageHeading level={1}>{TEACHER_TEXTS.title}</StageHeading>
       <p class="note">{TEACHER_TEXTS.intro}</p>
       <fieldset class="teacher-pick" data-teacher-tracks>
         <legend>{TEACHER_TEXTS.track}</legend>

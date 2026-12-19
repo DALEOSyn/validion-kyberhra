@@ -27,7 +27,7 @@ export function HelpScreen({ help, onClose }: { help: HelpData; onClose: () => v
   const topics = help.entries.filter((e) => e.topic);
   return (
     <section class="screen" aria-label={help.title}>
-      <StageHeading>{help.title}</StageHeading>
+      <StageHeading level={1}>{help.title}</StageHeading>
       <p>{help.intro}</p>
       <ul class="help-entries">
         {contacts.map((e) => (

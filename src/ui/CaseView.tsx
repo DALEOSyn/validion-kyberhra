@@ -342,12 +342,12 @@ function TrustTrapStep({ c, run, setRun, onDone }: { c: Case; run: CaseRun; setR
   return (
     <section class="screen tt-step">
       <StageHeading>{tt.title}</StageHeading>
-      <ol class="dots" aria-label={`Karta ${current + 1} z ${items.length}`}>
+      <div class="dots" role="img" aria-label={`Karta ${current + 1} z ${items.length}`}>
         {items.map((_, i) => {
           const r = run.trustTrap[i];
-          return <li key={i} class={r === true ? 'y' : r === false ? 'n' : i === current ? 'c' : ''} />;
+          return <span key={i} class={r === true ? 'y' : r === false ? 'n' : i === current ? 'c' : ''} />;
         })}
-      </ol>
+      </div>
       <div class="card" tabIndex={-1} ref={cardRef} role="group" aria-label={`Karta ${current + 1} z ${items.length}`}>
         <p class="src">{item.source}</p>
         <p>{item.text}</p>
@@ -541,11 +541,11 @@ function DebriefStep(props: { c: Case; track: Track; run: CaseRun; info: Debrief
       <StageHeading key={page}>
         Spis prípadu č. {c.number} · {DEBRIEF_PAGES[page]}
       </StageHeading>
-      <ol class="dots" aria-label={`Časť ${page + 1} z ${DEBRIEF_PAGES.length}`}>
+      <div class="dots" role="img" aria-label={`Časť ${page + 1} z ${DEBRIEF_PAGES.length}`}>
         {DEBRIEF_PAGES.map((_, i) => (
-          <li key={i} class={i === page ? 'c' : i < page ? 'y' : ''} />
+          <span key={i} class={i === page ? 'c' : i < page ? 'y' : ''} />
         ))}
-      </ol>
+      </div>
       {page === 0 && (
         <>
           <div class="closed">

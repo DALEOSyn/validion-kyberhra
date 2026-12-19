@@ -617,21 +617,20 @@ export function App() {
     view = <CompletionScreen track={track} cases={itemsFor(track.kind)} help={content.help} onList={() => setScreen({ name: 'track', track: track.id })} />;
   }
 
-  // Case, completion and help screens get a page-level h1 for screen-reader navigation (QA F18); the start and track screens
-  // show their own visible h1.
+  // Case, completion and legal screens get a page-level h1 for screen-reader navigation (QA F18); the start, track, help,
+  // „O hre“ and „Pre učiteľov“ screens show their own visible h1.
   const caseItem = screen.name === 'case' ? (content.cases[screen.caseId] ?? content.episodes[screen.caseId]) : undefined;
   // „Môj prvý telefón: Môj prvý telefón“ reads oddly: when an item shares the track's title, name it by number (QA 2).
   const caseTitle = caseItem && track && caseItem.title === track.title ? `${track.item_label} ${caseItem.number}` : caseItem?.title;
   const legalTitle = aboutOpen && legalOpen ? content.legal.pages.find((p) => p.id === legalOpen)?.title : undefined;
+  // Help, „O hre“ and „Pre učiteľov“ show their title as a visible h1 themselves (no second, identical sr-only h1).
   const pageH1 = helpOpen
-    ? 'Pomoc'
+    ? null
     : legalTitle
       ? `O hre: ${legalTitle}`
-      : aboutOpen
-        ? 'O hre'
-        : screen.name === 'teacher'
-          ? 'Pre učiteľov'
-          : track && caseTitle
+      : aboutOpen || screen.name === 'teacher'
+        ? null
+        : track && caseTitle
           ? `${track.title}: ${caseTitle}`
           : track && screen.name === 'completion'
             ? `${track.title}: ${track.completion.badge}`
