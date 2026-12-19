@@ -32,7 +32,9 @@ Po hodine žiaci vedia:
 | 35–40 | Rozhovor: 1 až 2 otázky z `OTAZKY.md` k prípadom, ktoré hrala väčšina. Pravidlá napíšte na tabuľu. Pripomeňte: pri peniazoch, účtoch a vyhrážkach to riešiť s dospelým, ktorému dôverujú, a 116 111. |
 | 40–45 | Hlasovanie naslepo podľa `../pilot/UCITEL.md` („Bavilo vás to?“, „Bolo to zrozumiteľné?“). |
 
-Ak používate vstupný lístok `../pilot/LISTOK.md`: verzia A 5–8, hranie 8–35. Verziu B dajte o týždeň (3 minúty). Pri variante na dve hodiny ju dajte na začiatku hodiny 2 pred opakovaním a hranie skráťte na 27 minút.
+Ak používate lístky `../pilot/LISTOK.md`: lístok A dajte v čase 5–9 (4 minúty), hranie 9–35. Lístok B sa pýta len na prvé dva prípady. Dajte ho na začiatku hodiny 2 v čase 0–4, pred opakovaním, potom opakovanie 4–9 a hranie 9–35. Ak druhú hodinu nemáte, dajte lístok B o týždeň (4 minúty). Riešenia preberte až po odovzdaní lístkov.
+
+**„Ktorá stopa rozhodla?“** Pred ťuknutím na odpoveď si dvojica povie, ktorá stopa rozhodla. Pri hlasovaní v triede sa to opýtajte vy, až potom ťuknite. Je to krok pre učiteľa, hra na odpoveď nečaká.
 
 ## Variant na dve hodiny
 Prípady trvajú v pilote 7 až 9 minút, preto sa všetky štyri do jednej hodiny nezmestia.
@@ -43,7 +45,7 @@ Prípady trvajú v pilote 7 až 9 minút, preto sa všetky štyri do jednej hodi
 
 ## Keď zlyhá technika
 - **Málo funkčných zariadení:** hrajte v dvojiciach alebo trojiciach.
-- **Hra sa nenačíta na žiadnom zariadení:** premietnite jeden prípad na tabuľu a hrajte ho spoločne. Pri prvom hraní majú možnosti A až D poradie rovnaké pre celú triedu, trieda hlasuje zdvihnutím ruky. Pri opakovaní prípadu sa poradie zmení.
+- **Hra sa nenačíta na žiadnom zariadení:** premietnite jeden prípad na tabuľu a hrajte ho spoločne. Pri prvom hraní majú možnosti A až D poradie rovnaké pre celú triedu, trieda hlasuje zdvihnutím ruky. Pred odhalením sa opýtajte: „Ktorá stopa rozhodla?“ Pri opakovaní prípadu sa poradie zmení.
 - **Bez projektora aj bez zariadení:** urobte rozhovor podľa `OTAZKY.md` a štyroch pravidiel z certifikátu. Hru presuňte na ďalšiu hodinu.
 - **Zariadenie zamrzne uprostred prípadu:** obnovte stránku. Prípad sa začne odznova, hotové prípady zostávajú.
 

@@ -42,10 +42,16 @@ T1 Ľahká brigáda · T2 Cheat zadarmo · T3 Bez signálu · T4 Nové číslo
 
 **Použili by ste hru znova?** Áno · Možno, po úpravách · Nie
 
-**Vstupný lístok** (ak ste ho použili): súčty za triedu z verzie A (na začiatku hodiny). Súčty z verzie B pošlite
-koordinátorovi o týždeň, stačí e-mailom.
+**Lístky A a B** (ak ste ich použili): súčty za triedu z lístka vyplneného pred hraním, podľa kľúča v `LISTOK.md`.
+Súčty z lístka v hodine 2 alebo o týždeň pošlite koordinátorovi neskôr, stačí e-mailom.
 
-&nbsp;
+Lístok (zakrúžkujte): A · B · striedali sme A a B. Odovzdané lístky: ____
+
+Úloha 1, počet odpovedí: žiadny prvok ____ · jeden prvok ____ · oba prvky ____
+
+Úloha 2, počet odpovedí: žiadny prvok ____ · jeden prvok ____ · oba prvky ____
+
+Úloha 3, počet: 1 ____ · 2 ____ · 3 ____ · 4 ____
 
 **Pripomienka** (čokoľvek ďalšie o hre, nie opis konkrétneho dieťaťa):
 

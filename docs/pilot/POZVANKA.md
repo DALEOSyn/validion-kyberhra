@@ -29,13 +29,13 @@ zaberie dve hodiny. Druhá hodina je dobrovoľná.
 3. Odučiť hodinu podľa návodu v prílohe. Dôležité je zmerať, koľko minút trval jeden prípad.
 4. Po hodine vyplniť krátky záznam (asi 10 minút): online formulár (verejný, na GitHube, bez mien detí a školy) alebo
    papierový záznam v prílohe, ktorý pošlete nám.
-5. Ak chcete, môžete použiť aj vstupný lístok: 3 minúty na začiatku hodiny (uberú sa z hrania) a lístok s rovnakými
-   otázkami o týždeň (ďalšie 3 minúty). Ukáže, či deti po týždni spoznajú podvod a vyberú bezpečný krok. Nedokazuje,
-   že sa budú inak správať.
+5. Ak chcete, môžete použiť aj lístky A a B: deti vlastnými slovami odpovedia na dve nové situácie. Lístok A
+   vyplnia pred hraním (4 minúty, uberú sa z hrania), lístok B na začiatku druhej hodiny alebo o týždeň (4 minúty).
+   Ukážu, či deti použijú pravidlá v novej situácii. Nedokazujú, že sa budú inak správať.
 
 **Adresa hry:** [adresa hry]
 
-**Prílohy:** návod pre učiteľov, list pre rodičov, záznam z hodiny, vstupný lístok a plán
+**Prílohy:** návod pre učiteľov, list pre rodičov, záznam z hodiny, lístky A a B a plán
 hodín pre vybranú trasu.
 
 **Kontakt na koordinátora pilotu:** [meno, e-mail, telefón]. Na tento kontakt píšte aj vtedy, keď sa počas hodiny

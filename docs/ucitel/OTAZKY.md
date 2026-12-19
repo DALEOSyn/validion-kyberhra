@@ -2,6 +2,8 @@
 
 Pre učiteľa: otázky sú len o postavách a situáciách z hry. Nepýtajte sa, čo sa komu stalo, a nezbierajte osobné príbehy. Ak dieťa samo povie niečo osobné, postupujte podľa `../pilot/UCITEL.md`. Vyberte 1 až 2 otázky k prípadu, ktorý hrala väčšina triedy. Pri prvom hraní prípadu vidia všetci možnosti v rovnakom poradí. Pri opakovaní je poradie iné, preto hovorte radšej o tom, čo možnosť hovorí, než o jej písmene. Otázky k trase Môj prvý telefón sa hodia aj doma: rodič ich číta po dieli.
 
+**„Ktorá stopa rozhodla?“** Počas hrania vo dvojici: pred ťuknutím na odpoveď povedz susedovi, ktorá stopa rozhodla. Pri hlasovaní v triede sa to pred odhalením opýtajte vy. Je to krok pre učiteľa, hra na odpoveď nečaká a nič nekontroluje.
+
 Otázky čítate deťom, preto sú v tvare *ty*, bez rodových tvarov o hráčovi a bez výkričníkov. Pravidlo je presne také, ako ho ukazuje debrief v hre.
 
 ## Kancelária STOPA

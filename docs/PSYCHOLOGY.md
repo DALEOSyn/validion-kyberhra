@@ -93,16 +93,17 @@ Examples (native check pending):
 - From case 2 on, one piece of evidence reuses an earlier trick in a new channel (a code request now arrives by voice call), so the habit is not tied to one look.
 - The final case of each track mixes all four rules. The end screen lists the four rules and no score.
 - Worked example first: the first clue of case 1 is shown and explained, then the player finds the next one alone.
-- Teacher guide: a 3-minute recall quiz one week later (the post-check below), which is the real spacing.
+- Teacher guide: slip B at the start of lesson 2 or one week later (the transfer check below), which is the real spacing.
+- Teacher step before a reveal, never an in-game gate: „Ktorá stopa rozhodla?“ The pair (or the class, when voting at the board) says which clue decided before tapping (self-explanation, peer instruction: Chi et al. 1994; Crouch and Mazur 2001).
 
-**Pre/post check (5 questions).** Anonymous. Use paper with a class tally, or in-game with **no storage**: the answers show a class-level summary only if the teacher enters tallies, and nothing is saved per child, no name, no device ID. Use the same items before and one week after the lesson, and shuffle the option order.
-1. *Príde správa: „Máš výhru, prihlás sa tu.“ Čo urobíš?* (open the link / log in through the game or app itself ✔ / send it to friends)
-2. *Kamarát píše: „Prišiel ti kód, pošli mi ho, omylom som zadal tvoje číslo.“* (send it / do not send, check with the friend another way ✔ / ignore and say nothing to anyone). The in-world speaker's own gender is fine.
-3. Junior: *Vyskočí okno: „Máš vírus, stiahni opravu.“* (download / close it and tell an adult ✔ / call the number in the window). Teen: *Ponuka: „200 € týždenne, stačí požičať účet.“* (accept / refuse and tell an adult ✔ / ask for more money first)
-4. Junior: *Aké heslo je najbezpečnejšie?* (meno a rok narodenia / rovnaké heslo všade / dlhá veta, pre každý účet iná ✔). Teen: *Mobil zrazu nemá signál a profil „podpory“ pýta kód na obnovenie účtu.* (send the code / do not send it, contact the operator and the service through their official app or number ✔ / wait a day). Changed by the producer on 2026-11-25: MFA push spam has no SK/EU source, so it is not taught.
-5. Self-efficacy, 1–4: *Keď sa niečo pokazí na internete, viem, čo urobiť ako prvé.*
-Family track (9–11, items 1–4 replace the above; item 5 unchanged; learning-psychologist 2026-12-12): 1 PIN request from a classmate, 2 fake game admin wants name and password in 10 minutes, 3 prize SMS from an unknown number with a link, 4 „tu mama, nové číslo“ asks for the SMS code (near transfer from D4, roles swapped). Items 1–3 sit close to the in-game wording, so they measure recall; item 4 measures near transfer. Items 3–4 are counted only after lesson 2. Wording in `docs/pilot/LISTOK.md`.
-VALIDION reports only class-level percentages. Items 1–4 measure recognition and choice, and item 5 measures confidence. That is a fair claim; do not claim it proves behaviour change.
+**Transfer check: slips A and B (replaced 2026-12-18, Roman; from an external review of 17 December 2026).** The earlier rule, "use the same items before and one week after, and shuffle the option order", is **withdrawn**. Identical items a week later measure memory of the item as much as learning, three-option multiple choice was near ceiling before play, and the STOPA and Ozvena items asked about lesson-2 cases before lesson 2.
+- Per track, slip A (before play) and slip B (start of lesson 2 before the review, or one week later) each give **two new isomorphic situations**: new characters and surface, the same cue and rule as cases or episodes 1–2 only (D1–D2, J1–J2, T1–T2). Never the in-game wording, never lesson-2 cases.
+- Open answers in own words, 4 minutes, anonymous: „Odpovedz vlastnými slovami. Nepíš svoje meno, PIN, heslá ani kódy.“ PIN items add „Nepíš príklad čísla.“ Family track: read aloud, keywords are enough, spelling never counts.
+- Teacher key: two required elements per item (the if-then action and the own-channel check or adult), with example answers; tally none / one / both per item, class level only.
+- Item 3 stays: self-efficacy 1–4, *Keď sa niečo pokazí na internete, viem, čo urobiť ako prvé.*
+- Optional counterbalancing: odd rows start with A, even rows with B, then swap, so a small A/B difficulty gap does not look like learning.
+- Wording, key and tallies in `docs/pilot/LISTOK.md`.
+VALIDION reports only class-level shares of complete answers. Items 1–2 measure whether pupils can state the safe action and the check in a new situation, and item 3 measures confidence. That is a fair claim; do not claim it proves behaviour change outside school.
 
 ## 5. Review checklist (PASS or FAIL per case or screen)
 
@@ -131,5 +132,6 @@ Suggestions (not blocking): humour checked with real children of the track's age
 - Gollwitzer, P. M. and Sheeran, P. (2006). Implementation intentions and goal achievement: a meta-analysis. *Advances in Experimental Social Psychology*, 38.
 - Witte, K. and Allen, M. (2000). A meta-analysis of fear appeals. *Health Education & Behavior*, 27(5). Ruiter, R. A. C. et al. (2014). Sixty years of fear appeal research. *International Journal of Psychology*, 49(2).
 - Roediger, H. L. and Karpicke, J. D. (2006). Test-enhanced learning. *Psychological Science*, 17(3). Cepeda, N. J. et al. (2006). Distributed practice in verbal recall tasks. *Psychological Bulletin*, 132(3). Dunlosky, J. et al. (2013). Improving students' learning with effective learning techniques. *Psychological Science in the Public Interest*, 14(1).
+- Chi, M. T. H. et al. (1994). Eliciting self-explanations improves understanding. *Cognitive Science*, 18(3). Crouch, C. H. and Mazur, E. (2001). Peer instruction: ten years of experience and results. *American Journal of Physics*, 69(9).
 - Hattie, J. and Timperley, H. (2007). The power of feedback. *Review of Educational Research*, 77(1).
 - Europol, EMMA money-mule awareness campaigns (#DontBeAMule), for the "targets, not criminals" framing. `fraud-researcher` adds Slovak sources (Polícia SR, SK-CERT, Zodpovedne.sk) to `content/sources.yaml`.
