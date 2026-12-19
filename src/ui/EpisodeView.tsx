@@ -3,7 +3,7 @@ import type { WallpaperId } from '../content/ids.ts';
 import type { Beat, CastMember, PhoneView as PhoneViewData, ChoiceBeat, CluesBeat, Episode, Help, PasswordBeat, PinBeat, SceneBeat, SwipeBeat, TeachBeat, Track } from '../content/schema.ts';
 import { checkPassword, displayOrder, nextEpisodeStage, passwordLevel, pinAttempt, slotKey, type EpisodeStage, type PasswordCheck } from '../engine/flow.ts';
 import { isTrackComplete, recordCase, timesPlayed, trackStars, type Progress } from '../engine/progress.ts';
-import { beatMaxDecoys, episodeStars, maxStars, rankFor } from '../engine/scoring.ts';
+import { beatMaxDecoys, beatStarHint, episodeStars, maxStars, rankFor } from '../engine/scoring.ts';
 import { Dialogue } from './CaseView.tsx';
 import { Evidence, type TapResult } from './Evidence.tsx';
 import { StageHeading, Stars } from './Heading.tsx';
@@ -195,6 +195,11 @@ function CluesStep({ b, onDone }: BeatProps<CluesBeat>) {
         Nájdené stopy: <b>{found.length}</b> z {total}
         {!enough && !revealed && ` · potrebuješ aspoň ${b.min_clues}`}
       </p>
+      {!revealed && (
+        <p class="star-rule" data-testid="star-rule">
+          {beatStarHint(b)}
+        </p>
+      )}
       <p class={`tip${tip.flag ? ' flag' : ''}`} aria-live="polite">
         {tip.text}
       </p>

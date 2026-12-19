@@ -214,6 +214,17 @@ sources:
     used_for: [HELP]
     notes: "Opened 2026-12-11 (the fetch tool served a stored copy of unknown date). SUPPORTING ONLY (region SI) for the grooming card's warning signs: groomers tell children their conversations and relationship are secret and set them against parents and friends; they press children for sexual photos and keep asking for more after the first; they may meet children in person and use gifts so the child tells no one. Advice to children is only 'talk to someone' if it goes beyond what they want. Slovenian routes are NOT for Slovak players."
 
+  - id: de-bsi-hacked-email-2024
+    publisher: BSI (Bundesamt für Sicherheit in der Informationstechnik, German federal cybersecurity agency)
+    title: "Emergency plan for hacked e-mail accounts"
+    url: https://www.bsi.bund.de/EN/Themen/Verbraucherinnen-und-Verbraucher/Cyber-Sicherheitslage/Methoden-der-Cyber-Kriminalitaet/Identitaetsdiebstahl/Hilfe-fuer-Betroffene/hilfe-fuer-betroffene.html
+    published: "last update 2024-07-05 (page metadata)"
+    accessed: 2026-12-18
+    region: DE
+    tier: 2
+    used_for: [D2]
+    notes: "Opened 2026-12-18 (D2 fact check). EU national cybersecurity agency, general (not app-specific) advice, adult audience, English page. If you still have access: end all active sessions, 'In the settings, you can usually end or deactivate all sessions or logins with one click.'; then sign in again with the new password on each device. 'Change the passwords of all other accounts for which you use the same password'. Paraphrase (tool would not quote at length): an e-mail account is one of the most important parts of digital life; with it attackers can reset the passwords of other accounts, so change the e-mail login first. Sign-out advice is given for the 'still have access' case only; if locked out, use the provider's recovery. German routes are NOT for Slovak players."
+
   # =============================================================== Slovakia: national CERTs (tier 2)
   - id: sk-skcert-cyberbullying-2018
     publisher: SK-CERT (NBÚ)
@@ -258,6 +269,17 @@ sources:
     tier: 2
     used_for: [J2, J3, T2, T3, D2, D4]
     notes: "Opened 2026-11-25. OLDER (2018). Signs: posts you never made; 'A friend, family member or colleague reports getting e-mail from you that you never sent'; data lost via breach, malware or a lost device. Do: notify contacts; scan for malware; 'Change passwords to all accounts that have been compromised and other key accounts as soon as possible'; if locked out, contact the service provider and follow its account-recovery steps. No 2FA step, no report step."
+
+  - id: sk-skcert-co-robit-obet-2018
+    publisher: SK-CERT (NBÚ)
+    title: "Čo robiť, ak ste obeťou"
+    url: https://www.sk-cert.sk/sk/rady-a-navody/rady-pre-verejnost/zaklady-online-bezpecnosti/co-robit-ak-ste-obetou/index.html
+    published: "2018-01-10 (updated 2018-03-08)"
+    accessed: 2026-12-18
+    region: SK
+    tier: 2
+    used_for: [D2]
+    notes: "Opened 2026-12-18 (the fetch tool served a stored copy retrieved 2026-10-30). OLDER (2018). 'Vaše používateľské mená a heslá nestačia na ochranu kľúčových účtov ako e-mail, bankovníctvo a sociálne médiá.' After an attack: contact the bank and block accounts if at risk, watch for unauthorised payments, consider reporting to police. Does NOT mention signing out devices or sessions, nor e-mail being used to reset other passwords. Slovak backing for D2's 'e-mail is a key account' line."
 
   - id: sk-skcert-whatsapp-vote-2026
     publisher: NCKB / SK-CERT (NBÚ)

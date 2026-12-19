@@ -541,6 +541,13 @@ p {
   min-height: 44px;
   padding: 8px 16px;
 }
+/* The clues star, stated up front (QA2 item 2). One quiet line, so the sticky bar stays compact. */
+.star-rule {
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.3;
+  color: var(--muted);
+}
 .sticky-tip {
   box-shadow: 0 -8px 12px -8px rgba(0, 0, 0, 0.3);
 }
@@ -562,6 +569,11 @@ p {
   .scan-bar .row {
     margin: 0 0 0 auto;
     gap: 6px;
+  }
+  /* the star line shares the band with the count and the buttons, and wraps inside it */
+  .scan-bar .star-rule {
+    flex: 1 1 12rem;
+    min-width: 0;
   }
   .scan-bar .tip {
     order: 3;

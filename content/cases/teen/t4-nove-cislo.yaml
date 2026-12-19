@@ -1,8 +1,11 @@
 # T4 · Nové číslo (docs/CASE_SPECS.md T4; threats A6.2 "new number" + A6.3 cloned voice; A5.1 named in the quick round).
 # End of the teen arc: arc scene "Odvysielané" after the debrief, then the completion screen (tracks.yaml `completion`).
 # Claims stay inside docs/SOURCES.md T4a/T4b. Never teach that a fake voice can be heard by ear.
-# Folded per spec: `otheracc` (money to someone else's account) has no confirmed source, so the money request is one
-# clue `hurry` ("urgent request for money"); the IBAN line is plain. "A ocinovi to nehovor" is plain (secrecy unsourced).
+# Folded per spec: `otheracc` (money to someone else's account) has no confirmed source, so the written money request
+# is one clue `hurry` ("urgent request for money"); the IBAN line is plain. "A ocinovi to nehovor" is plain (secrecy
+# unsourced). The voice note is split (qa2, Roman 2026-12-18): the „[hlasová správa]“ tag stays a decoy (a voice
+# proves nothing), the spoken payment request is clue `voicepay` (eu-esas-ai-scams-factsheet-sk: urgent money request,
+# even from someone posing as family). Clues 5, decoys 4; the star stays 3 clues and at most 2 decoys.
 # The brief no longer reveals the answer (psych-mvp.md #5): the school call happens in the verify step, so the
 # call log shows only the unanswered call to Sára. Sára is never in danger.
 # IBAN: SK00 check digits are never valid; bank code 0000 belongs to no bank.
@@ -66,8 +69,13 @@ evidence:
               id: delete
               hint: "Stopa: príkaz zmazať staré číslo, cez ktoré by sa to overilo."
       - segments:
-          - text: "[hlasová správa 0:14] „Mami, prosím ťa, potrebujem rýchlo zaplatiť za opravu mobilu, inak mi ho nevrátia.“"
+          - text: "[hlasová správa 0:14] "
             decoy: Hlas sám nič nedokazuje. Sleduj, čo správa chce.
+          - "„Mami, prosím ťa, "
+          - text: potrebujem rýchlo zaplatiť za opravu mobilu, inak mi ho nevrátia.“
+            clue:
+              id: voicepay
+              hint: "Stopa: aj hlasovka súri a pýta peniaze. Známy hlas na tom nič nemení."
       - segments:
           - text: Pošli mi prosím 290 € na účet kamarátky, ja zatiaľ nemám appku. Mám to len do 15:00.
             clue:
@@ -194,6 +202,8 @@ debrief:
       clue: newnum
     - text: Príkaz zmazať staré číslo.
       clue: delete
+    - text: Hlasovka, ktorá súri a pýta peniaze.
+      clue: voicepay
     - text: Naliehavá prosba o peniaze s termínom.
       clue: hurry
     - text: Hovor vraj „nejde“.

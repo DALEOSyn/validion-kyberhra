@@ -63,7 +63,7 @@ beats:
       - source: SMS · neznáme číslo
         text: "Tvoj účet v Kryštálove treba ešte dnes overiť. Prihlás sa tu: krystalovo-ucet.example"
         answer: trap
-        why: Súri a posiela odkaz na prihlásenie. Neťukaj. Hru otvor priamo v aplikácii.
+        why: Súri a posiela odkaz na prihlásenie. Neťukaj. Otvor Kryštálovo cez jeho ikonu, nie cez správu.
 
   - type: scene
     title: Zvoní telefón

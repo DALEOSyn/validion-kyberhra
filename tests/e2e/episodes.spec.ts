@@ -195,7 +195,10 @@ test('day 3: a personal word weakens the password; the clue scan can be revealed
   await setProgress(page, { 'd1-zamok': { stars: 3, closed: true } });
   await open(page, e.id);
   await playBeat(page, e.beats[0] as Beat);
+  // the clues star is stated up front, and goes away once the clues are revealed (no star then)
+  await expect(page.getByTestId('star-rule')).toHaveText('Na hviezdu: 3 stopy a najviac 1 ťuknutie vedľa.');
   await page.getByRole('button', { name: 'Ukáž mi stopy' }).click();
+  await expect(page.getByTestId('star-rule')).toHaveCount(0);
   await expect(page.locator('.evidence .tap[aria-pressed="true"]')).toHaveCount(4);
   await expect(page.locator('.clue-list li')).toHaveCount(4);
   await next(page).click();
@@ -219,6 +222,8 @@ test('day 3: a personal word weakens the password; the clue scan can be revealed
   await page.getByRole('button', { name: 'Skontrolovať heslo' }).click();
   await expect(page.locator('.calm')).toHaveText(pw.strong);
   await next(page).click();
+  // The closing scene „Nebudete sa hnevať?“ (#19, #20) follows the password beat.
+  for (const b of e.beats.slice(5)) await playBeat(page, b);
   await expect(page.getByText(`Hviezdy: 1 z ${maxStars(e)}`)).toBeVisible();
 });
 

@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import type { Case, CastMember, Decision, DialogueLine, Option, Recall, Track } from '../content/schema.ts';
 import { clueIds, displayOrder, emptyLockUp, firstStage, inProgress, nextAllowed, nextStage, shuffledOrder, slotKey, tapLockUp, type Stage } from '../engine/flow.ts';
-import { bestOptionId, computeStars, emptyRun, maxDecoysFor, maxStars, rankFor, ruleMet, ruleLabel, type CaseRun } from '../engine/scoring.ts';
+import { bestOptionId, computeStars, decoyNote, emptyRun, maxDecoysFor, maxStars, rankFor, ruleMet, ruleLabel, scanStarHint, type CaseRun } from '../engine/scoring.ts';
 import { isTrackComplete, recordCase, timesPlayed, trackStars, type Progress } from '../engine/progress.ts';
 import { Avatar } from './Avatar.tsx';
 import { Evidence, type TapResult } from './Evidence.tsx';
@@ -105,6 +105,7 @@ function ScanStep({ c, run, setRun, onNext }: { c: Case; run: CaseRun; setRun: (
     setTip({ text: ev ? `Tip: pozri sa ešte raz na „${ev.label}“.${c.scan.tip ? ` ${c.scan.tip}` : ''}` : 'Všetky stopy sú nájdené. Môžeš pokračovať.', flag: false });
   };
   const n = found.size;
+  const starHint = scanStarHint(c);
   const barRef = useRef<HTMLDivElement>(null);
   // Keyboard focus must never sit under the sticky bar (WCAG 2.4.11, QA F16): publish the bar height for
   // `scroll-padding-bottom`, and bring a focused part of the evidence back into view if the bar still covers it.
@@ -151,6 +152,13 @@ function ScanStep({ c, run, setRun, onNext }: { c: Case; run: CaseRun; setRun: (
           {n}/{total}
         </span>
       </div>
+      {starHint && (
+        // Shown from the start, so the decoy limit is known before any tap (Roman, 2026-12-18; QA2 item 2). The text
+        // never changes during the scan, so it is no live region: it is read in order, and only the tip speaks (PR2 review).
+        <p class="star-rule" data-testid="star-rule">
+          {starHint}
+        </p>
+      )}
       <p class={`tip${tip.flag ? ' flag' : ''}`} aria-live="polite">
         {tip.text}
       </p>
@@ -480,7 +488,7 @@ function DebriefStep(props: { c: Case; track: Track; run: CaseRun; info: Debrief
                     <span class="sr-only">{met ? ' (splnené)' : ' (zatiaľ nie)'}</span>
                     {r.type === 'clues' && !met && decoys > max && (
                       <span class="muted small decoy-note" data-testid="decoy-note">
-                        Označené neutrálne detaily: {decoys}, najviac {max}.
+                        {decoyNote(c, decoys, max)}
                       </span>
                     )}
                   </li>

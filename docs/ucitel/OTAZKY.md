@@ -69,7 +69,7 @@ Pravidlo: *Keď niekto chce tvoj PIN, tak ho nedaj. Číslo dávaj len tým, kto
 ### D2 Kryštály zadarmo
 Pravidlo: *Keď niekto pýta heslo, tak ho nedaj. Každý účet má inú dlhú vetu.*
 1. **Správa prišla od „Krystalovo_Admin2026“. Dokazuje to meno, že píše správca?** Návyk: meno nie je dôkaz (LO-X4). Dobrá odpoveď: nie. Slovo Admin si do mena môže dať hocikto, preto je to stopa. Ďalšie stopy sú výhra, o ktorú nikto nežiadal, žiadosť o heslo a zhon na 10 minút.
-2. **Prečo nestačí opýtať sa „správcu“, či je to pravda?** Návyk: overiť inou cestou (LO-X1). Dobrá odpoveď: podvodník vždy povie, že je to pravda. Treba otvoriť hru priamo v aplikácii a ukázať správu dospelému.
+2. **Prečo nestačí opýtať sa „správcu“, či je to pravda?** Návyk: overiť inou cestou (LO-X1). Dobrá odpoveď: podvodník vždy povie, že je to pravda. Treba otvoriť Kryštálovo cez jeho ikonu, nie cez správu. Potom ju ukázať dospelému.
 3. **Otec mal kedysi jedno heslo na všetko. Čo sa stalo a ako to robí teraz?** Návyk: pre každý účet iné heslo. Dobrá odpoveď: niekto ho zistil z jednej starej stránky a skúsil ho aj na e-mailový účet. Teraz má každé heslo iné, z dlhej čudnej vety.
 
 ### D3 Neznáme číslo
