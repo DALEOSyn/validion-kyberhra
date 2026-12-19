@@ -917,7 +917,7 @@ html[data-surface='case'] .pin {
   width: 30px;
   height: 12px;
   border-radius: 6px;
-  background: var(--stage-focus);
+  background: var(--cta-bg);
   box-shadow: none;
 }
 .case-progress .step-label {
@@ -1363,7 +1363,7 @@ section.scan > div.screen > .stamp {
   text-align: left;
 }
 [data-theme='teen'] .evidence .tap {
-  --tile-edge: #6c7480;
+  --tile-edge: #8a94a2;
   background: #2a3038;
   box-shadow: none;
   border-width: 1.5px;

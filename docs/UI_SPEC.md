@@ -1,7 +1,68 @@
 # UI spec (owner: ux-designer)
 
-Status: §Refresh v0.1, 2026-12-19, branch `ui-refresh`. Awaiting sceptic-reviewer, qa-playtester, learning-psychologist.
-CLAUDE.md and its Red Lines win over this file. Art palettes: docs/art/STYLE.md §4 (unchanged by this refresh).
+Status: §Spis v0.1, 2026-12-19, branch `ui-refresh` (built by frontend-engineer on Roman's choice of direction C with B's interaction rules). Awaiting sceptic-reviewer, qa-playtester, learning-psychologist. §Refresh below is the earlier soft refresh; where the two differ, §Spis wins.
+CLAUDE.md and its Red Lines win over this file. Art palettes: docs/art/STYLE.md §4 (unchanged).
+
+## Spis: cinematic detective frame, bold game rules inside (Roman, 2026-12-19)
+
+Roman picked direction C („Spis“) as the frame and B („Hrací automat“) for the interaction rules: "The design must be done thinking about the children's game"; on the C start screen "This is the way forward". Mockups and pitch: `validion-redesign/bold/` (C-*.png, B-*.png, DIRECTIONS.md). Code: `src/styles/stage.css` (loaded after app.css), tokens at the end of `src/styles/tokens.css`. No game logic, content text or flow changed, apart from the start screen's select-then-open (below).
+
+### Places, per track
+| Track | Stage (page) | Room behind intro / decision / results | Start hero base | Mood |
+|---|---|---|---|---|
+| telefon | evening-blue room, lamp glow bottom right | key art under a navy wash | `#1d3a5c` | dusk, cosy |
+| junior | honey-wood desk under a warm lamp | key art under a cream wash (daylight office) | `#fbf2e3` | warm, daylight |
+| teen | night studio, faint grid, amber glow | key art under a dark wash | `#0b0d10` | darkest, calm |
+| start (help, „O hre“, „Pre učiteľov“ from the start screen) | neutral night with one glow per track colour | none | per selected track | neutral |
+
+Text never sits on the stage itself: on paper (`--sheet`), glass (`--glass`, solid `--glass-solid` fallback) or the hero base. `html[data-surface]` names the screen (start, track, case, completion, teacher, help, about); `html[data-stage]` the case step. (`data-screen` stays a test hook on sections.)
+
+### Screens
+- **Start.** Full-bleed key art of the selected track on its base colour (fades from the left and the bottom), logo, eyebrow h1 „Vyber si trasu“, tagline as kicker, track title (Baloo 2), track intro, the main button („Začať“, or „Pokračovať“ once a case is closed; accessible name adds the track title), the age, the drawn cast (faces and names). Shelf: three key-art thumbnails with title, age (visually hidden on phones), progress, „Začni tu“; the selected card is lifted with a sun ring and a tick, `aria-pressed="true"`. **A card tap selects (hero changes, nothing saved); the main button opens the track; a tap on the selected card opens it too.** The hero starts on `lastTrack`, else the first track. „Na internete sa skrývajú…“ sits as a dark caption above the shelf; „Pre učiteľov“, privacy line and pilot label below.
+- **Track.** The room as a banner card (key art right, title, intro, rank pill on the hero base), cases as numbered paper files (sun number tile, B's hard edge); locked ones dashed on paper-2. Tools row on glass.
+- **Case.** Step bar as a glass pill with dots (current = sun bar). Intro: each line a polaroid of the speaker (drawn N portrait where one exists, else the avatar) and a paper note, alternating sides. Scan: the evidence is a plain dark-bezel phone on the desk (tilted ±1.3° on wide desks only), its title bar shows a neutral kind glyph (bubble, envelope, globe, handset, person, window; no brand mark). Decision: asker as a big round portrait with the line on paper, the question big, answers as a 2×2 grid of cards with A–D keys. Results, trust-or-trap, lock-up, recall, debrief, arc scene: one paper card (tape strip on junior and telefon). After a slip the calm line („Toto sa môže stať komukoľvek. …“) is a large callout with a small heart glyph, ink on `--callout-bg`.
+- **Episodes.** A wider paper card (58rem) so Kubo's phone lies tilted beside the talk; faces as small polaroids; scene lines and names in the typewriter face.
+- **Sheets.** Help, „O hre“, „Pre učiteľov“, completion, legal: one paper sheet (50rem) with a big display title.
+
+### Clue tapping (B rules, existing rule kept)
+Every tappable part is the same chunky tile before a tap (44px min height, 2px edge and 3px hard bottom edge; teen: thinner edge, no hard shadow, dark tile). Clues and decoys have identical markup and styles until tapped (`expectNoAnswerLeak` still checks it). Found: sun fill `--found-bg`, bold, a tick in a dark disc (shape and colour). Tapped decoy: dashed, quiet. The clue tray is glass with the count as dots, the star rule, the lead's face beside the tip (paper note, aria-live unchanged) and the buttons. On wide desks (≥1000×600, not on the board) it is a sticky side panel with found-clue index cards („Stopa n“ + the hint without the leading „Stopa:“; list labelled „Nájdené stopy“) and dashed slots for the rest; it then publishes no `--scan-bar-h` (nothing is covered).
+
+### Buttons and states (B)
+| Component | Rest | Pressed | Selected / open |
+|---|---|---|---|
+| `.btn` | `--cta-bg` fill, 2.5px `--edge`, 5px hard bottom edge, 54px min | moves down 4px onto the edge | n/a |
+| `.btn.alt` | paper, 2.5px `--alt-edge`, 4px edge | down 4px | n/a |
+| `.choice` | paper card, 2.5px edge, A–D key square | down 3px | `.right`: green edge and key; `.wrong`: dashed |
+| hud pill | glass, 46px | n/a | `aria-pressed`/`aria-expanded`: 2px ring in the stage focus colour, sound on adds a dot; „Pomoc“ is the one white pill |
+| shelf card | dark label, key art | n/a | `aria-pressed`: lifted 10px, sun ring, tick |
+
+### Fallbacks and motion
+- Glass (`backdrop-filter`) only inside `@supports` **and** `prefers-reduced-transparency: no-preference`; otherwise (Safari and Firefox today, or reduced transparency) the solid `--glass-solid`. No blur on the art itself (STYLE.md §3), only CSS around it; the room behind a step is dimmed, not blurred.
+- `color-mix()` fades have a plain-gradient fallback. Forced colours: borders on tiles, buttons and cards, no background art.
+- Motion only under `prefers-reduced-motion: no-preference`: hero and room art fade in (0.4s, opacity), a new found-clue card drops in (0.3s), the existing screen fade. Nothing loops.
+- Board (projector) mode: one column, no tilt, no side panel, type unchanged (≥1.4×, e2e).
+
+### Contrast (WCAG 2.2 AA), new pairs
+| Pair | Ratio |
+|---|---|
+| white on glass solid: junior `#47301a` / teen `#1f242b` / telefon `#183252` / start `#22272f` | 12.3 / 15.6 / 13.0 / 15.0 |
+| white on glass over pure white (worst case): junior α .76 / telefon α .74; chip values `#ffe9a8` / `#fde9c8` there | 7.3 / 6.7; 6.1 / 5.7 |
+| tray text `#e3e7ec` on glass solid (junior / telefon) | 9.9 / 10.5 |
+| CTA label: ink on sun `#ffd84a` / ink on lamp `#f2b65c` / `#111` on amber `#f0c060` | 11.3 / 8.7 / 11.2 |
+| start hero junior: ink / muted `#3f4452` / kick `#1b5d57` on `#fbf2e3` | 14.1 / 8.8 / 6.9 |
+| start hero telefon: white / kick `#fde9c8` on `#1d3a5c` | 11.6 / 9.8 |
+| start hero teen: kick `#f0c060` / muted `#d5dae1` on `#0b0d10` | 11.5 / 13.9 |
+| shelf label `#d5dae1` on `#171a20`; „Začni tu“ ink on `#ffe066` | 12.4; 12.0 |
+| found tile: ink on sun; link `#12417a` on sun; teen `#111` on amber | 11.3; 7.4; 11.2 |
+| teen tile text `#eceef1` on `#2a3038`; tile edge `#8a94a2` on tile / screen | 11.5; 4.3 / 4.0 |
+| found card label `#b0331f` on `#fffaf0` | 6.0 |
+| kind glyph: white on junior teal / telefon blue; teen `#10201d` on mint | 5.8 / 6.9 / 9.5 |
+| decision title: white on telefon wash over white art (worst); ink on junior wash over ink (worst) | 5.2; 8.7 |
+| focus ring on the stage: junior white on wood `#a87644`–`#84562f` (lamp glow centre about 3.1); telefon sun on `#34608f`; teen amber | 3.9–6.3; 4.7; ≥ 8 |
+| focus ring on paper: junior `#2d3f55`; telefon/start ink; teen amber | 10.5; 15+; 8.8 |
+
+### Writers: copy the mockups had that content does not (not added)
+Hero sub-line per track („Sára a Matej čakajú v štúdiu“), „Otvoriť spis č. 1“ (used neutral „Začať“/„Pokračovať“), shelf heading „Tri trasy“, „Vybrané“ pill (a tick instead), „Ešte n stopy čakajú v správe“ (dashed slots instead), decision kicker „Rozhodnutie · n / m“ and the A–D key hint, „Niektoré následky prídu až o dva dni“, „Simulácia“ badge in the evidence, client card „Klientka Lea · mám kliknúť?“.
 
 ## Refresh: „soft studio“ (Roman, 2026-12-19: the UI looked old-school)
 

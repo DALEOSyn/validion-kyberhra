@@ -246,7 +246,7 @@
 :root,
 [data-theme='junior'] {
   --stage-base: #8a5c33;
-  --stage-bg: radial-gradient(60% 70% at 42% 38%, rgba(255, 222, 160, 0.46), rgba(255, 222, 160, 0) 70%),
+  --stage-bg: radial-gradient(60% 70% at 42% 38%, rgba(255, 222, 160, 0.22), rgba(255, 222, 160, 0) 70%),
     radial-gradient(130% 120% at 50% 50%, rgba(0, 0, 0, 0) 52%, rgba(40, 22, 8, 0.38)),
     repeating-linear-gradient(92deg, rgba(255, 255, 255, 0.04) 0 3px, rgba(0, 0, 0, 0.03) 3px 9px, rgba(255, 255, 255, 0) 9px 23px),
     repeating-linear-gradient(91deg, rgba(0, 0, 0, 0.06) 0 1px, transparent 1px 61px), linear-gradient(180deg, #a87644, #84562f);
@@ -255,7 +255,7 @@
   --hero-ink: #1f2330;
   --hero-muted: #3f4452;
   --hero-kick: #1b5d57;
-  --glass: rgba(46, 30, 15, 0.6);
+  --glass: rgba(46, 30, 15, 0.76);
   --glass-solid: #47301a;
   --glass-ink: #ffffff;
   --glass-line: rgba(255, 255, 255, 0.26);
@@ -266,7 +266,7 @@
   --found-ink: #1f2330;
   --pin: #c0392b;
   --tape: rgba(255, 238, 186, 0.8);
-  --stage-focus: #ffd84a;
+  --stage-focus: #ffffff;
   --paper-focus: #2d3f55;
   --alt-edge: #1f2330;
   --paper-tilt: 1;
@@ -312,7 +312,7 @@
   --hero-ink: #ffffff;
   --hero-muted: #e3ebf4;
   --hero-kick: #fde9c8;
-  --glass: rgba(16, 36, 62, 0.62);
+  --glass: rgba(16, 36, 62, 0.74);
   --glass-solid: #183252;
   --glass-ink: #ffffff;
   --glass-line: rgba(255, 255, 255, 0.26);
