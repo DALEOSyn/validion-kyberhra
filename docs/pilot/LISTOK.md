@@ -92,10 +92,12 @@ Platí pre lístok A aj B. Každá úloha má **dva prvky**. Pri každej odpoved
 
 Pri rozbore sa pýtajte na postavy z lístka alebo z hry. Deti nemusia hovoriť o tom, čo zažili.
 
+Pri trasách Môj prvý telefón a Kancelária STOPA menuje úloha 2 oba prvky už v otázke. Meria teda vybavenie s nápovedou, nie voľné vybavenie. Pri porovnaní A a B to nevadí, ale vysoký podiel odpovedí s oboma prvkami už pred hraním je očakávaný.
+
 ### Môj prvý telefón
 **Úloha 1 (PIN, D1)**
 - Prvok 1: dátum narodenín poznajú alebo zistia aj iní, preto sa dá uhádnuť.
-- Prvok 2: lepší PIN sú čísla bez súvisu, nie dátum, meno ani rad za sebou.
+- Prvok 2: lepší PIN sú čísla bez súvisu, nie dátum, rad za sebou ani rovnaké číslice.
 - Oba prvky: „Narodeniny vie celá trieda. Má dať čísla, ktoré nič neznamenajú.“ · „ľahko sa uhádne, náhodné čísla“
 - Jeden prvok: „Lebo to je ľahké.“ (chýba, aký PIN je lepší)
 - Žiadny prvok: „Má dať 1234.“ (rad za sebou sa dá uhádnuť tiež)
@@ -120,21 +122,21 @@ Pri rozbore sa pýtajte na postavy z lístka alebo z hry. Deti nemusia hovoriť 
 - Prvok 2: overí si to inou cestou než v tom chate: opýta sa osobne alebo zavolá na číslo, ktoré už má uložené. Uznajte aj „poviem to dospelému“.
 - Oba prvky: „Kód nepošlem a zajtra sa ho opýtam v škole.“ · „nepošlem, zavolám jej na číslo, ktoré mám v mobile“
 - Jeden prvok: „Kód nepošlem.“ (chýba overenie)
-- Žiadny prvok pre prvok 2: „Napíšem mu v chate, či je to naozaj on.“ (kto má cudzí účet, odpíše „áno“)
+- Žiadny prvok: „Napíšem mu v chate, či je to naozaj on.“ (kto má cudzí účet, odpíše „áno“)
 
 ### Ozvena
 **Úloha 1 (peniaze cez vlastný účet, T1)**
 - Prvok 1: pomenuje riziko: cez vlastný účet by išli ďalej cudzie peniaze, ktoré môžu pochádzať z podvodu. Ide o nábor na posielanie cudzích peňazí (money mule).
-- Prvok 2: ponuku odmietne. Povedať to dospelému, ktorému dôveruje, je dobrý krok navyše, pripomeňte ho pri rozbore.
+- Prvok 2: ponuku odmietne alebo to povie dospelému, ktorému dôveruje (jedno stačí).
 - Oba prvky: „Sú to cudzie peniaze, môžu byť z podvodu. Odmietnem a poviem to rodičom.“ · „môj účet by slúžil podvodníkom, nie“
-- Jeden prvok: „Nie, to sa mi nepáči.“ (chýba riziko)
+- Jeden prvok: „Nie, to sa mi nepáči.“ · „Poviem to mame.“ · „Poviem to rodičom.“ (prvok 2 je splnený, chýba riziko)
 - Žiadny prvok: „Najprv si vypýtam viac peňazí.“
 - Pri rozbore nehovorte o trestoch ani o veku. Ak padne otázka na zákon, stačí veta z T1: „Posielať ďalej cudzie peniaze cez svoj účet môže byť trestný čin.“ Nič silnejšie.
 
 **Úloha 2 (súbor s doplnkom, T2)**
 - Prvok 1: súbor nestiahne ani nespustí.
-- Prvok 2: overí si to v oficiálnom obchode alebo priamo u vývojára hry.
-- Oba prvky: „Nestiahnem. Pozriem sa do oficiálneho obchodu, či taký doplnok je.“ · „nespustím, stránka vývojára“
+- Prvok 2: overí si to v oficiálnom obchode alebo priamo u vývojára hry, alebo to ukáže dospelému, ktorému dôveruje.
+- Oba prvky: „Nestiahnem. Pozriem sa do oficiálneho obchodu, či taký doplnok je.“ · „nespustím, stránka vývojára“ · „nestiahnem, ukážem to ocovi“
 - Jeden prvok: „Nestiahnem to.“ (chýba, kde overiť)
 - Žiadny prvok: „Stiahnem a najprv to skontrolujem antivírusom.“ (súbor už je v zariadení)
 
@@ -153,6 +155,6 @@ Porovnávajte podiel odpovedí s oboma prvkami, nie jednotlivé deti.
 
 ---
 
-Zdroje (z `content/sources.yaml`): PIN a heslá sk-skcert-passwords-2018, sk-csirt-passwords-infographic-2024, sk-skcert-tipy-deti-2018 · odkazy a kódy sk-skcert-smishing-2021, sk-skcert-online-games-2020 · nábor na posielanie peňazí eu-europol-mule-jobs, sk-nbs-money-mule-2019 · hry a doplnky sk-skcert-online-games-2020, eu-bik-gaming-teachers.
+Zdroje (z `content/sources.yaml`): PIN sk-skcert-rodicovska-kontrola-2018, sk-skcert-tipy-deti-2018, sk-csirt-passwords-infographic-2024 · heslo a falošný správca eu-bik-gaming-teachers, sk-skcert-online-games-2020 · odkazy s výhrou alebo hrozbou sk-skcert-online-games-2020, sk-skcert-smishing-2021 · kód zo SMS sk-skcert-whatsapp-vote-2026, sk-minv-pk-podvod-leaflet · nábor na posielanie peňazí eu-europol-mule-jobs, sk-nbs-crypto-mule-2025, sk-nbs-money-mule-2019 · súbory s doplnkami do hier sk-skcert-online-games-2020, eu-bik-gaming-teachers.
 
 Predošlé lístky s krúžkovaním (rovnaké otázky pred aj po, iné poradie možností) sa už nepoužívajú. Pýtali sa aj na prípady z hodiny 2 skôr, než sa hrali.

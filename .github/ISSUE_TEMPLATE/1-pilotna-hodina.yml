@@ -93,7 +93,7 @@ body:
   - type: textarea
     id: listok
     attributes:
-      label: Vstupný lístok (nepovinné)
+      label: Lístky A a B (nepovinné)
       description: Iba súčty za triedu z lístkov A a B v docs/pilot/LISTOK.md. Súčty z lístka v hodine 2 alebo o týždeň pridajte ako komentár k tomuto záznamu.
       value: |
         Lístok pred hraním (A / B / striedali sme), odovzdané lístky:

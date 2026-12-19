@@ -68,7 +68,7 @@ Ciele jednotlivých dielov sú v GDD §6a.2 ako LO-F1 až LO-F4:
 
 Postup sa ukladá len v prehliadači daného zariadenia. Nech deti v druhej hodine sedia pri tom istom zariadení a medzi hodinami nemažte údaje prehliadača.
 
-Ak používate lístky `../pilot/LISTOK.md` (trasa Môj prvý telefón): lístok A dajte v hodine 1 v čase 5–9 (4 minúty), hranie 9–35. Lístok B sa pýta len na diely D1 a D2. Dajte ho na začiatku hodiny 2 v čase 0–4, pred opakovaním, potom opakovanie 4–9 a hranie 9–35. Ak druhú hodinu nemáte, dajte lístok B o týždeň (4 minúty). Zadania čítajte nahlas a riešenia preberte až po odovzdaní lístkov.
+Ak používate lístky `../pilot/LISTOK.md` (trasa Môj prvý telefón): lístok A dajte v hodine 1 v čase 5–9 (4 minúty), hranie 9–35. Lístok B sa pýta len na diely D1 a D2. Dajte ho na začiatku hodiny 2 v čase 0–4, pred opakovaním, potom opakovanie 4–9 a hranie 9–35. Ak druhú hodinu nemáte, dajte lístok B o týždeň (4 minúty). Zadania čítajte nahlas a riešenia preberte až po odovzdaní lístkov. S lístkom B ostane v hodine 2 na hranie len 26 minút. Na D3, D4 a záverečná karta je to tesné. Ak čas nestačí, nech deti pri dlhom úvode ťuknú na „Preskočiť úvod“, alebo záver dohrajte na začiatku ďalšej hodiny.
 
 **„Ktorá stopa rozhodla?“** Pred ťuknutím na odpoveď si dvojica povie, ktorá stopa rozhodla. Pri hlasovaní v triede sa to opýtajte vy, až potom ťuknite. Je to krok pre učiteľa, hra na odpoveď nečaká.
 

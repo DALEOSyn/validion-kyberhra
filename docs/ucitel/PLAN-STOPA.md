@@ -32,7 +32,7 @@ Po hodine dieťa vie:
 | 35–40 | Rozhovor: 1 až 2 otázky z `OTAZKY.md` k prípadom, ktoré hrala väčšina. Pravidlá z debriefu napíšte na tabuľu. Pripomeňte dospelého, ktorému dôverujú, a 116 111. |
 | 40–45 | Hlasovanie naslepo podľa `../pilot/UCITEL.md` („Bavilo vás to?“, „Bolo to zrozumiteľné?“). |
 
-Ak používate lístky `../pilot/LISTOK.md`: lístok A dajte v čase 5–9 (4 minúty), hranie 9–35. Lístok B sa pýta len na prvé dva prípady. Dajte ho na začiatku hodiny 2 v čase 0–4, pred opakovaním, potom opakovanie 4–9 a hranie 9–35. Ak druhú hodinu nemáte, dajte lístok B o týždeň (4 minúty). Riešenia preberte až po odovzdaní lístkov.
+Ak používate lístky `../pilot/LISTOK.md`: lístok A dajte v čase 5–9 (4 minúty), hranie 9–35. Lístok B sa pýta len na prvé dva prípady. Dajte ho na začiatku hodiny 2 v čase 0–4, pred opakovaním, potom opakovanie 4–9 a hranie 9–35. Ak druhú hodinu nemáte, dajte lístok B o týždeň (4 minúty). Riešenia preberte až po odovzdaní lístkov. S lístkom B ostane v hodine 2 na hranie len 26 minút. Na J3, J4 a záverečná scéna s Tieňom je to tesné. Ak čas nestačí, nech deti pri dlhom úvode ťuknú na „Preskočiť úvod“, alebo záver dohrajte na začiatku ďalšej hodiny.
 
 **„Ktorá stopa rozhodla?“** Pred ťuknutím na odpoveď si dvojica povie, ktorá stopa rozhodla. Pri hlasovaní v triede sa to opýtajte vy, až potom ťuknite. Je to krok pre učiteľa, hra na odpoveď nečaká.
 

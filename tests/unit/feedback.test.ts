@@ -69,6 +69,11 @@ describe('export', () => {
       [F.stuck]: '',
     });
   });
+  it('an issue filed with the old slip label still parses into the current field', () => {
+    const f = parseFormBody(body([['Vstupný lístok (nepovinné)', 'Úloha 1: 3 / 5 / 12'], [F.again, 'Áno'], [F.privacy, '- [X] ok']]), orders.lekcia ?? []);
+    expect(f[F.again]).toBe('Áno');
+    expect(f[F.listok]).toBe('Úloha 1: 3 / 5 / 12');
+  });
   it('keeps approved feedback issues, drops unapproved and hidden ones, pull requests and the privacy box', () => {
     const rows = toRows([
       issue(3, [FEEDBACK_LABEL, 'lekcia'], body([[F.cases, 'J1 Drak zadarmo, J2 Kód pre kamaráta'], [F.minutes, '8'], [F.privacy, '- [X] ok']])),
