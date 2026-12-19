@@ -1,4 +1,16 @@
+import type { ComponentChild } from 'preact';
 import type { Evidence as EvidenceData, Segment } from '../content/schema.ts';
+
+/**
+ * Text with a line-break opportunity (<wbr>) after every underscore, so a long user name such as „Name_Of_Team“ wraps
+ * between its parts on a narrow phone or the board, not in the middle of a word (QA 2026-12-19). The text is unchanged:
+ * <wbr> adds no character and nothing for a screen reader.
+ */
+export function breakable(text: string): ComponentChild {
+  if (!text.includes('_')) return text;
+  const parts = text.split('_');
+  return parts.map((p, i) => (i < parts.length - 1 ? [p, '_', <wbr key={i} />] : p));
+}
 
 /** Neutral DOM id of a tappable segment: evidence index, line, segment (the same shape for clues and decoys). */
 export const segPos = (index: number, line: number, seg: number) => `${index}-${line}-${seg}`;
@@ -25,7 +37,7 @@ function SegmentView({ seg, segKey, pos, found, missed, onTap }: { seg: Segment;
     const hit = found.has(clue.id);
     return (
       <button type="button" class={`tap${hit ? ' hit' : ''}`} aria-pressed={hit} data-seg={pos} onClick={() => onTap(clue.id, { kind: 'clue', id: clue.id, hint: clue.hint })}>
-        {seg.text}
+        {breakable(seg.text)}
       </button>
     );
   }
@@ -34,11 +46,11 @@ function SegmentView({ seg, segKey, pos, found, missed, onTap }: { seg: Segment;
     const miss = missed.has(segKey);
     return (
       <button type="button" class={`tap${miss ? ' miss' : ''}`} aria-pressed={miss} data-seg={pos} onClick={() => onTap(segKey, { kind: 'decoy', hint })}>
-        {seg.text}
+        {breakable(seg.text)}
       </button>
     );
   }
-  return <span>{seg.text}</span>;
+  return <span>{breakable(seg.text)}</span>;
 }
 
 /**
@@ -73,7 +85,7 @@ export function Evidence({ evidence, found, missed, onTap, index }: Props) {
     <div class={`evidence ev-${evidence.kind}`} role="group" aria-label={evidence.aria_label}>
       <div class="evbar">
         <KindIcon kind={evidence.kind} />
-        <span class="ev-name">{evidence.header}</span>
+        <span class="ev-name">{breakable(evidence.header)}</span>
         {evidence.meta && <span>{evidence.meta}</span>}
       </div>
       <div class="ev-body">

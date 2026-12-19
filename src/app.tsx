@@ -659,14 +659,23 @@ export function App() {
             </span>
           )}
           {track && rank && !board && (
-            <span class="chip">
+            <span class="chip rank">
               {track.rank_label}: <b>{rank.name}</b>
             </span>
           )}
         </div>
         <div class="hud-group">
-          <button type="button" aria-pressed={progress.sound} onClick={() => update({ ...progress, sound: !progress.sound })}>
-            Zvuk: {progress.sound ? 'zap' : 'vyp'}
+          <button type="button" class="sound-btn" aria-pressed={progress.sound} onClick={() => update({ ...progress, sound: !progress.sound })}>
+            {/* On narrow phones only the speaker shows (the words stay as the button's name), so the bar fits one row. */}
+            <svg class="sound-icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
+              <path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor" />
+              {progress.sound ? (
+                <path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+              ) : (
+                <path d="M16 9.5l5 5M21 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+              )}
+            </svg>
+            <span class="sound-label">Zvuk: {progress.sound ? 'zap' : 'vyp'}</span>
           </button>
           {screen.name === 'start' && (
             <button type="button" class="about-btn" ref={aboutBtn} aria-expanded={aboutOpen} onClick={() => (aboutOpen ? closeAbout() : openAbout())}>

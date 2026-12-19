@@ -496,47 +496,50 @@ function PasswordStep({ b, cast, onDone }: BeatProps<PasswordBeat>) {
           );
         })}
       </div>
-      <div class="pw-built" role="group" aria-label="Tvoje heslo">
-        {picked.length === 0 ? (
-          <span class="muted">Zatiaľ prázdne</span>
-        ) : (
-          picked.map((id) => (
-            <button key={id} type="button" class="pw-word" aria-label={`Vrátiť slovo ${word(id)}`} onClick={() => {
-                setPicked(picked.filter((x) => x !== id));
+      {/* On phones this part stays at the bottom of the screen while words are tapped (QA 2026-12-19); same order. */}
+      <div class="pw-dock">
+        <div class="pw-built" role="group" aria-label="Tvoje heslo">
+          {picked.length === 0 ? (
+            <span class="muted">Zatiaľ prázdne</span>
+          ) : (
+            picked.map((id) => (
+              <button key={id} type="button" class="pw-word" aria-label={`Vrátiť slovo ${word(id)}`} onClick={() => {
+                  setPicked(picked.filter((x) => x !== id));
+                  setMsg('');
+                  focusTiles();
+                }}>
+                {word(id)}
+              </button>
+            ))
+          )}
+        </div>
+        <div class={`pw-meter l${level}`} role="img" aria-label={`Sila hesla: ${METER[level]}`}>
+          <span />
+          <span />
+          <span />
+          <b aria-hidden="true">{METER[level]}</b>
+        </div>
+        <p class={`tip${msg ? ' flag' : ''}`} aria-live="polite">
+          {msg || `Sila hesla: ${METER[level]}. Aspoň ${b.min_words} slová, ktoré o tebe nikto nevie.`}
+        </p>
+        <div class="row">
+          <button type="button" class="btn" disabled={picked.length === 0} onClick={check}>
+            Skontrolovať heslo
+          </button>
+          {picked.length > 0 && (
+            <button
+              type="button"
+              class="btn alt"
+              onClick={() => {
+                setPicked([]);
                 setMsg('');
                 focusTiles();
-              }}>
-              {word(id)}
+              }}
+            >
+              Vymazať
             </button>
-          ))
-        )}
-      </div>
-      <div class={`pw-meter l${level}`} role="img" aria-label={`Sila hesla: ${METER[level]}`}>
-        <span />
-        <span />
-        <span />
-        <b aria-hidden="true">{METER[level]}</b>
-      </div>
-      <p class={`tip${msg ? ' flag' : ''}`} aria-live="polite">
-        {msg || `Sila hesla: ${METER[level]}. Aspoň ${b.min_words} slová, ktoré o tebe nikto nevie.`}
-      </p>
-      <div class="row">
-        <button type="button" class="btn" disabled={picked.length === 0} onClick={check}>
-          Skontrolovať heslo
-        </button>
-        {picked.length > 0 && (
-          <button
-            type="button"
-            class="btn alt"
-            onClick={() => {
-              setPicked([]);
-              setMsg('');
-              focusTiles();
-            }}
-          >
-            Vymazať
-          </button>
-        )}
+          )}
+        </div>
       </div>
     </>
   );

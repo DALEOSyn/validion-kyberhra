@@ -191,17 +191,18 @@ p {
   letter-spacing: -0.005em;
   text-wrap: balance;
 }
-/* The eyebrow over a big title (start screen, track screen): small caps in the accent. */
+/* The eyebrow over a big title (start screen, track screen): small, bold, in the accent. Sentence case with modest
+   spacing: spaced capitals are hard to read for a 9-year-old (psych review 2026-12-19). */
 p.stamp,
 .stamp:has(+ .logo) {
   font-family: var(--f-body);
-  font-size: 0.8rem;
+  font-size: 0.92rem;
   font-weight: 800;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  letter-spacing: 0.02em;
   color: var(--accent);
 }
-.stamp:focus {
+.stamp:focus,
+h1.logo:focus {
   outline: none;
 }
 .stamp:focus-visible {
@@ -810,11 +811,10 @@ p.stamp,
   overflow-wrap: anywhere;
 }
 .card .src {
-  font-size: 0.78rem;
+  font-size: 0.85rem;
   color: var(--muted);
   font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.02em;
 }
 .tt-btns {
   display: grid;
@@ -2095,7 +2095,7 @@ html[data-board] .choice {
   background: var(--note-bg);
   color: var(--note-ink);
 }
-.board-vote > .btn,
+.board-vote > .board-next-row,
 .board-ask .row {
   margin-top: 12px;
 }
@@ -2112,19 +2112,17 @@ html[data-board] .tip:empty {
 /* Board at 1280×720 (QA 8): the action row stays on screen while the evidence or the options scroll. */
 html[data-board] .board-pager,
 html[data-board] .board-ask .row,
-html[data-board] .board-vote > .btn[data-board-next] {
+html[data-board] .board-next-row {
   position: sticky;
   bottom: 0;
   z-index: 2;
 }
 html[data-board] .board-pager,
-html[data-board] .board-ask .row {
+html[data-board] .board-ask .row,
+html[data-board] .board-next-row {
   background: var(--paper);
   padding: 8px 0;
   margin-bottom: 0;
-}
-html[data-board] .board-vote > .btn[data-board-next] {
-  bottom: 8px;
 }
 .board-recap p {
   margin: 8px 0 4px;

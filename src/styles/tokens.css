@@ -38,6 +38,7 @@
   --star-on: #c98a00;
   --star-off: #d8cba9;
   --focus: #2d3f55;
+  --focus-in: #ffffff;
   --hit-bg: rgba(255, 224, 102, 0.85);
   --clue-bg: #2d3f55;
   --clue-ink: #ffffff;
@@ -108,6 +109,7 @@
   --star-on: #f0c060;
   --star-off: #4a525e;
   --focus: #f0c060;
+  --focus-in: #14171c;
   --hit-bg: rgba(240, 192, 96, 0.3);
   --clue-bg: #11151a;
   --clue-ink: #eceef1;
@@ -163,6 +165,7 @@
   --btn-ink: #ffffff;
   --btn-shadow: #1d4264;
   --focus: #1f2330;
+  --focus-in: #ffffff;
   --foot-bg: rgba(255, 255, 255, 0.92);
   --f-display: 'Nunito', system-ui, sans-serif;
   /* UI refresh: one faint glow per track colour, equal weight (PSYCHOLOGY finding 3) */
@@ -205,6 +208,7 @@
   --btn-alt-ink: #1f2330;
   --btn-alt-shadow: #c3d0dd;
   --focus: #1f2330;
+  --focus-in: #ffffff;
   --dashed: #8a9cb0;
   --foot-bg: rgba(255, 253, 247, 0.92);
   --f-display: 'Baloo 2', 'Nunito', system-ui, sans-serif;
@@ -267,7 +271,9 @@
   --pin: #c0392b;
   --tape: rgba(255, 238, 186, 0.8);
   --stage-focus: #ffffff;
+  --stage-focus-in: #14171c;
   --paper-focus: #2d3f55;
+  --paper-focus-in: #ffffff;
   --alt-edge: #1f2330;
   --paper-tilt: 1;
 }
@@ -295,7 +301,9 @@
   --pin: #e0533f;
   --tape: rgba(240, 192, 96, 0.35);
   --stage-focus: #f0c060;
+  --stage-focus-in: #14171c;
   --paper-focus: #f0c060;
+  --paper-focus-in: #14171c;
   --alt-edge: #8a94a2;
   --paper-tilt: 0;
 }
@@ -324,7 +332,9 @@
   --pin: #c0392b;
   --tape: rgba(253, 233, 200, 0.85);
   --stage-focus: #ffd84a;
+  --stage-focus-in: #14171c;
   --paper-focus: #1f2330;
+  --paper-focus-in: #ffffff;
   --alt-edge: #1c3f61;
   --paper-tilt: 1;
 }
@@ -346,6 +356,8 @@
   --cta-ink: #1f2330;
   --edge: #1f2330;
   --stage-focus: #ffd84a;
+  --stage-focus-in: #14171c;
   --paper-focus: #1f2330;
+  --paper-focus-in: #ffffff;
   --alt-edge: #1f2330;
 }

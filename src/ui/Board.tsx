@@ -173,17 +173,20 @@ export function BoardVote({
       </div>
       <p class="small">{BOARD_TEXTS.note}</p>
       {picked !== null && open.some((o) => o.id === picked) && (
-        <button
-          type="button"
-          class="btn"
-          data-board-next
-          onClick={() => {
-            setAsking(true);
-            requestAnimationFrame(() => askRef.current?.focus());
-          }}
-        >
-          {BOARD_TEXTS.next}: {question}
-        </button>
+        // A sticky row with its own band, like the other board action rows, so it never sits over the note's text.
+        <div class="row board-next-row">
+          <button
+            type="button"
+            class="btn"
+            data-board-next
+            onClick={() => {
+              setAsking(true);
+              requestAnimationFrame(() => askRef.current?.focus());
+            }}
+          >
+            {BOARD_TEXTS.next}: {question}
+          </button>
+        </div>
       )}
     </div>
   );

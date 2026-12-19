@@ -4,6 +4,13 @@ import type { Track, TrackId } from '../content/schema.ts';
 import type { Progress } from '../engine/progress.ts';
 import { ART_BASE, keyArtSrc, portraitSrc } from './Avatar.tsx';
 
+/** The age range of a track's age line („odporúčame 9 – 11 rokov, …“ gives „9 – 11“); null when it has none. */
+export function ageRange(age: string): string | null {
+  const m = /(\d+)\s*[–-]\s*(\d+)/.exec(age);
+  return m ? `${m[1]} – ${m[2]}` : null;
+}
+const range = (t: Track) => ageRange(t.age);
+
 /**
  * Start screen („Spis“, direction C): a hero of the selected track (its key art, tagline, title, intro, age and the
  * drawn cast) over a shelf of the three tracks. Tapping a shelf card selects it and changes the hero; the main button
@@ -37,6 +44,9 @@ export function StartScreen({
   const sel = tracks.find((t) => t.id === selId) ?? first;
   if (!sel) return null;
   const closedIn = (t: Track) => t.cases.filter((id) => progress.cases[id]?.closed).length;
+  // „Začni tu“ only on a first visit (no track opened yet) and only while the home track is the one selected, so it
+  // never points a teen who picked another card back to the 9–11 track (psych review 2026-12-19).
+  const fresh = progress.lastTrack === null && Object.keys(progress.cases).length === 0;
   const cast = sel.cast.filter((m) => portraitSrc(sel.id, m.id));
   return (
     <section class="screen start" data-hero={sel.theme}>
@@ -49,6 +59,7 @@ export function StartScreen({
         <h1 class="start-eyebrow" id="start-h">
           Vyber si trasu
         </h1>
+        <p class="start-lede">Na internete sa skrývajú falošné ponuky, ukradnuté účty a nastražené odkazy.</p>
         <p class="start-kick">
           <i aria-hidden="true" />
           {sel.tagline}
@@ -82,7 +93,6 @@ export function StartScreen({
         </p>
       )}
       <div class="start-shelf">
-        <p class="start-shelf-note">Na internete sa skrývajú falošné ponuky, ukradnuté účty a nastražené odkazy. Vyber si trasu.</p>
         <div class="tracks" role="group" aria-labelledby="start-h">
           {tracks.map((t) => {
             const closed = closedIn(t);
@@ -99,7 +109,7 @@ export function StartScreen({
                 onClick={() => (on ? onPick(t.id) : setSelId(t.id))}
               >
                 {/* The hidden full stop makes a screen reader pause between the pill and the title (QA 2026-12-12). */}
-                {t.start_here && (
+                {t.start_here && fresh && t.id === sel.id && (
                   <span class="small track-start">
                     {t.start_here}
                     <span class="sr-only">.</span>
@@ -107,6 +117,8 @@ export function StartScreen({
                 )}
                 <span class="thumb" aria-hidden="true">
                   <img src={keyArtSrc(t.theme)} alt="" loading="lazy" decoding="async" width={320} height={180} />
+                  {/* The age as a short chip on every size; the full line below is what a screen reader hears. */}
+                  {range(t) && <span class="age-chip">{range(t)}</span>}
                 </span>
                 <span class="label">
                   <span class="name">{t.title}</span>

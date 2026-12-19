@@ -75,6 +75,114 @@ test('start screen („Spis“): a shelf card selects its track and changes the 
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'teen');
 });
 
+test('start screen: every card shows its age range on every size; „Začni tu“ only on a first visit, on the selected home card', async ({ page }) => {
+  const tracks = loaded.content?.tracks ?? [];
+  const home = tracks.find((t) => t.start_here);
+  if (!home) throw new Error('no track with start_here');
+  await page.goto('./');
+  // the age chip: the numbers of the track's own age line (no new copy), visible on the card on phones too
+  for (const t of tracks) {
+    const m = /(\d+)\s*[–-]\s*(\d+)/.exec(t.age);
+    if (!m) throw new Error(`no age range in ${t.id}`);
+    const chip = page.locator(`[data-track="${t.id}"] .age-chip`);
+    await expect(chip).toBeVisible();
+    await expect(chip).toHaveText(`${m[1]} – ${m[2]}`);
+    // the full line is still what a screen reader hears
+    await expect(page.locator(`[data-track="${t.id}"]`)).toHaveAccessibleName(new RegExp(t.age.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
+  }
+  // first visit: the pill on the selected home card only
+  const pill = page.locator('.track-start');
+  await expect(pill).toHaveCount(1);
+  await expect(page.locator(`[data-track="${home.id}"] .track-start`)).toContainText(home.start_here ?? 'x');
+  // another track selected: no pill pointing back to the home track
+  const other = tracks.find((t) => t.id !== home.id);
+  if (!other) throw new Error('one track only');
+  await page.locator(`[data-track="${other.id}"]`).click();
+  await expect(pill).toHaveCount(0);
+  await page.locator(`[data-track="${home.id}"]`).click();
+  await expect(pill).toHaveCount(1);
+  // once any track has been opened, never again
+  await page.locator(`[data-track-start="${home.id}"]`).click();
+  await page.getByRole('button', { name: 'Úvod' }).click();
+  await expect(page.locator(`[data-track="${home.id}"]`)).toHaveAttribute('aria-pressed', 'true');
+  await expect(pill).toHaveCount(0);
+  await page.reload();
+  await expect(page.getByRole('heading', { name: 'Vyber si trasu', level: 1 })).toBeVisible();
+  await expect(pill).toHaveCount(0);
+});
+
+/**
+ * The focus ring is two-tone (WCAG technique C40): an inner band (box-shadow) and the outline, at least 2px each, no gap,
+ * and at least 9:1 apart. Then on any surface at least one band reaches 3:1, so it is never lost on cream, wood or dark
+ * glass (QA and sceptic review 2026-12-19). Checked with keyboard focus on light and dark surfaces of each track.
+ */
+async function expectTwoToneRing(page: Page, selector: string) {
+  const target = page.locator(selector).first();
+  await expect(target).toBeVisible();
+  let ok = false;
+  for (let i = 0; i < 60 && !ok; i++) {
+    await page.keyboard.press('Tab');
+    ok = await target.evaluate((el) => el === document.activeElement);
+  }
+  expect(ok, `${selector} reached with Tab`).toBe(true);
+  // the ring is read once the element's own short box-shadow transition has finished
+  await page.waitForTimeout(400);
+  const ring = await target.evaluate((el) => {
+    const cs = getComputedStyle(el);
+    const rgb = (c: string) => (c.match(/[\d.]+/g) ?? []).slice(0, 3).map(Number);
+    const lum = ([r, g, b]: number[]) => {
+      const f = (v: number) => {
+        const x = v / 255;
+        return x <= 0.04045 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4;
+      };
+      return 0.2126 * f(r ?? 0) + 0.7152 * f(g ?? 0) + 0.0722 * f(b ?? 0);
+    };
+    const shadow = /^(rgba?\([^)]*\))\s+0px\s+0px\s+0px\s+([\d.]+)px/.exec(cs.boxShadow);
+    const a = lum(rgb(cs.outlineColor));
+    const b = shadow ? lum(rgb(shadow[1] ?? '')) : a;
+    return {
+      visible: el.matches(':focus-visible'),
+      style: cs.outlineStyle,
+      width: parseFloat(cs.outlineWidth),
+      offset: parseFloat(cs.outlineOffset),
+      band: shadow ? parseFloat(shadow[2] ?? '0') : 0,
+      ratio: (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05),
+    };
+  });
+  expect(ring.visible, selector).toBe(true);
+  expect(ring.style, selector).toBe('solid');
+  expect(ring.width, selector).toBeGreaterThanOrEqual(2);
+  expect(ring.band, selector).toBeGreaterThanOrEqual(2);
+  // the inner band fills the offset, so the outline never floats over the surface with a gap of it showing
+  expect(ring.band, selector).toBeGreaterThanOrEqual(ring.offset);
+  expect(ring.ratio, selector).toBeGreaterThanOrEqual(9);
+}
+
+test('the focus ring is two-tone on cream, wood, paper and dark surfaces', async ({ page }) => {
+  // start screen, junior hero (cream base) and the shelf
+  await page.goto('./');
+  await page.locator('[data-track="junior"]').click();
+  await page.locator('body').click({ position: { x: 1, y: 1 } });
+  await expectTwoToneRing(page, '[data-track-start="junior"]');
+  await expectTwoToneRing(page, '[data-track="teen"]');
+  // junior case intro (the cream room) and the scan on the wooden desk
+  for (const [hash, track] of [
+    ['#pripad=j1', 'junior'],
+    ['#pripad=t1', 'teen'],
+  ] as const) {
+    await page.goto(`./${hash}`);
+    await expect(page.locator('html')).toHaveAttribute('data-theme', track);
+    await expectTwoToneRing(page, 'section.screen > .btn');
+  }
+  // a case card on the track screen (paper) and the help sheet
+  await page.goto('./');
+  await page.locator('[data-track="junior"]').click();
+  await page.locator('[data-track-start="junior"]').click();
+  await expectTwoToneRing(page, '.case-card');
+  await page.getByRole('button', { name: 'Pomoc' }).click();
+  await expectTwoToneRing(page, 'section.screen .btn');
+});
+
 test('J1 "Drak zadarmo" plays from the start screen to the closed case file', async ({ page }) => {
   await page.goto('./');
   await expect(page.getByRole('heading', { name: 'Vyber si trasu' })).toBeVisible();
