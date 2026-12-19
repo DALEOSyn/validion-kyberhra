@@ -31,6 +31,7 @@ Gates and producer decisions. A task that depends on an open gate is not started
 | 2026-12-12 | Game name | Roman | **„Validko · internetové prípady“** (derived from VALIDION; chosen on a decision card). Replaces „Lipovec · internetové prípady“ as the product name; Lipovec stays the town. Logo drawn by the art team with clear space for VALIDION's own mark (file to come from VALIDION). Texts that name the game change in a separate PR. A trademark check is still needed before v1.0. |
 | 2026-12-12 | Art size budget | Roman | **About 1 MB raw (about 350 KB compressed)** for all art, all cached for offline play. Replaces BRIEF's 400 KB. |
 | 2026-12-12 | Skin tones of the named cast | Roman | **No deeper skin tone for one named character.** Named cast keep their current skin values; deeper tones stay for other figures in key art and scenes. Closes the open question from the art team. |
+| 2026-12-19 | Lesson links, teacher screen, class QR code | Roman | **Yes to both, in the free game** (not waiting for the school edition, #24). Lesson links (`#hodina=stopa-2`, `#pripad=j3`, `#diel=d2`) open a lesson or one case on any device for that session, without writing progress; „Pre učiteľov“ behind the parental gate offers the link and a QR code. The QR code is allowed if it is made on the device and points only to the game's own address. Projector mode („Spustiť na tabuli“) comes in a later PR. Details: docs/CONTENT_SCHEMA.md §15. |
 
 ## Open gates
 - **G-v1.0** (Roman): remove the pilot label and `noindex`. Conditions and steps: docs/RELEASE.md §1 and §5.

@@ -1,7 +1,9 @@
+import type { FunctionComponent } from 'preact';
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { content } from './content/content.ts';
 import type { LegalPageId, TrackId, TrackItem } from './content/schema.ts';
-import { clearProgress, isUnlocked, loadProgress, saveProgress, trackStars, type Progress } from './engine/progress.ts';
+import { clearProgress, loadProgress, saveProgress, trackStars, type Progress } from './engine/progress.ts';
+import { canOpen, completionOpen, lessonHash, parseLessonHash, routeItems, routeStart, type LessonRoute } from './engine/lesson.ts';
 import { rankFor } from './engine/scoring.ts';
 import { firstPlaySlots } from './engine/flow.ts';
 import { pilotLabel } from './config.ts';
@@ -12,6 +14,9 @@ import { CaseView } from './ui/CaseView.tsx';
 import { CompletionScreen } from './ui/CompletionScreen.tsx';
 import { EpisodeView } from './ui/EpisodeView.tsx';
 import { HelpScreen } from './ui/Help.tsx';
+import { ParentalGate } from './ui/ParentalGate.tsx';
+import { GATE_TEXTS } from './engine/gate.ts';
+import type { TeacherScreenProps } from './ui/TeacherScreen.tsx';
 import { StartScreen } from './ui/StartScreen.tsx';
 import { currentWallpaper, TrackScreen } from './ui/TrackScreen.tsx';
 import { setSound } from './ui/sound.ts';
@@ -24,6 +29,7 @@ export const START_TITLE = 'Validko · internetové prípady';
 
 type Screen =
   | { name: 'start' }
+  | { name: 'teacher' }
   | { name: 'track'; track: TrackId }
   | { name: 'case'; track: TrackId; caseId: string; play: number }
   | { name: 'completion'; track: TrackId };
@@ -33,6 +39,51 @@ function itemsFor(kind: 'cases' | 'episodes'): Record<string, TrackItem> {
   return kind === 'episodes' ? content.episodes : content.cases;
 }
 
+/** All cases and episodes by id (the teacher screen names both). */
+const ALL_ITEMS: Record<string, TrackItem> = { ...content.cases, ...content.episodes };
+
+/**
+ * Build-time: the store app has no „Pre učiteľov“ (its address is not the game's public address; store/README.md).
+ * The screen and its QR chunk are a dynamic import behind this constant, so the store build neither ships nor caches
+ * them (the bundler drops the import when `__STORE__` is true). Lesson links themselves still open in the store app.
+ */
+const loadTeacher: (() => Promise<FunctionComponent<TeacherScreenProps>>) | null = __STORE__ ? null : () => import('./ui/TeacherScreen.tsx').then((m) => m.TeacherScreen);
+const TEACHER = loadTeacher !== null;
+
+/** Whether a history entry is one of the game's own: the page's first entry (marked on load) or one pushed for a screen. */
+function ownEntry(state: unknown): boolean {
+  return typeof state === 'object' && state !== null && 'stopa' in state;
+}
+
+/** The lesson link the page was opened with (src/engine/lesson.ts), read once on load. */
+function initialLink(): { route: LessonRoute | null; unknown: boolean } {
+  const hash = typeof location === 'undefined' ? '' : location.hash;
+  if (!hash) return { route: null, unknown: false };
+  const route = parseLessonHash(hash, content.tracks);
+  return { route, unknown: route === null };
+}
+
+/** The screen a lesson route opens: its first case or episode. */
+function routeScreen(route: LessonRoute | null): Screen {
+  const start = route ? routeStart(route, content.tracks) : undefined;
+  return route && start ? { name: 'case', track: route.track, caseId: start, play: Date.now() } : { name: 'start' };
+}
+
+/** Takes a link's hash out of the address, so a reload opens the plain start screen. Keeps our history state. */
+function dropHash() {
+  history.replaceState(history.state, '', location.pathname);
+}
+
+/**
+ * On load: marks the page's first entry as the game's own (so Back onto it is told apart from a new link typed into the
+ * address bar), writes a valid but non-canonical link (`#Hodina=stopa-1`, from a phone keyboard or a board) in its one
+ * canonical form, and drops an unknown link's hash.
+ */
+function settleEntry(route: LessonRoute | null) {
+  const state: unknown = ownEntry(history.state) ? history.state : { stopa: 'root' };
+  history.replaceState(state, '', location.pathname + (route ? lessonHash(route, content.tracks) : ''));
+}
+
 /** After a legal page closes, focus goes back to the „O hre“ button that opened it. */
 function focusLegalOpener(id: LegalPageId) {
   requestAnimationFrame(() => document.querySelector<HTMLButtonElement>(`[data-legal-open="${id}"]`)?.focus());
@@ -40,7 +91,20 @@ function focusLegalOpener(id: LegalPageId) {
 
 export function App() {
   const [progress, setProgress] = useState<Progress>(() => loadProgress());
-  const [screen, setScreen] = useState<Screen>({ name: 'start' });
+  /** The lesson link (Roman, 2026-12-19): in memory only, for this page session; it never writes progress. */
+  const [link] = useState(initialLink);
+  const [route, setRoute] = useState<LessonRoute | null>(link.route);
+  const [unknownLink, setUnknownLink] = useState(link.unknown);
+  const [screen, setScreen] = useState<Screen>(() => routeScreen(link.route));
+  /**
+   * Cases and episodes of the link not yet finished in this session: their first play uses the first-play answer
+   * order (plays 0), so the whole class has the same order even on a device where someone has played before.
+   */
+  const fresh = useRef(new Set(link.route ? routeItems(link.route, content.tracks) : []));
+  /** „Pre učiteľov“: the parental gate before it, the lazily loaded screen, and the button focus returns to. */
+  const [teacherGate, setTeacherGate] = useState(false);
+  const [Teacher, setTeacher] = useState<FunctionComponent<TeacherScreenProps> | null>(null);
+  const teacherBtn = useRef<HTMLButtonElement>(null);
   const [helpOpen, setHelpOpen] = useState(false);
   /** „O hre“ (pilot build): opened from the start screen only, closed like help (button, Escape). */
   const [aboutOpen, setAboutOpen] = useState(false);
@@ -60,9 +124,15 @@ export function App() {
   /** Where the player wants to go when "leave the case?" is open. */
   const [leaveTo, setLeaveTo] = useState<Screen | null>(null);
 
-  const track = screen.name === 'start' ? undefined : content.tracks.find((t) => t.id === screen.track);
+  const track = 'track' in screen ? content.tracks.find((t) => t.id === screen.track) : undefined;
   // The start screen is neutral; each track keeps its own branding inside it (PSYCHOLOGY finding 3).
   const theme = track?.theme ?? 'start';
+
+  useEffect(() => settleEntry(link.route), [link]);
+  // Back on the start screen (QA minor 2): the lesson link leaves the address, so a reload opens the start screen.
+  useEffect(() => {
+    if (screen.name === 'start' && location.hash) dropHash();
+  }, [screen]);
 
   useEffect(() => {
     document.documentElement.dataset['theme'] = theme;
@@ -95,15 +165,28 @@ export function App() {
       legalPushed.current = true;
     }
   };
+  const pushAwayRef = useRef(pushAway);
+  pushAwayRef.current = pushAway;
   // Read through refs: the listener is registered once, so it never sees a stale screen (effects run after paint).
   const screenRef = useRef(screen);
   screenRef.current = screen;
   useEffect(() => {
     const onPop = () => {
+      // A new link typed or pasted into the address bar makes a new entry that is not ours: hashchange opens it.
+      if (!ownEntry(history.state)) return;
+      const cur = screenRef.current;
+      // Forward from the start screen onto a lesson's entry: open the lesson again (that entry stays ours).
+      if (cur.name === 'start' && !aboutOpenRef.current && (history.state as { stopa: unknown }).stopa === true) {
+        const r = location.hash ? parseLessonHash(location.hash, content.tracks) : null;
+        if (r) {
+          pushed.current = true;
+          applyRouteRef.current(r);
+          return;
+        }
+      }
       // The entry just popped is the topmost of ours: the legal one if it is still there, else the base one.
       if (legalPushed.current) legalPushed.current = false;
       else pushed.current = false;
-      const cur = screenRef.current;
       const legalWas = legalOpenRef.current;
       if (aboutOpenRef.current && legalWas) {
         setLegalOpen(null);
@@ -121,6 +204,10 @@ export function App() {
         history.pushState({ stopa: true }, '');
         pushed.current = true;
         setScreen({ name: 'track', track: cur.track });
+      } else if (cur.name === 'teacher') {
+        setHelpOpen(false);
+        setScreen({ name: 'start' });
+        requestAnimationFrame(() => teacherBtn.current?.focus());
       } else if (cur.name === 'track') {
         setHelpOpen(false);
         setAboutOpen(false);
@@ -131,6 +218,93 @@ export function App() {
     window.addEventListener('popstate', onPop);
     return () => window.removeEventListener('popstate', onPop);
   }, []);
+
+  /** Opens a lesson link: its cases open in memory, the first one starts. Nothing is saved. */
+  const applyRoute = (r: LessonRoute) => {
+    for (const id of routeItems(r, content.tracks)) fresh.current.add(id);
+    busyRef.current = false;
+    setRoute(r);
+    setUnknownLink(false);
+    setHelpOpen(false);
+    setAboutOpen(false);
+    setLegalOpen(null);
+    setLeaveTo(null);
+    setScreen(routeScreen(r));
+  };
+  const applyRouteRef = useRef(applyRoute);
+  applyRouteRef.current = applyRoute;
+  // A link typed or pasted into the address bar of an open game (no reload): open it the same way.
+  useEffect(() => {
+    const onHash = () => {
+      // Back and Forward between the game's own entries are handled by popstate.
+      if (ownEntry(history.state)) return;
+      const h = location.hash;
+      if (!h) {
+        history.replaceState({ stopa: 'root' }, '', location.pathname);
+        return;
+      }
+      const r = parseLessonHash(h, content.tracks);
+      // The new entry becomes the game's base entry, with the link in its canonical form (or no hash).
+      history.replaceState({ stopa: 'root' }, '', location.pathname + (r ? lessonHash(r, content.tracks) : ''));
+      pushed.current = false;
+      legalPushed.current = false;
+      if (r) {
+        applyRouteRef.current(r);
+        pushAwayRef.current(false);
+        return;
+      }
+      busyRef.current = false;
+      setHelpOpen(false);
+      setAboutOpen(false);
+      setLegalOpen(null);
+      setLeaveTo(null);
+      setUnknownLink(true);
+      setScreen({ name: 'start' });
+    };
+    window.addEventListener('hashchange', onHash);
+    return () => window.removeEventListener('hashchange', onHash);
+  }, []);
+
+  /** „Spustiť teraz“ on the teacher screen: the link goes into this entry's address (so a reload keeps it), then opens. */
+  const launch = (r: LessonRoute) => {
+    history.replaceState(history.state, '', location.pathname + lessonHash(r, content.tracks));
+    applyRoute(r);
+  };
+  const openTeacher = () => {
+    // start loading the screen while the adult answers the gate
+    if (loadTeacher && !Teacher)
+      loadTeacher().then(
+        (c) => setTeacher(() => c),
+        () => undefined,
+      );
+    setHelpOpen(false);
+    setAboutOpen(false);
+    setLegalOpen(null);
+    setTeacherGate(true);
+  };
+  const teacherPass = () => {
+    setTeacherGate(false);
+    setUnknownLink(false);
+    setScreen({ name: 'teacher' });
+    // the history entry now, in the handler, so a fast Back never leaves the page (as for „O hre“)
+    pushAway(false);
+  };
+  /**
+   * „Späť na úvod“ (sceptic 5): the teacher screen's entry is on top of the stack, so it is popped by going Back, and
+   * popstate shows the start screen. No dead entry is left, so the next browser Back leaves the game as usual.
+   */
+  const closeTeacher = () => {
+    if (pushed.current && !legalPushed.current && ownEntry(history.state) && (history.state as { stopa: unknown }).stopa === true) {
+      history.back();
+      return;
+    }
+    setScreen({ name: 'start' });
+    requestAnimationFrame(() => teacherBtn.current?.focus());
+  };
+  const teacherCancel = () => {
+    setTeacherGate(false);
+    requestAnimationFrame(() => teacherBtn.current?.focus());
+  };
 
   useEffect(() => {
     if (leaveTo) requestAnimationFrame(() => stayBtn.current?.focus());
@@ -162,6 +336,13 @@ export function App() {
     setProgress(p);
     saveProgress(p);
   };
+  /** Saves a finished play; the item's next play in this session uses its own play count again. */
+  const played = (id: string) => (p: Progress) => {
+    fresh.current.delete(id);
+    update(p);
+  };
+  /** Whether a case can be opened now: by the saved progress or by this session's lesson link. */
+  const openable = (t: (typeof content.tracks)[number], id: string) => canOpen(progress, t, id, route, content.tracks);
 
   const pickTrack = (id: TrackId) => {
     update({ ...progress, lastTrack: id });
@@ -242,13 +423,36 @@ export function App() {
 
   let view = null;
   if (screen.name === 'start') {
-    view = <StartScreen title={START_TITLE} tracks={content.tracks} progress={progress} onPick={pickTrack} pilot={pilotLabel(__APP_VERSION__)} />;
+    view = (
+      <StartScreen
+        title={START_TITLE}
+        tracks={content.tracks}
+        progress={progress}
+        onPick={pickTrack}
+        pilot={pilotLabel(__APP_VERSION__)}
+        onTeacher={TEACHER ? openTeacher : undefined}
+        teacherRef={teacherBtn}
+        unknownLink={unknownLink}
+      />
+    );
+  } else if (screen.name === 'teacher') {
+    view = Teacher ? (
+      <Teacher
+        tracks={content.tracks}
+        items={ALL_ITEMS}
+        onLaunch={launch}
+        onClose={closeTeacher}
+      />
+    ) : (
+      <section class="screen teacher" data-screen="teacher" aria-busy="true" />
+    );
   } else if (track && screen.name === 'track') {
     view = (
       <TrackScreen
         track={track}
         cases={itemsFor(track.kind)}
         progress={progress}
+        canOpen={(id) => openable(track, id)}
         onOpen={(caseId) => setScreen({ name: 'case', track: track.id, caseId, play: Date.now() })}
         onCompletion={() => setScreen({ name: 'completion', track: track.id })}
         onReset={() => update({ ...clearProgress(), sound: progress.sound, lastTrack: progress.lastTrack })}
@@ -259,7 +463,7 @@ export function App() {
   } else if (track && screen.name === 'case' && track.kind === 'episodes') {
     const e = content.episodes[screen.caseId];
     const nextId = track.cases[caseIndex + 1];
-    const next = nextId && isUnlocked(progress, track, nextId) ? content.episodes[nextId] : undefined;
+    const next = nextId && openable(track, nextId) ? content.episodes[nextId] : undefined;
     if (e) {
       view = (
         <EpisodeView
@@ -271,7 +475,9 @@ export function App() {
           help={content.help}
           wallpaper={currentWallpaper(track, content.episodes, progress) ?? 'oblaky'}
           nextEpisode={next ?? null}
-          onProgress={update}
+          onProgress={played(screen.caseId)}
+          orderPlays={fresh.current.has(screen.caseId) ? 0 : undefined}
+          complete={completionOpen(progress, track, route, content.tracks)}
           onNext={() => nextId && setScreen({ name: 'case', track: track.id, caseId: nextId, play: Date.now() })}
           onAgain={() => setScreen({ ...screen, play: Date.now() })}
           onList={() => setScreen({ name: 'track', track: track.id })}
@@ -283,7 +489,7 @@ export function App() {
   } else if (track && screen.name === 'case') {
     const c = content.cases[screen.caseId];
     const nextId = track.cases[caseIndex + 1];
-    const next = nextId && isUnlocked(progress, track, nextId) ? content.cases[nextId] : undefined;
+    const next = nextId && openable(track, nextId) ? content.cases[nextId] : undefined;
     if (c) {
       view = (
         <CaseView
@@ -294,7 +500,9 @@ export function App() {
           progress={progress}
           help={content.help}
           nextCase={next ?? null}
-          onProgress={update}
+          onProgress={played(screen.caseId)}
+          orderPlays={fresh.current.has(screen.caseId) ? 0 : undefined}
+          complete={completionOpen(progress, track, route, content.tracks)}
           onNextCase={() => nextId && setScreen({ name: 'case', track: track.id, caseId: nextId, play: Date.now() })}
           onAgain={() => setScreen({ ...screen, play: Date.now() })}
           onList={() => setScreen({ name: 'track', track: track.id })}
@@ -319,7 +527,9 @@ export function App() {
       ? `O hre: ${legalTitle}`
       : aboutOpen
         ? 'O hre'
-        : track && caseTitle
+        : screen.name === 'teacher'
+          ? 'Pre učiteľov'
+          : track && caseTitle
           ? `${track.title}: ${caseTitle}`
           : track && screen.name === 'completion'
             ? `${track.title}: ${track.completion.badge}`
@@ -385,6 +595,7 @@ export function App() {
           {aboutOpen && !helpOpen && <AboutScreen about={content.about} legal={content.legal} legalOpen={legalOpen} onLegal={showLegal} onClose={closeAbout} draft={draft} onDraft={setDraft} send={{ status: sendStatus, setStatus: setSendStatus, inFlight: sendInFlight }} />}
           <div hidden={helpOpen || aboutOpen}>{view}</div>
         </div>
+        {teacherGate && <ParentalGate intro={GATE_TEXTS.teacherIntro} onPass={teacherPass} onCancel={teacherCancel} />}
       </main>
       <footer class="foot" inert={modal}>
         {track?.footer ?? 'Všetky aplikácie, hry, mená a adresy v hre sú vymyslené.'} Hra o tebe nič neodosiela.

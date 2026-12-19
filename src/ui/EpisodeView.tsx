@@ -641,6 +641,13 @@ interface Props {
   onAgain: () => void;
   onList: () => void;
   onComplete?: () => void;
+  /**
+   * Whether the completion screen is offered after the last case or episode. Default: every one is closed here. A
+   * lesson link (src/engine/lesson.ts `completionOpen`) also offers it after the second lesson in a clean browser.
+   */
+  complete?: boolean;
+  /** Overrides the finished-play count that seeds the answer order: 0 on a lesson link's first play (same order for the class). */
+  orderPlays?: number | undefined;
   /** Set while rendering: true once a scored beat is done, when leaving would lose the stars (saved at the end). */
   busyRef?: { current: boolean };
 }
@@ -652,7 +659,7 @@ export function EpisodeView(props: Props) {
   const [results, setResults] = useState<(boolean | undefined)[]>(() => e.beats.map(() => undefined));
   const [info, setInfo] = useState<{ stars: number; rankBefore: string; rankAfter: string } | null>(null);
   // Finished plays when the episode opened: seeds the answer order for this whole play (plan package 1).
-  const [plays] = useState(() => timesPlayed(props.progress, e.id));
+  const [plays] = useState(() => props.orderPlays ?? timesPlayed(props.progress, e.id));
   const { busyRef } = props;
   if (busyRef) busyRef.current = stage.kind === 'beat' && results.some((r) => r !== undefined);
   useEffect(
@@ -662,7 +669,7 @@ export function EpisodeView(props: Props) {
     [busyRef],
   );
   const isLast = track.cases[track.cases.length - 1] === e.id;
-  const onComplete = props.onComplete && isLast && isTrackComplete(props.progress, track) ? props.onComplete : undefined;
+  const onComplete = props.onComplete && isLast && (props.complete ?? isTrackComplete(props.progress, track)) ? props.onComplete : undefined;
 
   const finishBeat = (scored?: boolean) => {
     if (stage.kind !== 'beat') return;

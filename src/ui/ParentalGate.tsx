@@ -2,13 +2,13 @@ import { useEffect, useRef, useState } from 'preact/hooks';
 import { GATE_TEXTS, gateAnswer, gatePrompt, gateTask, type GateTask } from '../engine/gate.ts';
 
 /**
- * The parental gate (store builds only, src/engine/gate.ts). A modal <dialog> (showModal: the rest of the page is
+ * The parental gate (src/engine/gate.ts): before the store build's e-mail and before „Pre učiteľov“ in every build. A modal <dialog> (showModal: the rest of the page is
  * inert and focus stays inside), the field is labelled and focused on open. „Pokračovať“ with the right number calls
  * `onPass`; a wrong or empty answer shows a calm status line and keeps the same task. „Zrušiť“ and Escape call
  * `onCancel`. Escape never reaches the app's own Escape handler (it would close „O hre“). The caller returns focus
  * to the element that opened the gate. No timer, no lock-out.
  */
-export function ParentalGate({ onPass, onCancel, task: fixed }: { onPass: () => void; onCancel: () => void; task?: GateTask }) {
+export function ParentalGate({ onPass, onCancel, task: fixed, intro = GATE_TEXTS.intro }: { onPass: () => void; onCancel: () => void; task?: GateTask; intro?: string }) {
   const [task] = useState<GateTask>(() => fixed ?? gateTask(Math.random(), Math.random()));
   const [value, setValue] = useState('');
   const [msg, setMsg] = useState<'' | 'empty' | 'wrong'>('');
@@ -63,7 +63,7 @@ export function ParentalGate({ onPass, onCancel, task: fixed }: { onPass: () => 
       <h2 id="gate-h" class="gate-title">
         {GATE_TEXTS.title}
       </h2>
-      <p id="gate-d">{GATE_TEXTS.intro}</p>
+      <p id="gate-d">{intro}</p>
       <p class="small" id="gate-child">
         {GATE_TEXTS.childNote}
       </p>

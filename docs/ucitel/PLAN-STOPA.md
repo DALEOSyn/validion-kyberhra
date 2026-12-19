@@ -40,7 +40,7 @@ Ak používate lístky `../pilot/LISTOK.md`: lístok A dajte v čase 5–9 (4 mi
 Prípady trvajú v pilote 7 až 9 minút, preto sa všetky štyri do jednej hodiny nezmestia.
 - **Hodina 1:** úvod 5 min, J1 a J2 30 min, rozhovor 5 min, hlasovanie 5 min.
 - **Hodina 2 (najlepšie do týždňa):** 5 min opakovanie: deti doplnia konce pravidiel J1 a J2 z tabule. Potom 30 min J3, J4 a záverečná scéna s Tieňom. 5 min rozhovor, 5 min hlasovanie a certifikáty pre všetkých naraz.
-- Postup sa ukladá len v prehliadači daného zariadenia. Nech deti v druhej hodine sedia pri tom istom zariadení a medzi hodinami nemažte údaje prehliadača. Ďalší prípad sa odomkne, keď je predošlý dohraný.
+- Postup sa ukladá len v prehliadači daného zariadenia. Ďalší prípad sa odomkne, keď je predošlý dohraný. Na druhú hodinu nemusia deti sedieť pri tom istom zariadení. V hre otvorte na úvodnej obrazovke „Pre učiteľov“, vyberte trasu a „2. hodina“ a skopírujte odkaz pre triedu (napríklad `…/#hodina=stopa-2`). Pošlite ho do školského systému, napíšte na tabuľu alebo ukážte QR kód, ktorý hra vytvorí priamo v prehliadači. Odkaz otvorí prvý prípad hodiny aj v prehliadači, kde sa ešte nehralo, a na konci ukáže záverečnú scénu a kartu. Postup, ktorý už v prehliadači je, sa nezmení. Deťom povedzte, že kód je od vás, a nech po otvorení skontrolujú, že sa otvorila táto hra a nič nepýta, ani prihlásenie, ani kód. Ak zariadenie odznak neukáže, certifikát dostanú všetci rovnako.
 
 ## Keď zlyhá technika
 - **Málo funkčných zariadení:** hrajte v dvojiciach alebo trojiciach.

@@ -3,7 +3,7 @@ import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { GATE_TEXTS, gateAnswer, gateCorrect, gatePrompt, gateTask } from '../../src/engine/gate.ts';
 import { buildEndpoint, storeBuild } from '../../src/config.ts';
-import { endpointHost, GATE_MARKER, helpHosts, storeProblems, urlHosts, type BuiltFile } from '../../scripts/lib/store-check.ts';
+import { endpointHost, GATE_MARKER, helpHosts, storeProblems, TEACHER_MARKERS, urlHosts, type BuiltFile } from '../../scripts/lib/store-check.ts';
 
 const root = resolve(import.meta.dirname, '../..');
 
@@ -85,6 +85,10 @@ describe('store build check (scripts/lib/store-check.ts)', () => {
     expect(storeProblems([index("'self' https://feedback.validion.example"), js(GATE_MARKER)], ['feedback.validion.example'])).toHaveLength(3); // the refused host, the host off the allow-list, connect-src
     expect(storeProblems([index("'self'"), js('no gate')])[0]).toContain('VITE_STORE=1');
     expect(storeProblems([js(GATE_MARKER)])).toEqual(['index.html: missing']);
+    // „Pre učiteľov“ and its QR code are web-only (sceptic 2): neither text may reach the store build
+    for (const m of TEACHER_MARKERS) expect(storeProblems([index("'self'"), js(`"${m}","${GATE_MARKER}"`)])[0], m).toContain('Pre učiteľov');
+    const teacher = readFileSync(resolve(import.meta.dirname, '../../src/ui/TeacherScreen.tsx'), 'utf8');
+    for (const m of TEACHER_MARKERS) expect(teacher, m).toContain(m);
   });
   it('refuses network APIs and URL hosts outside the allow-list', () => {
     for (const api of ['navigator.sendBeacon(u)', 'new XMLHttpRequest', 'new WebSocket(u)', 'new EventSource(u)']) expect(storeProblems([index("'self'"), js(`${api};"${GATE_MARKER}"`)]), api).toHaveLength(1);

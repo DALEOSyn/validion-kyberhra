@@ -41,7 +41,7 @@ Prípady trvajú v pilote 7 až 9 minút, preto sa všetky štyri do jednej hodi
 - **Hodina 1:** úvod 5 min, T1 a T2 30 min, rozhovor 5 min, hlasovanie 5 min.
 - **Hodina 2 (najlepšie do týždňa):** 5 min opakovanie: žiaci doplnia konce pravidiel T1 a T2 z tabule. Potom 30 min T3, T4 a záverečná scéna „Odvysielané“. 5 min rozhovor, 5 min hlasovanie a certifikáty pre všetkých naraz.
 - Dobrovoľný nápad domov po T4: dohodnúť sa v rodine na rodinnom hesle. Nič sa neodovzdáva a v triede sa nezisťuje, kto to urobil.
-- Postup sa ukladá len v prehliadači daného zariadenia. Nech žiaci v druhej hodine sedia pri tom istom zariadení a medzi hodinami nemažte údaje prehliadača. Ďalší prípad sa odomkne, keď je predošlý dohraný.
+- Postup sa ukladá len v prehliadači daného zariadenia. Ďalší prípad sa odomkne, keď je predošlý dohraný. Na druhú hodinu nemusia žiaci sedieť pri tom istom zariadení. V hre otvorte na úvodnej obrazovke „Pre učiteľov“, vyberte trasu a „2. hodina“ a skopírujte odkaz pre triedu (napríklad `…/#hodina=ozvena-2`). Pošlite ho do školského systému, napíšte na tabuľu alebo ukážte QR kód, ktorý hra vytvorí priamo v prehliadači. Odkaz otvorí prvý prípad hodiny aj v prehliadači, kde sa ešte nehralo, a na konci ukáže záverečnú scénu a kartu. Postup, ktorý už v prehliadači je, sa nezmení. Žiakom povedzte, že kód je od vás, a nech po otvorení skontrolujú, že sa otvorila táto hra a nič nepýta, ani prihlásenie, ani kód. Ak zariadenie odznak neukáže, certifikát dostanú všetci rovnako.
 
 ## Keď zlyhá technika
 - **Málo funkčných zariadení:** hrajte v dvojiciach alebo trojiciach.

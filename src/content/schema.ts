@@ -104,6 +104,18 @@ export const TrackSchema = z.strictObject({
   cases: z.array(id).min(1),
   footer: text.optional(),
   completion: CompletionSchema,
+  /**
+   * The teacher screen („Pre učiteľov“) and the lesson links (Roman, 2026-12-19; docs/CONTENT_SCHEMA.md §15). `link` is
+   * the track's name in a lesson link (`#hodina=<link>-<n>`), `grades` the school years from docs/ucitel/PLAN-*.md
+   * (no curriculum claim), `lessons` the cases or episodes of each 45-minute lesson, in track order.
+   */
+  school: z
+    .strictObject({
+      link: z.string().regex(/^[a-z]+$/, 'link is lowercase letters only'),
+      grades: text,
+      lessons: z.array(z.array(id).min(1)).min(1).max(4),
+    })
+    .optional(),
 });
 
 export const TracksFileSchema = z.strictObject({

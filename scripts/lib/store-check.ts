@@ -13,6 +13,11 @@ export const FEEDBACK_MARKERS = ['workers.dev', 'kancelaria-stopa-feedback'] as 
 /** The honeypot field exists only next to „Odoslať“ (src/ui/CommentBox.tsx), so it shows the send UI was built in. */
 export const SEND_MARKERS = ['stopa_hp'] as const;
 /**
+ * „Pre učiteľov“ and its QR code are web-only (sceptic 2, 2026-12-19): a dynamic import behind `!__STORE__` in
+ * src/app.tsx, so neither the screen nor the QR encoder is built, shipped or cached in the store app.
+ */
+export const TEACHER_MARKERS = ['Kopírovať odkaz pre triedu', 'Tento kód je z tejto triedy'] as const;
+/**
  * Browser APIs that send data and have no use in the store build. (`fetch` is not listed: Vite's module-preload
  * helper uses it for the game's own chunks; the CSP `connect-src 'self'` covers it.)
  */
@@ -61,6 +66,7 @@ export function storeProblems(files: readonly BuiltFile[], extraHosts: readonly 
   for (const f of files) {
     const lower = f.text.toLowerCase();
     for (const n of needles) if (lower.includes(n.toLowerCase())) problems.push(`${f.name}: contains "${n}" (no feedback endpoint or „Odoslať“ in a store build)`);
+    for (const m of TEACHER_MARKERS) if (f.text.includes(m)) problems.push(`${f.name}: contains "${m}" (no „Pre učiteľov“ screen or QR code in a store build)`);
     for (const api of NETWORK_APIS) if (f.text.includes(api)) problems.push(`${f.name}: uses ${api} (no network API in a store build)`);
     for (const h of new Set(urlHosts(f.text))) if (!allowed.has(h)) problems.push(`${f.name}: URL host "${h}" is not on the allow-list (help-screen hosts and w3.org)`);
   }
