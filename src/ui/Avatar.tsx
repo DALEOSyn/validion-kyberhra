@@ -58,3 +58,27 @@ export function Avatar({ avatar }: { avatar: AvatarData }) {
     </svg>
   );
 }
+
+/** Base of the game's own art files (public/art; relative, so the build works from any folder). */
+export const ART_BASE = `${import.meta.env.BASE_URL}art/`;
+
+/** A track's key art (public/art/key/<theme>.svg); loaded as a separate file only where a screen shows it. */
+export const keyArtSrc = (theme: string) => `${ART_BASE}key/${theme}.svg`;
+
+/** Drawn N portraits that exist today (public/art/cast/<track>/<id>-n.svg); everyone else keeps the drawn avatar. */
+const PORTRAITS: Readonly<Record<string, readonly string[]>> = {
+  junior: ['mira', 'lea', 'fuzik'],
+  teen: ['sara', 'matej'],
+  telefon: ['kubo', 'ema'],
+};
+
+/** The portrait file of a cast member, or null when none is drawn yet. */
+export function portraitSrc(track: string, id: string): string | null {
+  return PORTRAITS[track]?.includes(id) ? `${ART_BASE}cast/${track}/${id}-n.svg` : null;
+}
+
+/** A cast member's face: the drawn portrait when there is one, else the simple avatar. Decorative (the name is text). */
+export function Portrait({ track, member }: { track: string; member: { id: string; avatar: AvatarData } }) {
+  const src = portraitSrc(track, member.id);
+  return src ? <img class="portrait" src={src} alt="" loading="lazy" decoding="async" width={512} height={512} /> : <Avatar avatar={member.avatar} />;
+}
