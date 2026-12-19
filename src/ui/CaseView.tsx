@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import type { Case, CastMember, Decision, DialogueLine, Option, Recall, Track } from '../content/schema.ts';
-import { clueIds, displayOrder, emptyLockUp, firstStage, inProgress, nextAllowed, nextStage, shuffledOrder, slotKey, tapLockUp, type Stage } from '../engine/flow.ts';
+import { clueIds, displayOrder, emptyLockUp, firstStage, inProgress, nextAllowed, nextStage, shuffledOrder, slotKey, stagesFor, tapLockUp, type Stage } from '../engine/flow.ts';
 import { bestOptionId, computeStars, decoyNote, emptyRun, maxDecoysFor, maxStars, rankFor, ruleMet, ruleLabel, scanStarHint, type CaseRun } from '../engine/scoring.ts';
 import { isTrackComplete, recordCase, timesPlayed, trackStars, type Progress } from '../engine/progress.ts';
 import { Avatar } from './Avatar.tsx';
@@ -738,7 +738,18 @@ export function CaseView(props: CaseViewProps) {
     setStage(field === 'decision' ? 'decision-result' : 'verify-result');
   };
   const chosen = (d: Decision | undefined, id: string | null) => d?.options.find((o) => o.id === id);
+  const body = renderStage();
+  const bar = <CaseProgress c={c} stage={stage} />;
+  return bar ? (
+    <>
+      {bar}
+      {body}
+    </>
+  ) : (
+    body
+  );
 
+  function renderStage() {
   switch (stage) {
     case 'recall':
       return c.recall ? <RecallStep recall={c.recall} options={order.recall} onNext={() => advance()} /> : null;
@@ -808,4 +819,26 @@ export function CaseView(props: CaseViewProps) {
         </section>
       ) : null;
   }
+  }
+}
+
+/** Steps of the case shown on the step bar: a result belongs to its question; recall, debrief and the arc scene have their own look. */
+const RESULT_OF: Partial<Record<Stage, Stage>> = { 'decision-result': 'decision', 'verify-result': 'verify' };
+
+/**
+ * The step bar above a case (UI refresh 2026-12-19): one segment per step from the intro to the debrief, the current
+ * one ringed. Presentation only; the flow comes from `stagesFor`. Not shown on the recall, debrief and arc scene,
+ * which have their own progress.
+ */
+function CaseProgress({ c, stage }: { c: Case; stage: Stage }) {
+  if (stage === 'recall' || stage === 'debrief' || stage === 'arc-scene') return null;
+  const steps = stagesFor(c).filter((s) => s !== 'recall' && s !== 'arc-scene' && !RESULT_OF[s]);
+  const at = steps.indexOf(RESULT_OF[stage] ?? stage);
+  return (
+    <div class="case-progress" role="img" aria-label={`Krok ${at + 1} z ${steps.length}`}>
+      {steps.map((s, i) => (
+        <span key={s} class={i < at ? 'done' : i === at ? 'now' : ''} />
+      ))}
+    </div>
+  );
 }

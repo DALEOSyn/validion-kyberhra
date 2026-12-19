@@ -1,7 +1,9 @@
 /*
- * Design tokens. Two themes on the same component set:
- *  - junior: the approved prototype look (cork board, paper folder, warm comic).
- *  - teen: a darker, neutral investigation desk. Calm and grown-up, deliberately not neon.
+ * Design tokens. Four themes on the same component set (start, junior, teen, telefon).
+ * The art palette tokens (--desk, --paper, --accent, ...) stay as docs/art/STYLE.md §4 lists them. The UI refresh
+ * (2026-12-19, „soft studio“) adds the surface tokens below each block: a soft page gradient instead of the dotted
+ * cork or grid desk (--page-bg), layered elevation (--shadow-1..3), hairlines (--line), tinted states (--*-bg) and
+ * a thin brand band on top of the sheet (--band). Text pairs keep WCAG AA; numbers in docs/UI_SPEC.md §Refresh.
  * Components use only these tokens, so a theme is a block of custom properties.
  */
 :root,
@@ -41,11 +43,37 @@
   --clue-ink: #ffffff;
   --dashed: #cdbf9f;
   --foot-bg: rgba(255, 250, 240, 0.9);
-  --radius: 12px;
+  --radius: 14px;
   --radius-folder: 4px 14px 14px 14px;
   --f-display: 'Baloo 2', 'Nunito', system-ui, sans-serif;
   --f-body: 'Nunito', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --f-type: 'Special Elite', 'Courier New', monospace;
+  /* UI refresh: soft studio, warm */
+  --page-bg: radial-gradient(1100px 520px at 0% -8%, #ffe8b0 0%, rgba(255, 232, 176, 0) 62%),
+    radial-gradient(900px 520px at 105% 4%, #cfe8e1 0%, rgba(207, 232, 225, 0) 58%), linear-gradient(180deg, #fbf2e3 0%, #f3e2c7 100%);
+  --page-base: #f6e8d2;
+  --sheet: #fffcf5;
+  --line: #eadfc9;
+  --line-strong: #8f8676;
+  --chrome-bg: rgba(255, 252, 245, 0.82);
+  --chrome-line: rgba(122, 84, 48, 0.14);
+  --accent-soft: #e3f2ee;
+  --callout-bg: #fff3c9;
+  --callout-edge: #e0b52c;
+  --tip-bg: #f6efe0;
+  --best-bg: #f3faf5;
+  --ok-bg: #fcf1dd;
+  --bad-bg: #fcebe7;
+  --band: linear-gradient(90deg, #23716a 0%, #2a7d74 55%, #e0b52c 100%);
+  --shadow-1: 0 1px 2px rgba(74, 52, 26, 0.08), 0 2px 6px rgba(74, 52, 26, 0.06);
+  --shadow-2: 0 2px 4px rgba(74, 52, 26, 0.06), 0 8px 20px rgba(74, 52, 26, 0.1);
+  --shadow-3: 0 4px 10px rgba(74, 52, 26, 0.06), 0 24px 48px -12px rgba(74, 52, 26, 0.22);
+
+  /* UI refresh: shared shape, motion and elevation */
+  --radius-sm: 10px;
+  --radius-lg: 24px;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --dur: 160ms;
   color-scheme: light;
 }
 
@@ -89,6 +117,28 @@
   --radius: 6px;
   --radius-folder: 3px 8px 8px 8px;
   --f-display: 'Nunito', system-ui, sans-serif;
+  /* UI refresh: soft studio, night (calm, not neon) */
+  --page-bg: radial-gradient(1000px 480px at 0% -10%, rgba(240, 192, 96, 0.1) 0%, rgba(240, 192, 96, 0) 60%),
+    radial-gradient(900px 480px at 108% 0%, rgba(127, 209, 196, 0.09) 0%, rgba(127, 209, 196, 0) 55%), linear-gradient(180deg, #181c22 0%, #111418 100%);
+  --page-base: #15181d;
+  --sheet: #23282f;
+  --line: #3a414c;
+  --line-strong: #8a94a2;
+  --chrome-bg: rgba(35, 40, 47, 0.82);
+  --chrome-line: rgba(255, 255, 255, 0.08);
+  --accent-soft: #24403c;
+  --callout-bg: #332e22;
+  --callout-edge: #f0c060;
+  --tip-bg: #2d333c;
+  --best-bg: #1f3529;
+  --ok-bg: #352f22;
+  --bad-bg: #3a2725;
+  --band: linear-gradient(90deg, #f0c060 0%, #7fd1c4 100%);
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.3), 0 2px 6px rgba(0, 0, 0, 0.2);
+  --shadow-2: 0 2px 4px rgba(0, 0, 0, 0.25), 0 8px 22px rgba(0, 0, 0, 0.32);
+  --shadow-3: 0 4px 10px rgba(0, 0, 0, 0.25), 0 28px 56px -12px rgba(0, 0, 0, 0.6);
+  --radius: 12px;
+  --radius-lg: 18px;
   color-scheme: dark;
 }
 
@@ -115,6 +165,19 @@
   --focus: #1f2330;
   --foot-bg: rgba(255, 255, 255, 0.92);
   --f-display: 'Nunito', system-ui, sans-serif;
+  /* UI refresh: one faint glow per track colour, equal weight (PSYCHOLOGY finding 3) */
+  --page-bg: radial-gradient(700px 420px at 0% 0%, rgba(35, 113, 106, 0.12) 0%, rgba(35, 113, 106, 0) 65%),
+    radial-gradient(700px 420px at 100% 0%, rgba(240, 192, 96, 0.16) 0%, rgba(240, 192, 96, 0) 65%),
+    radial-gradient(800px 480px at 50% 110%, rgba(43, 93, 140, 0.12) 0%, rgba(43, 93, 140, 0) 65%), linear-gradient(180deg, #f3f5f9 0%, #e8ecf2 100%);
+  --page-base: #eef1f5;
+  --sheet: #ffffff;
+  --line: #e0e5ec;
+  --chrome-bg: rgba(255, 255, 255, 0.85);
+  --chrome-line: rgba(31, 35, 48, 0.08);
+  --accent-soft: #e6eef6;
+  --callout-bg: #f1f4f8;
+  --callout-edge: #2c5f8a;
+  --band: linear-gradient(90deg, #23716a 0%, #2b5d8c 50%, #f0c060 100%);
   color-scheme: light;
 }
 
@@ -145,5 +208,23 @@
   --dashed: #8a9cb0;
   --foot-bg: rgba(255, 253, 247, 0.92);
   --f-display: 'Baloo 2', 'Nunito', system-ui, sans-serif;
+  /* UI refresh: dusk outside, lamp inside */
+  --page-bg: radial-gradient(900px 520px at 100% 100%, rgba(253, 233, 200, 0.9) 0%, rgba(253, 233, 200, 0) 60%),
+    radial-gradient(900px 480px at 0% -10%, #c9dbec 0%, rgba(201, 219, 236, 0) 60%), linear-gradient(180deg, #e3ebf4 0%, #f1f1f1 55%, #f8efe3 100%);
+  --page-base: #eaeef3;
+  --sheet: #fffdf8;
+  --line: #e1e7ee;
+  --chrome-bg: rgba(255, 253, 248, 0.85);
+  --chrome-line: rgba(28, 63, 97, 0.12);
+  --accent-soft: #e4edf6;
+  --callout-bg: #fdf0da;
+  --callout-edge: #f2b65c;
+  --tip-bg: #eef3f8;
+  --band: linear-gradient(90deg, #2b5d8c 0%, #5f7d99 55%, #f2b65c 100%);
+  --shadow-1: 0 1px 2px rgba(28, 63, 97, 0.08), 0 2px 6px rgba(28, 63, 97, 0.06);
+  --shadow-2: 0 2px 4px rgba(28, 63, 97, 0.06), 0 8px 20px rgba(28, 63, 97, 0.1);
+  --shadow-3: 0 4px 10px rgba(28, 63, 97, 0.06), 0 24px 48px -12px rgba(28, 63, 97, 0.24);
+  --radius: 16px;
+  --radius-lg: 26px;
   color-scheme: light;
 }
