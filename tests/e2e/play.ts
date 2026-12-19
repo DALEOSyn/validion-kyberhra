@@ -81,3 +81,19 @@ export async function playBestPath(page: Page, c: Case) {
   }
   await expect(page.getByRole('img', { name: `Hviezdy: ${c.stars.length} z ${c.stars.length}` })).toBeVisible();
 }
+
+/** The parental gate's numbers in words („Napíšte číslom, koľko je … krát ….“, src/engine/gate.ts). */
+const WORDS: Record<string, number> = {
+  jedenásť: 11, dvanásť: 12, trinásť: 13, štrnásť: 14, pätnásť: 15, šestnásť: 16, sedemnásť: 17, osemnásť: 18, devätnásť: 19,
+  tri: 3, štyri: 4, päť: 5, šesť: 6, sedem: 7, osem: 8, deväť: 9,
+};
+/** Solves the parental gate; `intro` is the line the gate must show (default: the one before „Pre učiteľov“). */
+export async function passGate(page: Page, intro = 'Táto časť je pre učiteľov. Najprv ju potvrdí dospelý.') {
+  const gate = page.getByRole('dialog', { name: 'Otázka pre dospelého' });
+  await expect(gate).toContainText(intro);
+  const task = (await page.locator('#gate-task').textContent()) ?? '';
+  const m = /koľko je (\S+) krát (\S+)\./.exec(task);
+  const n = (WORDS[m?.[1] ?? ''] ?? 0) * (WORDS[m?.[2] ?? ''] ?? 0);
+  await gate.getByRole('textbox', { name: 'Výsledok číslom' }).fill(String(n));
+  await gate.getByRole('button', { name: 'Pokračovať' }).click();
+}

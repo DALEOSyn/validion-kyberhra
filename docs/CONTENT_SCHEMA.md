@@ -572,6 +572,7 @@ offline (the service worker serves the same page for every hash) and on any stat
 | `#hodina=<school.link>-<n>` | lesson *n* of a track, e.g. `#hodina=stopa-2` (J3 and J4), `#hodina=ozvena-1`, `#hodina=telefon-2` |
 | `#pripad=<code>` | one case, by the part of its id before the first dash, e.g. `#pripad=j3` |
 | `#diel=<code>` | one episode of „Môj prvý telefón“, e.g. `#diel=d2` |
+| `#tabula=<link>-<n>` or `#tabula=<code>` | the same lesson, case or episode in projector mode, e.g. `#tabula=stopa-1`, `#tabula=j3`, `#tabula=d2` |
 
 Code: `src/engine/lesson.ts` (pure, tests in `tests/unit/lesson.test.ts`), e2e in `tests/e2e/lesson.spec.ts`.
 
@@ -610,4 +611,32 @@ Code: `src/engine/lesson.ts` (pure, tests in `tests/unit/lesson.test.ts`), e2e i
   practises J1's habit, and a note asks the teacher to say the code is theirs and that the opened page must be this game
   and ask for nothing. The box scrolls into view when shown (no motion when reduced motion is set).
 - In-game texts never name a school system product; they say „do školského systému“.
+- **Projector mode („Spustiť na tabuli“, Roman 2026-12-19).** Code: `src/ui/Board.tsx` (texts in `BOARD_TEXTS`), the
+  `board` flag of `LessonRoute`, e2e in `tests/e2e/board.spec.ts` (1280×720 and 1920×1080).
+  - **Entry.** „Spustiť na tabuli“ next to „Spustiť teraz“ on the teacher screen opens the chosen lesson, case or episode
+    at once and writes `#tabula=…` into the address, so a reload keeps the mode. Still one key: `#hodina=stopa-1&tabula`
+    is refused like any extra parameter. A `#tabula=` link opened any other way (load, reload, pasted, Forward) shows the
+    parental gate first („Režim na tabuľu je pre učiteľov. Najprv ho potvrdí dospelý.“); „Zrušiť“ opens the start
+    screen and takes the hash out. No child's path reaches the board without the gate. Short codes are unique across
+    cases and episodes (`schoolIssues`), as `#tabula=` reads both. The class QR code never carries a `#tabula=` link.
+  - **Layout.** `html[data-board]`: type about 1.5× the normal size at 1280 px and 1.75× at 1920 px, in rem, so browser
+    zoom still works; full-contrast secondary text; the scan bar is not sticky. The scan shows one piece of evidence per
+    screen with „Predošlý dôkaz“ / „Ďalší dôkaz“ and „Dôkaz 1 z 2“; „Tip“ turns to the page it points to.
+  - **Class flow.** Scan: the teacher taps the clues the class names (same tap logic). At every answer step with
+    options (a case's recall, decision and verify; an episode's choice and each teach question) the options show in the
+    first-play order with letters and „Hlasujte: A, B alebo C.“. A tap only marks the option („Vybrané triedou“, can be
+    changed). „Ďalej: Ktorá stopa rozhodla?“ shows the question big, with no input (recall and teach ask „Prečo práve
+    táto odpoveď?“, as they have no evidence). Only „Odhaliť odpoveď“ plays the step as usual (result, consequence,
+    retry). Trust-or-trap, swipe, lock-up, PIN and password beats play as in normal play. The clue question is a step
+    for the teacher on the board only; solo play never waits for it.
+  - **Stars.** The star rule under the counter, the stars and rank on the debrief and episode end, and the star
+    checklist are hidden: nothing is saved, and the class discusses rather than scores.
+  - **Nothing is written.** No progress, no `plays`, not even the sound switch; the badge and the certificate are
+    unaffected. „Hrať znova“ keeps the first-play order. The next case is offered only within the lesson shown; there
+    is no track list and no completion screen on the board.
+  - **Exit.** „Ukončiť tabuľu“ (in place of „Úvod“), Escape and Back all return to „Pre učiteľov“ and take the hash out
+    of the address.
+  - **Texts.** The class prompts use the plural vy („Hlasujte“), the notes for the teacher the formal vy, no gendered
+    forms, no exclamation marks. Not in the store build: every use is behind `!__STORE__`, and `scripts/store-check.ts`
+    refuses `BOARD_MARKERS`; a `#tabula=` link in the store app opens the start screen like an unknown link.
 

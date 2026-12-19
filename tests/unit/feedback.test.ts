@@ -88,7 +88,7 @@ describe('export', () => {
     expect(old[F.fun]).toBe('Áno, veľmi: 3');
     const rows = toRows([issue(11, [FEEDBACK_LABEL, 'lekcia'], body([[F.link, 'Odkaz']])), issue(12, [FEEDBACK_LABEL, 'lekcia'], body([[F.link, 'QR kód']])), issue(13, [FEEDBACK_LABEL, 'lekcia'], body([[F.minutes, '9']]))], orders);
     expect(toCsv(rows).split('\n')[0]).toContain(F.link);
-    expect(toSummary(rows, '2026-12-19')).toContain('Otvorenie hodiny: Odkaz 1, QR kód 1, Rovnaké zariadenie ako minule 0, Nepoužité 0 (z 2 hodín, ktoré to uviedli).');
+    expect(toSummary(rows, '2026-12-19')).toContain('Otvorenie hodiny: Odkaz 1, QR kód 1, Na tabuli 0, Rovnaké zariadenie ako minule 0, Nepoužité 0 (z 2 hodín, ktoré to uviedli).');
   });
   it('keeps approved feedback issues, drops unapproved and hidden ones, pull requests and the privacy box', () => {
     const rows = toRows([

@@ -202,3 +202,78 @@ describe('lesson links: no class, school, teacher or pupil anywhere (Red Line 7)
     expect(qr).not.toMatch(/https?:\/\//);
   });
 });
+
+describe('projector mode links (#tabula=, „Spustiť na tabuli“)', () => {
+  it('reads a lesson, a case or an episode under the one key, and writes the same hash back', () => {
+    expect(parseLessonHash('#tabula=stopa-1', tracks)).toEqual({ kind: 'lesson', track: 'junior', lesson: 1, board: true });
+    expect(parseLessonHash('#tabula=ozvena-2', tracks)).toEqual({ kind: 'lesson', track: 'teen', lesson: 2, board: true });
+    expect(parseLessonHash('#tabula=j3', tracks)).toEqual({ kind: 'item', track: 'junior', item: 'j3-zamok-na-ucte', board: true });
+    expect(parseLessonHash('#tabula=t4', tracks)).toEqual({ kind: 'item', track: 'teen', item: 't4-nove-cislo', board: true });
+    expect(parseLessonHash('#tabula=d2', tracks)).toEqual({ kind: 'item', track: 'telefon', item: 'd2-krystaly-zadarmo', board: true });
+    for (const t of tracks) {
+      t.school?.lessons.forEach((_, i) => {
+        const r: LessonRoute = { kind: 'lesson', track: t.id, lesson: i + 1, board: true };
+        expect(lessonHash(r, tracks)).toBe(`#tabula=${t.school?.link}-${i + 1}`);
+        expect(parseLessonHash(lessonHash(r, tracks), tracks)).toEqual(r);
+      });
+      for (const id of t.cases) {
+        const r: LessonRoute = { kind: 'item', track: t.id, item: id, board: true };
+        expect(lessonHash(r, tracks)).toBe(`#tabula=${itemCode(id)}`);
+        expect(parseLessonHash(lessonHash(r, tracks), tracks)).toEqual(r);
+      }
+    }
+  });
+
+  it('a plain lesson link is never a projector link, and the other way round', () => {
+    expect(parseLessonHash('#hodina=stopa-1', tracks)?.board).toBeUndefined();
+    expect(parseLessonHash('#pripad=j1', tracks)?.board).toBeUndefined();
+    expect(routeItems({ kind: 'lesson', track: 'junior', lesson: 2, board: true }, tracks)).toEqual(['j3-zamok-na-ucte', 'j4-kriciaca-obrazovka']);
+  });
+
+  it('is calm about case and the full id, which canonicalise to the short form', () => {
+    const r = parseLessonHash('#Tabula=J1-Drak-Zadarmo', tracks);
+    expect(r).toEqual({ kind: 'item', track: 'junior', item: 'j1-drak-zadarmo', board: true });
+    if (r) expect(lessonHash(r, tracks)).toBe('#tabula=j1');
+    expect(parseLessonHash('#tabula%3Dstopa-2', tracks)).toEqual({ kind: 'lesson', track: 'junior', lesson: 2, board: true });
+  });
+
+  it('reads nothing else: no second key, flag, class or session (Red Line 7)', () => {
+    for (const h of [
+      '#tabula',
+      '#tabula=',
+      '#tabula=stopa',
+      '#tabula=stopa-3',
+      '#tabula=stopa-0',
+      '#tabula=junior-1',
+      '#tabula=j9',
+      '#tabula=1',
+      '#hodina=stopa-1&tabula',
+      '#tabula=stopa-1&trieda=5a',
+      '#tabula=stopa-1&tabula=stopa-2',
+      '#tabula=j1?x=1',
+      '#tabula=j1#x',
+      '#tabula=1&hodina=stopa-1',
+      '#tabula=<script>',
+    ])
+      expect(parseLessonHash(h, tracks), h).toBeNull();
+  });
+
+  it('is never put into the class QR code: the board is the teacher’s own screen', () => {
+    const origin = 'https://hra.validion.example';
+    const base = gameBase({ origin, pathname: '/validko/' });
+    expect(isOwnLessonUrl(`${base}#tabula=stopa-1`, base, origin, tracks)).toBe(false);
+    expect(isOwnLessonUrl(`${base}#hodina=stopa-1`, base, origin, tracks)).toBe(true);
+  });
+
+  it('short codes stay unique across cases and episodes, as #tabula= reads both', () => {
+    const t = (over: Partial<Track>): Track => ({ ...junior, school: undefined, ...over });
+    expect(schoolIssues([t({ cases: ['j1-a'] }), t({ id: 'telefon', kind: 'episodes', cases: ['j1-b'] })])).toEqual([expect.stringContaining('share the link code „j1“')]);
+  });
+
+  it('projector mode never saves: app.tsx guards saveProgress and passes a no-op for finished plays', () => {
+    const app = readFileSync(resolve(ROOT, 'src/app.tsx'), 'utf8');
+    expect(app).toMatch(/if \(!boardRef\.current\) saveProgress\(p\);/);
+    expect(app).toMatch(/onProgress=\{board \? noSave : played\(screen\.caseId\)\}/);
+    expect(app.match(/saveProgress\(/g)).toHaveLength(1);
+  });
+});

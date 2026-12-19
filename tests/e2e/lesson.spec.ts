@@ -3,7 +3,7 @@ import { resolve } from 'node:path';
 import { loadContent } from '../../scripts/lib/content.ts';
 import { prepareClipboard, readClipboard } from './clipboard.ts';
 import { startOwnServer } from './own-server.ts';
-import { axe, playBestPath } from './play.ts';
+import { axe, passGate, playBestPath } from './play.ts';
 
 /**
  * Lesson links and „Pre učiteľov“ (Roman, 2026-12-19; src/engine/lesson.ts, src/ui/TeacherScreen.tsx). A link opens a
@@ -166,21 +166,6 @@ test('a lesson link reloads offline (the service worker serves the same page for
     await own.stop();
   }
 });
-
-/** Solves the parental gate („Napíšte číslom, koľko je … krát ….“). */
-const WORDS: Record<string, number> = {
-  jedenásť: 11, dvanásť: 12, trinásť: 13, štrnásť: 14, pätnásť: 15, šestnásť: 16, sedemnásť: 17, osemnásť: 18, devätnásť: 19,
-  tri: 3, štyri: 4, päť: 5, šesť: 6, sedem: 7, osem: 8, deväť: 9,
-};
-async function passGate(page: Page) {
-  const gate = page.getByRole('dialog', { name: 'Otázka pre dospelého' });
-  await expect(gate).toContainText('Táto časť je pre učiteľov. Najprv ju potvrdí dospelý.');
-  const task = (await page.locator('#gate-task').textContent()) ?? '';
-  const m = /koľko je (\S+) krát (\S+)\./.exec(task);
-  const n = (WORDS[m?.[1] ?? ''] ?? 0) * (WORDS[m?.[2] ?? ''] ?? 0);
-  await gate.getByRole('textbox', { name: 'Výsledok číslom' }).fill(String(n));
-  await gate.getByRole('button', { name: 'Pokračovať' }).click();
-}
 
 test('„Pre učiteľov“ is behind the parental gate; it copies the class link, shows a local QR code and starts the lesson', async ({ page, context, browserName }) => {
   await prepareClipboard(context, page, browserName);

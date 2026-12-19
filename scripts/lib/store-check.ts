@@ -18,6 +18,11 @@ export const SEND_MARKERS = ['stopa_hp'] as const;
  */
 export const TEACHER_MARKERS = ['Kopírovať odkaz pre triedu', 'Tento kód je z tejto triedy'] as const;
 /**
+ * Projector mode („Spustiť na tabuli“, src/ui/Board.tsx) is web-only too: every use is behind `!__STORE__`, so the
+ * bundler drops the module from the store build.
+ */
+export const BOARD_MARKERS = ['Odhaliť odpoveď', 'Ukončiť tabuľu', 'Režim na tabuľu je pre učiteľov'] as const;
+/**
  * Browser APIs that send data and have no use in the store build. (`fetch` is not listed: Vite's module-preload
  * helper uses it for the game's own chunks; the CSP `connect-src 'self'` covers it.)
  */
@@ -67,6 +72,7 @@ export function storeProblems(files: readonly BuiltFile[], extraHosts: readonly 
     const lower = f.text.toLowerCase();
     for (const n of needles) if (lower.includes(n.toLowerCase())) problems.push(`${f.name}: contains "${n}" (no feedback endpoint or „Odoslať“ in a store build)`);
     for (const m of TEACHER_MARKERS) if (f.text.includes(m)) problems.push(`${f.name}: contains "${m}" (no „Pre učiteľov“ screen or QR code in a store build)`);
+    for (const m of BOARD_MARKERS) if (f.text.includes(m)) problems.push(`${f.name}: contains "${m}" (no projector mode in a store build)`);
     for (const api of NETWORK_APIS) if (f.text.includes(api)) problems.push(`${f.name}: uses ${api} (no network API in a store build)`);
     for (const h of new Set(urlHosts(f.text))) if (!allowed.has(h)) problems.push(`${f.name}: URL host "${h}" is not on the allow-list (help-screen hosts and w3.org)`);
   }
