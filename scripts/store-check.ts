@@ -19,4 +19,4 @@ if (problems.length) {
   console.error(`store-check: ${problems.length} problem(s) in ${dir}:\n${problems.map((p) => `  - ${p}`).join('\n')}`);
   process.exit(1);
 }
-console.log(`store-check: ${files.length} files in ${dir}, no feedback endpoint or network API, only allowed hosts, connect-src 'self', parental gate present.`);
+console.log(`store-check: ${files.length} files in ${dir}, no feedback endpoint or network API, only allowed hosts, connect-src 'self', parental gate present, no teacher screen.`);

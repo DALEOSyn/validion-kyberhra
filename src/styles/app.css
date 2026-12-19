@@ -1831,6 +1831,14 @@ a.btn {
   align-items: flex-start;
   gap: 8px;
   margin: 8px 0 16px;
+  scroll-margin: 16px;
+}
+/* The line for the class, read from the projector: larger than the note for the teacher below it. */
+.qr-pupil {
+  font-size: 1.15rem;
+  font-weight: 600;
+  max-width: 36rem;
+  margin: 0;
 }
 /* Black on white whatever the theme, with the quiet zone drawn in the SVG, so every phone camera reads it. */
 .qr {

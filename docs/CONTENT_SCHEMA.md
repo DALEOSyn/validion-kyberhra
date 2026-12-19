@@ -587,16 +587,27 @@ Code: `src/engine/lesson.ts` (pure, tests in `tests/unit/lesson.test.ts`), e2e i
   still counts only real closes: it shows only where all four are closed. Nothing is stored for the lesson.
 - **Same answer order for the class.** A case of the link uses the first-play answer order (plays 0) on its first play
   in the session, even on a school computer where earlier classes played it. „Hrať znova“ then changes the order as usual.
-- **Back:** from the linked case to its track, then to the start screen, then out of the game. A new link pasted into an
-  open game opens like a fresh one.
+- **One canonical form.** A valid link in another letter case or with the full id (`#Hodina=stopa-1`,
+  `#pripad=j1-drak-zadarmo`) is rewritten in the address to its canonical form (`replaceState`) on load and when pasted.
+- **Back:** from the linked case to its track, then to the start screen, then out of the game. On the start screen the
+  hash leaves the address, so a reload opens the start screen; Forward from there opens the lesson again. A new link
+  pasted into an open game opens like a fresh one. The game tells its own history entries (state `stopa`, the first one
+  marked on load) from a new entry typed into the address bar. „Späť na úvod“ on the teacher screen goes Back, so no
+  dead entry is left.
 - **„Pre učiteľov“** on the start screen (the free place next to the track cards, a quieter dashed button, not a track
   card; not in the store build, whose address is not the game's public one) opens the parental gate, then the teacher
   screen: track with its grades, „1. hodina“ / „2. hodina“ / „Jeden prípad“ (or „Jeden diel“), the link as text,
   „Spustiť teraz“, „Kopírovať odkaz pre triedu“ and „Zobraziť QR kód“. The gate is a speed bump, not a lock: a pupil
-  can also edit the address and open any case. Unlocking paces the story; it is not a lock.
+  can also edit the address and open any case. Unlocking paces the story; it is not a lock. The screen and its QR
+  chunk are a dynamic import behind `!__STORE__`, so the store build does not ship or cache them
+  (`scripts/store-check.ts` refuses their texts). Lesson links still open in the store app (the engine is tiny and a
+  pasted link does no harm there).
 - **QR code** (Red Line 3): made in the browser by `uqr` (MIT, no dependencies, loaded on demand as its own chunk of
   about 4 kB gzip), drawn as SVG. It encodes only `location.origin + location.pathname` and the route's hash, and is
-  drawn only after `isOwnLessonUrl` accepts that text. No QR web service, no network. The screen asks the teacher to say
-  that the code comes from the teacher, because the game teaches not to scan unknown codes.
+  drawn only after `isOwnLessonUrl` accepts that text. No QR web service, no network. `tests/unit/lesson-qr.test.ts`
+  decodes the drawn path with jsQR (dev dependency only) for every lesson, case and episode. Under the code, one ty-line
+  for the class („Tento kód je z tejto triedy. Po otvorení skontroluj, že je to táto hra a nič od teba nepýta.“)
+  practises J1's habit, and a note asks the teacher to say the code is theirs and that the opened page must be this game
+  and ask for nothing. The box scrolls into view when shown (no motion when reduced motion is set).
 - In-game texts never name a school system product; they say „do školského systému“.
 

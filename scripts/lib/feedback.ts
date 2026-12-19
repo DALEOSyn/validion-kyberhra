@@ -41,6 +41,8 @@ export const F = {
   upset: 'Bol niekto rozrušený',
   again: 'Použili by ste hru znova',
   listok: 'Lístky A a B (nepovinné)',
+  /** Added 2026-12-19 (sceptic 3); issues filed before it have no such field and parse as before. */
+  link: 'Odkaz na hodinu alebo QR kód (nepovinné)',
   role: 'Odbornosť',
   area: 'Oblasť',
   severity: 'Závažnosť',
@@ -67,6 +69,8 @@ export const HRA_ORDER = [F.who, F.case, F.rating, F.comment, F.version] as cons
 /** Case titles as offered in the forms' dropdowns and the game's comment box: CASE_OPTIONS, WHOLE_GAME (imported above). */
 export const AREA_OPTIONS = ['Text a jazyk', 'Vek a náročnosť', 'Tón a emočná bezpečnosť', 'Fakty a zdroje', 'Pomoc a kontakty', 'Ovládanie a prístupnosť'] as const;
 export const SEVERITY_OPTIONS = ['Blokuje vydanie', 'Dôležité', 'Drobnosť'] as const;
+/** How the teacher opened the lesson („Pre učiteľov“, docs/CONTENT_SCHEMA.md §15). No commas: answers are split on them. */
+export const LINK_OPTIONS = ['Odkaz', 'QR kód', 'Rovnaké zariadenie ako minule', 'Nepoužité'] as const;
 
 export interface Issue {
   number: number;
@@ -249,6 +253,8 @@ export function toSummary(rows: Row[], generatedAt: string): string {
     const median = sorted.length % 2 ? (sorted.at(sorted.length >> 1) ?? 0) : ((sorted.at((sorted.length >> 1) - 1) ?? 0) + (sorted.at(sorted.length >> 1) ?? 0)) / 2;
     out.push('', `Dĺžka prípadu podľa učiteľov: medián ${median} min z ${mins.length} hodín (cieľ 7–9 min).`);
   }
+  const links = lessons.map((r) => onlyOptions(r.fields[F.link] ?? '', LINK_OPTIONS)).filter(Boolean);
+  if (links.length) out.push('', `Otvorenie hodiny: ${LINK_OPTIONS.map((o) => `${o} ${links.filter((l) => l === o).length}`).join(', ')} (z ${links.length} hodín, ktoré to uviedli).`);
   const open = rows.filter((r) => r.state === 'open' && r.kind === 'recenzia');
   if (open.length) {
     out.push('', '## Otvorené odborné pripomienky', '');

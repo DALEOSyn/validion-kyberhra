@@ -64,6 +64,16 @@ body:
       placeholder: "8"
     validations:
       required: true
+  - type: dropdown
+    id: link
+    attributes:
+      label: Odkaz na hodinu alebo QR kód (nepovinné)
+      description: Ako ste hodinu otvorili. Odkaz a QR kód sú na obrazovke „Pre učiteľov“ na úvode hry.
+      options:
+        - Odkaz
+        - QR kód
+        - Rovnaké zariadenie ako minule
+        - Nepoužité
   - type: textarea
     id: fun
     attributes:

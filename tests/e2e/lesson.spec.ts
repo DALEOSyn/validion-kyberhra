@@ -62,6 +62,30 @@ test('#hodina=stopa-2 in a clean browser opens J3, writes nothing, and Back goes
   expect(await stored(page)).toBeNull();
 });
 
+test('a link in another letter case opens in its canonical form; Back goes to the track, then the start screen, and the link leaves the address', async ({ page }) => {
+  for (const variant of ['#Hodina=stopa-1', '#HODINA=STOPA-1', '#pripad=j1-drak-zadarmo']) {
+    await page.goto('about:blank');
+    await page.goto(`./${variant}`);
+    await opened(page, junior.title, j1.title);
+    const canonical = variant.startsWith('#pripad') ? '#pripad=j1' : '#hodina=stopa-1';
+    expect(new URL(page.url()).hash).toBe(canonical);
+    await page.goBack();
+    await expect(page.getByRole('heading', { name: junior.title, level: 1 })).toBeVisible();
+    await page.goBack();
+    await expect(page.getByRole('heading', { name: 'Vyber si trasu', level: 1 })).toBeVisible();
+    // QA minor 2: a reload now opens the start screen, not the case again
+    await expect.poll(() => new URL(page.url()).hash).toBe('');
+    await page.reload();
+    await expect(page.getByRole('heading', { name: 'Vyber si trasu', level: 1 })).toBeVisible();
+  }
+  // Forward from the start screen opens the lesson again
+  await page.goForward();
+  await opened(page, junior.title, j1.title);
+  await page.goBack();
+  await expect(page.getByRole('heading', { name: junior.title, level: 1 })).toBeVisible();
+  expect(await stored(page)).toBeNull();
+});
+
 test('a lesson link keeps the home progress: earlier cases stay as they were, real plays are saved as usual', async ({ page }) => {
   await page.goto('./');
   await page.evaluate(([k, v]) => localStorage.setItem(k ?? '', v ?? ''), [KEY, HOME]);
@@ -191,7 +215,7 @@ test('„Pre učiteľov“ is behind the parental gate; it copies the class link
   await page.getByRole('combobox', { name: 'Prípad' }).selectOption(j3.id);
   await expect(link).toHaveValue(`${base}#pripad=j3`);
 
-  // QR code: drawn here as SVG, it encodes exactly the link
+  // QR code: drawn here as SVG from the link (tests/unit/lesson-qr.test.ts decodes the drawn modules), and scrolled into view
   await page.getByRole('radio', { name: /2\. hodina/ }).check();
   await page.getByRole('button', { name: 'Zobraziť QR kód' }).click();
   const qr = page.locator('svg.qr');
@@ -200,7 +224,9 @@ test('„Pre učiteľov“ is behind the parental gate; it copies the class link
   expect(text).toBe(`${base}#hodina=stopa-2`);
   expect(text?.startsWith(origin + '/')).toBe(true);
   await expect(qr).toHaveAttribute('aria-label', new RegExp(`Odkaz: ${base.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}#hodina=stopa-2`));
-  await expect(page.locator('[data-qr]')).toContainText('tento QR kód je od vás');
+  await expect(qr).toBeInViewport();
+  await expect(page.locator('[data-qr-pupil]')).toHaveText('Tento kód je z tejto triedy. Po otvorení skontroluj, že je to táto hra a nič od teba nepýta.');
+  await expect(page.locator('[data-qr]')).toContainText('Žiakom povedzte, že kód je od vás, a nech po otvorení skontrolujú, že sa otvorila táto hra a nič nepýta, ani prihlásenie, ani kód.');
   await axe(page);
 
   // the other track's episode picker says „Jeden diel“
@@ -229,6 +255,22 @@ test('the teacher screen: Back returns to the start screen and its button', asyn
   await expect(page.getByRole('button', { name: 'Pre učiteľov' })).toBeFocused();
 });
 
+test('„Späť na úvod“ on the teacher screen leaves no dead history entry: the next Back leaves the game', async ({ page }) => {
+  await page.goto('about:blank');
+  await page.goto('./');
+  const open = page.getByRole('button', { name: 'Pre učiteľov' });
+  await open.click();
+  await passGate(page);
+  await expect(page.locator('[data-screen="teacher"]')).toBeVisible();
+  await page.getByRole('button', { name: 'Späť na úvod' }).click();
+  await expect(page.getByRole('heading', { name: 'Vyber si trasu', level: 1 })).toBeVisible();
+  await expect(open).toBeFocused();
+  // the game's base entry, not the teacher screen's
+  expect(await page.evaluate(() => history.state)).toEqual({ stopa: 'root' });
+  await page.goBack();
+  expect(page.url()).toBe('about:blank');
+});
+
 test('a lesson link gives the first-play answer order even where the case was played before (one order for the class)', async ({ page }) => {
   const order = () => page.locator('[data-recall]').evaluateAll((els) => els.map((e) => e.getAttribute('data-recall')));
   await page.goto('./#pripad=j3');
@@ -240,4 +282,14 @@ test('a lesson link gives the first-play answer order even where the case was pl
   await page.reload();
   await expect(page.locator('[data-recall]').first()).toBeVisible();
   expect(await order()).toEqual(fresh);
+});
+
+test('at 1440×900 the QR code scrolls into view when shown (QA minor 3)', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('./');
+  await page.getByRole('button', { name: 'Pre učiteľov' }).click();
+  await passGate(page);
+  await page.getByRole('button', { name: 'Zobraziť QR kód' }).click();
+  await expect(page.locator('svg.qr')).toBeInViewport({ ratio: 1 });
+  await expect(page.locator('[data-qr-pupil]')).toBeInViewport();
 });

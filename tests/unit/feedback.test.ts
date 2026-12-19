@@ -3,7 +3,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { parse } from 'yaml';
 import { commentBody } from '../../src/feedback/comment.ts';
-import { APPROVED_LABEL, CASE_OPTIONS, F, FEEDBACK_LABEL, FORM_KINDS, formOrders, HIDE_LABEL, HRA_ORDER, type Issue, KINDS, parseFormBody, staleApprovals, toCsv, toRows, toSummary, WHOLE_GAME } from '../../scripts/lib/feedback.ts';
+import { APPROVED_LABEL, CASE_OPTIONS, F, FEEDBACK_LABEL, FORM_KINDS, formOrders, HIDE_LABEL, HRA_ORDER, type Issue, KINDS, LINK_OPTIONS, parseFormBody, staleApprovals, toCsv, toRows, toSummary, WHOLE_GAME } from '../../scripts/lib/feedback.ts';
 
 const root = resolve(import.meta.dirname, '../..');
 const formDir = resolve(root, '.github/ISSUE_TEMPLATE');
@@ -73,6 +73,22 @@ describe('export', () => {
     const f = parseFormBody(body([['Vstupný lístok (nepovinné)', 'Úloha 1: 3 / 5 / 12'], [F.again, 'Áno'], [F.privacy, '- [X] ok']]), orders.lekcia ?? []);
     expect(f[F.again]).toBe('Áno');
     expect(f[F.listok]).toBe('Úloha 1: 3 / 5 / 12');
+  });
+  it('reads the optional lesson-link question; an issue filed before it existed parses as before', () => {
+    const lekcia = orders.lekcia ?? [];
+    expect(lekcia).toContain(F.link);
+    const form = forms.find((f) => f.labels.includes('lekcia'));
+    expect(form?.body.find((i) => i.attributes.label === F.link)?.attributes.options).toEqual([...LINK_OPTIONS]);
+    const now = parseFormBody(body([[F.minutes, '8'], [F.link, 'QR kód'], [F.fun, 'Áno, veľmi: 3']]), lekcia);
+    expect(now[F.link]).toBe('QR kód');
+    expect(now[F.fun]).toBe('Áno, veľmi: 3');
+    const old = parseFormBody(body([[F.minutes, '8'], [F.fun, 'Áno, veľmi: 3'], [F.again, 'Áno']]), lekcia);
+    expect(old[F.link]).toBeUndefined();
+    expect(old[F.minutes]).toBe('8');
+    expect(old[F.fun]).toBe('Áno, veľmi: 3');
+    const rows = toRows([issue(11, [FEEDBACK_LABEL, 'lekcia'], body([[F.link, 'Odkaz']])), issue(12, [FEEDBACK_LABEL, 'lekcia'], body([[F.link, 'QR kód']])), issue(13, [FEEDBACK_LABEL, 'lekcia'], body([[F.minutes, '9']]))], orders);
+    expect(toCsv(rows).split('\n')[0]).toContain(F.link);
+    expect(toSummary(rows, '2026-12-19')).toContain('Otvorenie hodiny: Odkaz 1, QR kód 1, Rovnaké zariadenie ako minule 0, Nepoužité 0 (z 2 hodín, ktoré to uviedli).');
   });
   it('keeps approved feedback issues, drops unapproved and hidden ones, pull requests and the privacy box', () => {
     const rows = toRows([

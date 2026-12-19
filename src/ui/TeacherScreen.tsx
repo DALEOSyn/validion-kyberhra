@@ -1,4 +1,4 @@
-import { useRef, useState } from 'preact/hooks';
+import { useEffect, useRef, useState } from 'preact/hooks';
 import type { FunctionComponent } from 'preact';
 import type { Track, TrackId, TrackItem } from '../content/schema.ts';
 import { gameBase, isOwnLessonUrl, itemCode, lessonUrl, type LessonRoute } from '../engine/lesson.ts';
@@ -25,7 +25,9 @@ export const TEACHER_TEXTS = {
   copied: 'Odkaz je skopírovaný.',
   copyFailed: 'Kopírovanie sa nepodarilo. Odkaz vyššie označte a skopírujte ručne.',
   qrFailed: 'QR kód sa nepodarilo pripraviť. Použite odkaz vyššie.',
-  qrNote: 'Žiakom povedzte, že tento QR kód je od vás. Hra ich učí neskenovať neznáme kódy, preto je dobré povedať, odkiaľ kód je.',
+  /** For the class on the projector, in the informal ty of the game (psych review 2): the scan practises J1's habit. */
+  qrPupil: 'Tento kód je z tejto triedy. Po otvorení skontroluj, že je to táto hra a nič od teba nepýta.',
+  qrNote: 'Žiakom povedzte, že kód je od vás, a nech po otvorení skontrolujú, že sa otvorila táto hra a nič nepýta, ani prihlásenie, ani kód.',
   goodToKnow: 'Dobré vedieť',
   notes: [
     'Odkaz môžete poslať do školského systému alebo ho napísať na tabuľu.',
@@ -44,7 +46,21 @@ function itemName(id: string, items: Record<string, TrackItem>): string {
   return `${itemCode(id).toUpperCase()} ${items[id]?.title ?? id}`;
 }
 
-export function TeacherScreen({ tracks, items, onLaunch, onClose }: { tracks: Track[]; items: Record<string, TrackItem>; onLaunch: (r: LessonRoute) => void; onClose: () => void }) {
+export interface TeacherScreenProps {
+  tracks: Track[];
+  items: Record<string, TrackItem>;
+  onLaunch: (r: LessonRoute) => void;
+  onClose: () => void;
+}
+
+/** Brings the shown QR code into view (QA minor 3: below the fold at 1440×900), without motion when it is reduced. */
+function reveal(el: HTMLElement | null) {
+  if (!el || typeof el.scrollIntoView !== 'function') return;
+  const still = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  el.scrollIntoView({ block: 'nearest', behavior: still ? 'auto' : 'smooth' });
+}
+
+export function TeacherScreen({ tracks, items, onLaunch, onClose }: TeacherScreenProps) {
   const school = tracks.filter((t) => t.school);
   const [trackId, setTrackId] = useState<TrackId | undefined>(school[0]?.id);
   const [pick, setPick] = useState<Pick>({ kind: 'lesson', lesson: 1 });
@@ -52,6 +68,11 @@ export function TeacherScreen({ tracks, items, onLaunch, onClose }: { tracks: Tr
   const [qrOpen, setQrOpen] = useState(false);
   const [Qr, setQr] = useState<FunctionComponent<{ text: string; label: string }> | null>(null);
   const linkField = useRef<HTMLInputElement>(null);
+  const qrBox = useRef<HTMLDivElement>(null);
+  const shown = qrOpen && Qr !== null;
+  useEffect(() => {
+    if (shown) reveal(qrBox.current);
+  }, [shown]);
   const track = school.find((t) => t.id === trackId);
   if (!track?.school) return null;
   const firstItem = track.cases[0] ?? '';
@@ -155,8 +176,11 @@ export function TeacherScreen({ tracks, items, onLaunch, onClose }: { tracks: Tr
         {status ? TEACHER_TEXTS[status] : ''}
       </p>
       {own && qrOpen && Qr && (
-        <div class="qr-box" data-qr>
+        <div class="qr-box" data-qr ref={qrBox}>
           <Qr text={url} label={`QR kód: ${label}. Odkaz: ${url}`} />
+          <p class="qr-pupil" data-qr-pupil>
+            {TEACHER_TEXTS.qrPupil}
+          </p>
           <p class="small">{TEACHER_TEXTS.qrNote}</p>
         </div>
       )}
