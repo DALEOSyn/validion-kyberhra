@@ -72,9 +72,13 @@ const PORTRAITS: Readonly<Record<string, readonly string[]>> = {
   telefon: ['kubo', 'ema'],
 };
 
-/** The portrait file of a cast member, or null when none is drawn yet. */
+/**
+ * The portrait file of a cast member, or null when none is drawn yet. Without a track (episode beats pass only the
+ * cast), the folder is found by the id; cast ids are unique across tracks (content/tracks.yaml).
+ */
 export function portraitSrc(track: string, id: string): string | null {
-  return PORTRAITS[track]?.includes(id) ? `${ART_BASE}cast/${track}/${id}-n.svg` : null;
+  const t = track || Object.keys(PORTRAITS).find((k) => PORTRAITS[k]?.includes(id));
+  return t && PORTRAITS[t]?.includes(id) ? `${ART_BASE}cast/${t}/${id}-n.svg` : null;
 }
 
 /** A cast member's face: the drawn portrait when there is one, else the simple avatar. Decorative (the name is text). */

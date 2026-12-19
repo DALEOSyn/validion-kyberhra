@@ -1688,3 +1688,134 @@ section.scan > div.screen {
 .folder {
   margin-bottom: 20px;
 }
+
+/* ---------- 4 · family episodes and the other screens ---------- */
+
+/* Episodes: a wider paper card, so Kubo's phone lies beside the talk on a desk; faces as small polaroids. */
+html[data-surface='case'] .folder > div > div > section.screen.episode,
+html[data-surface='case'] .folder > div > div > section.screen[data-screen='episode-end'] {
+  max-width: 58rem;
+}
+.episode .chat .ava {
+  flex: 0 0 auto;
+  width: 60px;
+  height: 70px;
+  border-radius: 3px;
+  padding: 4px 4px 10px;
+  background: #fbf8f1;
+  box-shadow: 0 0 0 1px var(--line), 0 10px 18px -10px rgba(0, 0, 0, 0.5);
+  transform: rotate(-3deg);
+}
+.episode .chat .msg:nth-child(even) .ava {
+  transform: rotate(3deg);
+}
+.episode .chat .ava img,
+.episode .chat .ava svg {
+  width: 52px;
+  height: 52px;
+  display: block;
+  background: var(--paper-2);
+}
+.episode .bubble {
+  border: 1.5px solid var(--line);
+  font-size: 1.04rem;
+}
+.episode .who {
+  font-family: var(--f-type);
+  font-weight: 400;
+  font-size: 0.85rem;
+}
+.episode .scene-setting {
+  font-family: var(--f-type);
+  font-style: normal;
+  color: var(--muted);
+}
+.phone-frame {
+  border-radius: 34px;
+  padding: 10px;
+  background: #1d2027;
+  box-shadow: inset 0 2px 0 #3a3f4a, 0 30px 46px -20px rgba(0, 0, 0, 0.6), 0 8px 14px rgba(0, 0, 0, 0.25);
+}
+@media (min-width: 900px) {
+  html:not([data-board]) .beat-body > .phone-frame {
+    width: 16rem;
+    transform: rotate(-2deg);
+    margin: 6px 8px 0 4px;
+  }
+}
+/* Beat dots: B's level path, bigger and clearer. */
+.beat-dots {
+  gap: 8px;
+}
+.episode .choice .k {
+  background: var(--cta-bg);
+  color: var(--cta-ink);
+  border-color: var(--edge);
+}
+.pw-tile,
+.pw-word {
+  border-width: 2.5px;
+  border-radius: 14px;
+  min-height: 46px;
+}
+
+/* Sheets (help, „O hre“, „Pre učiteľov“, completion, legal): paper with the eyebrow and a big title. */
+html[data-surface='help'] .folder,
+html[data-surface='about'] .folder,
+html[data-surface='teacher'] .folder,
+html[data-surface='completion'] .folder {
+  max-width: 50rem;
+  padding: clamp(20px, 4.5vw, 40px);
+}
+html[data-surface='help'] .hud,
+html[data-surface='about'] .hud,
+html[data-surface='teacher'] .hud,
+html[data-surface='completion'] .hud,
+html[data-surface='help'] .foot,
+html[data-surface='about'] .foot,
+html[data-surface='teacher'] .foot,
+html[data-surface='completion'] .foot {
+  max-width: 50rem;
+}
+html[data-surface='help'] .folder .stamp:first-child,
+html[data-surface='about'] .folder .stamp:first-child,
+html[data-surface='teacher'] .folder .stamp:first-child {
+  font-family: 'Baloo 2', var(--f-body);
+  font-size: clamp(1.6rem, 3.4vw, 2.2rem);
+  line-height: 1.1;
+}
+.help-entry {
+  border-radius: 18px;
+  border: 2px solid var(--line);
+}
+.help-entry .phone {
+  font-family: 'Baloo 2', var(--f-body);
+}
+.badge-card {
+  border-radius: 20px;
+}
+
+/* Board (projector): the same look, one column, no tilt, type as before. */
+html[data-board] .evidence,
+html[data-board] .beat-body > .phone-frame {
+  transform: none;
+}
+
+/* Forced colours (Windows contrast themes): borders where fills carried the shape. */
+@media (forced-colors: active) {
+  .evidence .tap,
+  .choice,
+  .btn,
+  .track-card,
+  .case-card,
+  .found-card {
+    border: 2px solid CanvasText;
+  }
+  .evidence .tap.hit {
+    border-width: 4px;
+  }
+  .scene-art,
+  .start-art {
+    display: none;
+  }
+}
