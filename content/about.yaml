@@ -36,6 +36,8 @@ sections:
   - id: pripomienky
     heading: "Pre dospelých: pripomienky a chyby"
     text:
+      - Vo webovej verzii hry nájdu učitelia na úvodnej obrazovke tlačidlo „Pre učiteľov“.
+      - Odkaz alebo QR kód odtiaľ otvorí vybranú hodinu alebo prípad na ktoromkoľvek zariadení. Uložený postup sa tým nezmení.
       - Pripomienky zbierame cez učiteľov a rodičov, nie priamo od detí. Môžu sa týkať celej hry alebo jedného prípadu či dielu na ktorejkoľvek trase.
       - Učiteľ alebo rodič môže pripomienku alebo chybu zapísať na tejto adrese.
       - Bez účtu GitHub môže učiteľ poslať pripomienku koordinátorovi pilotu od VALIDION.

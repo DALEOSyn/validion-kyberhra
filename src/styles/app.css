@@ -1777,3 +1777,70 @@ a.btn {
   border-radius: var(--radius);
   padding: 8px 12px 8px 2em;
 }
+
+/* „Pre učiteľov“ (Roman, 2026-12-19): on the start screen a quieter button in the free fourth place of the track grid,
+   not a fourth track card (no card surface, no shadow, a dashed outline); then the teacher screen. */
+.teacher-slot {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 6px;
+  padding: 12px 16px;
+  border: 2px dashed var(--paper-line);
+  border-radius: var(--radius);
+}
+.teacher-pick {
+  border: none;
+  padding: 0;
+  margin: 0 0 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.teacher-pick legend {
+  font-weight: 800;
+  padding: 0;
+  margin-bottom: 4px;
+}
+.teacher-pick > label:not(.comment-field) {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  cursor: pointer;
+}
+.teacher-item {
+  margin: 4px 0 0 28px;
+}
+.teacher input[data-lesson-link] {
+  font: inherit;
+  font-weight: 400;
+  color: var(--ink);
+  background: var(--paper);
+  border: 2px solid var(--muted);
+  border-radius: 8px;
+  padding: 8px 10px;
+  min-height: 44px;
+  width: 100%;
+  max-width: 40rem;
+}
+.qr-box {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 8px 0 16px;
+}
+/* Black on white whatever the theme, with the quiet zone drawn in the SVG, so every phone camera reads it. */
+.qr {
+  width: min(18rem, 100%);
+  height: auto;
+  background: #ffffff;
+  border-radius: 4px;
+}
+@media (forced-colors: active) {
+  .qr {
+    forced-color-adjust: none;
+  }
+}

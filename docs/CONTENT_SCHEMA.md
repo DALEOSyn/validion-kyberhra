@@ -64,6 +64,12 @@ tracks:
         # kind: person | dog | unknown ; hair_style: short | long | bun | none ; band: optional headband colour
     cases:                     # order = case numbers; next case unlocks when the previous one is closed
       - j1-drak-zadarmo
+    school:                    # optional: the teacher screen and lesson links (§15)
+      link: stopa              # the track's name in `#hodina=stopa-2`, lowercase letters only, unique
+      grades: 5. a 6. ročník   # from docs/ucitel/PLAN-*.md; no curriculum claim
+      lessons:                 # each 45-minute lesson; together every case once, in track order
+        - [j1-drak-zadarmo, j2-kod-pre-kamarata]
+        - [j3-zamok-na-ucte, j4-kriciaca-obrazovka]
     completion:                # required: the end of the track (§3a)
       stamp: Kancelária STOPA · Všetky prípady uzavreté
       badge: Odznak STOPA
@@ -555,3 +561,42 @@ Leaving an episode asks first („Odísť z dielu?“) once a scored beat is don
 Red-line linter: every value of an episode file is teaching text, so the exclamation-mark rule applies to all of it
 (`fileRules`). The gender rule applies too: Kubo and his family speak about themselves in their own gender, but option
 texts (the player's moves, in the first person) and lines *to* Kubo are written without gendered forms.
+
+## 15. Lesson links and „Pre učiteľov“ (Roman, 2026-12-19)
+
+A teacher can open a lesson or one case on any device, also in a clean browser. Routes are hash routes, so they work
+offline (the service worker serves the same page for every hash) and on any static host:
+
+| Link | Opens |
+| --- | --- |
+| `#hodina=<school.link>-<n>` | lesson *n* of a track, e.g. `#hodina=stopa-2` (J3 and J4), `#hodina=ozvena-1`, `#hodina=telefon-2` |
+| `#pripad=<code>` | one case, by the part of its id before the first dash, e.g. `#pripad=j3` |
+| `#diel=<code>` | one episode of „Môj prvý telefón“, e.g. `#diel=d2` |
+
+Code: `src/engine/lesson.ts` (pure, tests in `tests/unit/lesson.test.ts`), e2e in `tests/e2e/lesson.spec.ts`.
+
+- **Nothing else is read from the address** (Red Line 7): no class, school, teacher, pupil or session parameter, no
+  query string. Anything else (an unknown id, an extra `&…`) opens the start screen with one calm line, „Tento odkaz hra
+  nepozná. Vyber si trasu tu.“, and the hash is taken out of the address.
+- **For this page session only.** The link opens its first case at once and unlocks the lesson's cases in memory. It
+  never writes progress: earlier cases are not marked closed, and the stored progress from home stays as it was. Cases
+  played from the link are saved as usual (best stars, closed, plays). Opening a link writes nothing at all.
+- **Finale of lesson 2.** When the link's lesson holds the track's last case and every case of the lesson is closed on
+  this device, the completion screen is offered after the arc scene for that session, so the second lesson ends with the
+  finale in a clean browser. The persistent badge state (the badge line on the track screen, the start card counts)
+  still counts only real closes: it shows only where all four are closed. Nothing is stored for the lesson.
+- **Same answer order for the class.** A case of the link uses the first-play answer order (plays 0) on its first play
+  in the session, even on a school computer where earlier classes played it. „Hrať znova“ then changes the order as usual.
+- **Back:** from the linked case to its track, then to the start screen, then out of the game. A new link pasted into an
+  open game opens like a fresh one.
+- **„Pre učiteľov“** on the start screen (the free place next to the track cards, a quieter dashed button, not a track
+  card; not in the store build, whose address is not the game's public one) opens the parental gate, then the teacher
+  screen: track with its grades, „1. hodina“ / „2. hodina“ / „Jeden prípad“ (or „Jeden diel“), the link as text,
+  „Spustiť teraz“, „Kopírovať odkaz pre triedu“ and „Zobraziť QR kód“. The gate is a speed bump, not a lock: a pupil
+  can also edit the address and open any case. Unlocking paces the story; it is not a lock.
+- **QR code** (Red Line 3): made in the browser by `uqr` (MIT, no dependencies, loaded on demand as its own chunk of
+  about 4 kB gzip), drawn as SVG. It encodes only `location.origin + location.pathname` and the route's hash, and is
+  drawn only after `isOwnLessonUrl` accepts that text. No QR web service, no network. The screen asks the teacher to say
+  that the code comes from the teacher, because the game teaches not to scan unknown codes.
+- In-game texts never name a school system product; they say „do školského systému“.
+

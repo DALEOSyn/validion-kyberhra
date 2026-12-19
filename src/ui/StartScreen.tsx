@@ -1,3 +1,4 @@
+import type { Ref } from 'preact';
 import type { Track, TrackId } from '../content/schema.ts';
 import type { Progress } from '../engine/progress.ts';
 
@@ -6,13 +7,38 @@ import type { Progress } from '../engine/progress.ts';
  * theme tokens (data-theme), so the teen card looks like Ozvena and not like part of the junior club. The home
  * track comes first in content/tracks.yaml and carries a `start_here` pill (design review P0-3).
  */
-export function StartScreen({ title, tracks, progress, onPick, pilot = null }: { title: string; tracks: Track[]; progress: Progress; onPick: (id: TrackId) => void; pilot?: string | null }) {
+export function StartScreen({
+  title,
+  tracks,
+  progress,
+  onPick,
+  pilot = null,
+  onTeacher,
+  teacherRef,
+  unknownLink = false,
+}: {
+  title: string;
+  tracks: Track[];
+  progress: Progress;
+  onPick: (id: TrackId) => void;
+  pilot?: string | null;
+  /** Opens „Pre učiteľov“ (behind the parental gate); left out in the store build. */
+  onTeacher?: (() => void) | undefined;
+  teacherRef?: Ref<HTMLButtonElement>;
+  /** The page was opened with a lesson link the game does not know: one calm line, then the usual start screen. */
+  unknownLink?: boolean;
+}) {
   return (
     <section class="screen">
       {/* An eyebrow line, not a heading: the h1 comes first in the outline (QA F18). */}
       <p class="stamp">{title}</p>
       <h1 class="logo">Vyber si trasu</h1>
       <p class="note">Na internete sa skrývajú falošné ponuky, ukradnuté účty a nastražené odkazy. Vyber si trasu.</p>
+      {unknownLink && (
+        <p class="muted" data-testid="unknown-link">
+          Tento odkaz hra nepozná. Vyber si trasu tu.
+        </p>
+      )}
       <div class="tracks">
         {tracks.map((t) => {
           const closed = t.cases.filter((id) => progress.cases[id]?.closed).length;
@@ -35,6 +61,15 @@ export function StartScreen({ title, tracks, progress, onPick, pilot = null }: {
             </button>
           );
         })}
+        {/* The free fourth place next to the tracks: a quieter button, not a track card (design review 2026-12-17). */}
+        {onTeacher && (
+          <div class="teacher-slot">
+            <button type="button" class="btn alt" ref={teacherRef} data-teacher-open onClick={onTeacher}>
+              Pre učiteľov
+            </button>
+            <span class="small muted">Odkaz alebo QR kód na hodinu</span>
+          </div>
+        )}
       </div>
       <p class="muted small">
         Hra o tebe nič neodosiela. Postup sa ukladá len v tomto prehliadači.

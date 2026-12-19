@@ -77,6 +77,13 @@ tracks:
       - d2-krystaly-zadarmo
       - d3-nezname-cislo
       - d4-babka
+    # Teacher screen and lesson links (Roman, 2026-12-19; docs/CONTENT_SCHEMA.md §15): lessons as in docs/ucitel/PLAN-TELEFON.md.
+    school:
+      link: telefon
+      grades: 4. a 5. ročník
+      lessons:
+        - [d1-zamok, d2-krystaly-zadarmo]
+        - [d3-nezname-cislo, d4-babka]
   - id: junior
     title: Kancelária STOPA
     tagline: Detektívny klub · Lipovec
@@ -135,6 +142,13 @@ tracks:
       - j2-kod-pre-kamarata
       - j3-zamok-na-ucte
       - j4-kriciaca-obrazovka
+    # Lessons as in docs/ucitel/PLAN-STOPA.md.
+    school:
+      link: stopa
+      grades: 5. a 6. ročník
+      lessons:
+        - [j1-drak-zadarmo, j2-kod-pre-kamarata]
+        - [j3-zamok-na-ucte, j4-kriciaca-obrazovka]
 
   - id: teen
     title: Ozvena
@@ -197,3 +211,10 @@ tracks:
       - t2-cheat-zadarmo
       - t3-bez-signalu
       - t4-nove-cislo
+    # Lessons as in docs/ucitel/PLAN-OZVENA.md.
+    school:
+      link: ozvena
+      grades: 7. až 9. ročník
+      lessons:
+        - [t1-lahka-brigada, t2-cheat-zadarmo]
+        - [t3-bez-signalu, t4-nove-cislo]

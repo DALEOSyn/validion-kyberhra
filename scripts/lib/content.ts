@@ -9,6 +9,7 @@ import { aboutLines } from '../../src/content/about.ts';
 import { PILOT } from '../../src/config.ts';
 import { CASE_OPTIONS } from '../../src/feedback/comment.ts';
 import { PLACEHOLDER_RE } from '../../src/content/legal.ts';
+import { schoolIssues } from '../../src/engine/lesson.ts';
 import { strings } from './redline.ts';
 import type { z } from 'zod';
 import {
@@ -401,6 +402,7 @@ export function loadContent(root: string, pilot: boolean = PILOT): LoadResult {
   const tracks = tracksFile?.tracks ?? [];
   if (new Set(tracks.map((t) => t.id)).size !== tracks.length) errors.push('tracks.yaml: track ids must be unique');
   for (const t of tracks) errors.push(...trackIssues(t));
+  errors.push(...schoolIssues(tracks));
 
   const cases: Record<string, Case> = {};
   const casesDir = join(root, 'cases');

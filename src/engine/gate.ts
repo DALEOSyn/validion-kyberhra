@@ -59,10 +59,12 @@ export function gateCorrect(t: GateTask, input: string): boolean {
   return gateAnswer(t, input) === 'right';
 }
 
-/** The texts of the gate (store builds only). Formal vy to the adult, ty in the child note; calm, no exclamation marks. */
+/** The texts of the gate (the e-mail in store builds; „Pre učiteľov“ in every build). Formal vy to the adult, ty in the child note; calm, no exclamation marks. */
 export const GATE_TEXTS = {
   title: 'Otázka pre dospelého',
   intro: 'Tento krok otvorí e-mail mimo hry. Najprv ho potvrdí dospelý.',
+  /** The intro before „Pre učiteľov“ (every build, Roman 2026-12-19). */
+  teacherIntro: 'Táto časť je pre učiteľov. Najprv ju potvrdí dospelý.',
   childNote: 'Toto je krok pre dospelého. Požiadaj o pomoc dospelého, ktorému dôveruješ, alebo zvoľ „Zrušiť“ a hraj ďalej. Pomoc nájdeš vždy v časti „Kde nájsť pomoc“.',
   label: 'Výsledok číslom',
   confirm: 'Pokračovať',

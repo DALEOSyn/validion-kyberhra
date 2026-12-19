@@ -11,6 +11,8 @@ interface Props {
   cases: Record<string, TrackItem>;
   progress: Progress;
   onOpen: (caseId: string) => void;
+  /** Whether a case opens: by the saved progress, or by this session's lesson link (src/engine/lesson.ts). Default: progress only. */
+  canOpen?: (caseId: string) => boolean;
   /** Opens the completion screen (shown only when every case is closed). */
   onCompletion: () => void;
   onReset: () => void;
@@ -89,7 +91,7 @@ function PhonePanel({ track, items, progress, onWallpaper }: { track: Track; ite
   );
 }
 
-export function TrackScreen({ track, cases, progress, onOpen, onCompletion, onReset, onBack, onWallpaper }: Props) {
+export function TrackScreen({ track, cases, progress, onOpen, canOpen, onCompletion, onReset, onBack, onWallpaper }: Props) {
   const [confirm, setConfirm] = useState(false);
   const [resetMsg, setResetMsg] = useState('');
   const resetBtn = useRef<HTMLButtonElement>(null);
@@ -133,7 +135,7 @@ export function TrackScreen({ track, cases, progress, onOpen, onCompletion, onRe
               </li>
             );
           }
-          const open = isUnlocked(progress, track, id);
+          const open = canOpen ? canOpen(id) : isUnlocked(progress, track, id);
           const cp = progress.cases[id];
           return (
             <li key={id}>

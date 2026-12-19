@@ -555,6 +555,13 @@ export interface CaseViewProps {
   onList: () => void;
   /** Opens the track's completion screen; offered after the arc scene once every case of the track is closed. */
   onComplete?: () => void;
+  /**
+   * Whether the completion screen is offered after the last case or episode. Default: every one is closed here. A
+   * lesson link (src/engine/lesson.ts `completionOpen`) also offers it after the second lesson in a clean browser.
+   */
+  complete?: boolean;
+  /** Overrides the finished-play count that seeds the answer order: 0 on a lesson link's first play (same order for the class). */
+  orderPlays?: number | undefined;
   /** Set while rendering: true when leaving now would lose an unfinished run (QA F7). */
   busyRef?: { current: boolean };
 }
@@ -569,7 +576,7 @@ export function CaseView(props: CaseViewProps) {
   const [debriefPage, setDebriefPage] = useState(0);
   // Answer order (plan package 1): seeded by the case id, the step and the finished plays counted when the case opened,
   // so it stays the same for this whole play (the debrief raises the count only for the next one).
-  const [plays] = useState(() => timesPlayed(props.progress, c.id));
+  const [plays] = useState(() => props.orderPlays ?? timesPlayed(props.progress, c.id));
   const { firstSlots } = props;
   const order = useMemo(() => {
     const first = (step: string) => firstSlots?.get(slotKey(c.id, step));
@@ -583,7 +590,7 @@ export function CaseView(props: CaseViewProps) {
   // Offered only on the track's last case, once every case is closed (GDD §7): replaying an earlier case of a
   // completed track ends as usual.
   const isLast = track.cases[track.cases.length - 1] === c.id;
-  const onComplete = props.onComplete && isLast && isTrackComplete(props.progress, track) ? props.onComplete : undefined;
+  const onComplete = props.onComplete && isLast && (props.complete ?? isTrackComplete(props.progress, track)) ? props.onComplete : undefined;
   if (busyRef) busyRef.current = inProgress(stage);
   useEffect(
     () => () => {
