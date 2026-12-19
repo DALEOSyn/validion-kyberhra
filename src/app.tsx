@@ -147,8 +147,11 @@ export function App() {
   useEffect(() => settleEntry(link.route), [link]);
   // Back on the start screen (QA minor 2): the lesson link leaves the address, so a reload opens the start screen.
   // While the projector gate asks, the start screen keeps the #tabula hash, so a reload asks again.
+  // Effects run after paint, so a new link may have arrived in between (typed, pasted or opened again): drop only the hash
+  // this render saw, and only on the game's own entry. hashchange opens the new link.
+  const renderHash = typeof location === 'undefined' ? '' : location.hash;
   useEffect(() => {
-    if (screen.name === 'start' && location.hash && !boardGate) dropHash();
+    if (screen.name === 'start' && location.hash && location.hash === renderHash && !boardGate && ownEntry(history.state)) dropHash();
   }, [screen, boardGate]);
   useEffect(() => {
     if (board) document.documentElement.dataset['board'] = '';
