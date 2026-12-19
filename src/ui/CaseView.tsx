@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import type { Case, CastMember, Decision, DialogueLine, Option, Recall, Track } from '../content/schema.ts';
-import { clueIds, displayOrder, emptyLockUp, firstStage, inProgress, nextAllowed, nextStage, shuffledOrder, slotKey, stagesFor, tapLockUp, type Stage } from '../engine/flow.ts';
+import { clueIds, displayOrder, emptyLockUp, firstStage, inProgress, nextAllowed, nextStage, progressAt, shuffledOrder, slotKey, tapLockUp, type Stage } from '../engine/flow.ts';
 import { bestOptionId, computeStars, decoyNote, emptyRun, maxDecoysFor, maxStars, rankFor, ruleMet, ruleLabel, scanStarHint, type CaseRun } from '../engine/scoring.ts';
 import { isTrackComplete, recordCase, timesPlayed, trackStars, type Progress } from '../engine/progress.ts';
 import { Avatar } from './Avatar.tsx';
@@ -822,23 +822,24 @@ export function CaseView(props: CaseViewProps) {
   }
 }
 
-/** Steps of the case shown on the step bar: a result belongs to its question; recall, debrief and the arc scene have their own look. */
-const RESULT_OF: Partial<Record<Stage, Stage>> = { 'decision-result': 'decision', 'verify-result': 'verify' };
-
 /**
- * The step bar above a case (UI refresh 2026-12-19): one segment per step from the intro to the debrief, the current
- * one ringed. Presentation only; the flow comes from `stagesFor`. Not shown on the recall, debrief and arc scene,
- * which have their own progress.
+ * The step bar above a case (UI refresh 2026-12-19): one segment per step from the intro to the debrief, which is the
+ * last, lit segment; the current one is ringed, with a small „Krok n z m“ beside it. Presentation only; the steps come
+ * from `progressAt`. Not shown on the recall and the arc scene, which come before and after the case.
  */
 function CaseProgress({ c, stage }: { c: Case; stage: Stage }) {
-  if (stage === 'recall' || stage === 'debrief' || stage === 'arc-scene') return null;
-  const steps = stagesFor(c).filter((s) => s !== 'recall' && s !== 'arc-scene' && !RESULT_OF[s]);
-  const at = steps.indexOf(RESULT_OF[stage] ?? stage);
+  const p = progressAt(c, stage);
+  if (!p) return null;
   return (
-    <div class="case-progress" role="img" aria-label={`Krok ${at + 1} z ${steps.length}`}>
-      {steps.map((s, i) => (
-        <span key={s} class={i < at ? 'done' : i === at ? 'now' : ''} />
-      ))}
+    <div class="case-progress" data-testid="case-progress">
+      <span class="bar" aria-hidden="true">
+        {Array.from({ length: p.of }, (_, i) => (
+          <span key={i} class={i + 1 < p.at ? 'done' : i + 1 === p.at ? 'now' : ''} />
+        ))}
+      </span>
+      <span class="step-label">
+        Krok {p.at} z {p.of}
+      </span>
     </div>
   );
 }

@@ -261,6 +261,30 @@ test('keyboard focus on evidence is never hidden under the scan bar (QA F16, WCA
   }
 });
 
+test('scrolled to the end, the whole evidence of every case shows above the sticky clue tray (psych review 2026-12-19)', async ({ page }) => {
+  const cases = Object.values(loaded.content?.cases ?? {});
+  expect(cases.length).toBeGreaterThan(0);
+  for (const size of [{ width: 390, height: 844 }, { width: 360, height: 740 }, { width: 640, height: 400 }]) {
+    await page.setViewportSize(size);
+    for (const c of cases) {
+      await page.goto(`./#pripad=${c.id.split('-')[0]}`);
+      if (c.recall) {
+        await page.locator('[data-recall]').first().click();
+        await page.getByRole('button', { name: c.recall.button, exact: true }).click();
+      }
+      await page.getByRole('button', { name: c.intro.button, exact: true }).click();
+      await expect(page.locator('.scan-bar')).toBeVisible();
+      await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+      const box = await page.evaluate(() => {
+        const evs = [...document.querySelectorAll('.evidence')];
+        const bar = document.querySelector('.scan-bar')!.getBoundingClientRect();
+        return { bottom: evs[evs.length - 1]!.getBoundingClientRect().bottom, barTop: bar.top };
+      });
+      expect(box.bottom, `${c.id} at ${size.width}×${size.height}`).toBeLessThanOrEqual(box.barTop);
+    }
+  }
+});
+
 test('leaving a case mid-play asks first, with the Úvod button and with browser Back (QA F7)', async ({ page }) => {
   await page.goto('./');
   await page.locator('[data-track="junior"]').click();

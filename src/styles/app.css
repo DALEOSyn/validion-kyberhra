@@ -673,30 +673,41 @@ p.stamp,
   display: block;
 }
 
-/* The step bar of a case (CaseView): one segment per step, done / now / next, named by aria-label. */
+/* The step bar of a case (CaseView): one segment per step, done / now / next, with a small „Krok n z m“ beside it. */
 .case-progress {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 18px;
+}
+.case-progress .bar {
+  flex: 1 1 auto;
   display: flex;
   align-items: center;
   height: 10px;
   gap: 6px;
-  margin: 0 0 18px;
-  padding: 0;
-  list-style: none;
 }
-.case-progress span {
+.case-progress .bar span {
   flex: 1 1 0;
   height: 6px;
   border-radius: 3px;
   background: var(--paper-line);
 }
-.case-progress span.done {
+.case-progress .bar span.done {
   background: var(--accent);
 }
-.case-progress span.now {
+.case-progress .bar span.now {
   height: 10px;
   border-radius: 5px;
   background: var(--accent);
   box-shadow: 0 0 0 3px var(--accent-soft);
+}
+.case-progress .step-label {
+  flex: none;
+  font-size: 0.85rem;
+  line-height: 1;
+  color: var(--muted);
+  white-space: nowrap;
 }
 
 /* choices + results */
@@ -1388,7 +1399,7 @@ a.btn {
   .tap,
   .tt-btns button,
   .pw-tile,
-  .case-progress span,
+  .case-progress .bar span,
   .dots li {
     transition: transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease), border-color var(--dur) var(--ease), background-color var(--dur) var(--ease);
   }
