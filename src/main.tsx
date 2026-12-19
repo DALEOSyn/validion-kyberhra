@@ -2,6 +2,7 @@ import { render } from 'preact';
 import './styles/fonts.css';
 import './styles/tokens.css';
 import './styles/app.css';
+import './styles/stage.css';
 import { App } from './app.tsx';
 
 const root = document.getElementById('app');

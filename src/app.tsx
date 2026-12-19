@@ -155,6 +155,13 @@ export function App() {
     else delete document.documentElement.dataset['board'];
   }, [board]);
 
+  // Presentation only („Spis“, docs/UI_SPEC.md): which surface is showing, so the stylesheet can lay the start screen out
+  // as a hero, a case as a desk, and help, „O hre“ or „Pre učiteľov“ as a paper sheet.
+  const surface = helpOpen ? 'help' : aboutOpen ? 'about' : screen.name;
+  useEffect(() => {
+    document.documentElement.dataset['screen'] = surface;
+  }, [surface]);
+
   useEffect(() => {
     document.documentElement.dataset['theme'] = theme;
     document.title = track ? `${track.title} · ${START_TITLE}` : START_TITLE;

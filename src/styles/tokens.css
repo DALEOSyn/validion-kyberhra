@@ -228,3 +228,124 @@
   --radius-lg: 26px;
   color-scheme: light;
 }
+
+/*
+ * „Spis“ (Roman, 2026-12-19: direction C, cinematic detective, with B's interaction rules). Each track is a place:
+ * junior a honey-wood desk under a warm lamp (friendly, daylight office behind it), telefon an evening-blue living
+ * room with a lamp (cosy), teen the night studio (the darkest, still calm). Tokens:
+ *   --stage-base / --stage-bg   the page: a solid fallback colour and the desk or room drawn in CSS gradients
+ *   --scene-wash                the tint over the track's key art behind intro, decision and result screens
+ *   --hero-*                    the start screen hero of the selected track (base colour under the copy, text colours)
+ *   --glass / --glass-solid     chrome on the stage (top bar, step bar, clue tray): translucent with blur where
+ *                               supported and wanted, else the solid colour (no-blur fallback)
+ *   --cta-* / --edge            B's chunky buttons: fill, label and the hard bottom edge
+ *   --found-*                   a found clue (sun yellow fill and a tick: shape and colour, never colour alone)
+ * Text never sits on the stage directly: it sits on paper (--sheet), on glass or on the hero base, so the contrast
+ * pairs in docs/UI_SPEC.md §Spis hold whatever the art behind does.
+ */
+:root,
+[data-theme='junior'] {
+  --stage-base: #8a5c33;
+  --stage-bg: radial-gradient(60% 70% at 42% 38%, rgba(255, 222, 160, 0.46), rgba(255, 222, 160, 0) 70%),
+    radial-gradient(130% 120% at 50% 50%, rgba(0, 0, 0, 0) 52%, rgba(40, 22, 8, 0.38)),
+    repeating-linear-gradient(92deg, rgba(255, 255, 255, 0.04) 0 3px, rgba(0, 0, 0, 0.03) 3px 9px, rgba(255, 255, 255, 0) 9px 23px),
+    repeating-linear-gradient(91deg, rgba(0, 0, 0, 0.06) 0 1px, transparent 1px 61px), linear-gradient(180deg, #a87644, #84562f);
+  --scene-wash: linear-gradient(180deg, rgba(255, 247, 232, 0.74), rgba(250, 236, 212, 0.9));
+  --hero-base: #fbf2e3;
+  --hero-ink: #1f2330;
+  --hero-muted: #3f4452;
+  --hero-kick: #1b5d57;
+  --glass: rgba(46, 30, 15, 0.6);
+  --glass-solid: #47301a;
+  --glass-ink: #ffffff;
+  --glass-line: rgba(255, 255, 255, 0.26);
+  --cta-bg: #ffd84a;
+  --cta-ink: #1f2330;
+  --edge: #1f2330;
+  --found-bg: #ffd84a;
+  --found-ink: #1f2330;
+  --pin: #c0392b;
+  --tape: rgba(255, 238, 186, 0.8);
+  --stage-focus: #ffd84a;
+  --paper-focus: #2d3f55;
+  --alt-edge: #1f2330;
+  --paper-tilt: 1;
+}
+[data-theme='teen'] {
+  --stage-base: #111418;
+  --stage-bg: radial-gradient(55% 65% at 40% 36%, rgba(240, 192, 96, 0.13), rgba(240, 192, 96, 0) 70%),
+    radial-gradient(120% 110% at 50% 50%, rgba(0, 0, 0, 0) 50%, rgba(0, 0, 0, 0.5)),
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.018) 0 1px, transparent 1px 48px),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.018) 0 1px, transparent 1px 48px), linear-gradient(180deg, #1a1e24, #0f1215);
+  --scene-wash: linear-gradient(90deg, rgba(11, 13, 16, 0.78), rgba(11, 13, 16, 0.9) 45%, rgba(11, 13, 16, 0.94)),
+    radial-gradient(40% 50% at 22% 45%, rgba(240, 192, 96, 0.18), transparent);
+  --hero-base: #0b0d10;
+  --hero-ink: #ffffff;
+  --hero-muted: #d5dae1;
+  --hero-kick: #f0c060;
+  --glass: rgba(28, 32, 38, 0.72);
+  --glass-solid: #1f242b;
+  --glass-ink: #ffffff;
+  --glass-line: rgba(255, 255, 255, 0.2);
+  --cta-bg: #f0c060;
+  --cta-ink: #111111;
+  --edge: #6b4f1d;
+  --found-bg: #f0c060;
+  --found-ink: #111111;
+  --pin: #e0533f;
+  --tape: rgba(240, 192, 96, 0.35);
+  --stage-focus: #f0c060;
+  --paper-focus: #f0c060;
+  --alt-edge: #8a94a2;
+  --paper-tilt: 0;
+}
+[data-theme='telefon'] {
+  --stage-base: #284a71;
+  --stage-bg: radial-gradient(55% 60% at 78% 88%, rgba(253, 222, 168, 0.4), rgba(253, 222, 168, 0) 70%),
+    radial-gradient(45% 50% at 20% 10%, rgba(159, 184, 207, 0.32), rgba(159, 184, 207, 0) 70%),
+    radial-gradient(130% 120% at 50% 50%, rgba(0, 0, 0, 0) 55%, rgba(10, 25, 45, 0.35)),
+    repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.025) 0 2px, transparent 2px 14px),
+    repeating-linear-gradient(-45deg, rgba(0, 0, 0, 0.03) 0 2px, transparent 2px 14px), linear-gradient(180deg, #34608f, #24446b);
+  --scene-wash: linear-gradient(180deg, rgba(24, 48, 80, 0.6), rgba(24, 48, 80, 0.82)),
+    radial-gradient(50% 50% at 80% 85%, rgba(253, 222, 168, 0.25), transparent);
+  --hero-base: #1d3a5c;
+  --hero-ink: #ffffff;
+  --hero-muted: #e3ebf4;
+  --hero-kick: #fde9c8;
+  --glass: rgba(16, 36, 62, 0.62);
+  --glass-solid: #183252;
+  --glass-ink: #ffffff;
+  --glass-line: rgba(255, 255, 255, 0.26);
+  --cta-bg: #f2b65c;
+  --cta-ink: #1f2330;
+  --edge: #1c3f61;
+  --found-bg: #ffd84a;
+  --found-ink: #1f2330;
+  --pin: #c0392b;
+  --tape: rgba(253, 233, 200, 0.85);
+  --stage-focus: #ffd84a;
+  --paper-focus: #1f2330;
+  --alt-edge: #1c3f61;
+  --paper-tilt: 1;
+}
+/* „Pre učiteľov“, help and „O hre“ from the start screen: a calm neutral room with one faint glow per track colour. */
+[data-theme='start'] {
+  --stage-base: #161b23;
+  --stage-bg: radial-gradient(40% 50% at 8% 0%, rgba(35, 113, 106, 0.32), transparent 70%),
+    radial-gradient(40% 50% at 95% 5%, rgba(240, 192, 96, 0.22), transparent 70%),
+    radial-gradient(50% 50% at 50% 110%, rgba(43, 93, 140, 0.35), transparent 70%), linear-gradient(180deg, #1b212b, #12161d);
+  --hero-base: #0b0d10;
+  --hero-ink: #ffffff;
+  --hero-muted: #d5dae1;
+  --hero-kick: #f0c060;
+  --glass: rgba(18, 20, 26, 0.62);
+  --glass-solid: #22272f;
+  --glass-ink: #ffffff;
+  --glass-line: rgba(255, 255, 255, 0.24);
+  --cta-bg: #ffd84a;
+  --cta-ink: #1f2330;
+  --edge: #1f2330;
+  --stage-focus: #ffd84a;
+  --paper-focus: #1f2330;
+  --alt-edge: #1f2330;
+}
