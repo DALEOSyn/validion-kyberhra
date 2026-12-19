@@ -4,7 +4,7 @@
  * Spec, contrast pairs and fallbacks: docs/UI_SPEC.md §Spis. Colours come from tokens.css.
  *
  * Surfaces: the page is the track's stage (a desk or a room, CSS only). Text sits on paper (--sheet), on glass chrome
- * (--glass, solid --glass-solid without blur) or on the start hero's base colour. html[data-screen] says which screen
+ * (--glass, solid --glass-solid without blur) or on the start hero's base colour. html[data-surface] says which screen
  * shows (start, track, case, completion, teacher, help, about); html[data-stage] says which step of a case or episode.
  */
 
@@ -236,25 +236,25 @@ body {
 
 /* ---------- 2 · start screen: hero of the selected track, shelf of the three tracks ---------- */
 
-html[data-screen='start'] .hud,
-html[data-screen='start'] .folder,
-html[data-screen='start'] .foot {
+html[data-surface='start'] .hud,
+html[data-surface='start'] .folder,
+html[data-surface='start'] .foot {
   max-width: 1240px;
 }
-html[data-screen='start'] .hud {
+html[data-surface='start'] .hud {
   justify-content: flex-end;
   position: relative;
   z-index: 2;
 }
 /* The folder is no sheet here, and not the art's containing block: the art covers the whole page (.wrap). */
-html[data-screen='start'] .folder {
+html[data-surface='start'] .folder {
   position: static;
   background: none;
   box-shadow: none;
   border-radius: 0;
   padding: 0;
 }
-html[data-screen='start'] .pin {
+html[data-surface='start'] .pin {
   display: none;
 }
 .start-art {
@@ -696,4 +696,995 @@ section.screen.start {
     right: 6px;
     background-size: 14px;
   }
+}
+
+/* ---------- 3 · track screen and case flow: the room, the desk, the evidence on it ---------- */
+
+html[data-surface='track'] .hud,
+html[data-surface='track'] .folder,
+html[data-surface='track'] .foot,
+html[data-surface='case'] .hud,
+html[data-surface='case'] .folder,
+html[data-surface='case'] .foot {
+  max-width: 1240px;
+}
+/* No sheet: the screen's own cards and panels sit on the stage. */
+html[data-surface='track'] .folder,
+html[data-surface='case'] .folder {
+  background: none;
+  box-shadow: none;
+  border-radius: 0;
+  padding: 0;
+  --pad: 0px;
+  --focus: var(--stage-focus);
+}
+html[data-surface='track'] .pin,
+html[data-surface='case'] .pin {
+  display: none;
+}
+
+/* Track screen: the room as a banner, then the case files. */
+.track-hero {
+  position: relative;
+  overflow: hidden;
+  border-radius: 26px;
+  background: var(--hero-base);
+  color: var(--hero-ink);
+  min-height: 300px;
+  box-shadow: 0 30px 60px -24px rgba(0, 0, 0, 0.6);
+  --focus: var(--stage-focus);
+}
+[data-theme='junior'] .track-hero {
+  --focus: #1f2330;
+}
+.track-hero-art {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  width: 62%;
+}
+.track-hero-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 40%;
+  display: block;
+}
+.track-hero-art::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, var(--hero-base) 0, color-mix(in srgb, var(--hero-base) 75%, transparent) 22%, transparent 60%);
+}
+.track-hero-copy {
+  position: relative;
+  max-width: 34rem;
+  padding: clamp(22px, 4vw, 40px);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.track-hero .stamp {
+  color: var(--hero-kick);
+}
+.track-hero .logo {
+  font-family: 'Baloo 2', var(--f-body);
+  font-size: clamp(2.3rem, 4.6vw, 3.8rem);
+  line-height: 0.98;
+  letter-spacing: -0.025em;
+  color: var(--hero-ink);
+}
+.track-hero .note {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: var(--hero-ink);
+  font-weight: 600;
+}
+.track-hero .rank {
+  align-self: flex-start;
+  font-size: 0.85rem;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1.5px solid color-mix(in srgb, var(--hero-ink) 35%, transparent);
+  background: color-mix(in srgb, var(--hero-base) 70%, transparent);
+}
+.track-screen > .cases {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr));
+  gap: 18px;
+}
+.track-screen .case-card {
+  min-height: 132px;
+  height: 100%;
+  padding: 18px 20px 16px 82px;
+  border: 2.5px solid var(--alt-edge);
+  border-radius: 20px;
+  background: var(--sheet);
+  box-shadow: 0 5px 0 var(--alt-edge), 0 18px 30px -18px rgba(0, 0, 0, 0.6);
+  gap: 6px;
+  --focus: var(--paper-focus);
+}
+.track-screen .case-card::before {
+  display: none;
+}
+.track-screen .case-card .num {
+  position: absolute;
+  left: 18px;
+  top: 18px;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  font-family: 'Baloo 2', var(--f-body);
+  font-weight: 800;
+  font-size: 1.4rem;
+  line-height: 1;
+  background: var(--cta-bg);
+  color: var(--cta-ink);
+  border: 2px solid var(--edge);
+}
+.track-screen .case-card:not(.locked):active {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 var(--alt-edge);
+}
+@media (hover: hover) {
+  .track-screen .case-card:not(.locked):hover {
+    border-color: var(--edge);
+    box-shadow: 0 5px 0 var(--edge), 0 0 0 3px var(--cta-bg), 0 18px 30px -18px rgba(0, 0, 0, 0.6);
+  }
+}
+.track-screen .case-card.locked {
+  background: var(--paper-2);
+  border-style: dashed;
+  border-color: var(--dashed);
+  box-shadow: none;
+}
+.track-screen .case-card.locked .num {
+  background: transparent;
+  color: var(--muted);
+  border: 2px dashed var(--dashed);
+}
+[data-theme='teen'] .track-screen .case-card.locked {
+  background: #1c2026;
+}
+.track-screen .track-done,
+.track-screen .phone-panel {
+  background: var(--sheet);
+  border-radius: 22px;
+  padding: 18px 20px;
+  box-shadow: 0 18px 36px -20px rgba(0, 0, 0, 0.6);
+  --focus: var(--paper-focus);
+}
+.track-tools {
+  align-self: flex-start;
+  background: var(--glass-solid);
+  color: var(--glass-ink);
+  border: 1px solid var(--glass-line);
+  border-radius: 22px;
+  padding: 12px;
+}
+.track-screen .reset-msg:not(:empty) {
+  align-self: flex-start;
+  background: var(--glass-solid);
+  color: var(--glass-ink);
+  border-radius: 12px;
+  padding: 6px 12px;
+}
+@media (max-width: 760px) {
+  .track-hero-art {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 190px;
+  }
+  .track-hero-art::after {
+    background: linear-gradient(0deg, var(--hero-base) 0, transparent 60%);
+  }
+  .track-hero-copy {
+    padding-top: 0;
+    margin-top: -24px;
+  }
+}
+
+/* The case: the step bar as a glass pill with dots, like the C top bar. */
+.case-progress {
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto 18px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  gap: 14px;
+}
+.case-progress .bar {
+  flex: 0 1 auto;
+  gap: 7px;
+  height: 12px;
+}
+.case-progress .bar span {
+  flex: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.34);
+}
+.case-progress .bar span.done {
+  background: #ffffff;
+}
+.case-progress .bar span.now {
+  width: 30px;
+  height: 12px;
+  border-radius: 6px;
+  background: var(--stage-focus);
+  box-shadow: none;
+}
+.case-progress .step-label {
+  color: var(--glass-ink);
+  font-weight: 800;
+  font-size: 0.8rem;
+}
+
+/* The track's room behind intro, decision and result: key art, dimmed by the track's wash. Fixed and decorative. */
+.scene-art {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: var(--stage-base);
+  overflow: hidden;
+}
+.scene-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 40%;
+  display: block;
+}
+.scene-art::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--scene-wash);
+}
+[data-theme='telefon'] .scene-art::after {
+  background: linear-gradient(180deg, rgba(24, 48, 80, 0.7), rgba(24, 48, 80, 0.86)), radial-gradient(50% 50% at 80% 85%, rgba(253, 222, 168, 0.22), transparent);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .scene-art img {
+    animation: hero-in 0.4s ease-out;
+  }
+}
+
+/* One card per step (recall, result, trust-or-trap, lock-up, debrief, arc scene; episode beats): paper on the stage. */
+html[data-surface='case'] .folder > div > div > section.screen:not(.intro):not(.decide):not(.scan) {
+  background: var(--sheet);
+  color: var(--ink);
+  border-radius: 24px;
+  padding: clamp(18px, 4vw, 34px);
+  max-width: 46rem;
+  margin-inline: auto;
+  width: 100%;
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.06), 0 34px 64px -24px rgba(0, 0, 0, 0.65);
+  --focus: var(--paper-focus);
+  --pad: clamp(18px, 4vw, 34px);
+  position: relative;
+}
+/* a strip of tape on the junior and telefon cards */
+html[data-surface='case'][data-theme='junior'] .folder > div > div > section.screen:not(.intro):not(.decide):not(.scan)::before,
+html[data-surface='case'][data-theme='telefon'] .folder > div > div > section.screen:not(.intro):not(.decide):not(.scan)::before {
+  content: '';
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  width: 96px;
+  height: 24px;
+  margin-left: -48px;
+  background: var(--tape);
+  transform: rotate(-2deg);
+}
+
+/* Headings on the stage (intro, decision, evidence): a paper label, slightly turned on the warm tracks. */
+section.intro > .stamp,
+section.scan .stamp {
+  align-self: flex-start;
+  background: var(--sheet);
+  color: var(--ink);
+  padding: 8px 18px;
+  border-radius: 8px;
+  box-shadow: 0 12px 22px -12px rgba(0, 0, 0, 0.55);
+  transform: rotate(calc(var(--paper-tilt) * -1deg));
+  font-size: 1.15rem;
+}
+section.intro .skip-link {
+  background: var(--glass-solid);
+  color: var(--glass-ink);
+  border-radius: 999px;
+  padding: 10px 16px;
+  min-height: 44px;
+}
+
+/* Intro: each line a polaroid of the speaker and a paper note, alternating sides like a pinned board. */
+section.intro {
+  max-width: 54rem;
+  margin-inline: auto;
+}
+section.intro > .btn {
+  align-self: center;
+  min-width: 14rem;
+}
+.intro .chat,
+.arc-step .chat {
+  gap: 18px;
+}
+.intro .msg,
+.decide .msg {
+  align-items: center;
+}
+.intro .ava,
+.decide .ava {
+  flex: 0 0 auto;
+  width: 96px;
+  height: 112px;
+  border-radius: 4px;
+  padding: 6px 6px 18px;
+  background: #fbf8f1;
+  box-shadow: 0 14px 24px -10px rgba(0, 0, 0, 0.55);
+  overflow: hidden;
+  transform: rotate(-4deg);
+}
+.intro .msg:nth-child(even) .ava {
+  transform: rotate(4deg);
+}
+.intro .msg:nth-child(even) {
+  flex-direction: row-reverse;
+}
+.intro .ava img,
+.intro .ava svg,
+.decide .ava img,
+.decide .ava svg {
+  width: 84px;
+  height: 84px;
+  display: block;
+  background: var(--paper-2);
+}
+.intro .bubble {
+  background: var(--sheet);
+  border: 0;
+  border-radius: 4px;
+  padding: 14px 18px 16px;
+  font-size: 1.06rem;
+  font-weight: 600;
+  line-height: 1.45;
+  box-shadow: 0 14px 26px -14px rgba(0, 0, 0, 0.6);
+  position: relative;
+  transform: rotate(calc(var(--paper-tilt) * 0.6deg));
+  --focus: var(--paper-focus);
+}
+.intro .msg:nth-child(even) .bubble {
+  transform: rotate(calc(var(--paper-tilt) * -0.6deg));
+}
+.intro .who,
+.decide .who,
+.found-card .k,
+.guide-name {
+  font-family: var(--f-type);
+  font-weight: 400;
+  letter-spacing: 0.03em;
+  font-size: 0.85rem;
+}
+[data-theme='teen'] .intro .ava,
+[data-theme='teen'] .decide .ava {
+  background: #2f353e;
+}
+
+/* Decision: the asker on the left, the question and the answer cards on the right (C decision). */
+section.decide {
+  max-width: 1160px;
+  margin-inline: auto;
+  width: 100%;
+}
+section.decide > .stamp {
+  font-family: 'Baloo 2', var(--f-body);
+  font-size: clamp(1.6rem, 3.2vw, 2.6rem);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+  text-shadow: 0 6px 30px rgba(0, 0, 0, 0.5);
+}
+[data-theme='junior'] section.decide > .stamp {
+  color: #1f2330;
+  text-shadow: none;
+}
+[data-theme='teen'] section.decide > .stamp {
+  font-family: var(--f-body);
+}
+.decide .chat .msg {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+.decide .ava {
+  width: 132px;
+  height: 132px;
+  padding: 0;
+  border-radius: 50%;
+  transform: none;
+  box-shadow: 0 0 0 4px var(--cta-bg), 0 24px 50px -14px rgba(0, 0, 0, 0.7);
+}
+.decide .ava img,
+.decide .ava svg {
+  width: 132px;
+  height: 132px;
+}
+.decide .bubble {
+  border-radius: 20px;
+  border: 0;
+  background: var(--sheet);
+  font-size: 1.12rem;
+  font-weight: 700;
+  padding: 16px 18px;
+  box-shadow: 0 18px 36px -18px rgba(0, 0, 0, 0.7);
+  --focus: var(--paper-focus);
+}
+.decide .choices {
+  gap: 16px;
+}
+.decide .choice {
+  font-size: 1.08rem;
+  line-height: 1.4;
+  padding: 18px 20px;
+  --focus: var(--stage-focus);
+}
+[data-theme='teen'] .decide .choice {
+  background: rgba(35, 40, 47, 0.94);
+  border-color: #59616d;
+  box-shadow: 0 18px 36px -20px rgba(0, 0, 0, 0.8);
+}
+@supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+  @media (prefers-reduced-transparency: no-preference) {
+    [data-theme='teen'] .decide .choice {
+      background: rgba(35, 40, 47, 0.86);
+      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(14px);
+    }
+  }
+}
+@media (hover: hover) {
+  [data-theme='teen'] .decide .choice:not([aria-disabled='true']):hover {
+    border-color: #f0c060;
+    box-shadow: 0 0 0 2px #f0c060, 0 18px 36px -20px rgba(0, 0, 0, 0.8);
+  }
+}
+@media (min-width: 700px) {
+  html:not([data-board]) .decide .choices {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  html:not([data-board]) .decide .choice {
+    min-height: 116px;
+  }
+}
+@media (min-width: 960px) {
+  html:not([data-board]) section.decide.has-prompt {
+    display: grid;
+    grid-template-columns: minmax(220px, 320px) minmax(0, 1fr);
+    grid-template-areas:
+      'chat head'
+      'chat choices';
+    grid-template-rows: auto 1fr;
+    gap: 22px 44px;
+    align-items: start;
+  }
+  html:not([data-board]) .decide.has-prompt > .stamp {
+    grid-area: head;
+  }
+  html:not([data-board]) .decide.has-prompt > .chat {
+    grid-area: chat;
+  }
+  html:not([data-board]) .decide.has-prompt > .choices {
+    grid-area: choices;
+  }
+}
+@media (max-width: 959px) {
+  .decide .chat .msg {
+    flex-direction: row;
+    align-items: center;
+  }
+  .decide .ava,
+  .decide .ava img,
+  .decide .ava svg {
+    width: 76px;
+    height: 76px;
+  }
+}
+
+/* Result: the outcome card, then the calm line big and kind („Toto sa môže stať komukoľvek.“ stays prominent). */
+.result-step .result {
+  border-width: 2.5px;
+  border-left-width: 10px;
+  border-radius: 20px;
+}
+.result-step .calm,
+.debrief .calm {
+  font-size: 1.14rem;
+  font-weight: 800;
+  line-height: 1.4;
+  color: var(--ink);
+  background: var(--callout-bg);
+  border-radius: 16px;
+  padding: 16px 18px 16px 62px;
+  position: relative;
+}
+/* a small, friendly hand on the calm line (no alarm, no exclamation) */
+.result-step .calm::before,
+.debrief .calm::before {
+  content: '';
+  position: absolute;
+  left: 16px;
+  top: 14px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z' fill='%23ffffff'/%3E%3C/svg%3E") center / 18px no-repeat;
+}
+
+/* Trust or trap and lock-up: B's big two-way buttons, the cards as paper. */
+.tt-btns button {
+  border: 2.5px solid var(--edge);
+  border-radius: 18px;
+  min-height: 60px;
+  box-shadow: 0 5px 0 var(--edge);
+}
+.tt-btns button:active {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 var(--edge);
+}
+.tt-step .card {
+  border-radius: 20px;
+  border: 2px solid var(--line);
+}
+
+/* Debrief: the closed case file. */
+.debrief .closed {
+  border-radius: 18px;
+  border: 2px solid var(--line);
+  background: var(--surface);
+}
+.debrief .closed .rubber {
+  font-size: 1rem;
+  border-width: 3px;
+  padding: 4px 14px;
+}
+.debrief .rule {
+  font-size: clamp(1.4rem, 3vw, 1.9rem);
+}
+
+/* ---- the scan: evidence as a phone on the desk, the clue tray ---- */
+section.scan {
+  max-width: 1240px;
+  margin-inline: auto;
+  width: 100%;
+}
+section.scan > div.screen {
+  align-items: center;
+  gap: 14px;
+}
+section.scan > div.screen > .stamp {
+  align-self: center;
+}
+/* The device: a plain dark bezel around the app screen. It looks like no real phone (Red Line 1). */
+.evidence {
+  width: 100%;
+  max-width: 430px;
+  margin-inline: auto;
+  background: #1d2027;
+  border: 0;
+  border-radius: 44px;
+  padding: 12px;
+  box-shadow: inset 0 2px 0 #3a3f4a, 0 40px 60px -24px rgba(0, 0, 0, 0.65), 0 10px 18px rgba(0, 0, 0, 0.3);
+  overflow: visible;
+  --focus: var(--paper-focus);
+}
+.evbar {
+  background: var(--surface);
+  color: var(--ink);
+  border-radius: 32px 32px 0 0;
+  padding: 18px 18px 12px;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.86rem;
+  justify-content: flex-start;
+  gap: 10px;
+}
+.evbar > span:first-child::before {
+  display: none;
+}
+.evbar .ev-name {
+  font-weight: 800;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.evbar > span:last-child:not(.ev-name) {
+  color: var(--muted);
+  font-weight: 700;
+}
+.ev-icon {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+  display: grid;
+  place-items: center;
+  background: var(--accent);
+  color: #ffffff;
+}
+[data-theme='teen'] .ev-icon {
+  color: #10201d;
+}
+.ev-body,
+.ev-sms .ev-body,
+.ev-chat .ev-body,
+.ev-email .ev-body,
+.ev-webpage .ev-body,
+.ev-popup .ev-body {
+  margin: 0;
+  border: 0;
+  border-radius: 0 0 32px 32px;
+  background: var(--surface);
+  padding: 14px 16px 22px;
+  gap: 6px;
+  box-shadow: none;
+}
+/* the message itself sits in one light bubble on the app screen */
+.ev-sms .ev-body,
+.ev-chat .ev-body {
+  background: linear-gradient(var(--surface), var(--surface)) padding-box;
+}
+.ev-call .ev-body {
+  font-size: 0.98rem;
+}
+
+/* Clue tiles (B): every tappable part is the same chunky tile before a tap, clue or not (aria-pressed only).
+   Found: sun fill, bold, a tick in a dark disc (shape and colour). Tapped but no clue: a dashed, quiet tile. */
+.evidence .tap {
+  display: inline-block;
+  vertical-align: middle;
+  max-width: 100%;
+  min-height: 44px;
+  margin: 3px 0;
+  padding: 7px 12px;
+  line-height: 1.4;
+  background: var(--surface);
+  border: 2px solid var(--tile-edge, #1f2330);
+  border-bottom-width: 2px;
+  border-radius: 12px;
+  box-shadow: 0 3px 0 var(--tile-edge, #1f2330);
+  cursor: pointer;
+  text-align: left;
+}
+[data-theme='teen'] .evidence .tap {
+  --tile-edge: #6c7480;
+  background: #2a3038;
+  box-shadow: none;
+  border-width: 1.5px;
+}
+[data-theme='telefon'] .evidence .tap {
+  --tile-edge: #1c3f61;
+}
+@media (hover: hover) {
+  .evidence .tap:hover {
+    background: var(--surface);
+    box-shadow: 0 3px 0 var(--tile-edge, #1f2330), 0 0 0 3px var(--found-bg);
+  }
+  [data-theme='teen'] .evidence .tap:hover {
+    background: #2a3038;
+    box-shadow: 0 0 0 2px var(--found-bg);
+  }
+}
+.evidence .tap:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--tile-edge, #1f2330);
+}
+.evidence .tap.hit,
+[data-theme='teen'] .evidence .tap.hit {
+  background: var(--found-bg);
+  color: var(--found-ink);
+  font-weight: 800;
+  border: 2px solid #1f2330;
+  box-shadow: 0 3px 0 #1f2330;
+  padding-right: 42px;
+  position: relative;
+}
+.evidence .tap.hit::after {
+  content: '';
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  width: 26px;
+  height: 26px;
+  margin-top: -13px;
+  border-radius: 50%;
+  background: #1f2330 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12l4 4 8-9' fill='none' stroke='%23ffd84a' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 16px no-repeat;
+}
+.evidence .line-link .tap.hit {
+  color: #12417a;
+}
+.evidence .tap.miss {
+  border-style: dashed;
+  box-shadow: none;
+  background: transparent;
+  color: var(--muted);
+}
+
+/* The clue tray: glass with the count, the star rule, the guide's note and the buttons. */
+.scan-bar {
+  background: var(--glass-solid);
+  color: var(--glass-ink);
+  border: 1px solid var(--glass-line);
+  border-bottom: 0;
+  margin-inline: 0;
+  padding: 10px 14px max(10px, env(safe-area-inset-bottom, 0px));
+  border-radius: 24px 24px 0 0;
+  box-shadow: 0 -16px 34px -16px rgba(0, 0, 0, 0.55);
+  --focus: var(--stage-focus);
+  --muted: #e3e7ec;
+}
+.scan-bar .meter {
+  color: var(--glass-ink);
+}
+.scan-bar .mag i {
+  border-color: rgba(255, 255, 255, 0.7);
+}
+.scan-bar .mag i.on {
+  background: var(--cta-bg);
+  border-color: var(--cta-bg);
+  box-shadow: none;
+}
+.scan-bar .star-rule,
+.scan-bar .row .muted {
+  color: #e3e7ec;
+}
+.scan-bar .say {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+.scan-bar .guide {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+.scan-bar .guide img,
+.scan-bar .guide svg {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--paper-2);
+  border: 2px solid var(--cta-bg);
+  display: block;
+}
+.scan-bar .guide-name {
+  display: none;
+}
+.scan-bar .tip {
+  flex: 1 1 auto;
+  background: var(--sheet);
+  color: var(--ink);
+  border-left: 0;
+  border-radius: 4px 16px 16px 16px;
+  font-weight: 700;
+  box-shadow: inset 4px 0 0 var(--accent);
+}
+.scan-bar .tip.flag {
+  box-shadow: inset 4px 0 0 var(--pin);
+}
+.found-cards {
+  display: none;
+}
+@media (max-height: 500px) {
+  .scan-bar .guide {
+    display: none;
+  }
+  .scan-bar {
+    padding: 4px 12px max(4px, env(safe-area-inset-bottom, 0px));
+    border-radius: 16px 16px 0 0;
+  }
+}
+
+/* Wide desks: the evidence lies on the desk, the clue tray becomes a side panel with the found-clue cards. */
+@media (min-width: 1000px) and (min-height: 600px) {
+  html:not([data-board]) section.scan {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 360px;
+    gap: 22px 40px;
+    align-items: start;
+  }
+  html:not([data-board]) section.scan.multi {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 360px;
+    gap: 22px 28px;
+  }
+  html:not([data-board]) section.scan > .scan-bar {
+    grid-column: -2 / -1;
+    grid-row: 1 / span 6;
+    position: sticky;
+    top: 16px;
+    bottom: auto;
+    max-height: calc(100vh - 32px);
+    overflow: auto;
+    border-radius: 26px;
+    border: 1px solid var(--glass-line);
+    padding: 18px;
+    gap: 14px;
+  }
+  html:not([data-board]) section.scan > div.screen:nth-of-type(odd) .evidence {
+    transform: rotate(calc(var(--paper-tilt) * -1.4deg));
+  }
+  html:not([data-board]) section.scan > div.screen:nth-of-type(even) .evidence {
+    transform: rotate(calc(var(--paper-tilt) * 1.2deg));
+  }
+  html:not([data-board]) .scan-bar .say {
+    order: -1;
+    align-items: flex-start;
+  }
+  html:not([data-board]) .scan-bar .guide {
+    background: #fbf8f1;
+    padding: 6px 6px 4px;
+    border-radius: 3px;
+    transform: rotate(-5deg);
+    box-shadow: 0 10px 18px -8px rgba(0, 0, 0, 0.6);
+  }
+  html:not([data-board]) .scan-bar .guide img,
+  html:not([data-board]) .scan-bar .guide svg {
+    width: 76px;
+    height: 76px;
+    border: 0;
+    border-radius: 0;
+  }
+  html:not([data-board]) .scan-bar .guide-name {
+    display: block;
+    color: #1f2330;
+  }
+  html:not([data-board]) .found-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    list-style: none;
+    padding: 6px 0 0;
+    margin: 0;
+  }
+  .found-card {
+    position: relative;
+    background: #fffaf0;
+    color: #1f2330;
+    border-left: 6px solid #c0392b;
+    padding: 10px 14px 10px 16px;
+    box-shadow: 0 12px 20px -12px rgba(0, 0, 0, 0.6);
+    font-weight: 800;
+    font-size: 0.92rem;
+    line-height: 1.3;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .found-card:nth-child(odd) {
+    transform: rotate(0.8deg);
+  }
+  .found-card:nth-child(even) {
+    transform: rotate(-0.6deg);
+    margin-left: 10px;
+  }
+  .found-card::before {
+    content: '';
+    position: absolute;
+    top: -8px;
+    left: 50%;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #ff7a6a, #c0392b 60%, #7d2318);
+    box-shadow: 0 3px 4px rgba(0, 0, 0, 0.45);
+  }
+  .found-card .k {
+    color: #b0331f;
+  }
+  .found-card .t::first-letter {
+    text-transform: uppercase;
+  }
+  .found-card.ghost {
+    background: none;
+    border: 2px dashed rgba(255, 240, 210, 0.5);
+    box-shadow: none;
+    min-height: 44px;
+    transform: none;
+    margin-left: 0;
+  }
+  .found-card.ghost::before {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .found-card.new {
+    animation: card-in 0.3s var(--ease);
+  }
+}
+@keyframes card-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) rotate(-3deg);
+  }
+}
+
+/* ---- layout fixes after the first look (desk 1280×720, phone 390×844) ---- */
+section.scan > div.screen {
+  display: flex;
+  flex-direction: column;
+}
+.intro .bubble {
+  max-width: 36rem;
+}
+@media (min-width: 1000px) and (min-height: 600px) {
+  html:not([data-board]) section.scan > .scan-bar {
+    max-height: calc(100vh - 150px);
+    display: flex;
+    flex-direction: column;
+  }
+  html:not([data-board]) .scan-bar .found-cards {
+    padding: 10px 4px 6px;
+  }
+  html:not([data-board]) .found-card.ghost {
+    min-height: 28px;
+  }
+  /* the panel scrolls when many clues are found; its buttons stay in view at its bottom */
+  html:not([data-board]) .scan-bar > .row {
+    position: sticky;
+    bottom: -18px;
+    margin: auto -18px -18px;
+    padding: 12px 18px 18px;
+    background: var(--glass-solid);
+    border-radius: 0 0 26px 26px;
+  }
+}
+@media (max-width: 600px) {
+  .hud {
+    gap: 6px;
+  }
+  .hud-group {
+    gap: 6px;
+  }
+  .chip {
+    min-height: 36px;
+    padding: 2px 11px;
+    font-size: 0.74rem;
+  }
+  .hud button {
+    min-height: 44px;
+    padding: 2px 14px;
+    font-size: 0.8rem;
+  }
+  .intro .ava {
+    width: 66px;
+    height: 78px;
+    padding: 4px 4px 12px;
+  }
+  .intro .ava img,
+  .intro .ava svg {
+    width: 58px;
+    height: 58px;
+  }
+  .intro .msg {
+    gap: 8px;
+  }
+  .intro .bubble {
+    font-size: 1rem;
+    padding: 12px 14px;
+  }
+}
+/* the footer rests at the bottom of the page, under short screens too */
+.foot {
+  margin-top: auto;
+}
+.folder {
+  margin-bottom: 20px;
 }

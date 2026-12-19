@@ -159,7 +159,7 @@ export function App() {
   // as a hero, a case as a desk, and help, „O hre“ or „Pre učiteľov“ as a paper sheet.
   const surface = helpOpen ? 'help' : aboutOpen ? 'about' : screen.name;
   useEffect(() => {
-    document.documentElement.dataset['screen'] = surface;
+    document.documentElement.dataset['surface'] = surface;
   }, [surface]);
 
   useEffect(() => {

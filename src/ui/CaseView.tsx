@@ -3,7 +3,7 @@ import type { Case, CastMember, Decision, DialogueLine, Option, Recall, Track } 
 import { clueIds, displayOrder, emptyLockUp, firstStage, inProgress, nextAllowed, nextStage, progressAt, shuffledOrder, slotKey, tapLockUp, type Stage } from '../engine/flow.ts';
 import { bestOptionId, computeStars, decoyNote, emptyRun, maxDecoysFor, maxStars, rankFor, ruleMet, ruleLabel, scanStarHint, type CaseRun } from '../engine/scoring.ts';
 import { isTrackComplete, recordCase, timesPlayed, trackStars, type Progress } from '../engine/progress.ts';
-import { Avatar } from './Avatar.tsx';
+import { Portrait, keyArtSrc } from './Avatar.tsx';
 import { Evidence, type TapResult } from './Evidence.tsx';
 import { StageHeading, Stars } from './Heading.tsx';
 import { beep } from './sound.ts';
@@ -14,14 +14,15 @@ import { BOARD_TEXTS, BoardVote, evidenceCount, pagerKey, useBoard } from './Boa
 const LETTERS = ['A', 'B', 'C', 'D'];
 const isBest = (o: Option) => o.outcome === 'best';
 
-export function Dialogue({ lines, cast }: { lines: DialogueLine[]; cast: CastMember[] }) {
+/** Dialogue lines with the speaker's face: the drawn portrait where there is one (`track` names its folder). */
+export function Dialogue({ lines, cast, track }: { lines: DialogueLine[]; cast: CastMember[]; track?: string }) {
   return (
     <ul class="chat">
       {lines.map((l, i) => {
         const who = cast.find((c) => c.id === l.speaker);
         return (
-          <li class="msg" key={i}>
-            <div class="ava">{who && <Avatar avatar={who.avatar} />}</div>
+          <li class="msg" key={i} data-speaker={who?.id}>
+            <div class="ava">{who && <Portrait track={track ?? ''} member={who} />}</div>
             <div class="bubble">
               <div class="who">{who ? (who.role ? `${who.name}, ${who.role}` : who.name) : l.speaker}</div>
               {l.text}
@@ -58,6 +59,7 @@ function DecisionStep({
   decision,
   options,
   cast,
+  track,
   done,
   recap,
   onChoose,
@@ -65,6 +67,8 @@ function DecisionStep({
   decision: Decision;
   options: Option[];
   cast: CastMember[];
+  /** The track id, for the speakers' portraits. */
+  track: string;
   /** Board only: verify options already tried, marked „✗ Už vyskúšané“ as in episodes (QA 3). */
   done?: readonly string[];
   /** Board only: the clues found, shown with „Ktorá stopa rozhodla?“. */
@@ -73,9 +77,9 @@ function DecisionStep({
 }) {
   const board = !__STORE__ && useBoard();
   return (
-    <section class="screen" aria-labelledby="stage-h">
+    <section class={`screen decide${decision.prompt.length > 0 ? ' has-prompt' : ''}`} aria-labelledby="stage-h">
       <StageHeading>{decision.title}</StageHeading>
-      {decision.prompt.length > 0 && <Dialogue lines={decision.prompt} cast={cast} />}
+      {decision.prompt.length > 0 && <Dialogue lines={decision.prompt} cast={cast} track={track} />}
       {board ? (
         <BoardVote
           options={options}
@@ -107,7 +111,7 @@ function DecisionStep({
 
 function ResultStep({ option, button, onNext }: { option: Option; button: string; onNext: () => void }) {
   return (
-    <section class="screen">
+    <section class="screen result-step">
       <StageHeading>Čo sa stalo ďalej</StageHeading>
       <div class={`result ${option.outcome}`} role="status">
         <p class="label">{option.label}</p>
@@ -132,7 +136,17 @@ function ResultStep({ option, button, onNext }: { option: Option; button: string
   );
 }
 
-function ScanStep({ c, run, setRun, onNext }: { c: Case; run: CaseRun; setRun: (r: CaseRun) => void; onNext: () => void }) {
+/** Each clue's hint by clue id (the found-clue cards show it, without the leading „Stopa:“ the tip already says). */
+function clueHints(c: Case): Map<string, string> {
+  const m = new Map<string, string>();
+  for (const ev of c.evidence) for (const l of ev.lines) for (const sg of l.segments) if (sg.clue && !m.has(sg.clue.id)) m.set(sg.clue.id, sg.clue.hint.replace(/^Stopa:\s*/u, ''));
+  return m;
+}
+
+/** Whether the clue tray sits at the bottom of the viewport (phones, board) rather than beside the evidence. */
+const trayAtBottom = (bar: HTMLElement) => getComputedStyle(bar).bottom === '0px';
+
+function ScanStep({ c, run, setRun, onNext, guide, track }: { c: Case; run: CaseRun; setRun: (r: CaseRun) => void; onNext: () => void; guide?: CastMember | undefined; track: string }) {
   // Projector mode: one piece of evidence per screen, with previous and next (the teacher taps the clues the class names).
   const board = !__STORE__ && useBoard();
   const [page, setPage] = useState(0);
@@ -140,6 +154,7 @@ function ScanStep({ c, run, setRun, onNext }: { c: Case; run: CaseRun; setRun: (
   const [missed, setMissed] = useState<Set<string>>(new Set());
   const [tip, setTip] = useState<{ text: string; flag: boolean }>({ text: c.scan.prompt, flag: false });
   const found = new Set(run.found);
+  const hints = useMemo(() => clueHints(c), [c]);
   const onTap = (key: string, r: TapResult) => {
     if (r.kind === 'clue') {
       if (!found.has(r.id)) {
@@ -196,7 +211,8 @@ function ScanStep({ c, run, setRun, onNext }: { c: Case; run: CaseRun; setRun: (
     const bar = barRef.current;
     if (!bar) return;
     const root = document.documentElement;
-    const publish = () => root.style.setProperty('--scan-bar-h', `${Math.ceil(bar.getBoundingClientRect().height)}px`);
+    // On wide desks the bar is a side panel (stage.css), not a tray at the bottom: then nothing is covered.
+    const publish = () => root.style.setProperty('--scan-bar-h', `${trayAtBottom(bar) ? Math.ceil(bar.getBoundingClientRect().height) : 0}px`);
     publish();
     const ro = typeof ResizeObserver === 'function' ? new ResizeObserver(publish) : null;
     ro?.observe(bar);
@@ -210,12 +226,12 @@ function ScanStep({ c, run, setRun, onNext }: { c: Case; run: CaseRun; setRun: (
   const onFocusIn = (e: FocusEvent) => {
     const el = e.target;
     const bar = barRef.current;
-    if (!(el instanceof HTMLElement) || !bar || bar.contains(el)) return;
+    if (!(el instanceof HTMLElement) || !bar || bar.contains(el) || !trayAtBottom(bar)) return;
     const r = el.getBoundingClientRect();
     if (r.bottom > bar.getBoundingClientRect().top || r.top < 0) el.scrollIntoView({ block: 'center' });
   };
   return (
-    <section class="screen" ref={scanRef} onFocusIn={onFocusIn}>
+    <section class={`screen scan${c.evidence.length > 1 ? ' multi' : ''}`} ref={scanRef} onFocusIn={onFocusIn}>
       {c.evidence.map((ev, i) =>
         board && i !== page ? null : (
           <div key={i} class="screen" data-evidence-page={board ? i + 1 : undefined}>
@@ -256,9 +272,30 @@ function ScanStep({ c, run, setRun, onNext }: { c: Case; run: CaseRun; setRun: (
           {starHint}
         </p>
       )}
-      <p class={`tip${tip.flag ? ' flag' : ''}`} aria-live="polite">
-        {tip.text}
-      </p>
+      {/* The guide (the track's lead) says the tip, as a note beside the clues. The face is decorative. */}
+      <div class="say">
+        {guide && (
+          <span class="guide" aria-hidden="true">
+            <Portrait track={track} member={guide} />
+            <span class="guide-name">{guide.name}</span>
+          </span>
+        )}
+        <p class={`tip${tip.flag ? ' flag' : ''}`} aria-live="polite">
+          {tip.text}
+        </p>
+      </div>
+      {/* Found-clue cards in the order found (the side panel on wide screens; hidden in the phone tray). */}
+      <ol class="found-cards" aria-label="Nájdené stopy">
+        {run.found.map((id, i) => (
+          <li key={id} class={i === run.found.length - 1 ? 'found-card new' : 'found-card'}>
+            <span class="k">Stopa {i + 1}</span>
+            <span class="t">{hints.get(id)}</span>
+          </li>
+        ))}
+        {Array.from({ length: Math.max(0, total - n) }, (_, i) => (
+          <li key={`g${i}`} class="found-card ghost" aria-hidden="true" />
+        ))}
+      </ol>
       <div class="row">
         {n >= c.scan.min_clues ? (
           !boardBar && nextBtn
@@ -303,7 +340,7 @@ function TrustTrapStep({ c, run, setRun, onDone }: { c: Case; run: CaseRun; setR
     }
   };
   return (
-    <section class="screen">
+    <section class="screen tt-step">
       <StageHeading>{tt.title}</StageHeading>
       <ol class="dots" aria-label={`Karta ${current + 1} z ${items.length}`}>
         {items.map((_, i) => {
@@ -372,7 +409,7 @@ function LockUpStep({ c, run, setRun, onDone }: { c: Case; run: CaseRun; setRun:
     }
   };
   return (
-    <section class="screen" ref={rootRef}>
+    <section class="screen lock-step" ref={rootRef}>
       <StageHeading>{lock.title}</StageHeading>
       <p>{lock.prompt}</p>
       <ol class="steps" aria-label="Poradie krokov">
@@ -438,7 +475,7 @@ function RecallStep({ recall, options, onNext }: { recall: Recall; options: Reca
     requestAnimationFrame(() => nextRef.current?.focus());
   };
   return (
-    <section class="screen">
+    <section class="screen recall-step">
       <StageHeading>{recall.title}</StageHeading>
       <p>{recall.question}</p>
       {board && picked === null ? (
@@ -738,15 +775,24 @@ export function CaseView(props: CaseViewProps) {
     setStage(field === 'decision' ? 'decision-result' : 'verify-result');
   };
   const chosen = (d: Decision | undefined, id: string | null) => d?.options.find((o) => o.id === id);
+  // Presentation only („Spis“): the step names the scene (a room with the key art, or the desk), see stage.css.
+  useEffect(() => {
+    document.documentElement.dataset['stage'] = stage;
+  }, [stage]);
+  useEffect(
+    () => () => {
+      delete document.documentElement.dataset['stage'];
+    },
+    [],
+  );
   const body = renderStage();
   const bar = <CaseProgress c={c} stage={stage} />;
-  return bar ? (
+  return (
     <>
+      {SCENE_STAGES.has(stage) && <SceneArt theme={track.theme} />}
       {bar}
       {body}
     </>
-  ) : (
-    body
   );
 
   function renderStage() {
@@ -755,7 +801,7 @@ export function CaseView(props: CaseViewProps) {
       return c.recall ? <RecallStep recall={c.recall} options={order.recall} onNext={() => advance()} /> : null;
     case 'intro':
       return (
-        <section class="screen">
+        <section class="screen intro">
           <StageHeading>{c.intro.stamp ?? `Prípad č. ${c.number} · ${c.title}`}</StageHeading>
           {c.placeholder && <p class="placeholder-banner">PLACEHOLDER: tento prípad nahradí scenárista.</p>}
           {c.intro.lines.length > 2 && (
@@ -763,23 +809,23 @@ export function CaseView(props: CaseViewProps) {
               Preskočiť úvod
             </button>
           )}
-          <Dialogue lines={c.intro.lines} cast={track.cast} />
+          <Dialogue lines={c.intro.lines} cast={track.cast} track={track.id} />
           <button type="button" class="btn" onClick={() => advance()}>
             {c.intro.button}
           </button>
         </section>
       );
     case 'scan':
-      return <ScanStep c={c} run={run} setRun={setRun} onNext={() => advance()} />;
+      return <ScanStep c={c} run={run} setRun={setRun} onNext={() => advance()} guide={track.cast[0]} track={track.id} />;
     case 'decision':
-      return <DecisionStep decision={c.decision} options={order.decision} cast={track.cast} recap={recap} onChoose={choose('decision')} />;
+      return <DecisionStep decision={c.decision} options={order.decision} cast={track.cast} track={track.id} recap={recap} onChoose={choose('decision')} />;
     case 'decision-result': {
       const o = chosen(c.decision, run.decision);
       const button = c.decision.next_button ?? (c.verify ? 'Ďalej: ako to overiť' : (c.trust_or_trap?.start_button ?? 'Ďalej'));
       return o ? <ResultStep option={o} button={button} onNext={() => advance()} /> : null;
     }
     case 'verify':
-      return c.verify ? <DecisionStep decision={c.verify} options={order.verify} cast={track.cast} done={board ? triedVerify : undefined} recap={recap} onChoose={choose('verify')} /> : null;
+      return c.verify ? <DecisionStep decision={c.verify} options={order.verify} cast={track.cast} track={track.id} done={board ? triedVerify : undefined} recap={recap} onChoose={choose('verify')} /> : null;
     case 'verify-result': {
       const o = chosen(c.verify, lastVerify);
       if (!o) return null;
@@ -796,9 +842,9 @@ export function CaseView(props: CaseViewProps) {
       ) : null;
     case 'arc-scene':
       return c.arc_scene ? (
-        <section class="screen">
+        <section class="screen arc-step">
           <StageHeading>{c.arc_scene.stamp}</StageHeading>
-          <Dialogue lines={c.arc_scene.lines} cast={track.cast} />
+          <Dialogue lines={c.arc_scene.lines} cast={track.cast} track={track.id} />
           {c.arc_scene.closing && <p class="note">{c.arc_scene.closing}</p>}
           <div class="row">
             {onComplete && (
@@ -820,6 +866,18 @@ export function CaseView(props: CaseViewProps) {
       ) : null;
   }
   }
+}
+
+/** Steps shown in the track's room (its key art, dimmed behind the cards); the others are at the desk. */
+const SCENE_STAGES: ReadonlySet<Stage> = new Set<Stage>(['recall', 'intro', 'decision', 'decision-result', 'verify', 'verify-result', 'arc-scene']);
+
+/** The track's key art behind a scene, fixed and decorative. Loaded only when a scene step shows. */
+export function SceneArt({ theme }: { theme: string }) {
+  return (
+    <div class="scene-art" aria-hidden="true">
+      <img src={keyArtSrc(theme)} alt="" decoding="async" />
+    </div>
+  );
 }
 
 /**

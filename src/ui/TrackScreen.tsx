@@ -5,6 +5,7 @@ import { maxStars, rankFor } from '../engine/scoring.ts';
 import { StageHeading, Stars } from './Heading.tsx';
 import type { WallpaperId } from '../content/ids.ts';
 import { PhoneFrame, WallpaperSwatch } from './Phone.tsx';
+import { keyArtSrc } from './Avatar.tsx';
 
 interface Props {
   track: Track;
@@ -100,14 +101,22 @@ export function TrackScreen({ track, cases, progress, onOpen, canOpen, onComplet
   const planned = Math.max(track.planned_cases ?? 0, track.cases.length);
   const complete = isTrackComplete(progress, track);
   return (
-    <section class="screen">
-      <StageHeading>{track.tagline}</StageHeading>
-      <h1 class="logo">{track.title}</h1>
-      {track.placeholder && <p class="placeholder-banner">PLACEHOLDER: príbeh tejto trasy ešte len vzniká.</p>}
-      <p class="note">{track.intro}</p>
-      <p class="rank">
-        {track.rank_label}: {rank.name} · hviezdy spolu: {total}
-      </p>
+    <section class="screen track-screen">
+      {/* The track's room as a banner (its key art, decorative), with the title and intro on the hero base colour. */}
+      <header class="track-hero">
+        <span class="track-hero-art" aria-hidden="true">
+          <img src={keyArtSrc(track.theme)} alt="" decoding="async" />
+        </span>
+        <div class="track-hero-copy">
+          <StageHeading>{track.tagline}</StageHeading>
+          <h1 class="logo">{track.title}</h1>
+          {track.placeholder && <p class="placeholder-banner">PLACEHOLDER: príbeh tejto trasy ešte len vzniká.</p>}
+          <p class="note">{track.intro}</p>
+          <p class="rank">
+            {track.rank_label}: {rank.name} · hviezdy spolu: {total}
+          </p>
+        </div>
+      </header>
       {complete && (
         <div class="track-done" data-testid="track-done">
           <p>
@@ -127,6 +136,9 @@ export function TrackScreen({ track, cases, progress, onOpen, canOpen, onComplet
             return (
               <li key={`planned-${i}`}>
                 <button type="button" class="case-card locked" aria-disabled="true">
+                  <span class="num" aria-hidden="true">
+                    {i + 1}
+                  </span>
                   <span class="name">
                     {track.item_label} č. {i + 1}
                   </span>
@@ -141,6 +153,9 @@ export function TrackScreen({ track, cases, progress, onOpen, canOpen, onComplet
             <li key={id}>
               {/* Locked cases stay focusable (aria-disabled), so keyboard users hear why they are locked (QA F12). */}
               <button type="button" class={`case-card${open ? '' : ' locked'}`} aria-disabled={!open} data-case={id} onClick={() => open && onOpen(id)}>
+                <span class="num" aria-hidden="true">
+                  {c.number}
+                </span>
                 <span class="name">
                   {track.item_label} č. {c.number}: {c.title}
                   {'day' in c && <span class="day"> · {c.day}</span>}
@@ -158,7 +173,7 @@ export function TrackScreen({ track, cases, progress, onOpen, canOpen, onComplet
           );
         })}
       </ul>
-      <div class="row">
+      <div class="row track-tools">
         <button type="button" class="btn alt" onClick={onBack}>
           Zmeniť trasu
         </button>
@@ -195,7 +210,7 @@ export function TrackScreen({ track, cases, progress, onOpen, canOpen, onComplet
           </>
         )}
       </div>
-      <p class="muted small" aria-live="polite">
+      <p class="muted small reset-msg" aria-live="polite">
         {resetMsg}
       </p>
     </section>
