@@ -5,6 +5,8 @@
  *   #hodina=stopa-2   a lesson of a track (`school.link` and the lesson number, tracks.yaml)
  *   #pripad=j3        one case (the id's first part, as in the feedback form's case list)
  *   #diel=d2          one episode of „Môj prvý telefón“
+ *   #tabula=stopa-1   projector mode („Spustiť na tabuli“, Roman 2026-12-19) for a lesson (`stopa-1`), one case (`j3`)
+ *                     or one episode (`d2`); the same value as above, under one key, so the strict one-key form stays
  *
  * Nothing else is ever read from the address: no class, school, teacher or pupil (Red Line 7). A link unlocks its
  * cases in memory for this page session only; it never writes progress, so the home progress stays as it was and the
@@ -13,7 +15,8 @@
 import type { Track, TrackId } from '../content/schema.ts';
 import { isTrackComplete, isUnlocked, type Progress } from './progress.ts';
 
-export type LessonRoute = { kind: 'lesson'; track: TrackId; lesson: number } | { kind: 'item'; track: TrackId; item: string };
+/** `board: true` is projector mode („Spustiť na tabuli“): the same lesson or item, shown for the class on the board. */
+export type LessonRoute = ({ kind: 'lesson'; track: TrackId; lesson: number } | { kind: 'item'; track: TrackId; item: string }) & { board?: true };
 
 /** The short code of a case or episode in a link: the part of its id before the first dash (`j3-zamok-na-ucte` → `j3`). */
 export function itemCode(id: string): string {
@@ -21,7 +24,7 @@ export function itemCode(id: string): string {
 }
 
 /** A whole hash a link may have: one key, `=`, lowercase letters, digits and dashes. Nothing else. */
-const HASH = /^#(hodina|pripad|diel)=([a-z0-9]+(?:-[a-z0-9]+)*)$/;
+const HASH = /^#(hodina|pripad|diel|tabula)=([a-z0-9]+(?:-[a-z0-9]+)*)$/;
 
 /** Reads a hash (`location.hash`). Unknown keys, ids or extra parameters give null: the game opens its start screen. */
 export function parseLessonHash(hash: string, tracks: readonly Track[]): LessonRoute | null {
@@ -35,19 +38,20 @@ export function parseLessonHash(hash: string, tracks: readonly Track[]): LessonR
   if (!m) return null;
   const key = m[1];
   const value = m[2] ?? '';
-  if (key === 'hodina') {
-    const lm = /^([a-z]+)-([1-9])$/.exec(value);
+  const board = key === 'tabula';
+  const lm = /^([a-z]+)-([1-9])$/.exec(value);
+  if (key === 'hodina' || (board && lm)) {
     if (!lm) return null;
     const t = tracks.find((x) => x.school?.link === lm[1]);
     const n = Number(lm[2]);
     if (!t?.school || n > t.school.lessons.length) return null;
-    return { kind: 'lesson', track: t.id, lesson: n };
+    return board ? { kind: 'lesson', track: t.id, lesson: n, board } : { kind: 'lesson', track: t.id, lesson: n };
   }
-  const wantEpisode = key === 'diel';
   for (const t of tracks) {
-    if ((t.kind === 'episodes') !== wantEpisode) continue;
+    // #pripad= reads only cases, #diel= only episodes; #tabula= reads both (short codes are unique across kinds, schoolIssues)
+    if (!board && (t.kind === 'episodes') !== (key === 'diel')) continue;
     const id = t.cases.find((c) => itemCode(c) === value || c === value);
-    if (id) return { kind: 'item', track: t.id, item: id };
+    if (id) return board ? { kind: 'item', track: t.id, item: id, board } : { kind: 'item', track: t.id, item: id };
   }
   return null;
 }
@@ -58,9 +62,9 @@ export function lessonHash(route: LessonRoute, tracks: readonly Track[]): string
   if (!t) throw new Error(`lessonHash: no track ${route.track}`);
   if (route.kind === 'lesson') {
     if (!t.school) throw new Error(`lessonHash: track ${t.id} has no school block`);
-    return `#hodina=${t.school.link}-${route.lesson}`;
+    return `#${route.board ? 'tabula' : 'hodina'}=${t.school.link}-${route.lesson}`;
   }
-  return `#${t.kind === 'episodes' ? 'diel' : 'pripad'}=${itemCode(route.item)}`;
+  return `#${route.board ? 'tabula' : t.kind === 'episodes' ? 'diel' : 'pripad'}=${itemCode(route.item)}`;
 }
 
 /** The game's own address without query or hash (`location.origin + location.pathname`). */
@@ -75,14 +79,15 @@ export function lessonUrl(base: string, route: LessonRoute, tracks: readonly Tra
 
 /**
  * Red Line 3 for the teacher's QR code: the encoded text must be the game's own address (`base`, starting with the
- * page's origin) followed by a hash that names a real lesson, case or episode, and nothing else.
+ * page's origin) followed by a hash that names a real lesson, case or episode, and nothing else. A projector link
+ * (`#tabula=`) is for the teacher's own screen, never for the class's QR code.
  */
 export function isOwnLessonUrl(url: string, base: string, origin: string, tracks: readonly Track[]): boolean {
   if (!origin || !base.startsWith(origin + '/') || base.includes('?') || base.includes('#')) return false;
   if (!url.startsWith(base)) return false;
   const rest = url.slice(base.length);
   const route = parseLessonHash(rest, tracks);
-  return route !== null && lessonHash(route, tracks) === rest;
+  return route !== null && !route.board && lessonHash(route, tracks) === rest;
 }
 
 /** The cases or episodes a route opens, in track order. */
@@ -117,14 +122,17 @@ export function completionOpen(p: Progress, track: Track, route: LessonRoute | n
   return !!last && items.includes(last) && items.every((id) => p.cases[id]?.closed === true);
 }
 
-/** Problems with the tracks' school blocks (content validation): every lesson link unique, lessons cover the track in order. */
+/**
+ * Problems with the tracks' school blocks (content validation): every lesson link unique, lessons cover the track in
+ * order, and every short code unique across all tracks (cases and episodes alike, as `#tabula=` reads both).
+ */
 export function schoolIssues(tracks: readonly Track[]): string[] {
   const out: string[] = [];
   const links = new Set<string>();
   const codes = new Map<string, string>();
   for (const t of tracks) {
     for (const id of t.cases) {
-      const key = `${t.kind}:${itemCode(id)}`;
+      const key = itemCode(id);
       const other = codes.get(key);
       if (other) out.push(`track ${t.id}: ${id} and ${other} share the link code „${itemCode(id)}“`);
       codes.set(key, id);

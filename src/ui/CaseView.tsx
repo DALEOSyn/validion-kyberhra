@@ -9,6 +9,7 @@ import { StageHeading, Stars } from './Heading.tsx';
 import { beep } from './sound.ts';
 import { HelpLine } from './Help.tsx';
 import type { Help } from '../content/schema.ts';
+import { BOARD_TEXTS, BoardVote, evidenceCount, useBoard } from './Board.tsx';
 
 const LETTERS = ['A', 'B', 'C', 'D'];
 const isBest = (o: Option) => o.outcome === 'best';
@@ -32,12 +33,27 @@ export function Dialogue({ lines, cast }: { lines: DialogueLine[]; cast: CastMem
   );
 }
 
-/** `options` are the decision's options in display order (seeded shuffle, see `displayOrder`). */
+/**
+ * `options` are the decision's options in display order (seeded shuffle, see `displayOrder`). In projector mode the
+ * class votes first and the teacher reveals the outcome (src/ui/Board.tsx).
+ */
 function DecisionStep({ decision, options, cast, onChoose }: { decision: Decision; options: Option[]; cast: CastMember[]; onChoose: (o: Option) => void }) {
+  const board = !__STORE__ && useBoard();
   return (
     <section class="screen" aria-labelledby="stage-h">
       <StageHeading>{decision.title}</StageHeading>
       {decision.prompt.length > 0 && <Dialogue lines={decision.prompt} cast={cast} />}
+      {board ? (
+        <BoardVote
+          options={options}
+          question={BOARD_TEXTS.clue}
+          attr="data-option"
+          onReveal={(id) => {
+            const o = options.find((x) => x.id === id);
+            if (o) onChoose(o);
+          }}
+        />
+      ) : (
       <div class="choices">
         {options.map((o, i) => (
           <button key={o.id} type="button" class="choice" data-option={o.id} onClick={() => onChoose(o)}>
@@ -49,6 +65,7 @@ function DecisionStep({ decision, options, cast, onChoose }: { decision: Decisio
           </button>
         ))}
       </div>
+      )}
     </section>
   );
 }
@@ -81,6 +98,9 @@ function ResultStep({ option, button, onNext }: { option: Option; button: string
 }
 
 function ScanStep({ c, run, setRun, onNext }: { c: Case; run: CaseRun; setRun: (r: CaseRun) => void; onNext: () => void }) {
+  // Projector mode: one piece of evidence per screen, with previous and next (the teacher taps the clues the class names).
+  const board = !__STORE__ && useBoard();
+  const [page, setPage] = useState(0);
   const total = useMemo(() => clueIds(c).length, [c]);
   const [missed, setMissed] = useState<Set<string>>(new Set());
   const [tip, setTip] = useState<{ text: string; flag: boolean }>({ text: c.scan.prompt, flag: false });
@@ -101,11 +121,14 @@ function ScanStep({ c, run, setRun, onNext }: { c: Case; run: CaseRun; setRun: (
   };
   /** Points to the artefact with the nearest unfound clue, without giving the clue away. */
   const showTip = () => {
-    const ev = c.evidence.find((e) => e.lines.some((l) => l.segments.some((sg) => sg.clue && !found.has(sg.clue.id))));
+    const at = c.evidence.findIndex((e) => e.lines.some((l) => l.segments.some((sg) => sg.clue && !found.has(sg.clue.id))));
+    const ev = c.evidence[at];
+    if (board && at >= 0) setPage(at);
     setTip({ text: ev ? `Tip: pozri sa ešte raz na „${ev.label}“.${c.scan.tip ? ` ${c.scan.tip}` : ''}` : 'Všetky stopy sú nájdené. Môžeš pokračovať.', flag: false });
   };
   const n = found.size;
-  const starHint = scanStarHint(c);
+  // The star rule is for solo play; on the board the class discusses, and nothing is saved.
+  const starHint = board ? null : scanStarHint(c);
   const barRef = useRef<HTMLDivElement>(null);
   // Keyboard focus must never sit under the sticky bar (WCAG 2.4.11, QA F16): publish the bar height for
   // `scroll-padding-bottom`, and bring a focused part of the evidence back into view if the bar still covers it.
@@ -133,12 +156,25 @@ function ScanStep({ c, run, setRun, onNext }: { c: Case; run: CaseRun; setRun: (
   };
   return (
     <section class="screen" onFocusIn={onFocusIn}>
-      {c.evidence.map((ev, i) => (
-        <div key={i} class="screen">
-          {i === 0 ? <StageHeading>{ev.label}</StageHeading> : <h2 class="stamp">{ev.label}</h2>}
-          <Evidence evidence={ev} found={found} missed={missed} onTap={onTap} index={i} />
+      {c.evidence.map((ev, i) =>
+        board && i !== page ? null : (
+          <div key={i} class="screen" data-evidence-page={board ? i + 1 : undefined}>
+            {i === 0 || board ? <StageHeading key={i}>{ev.label}</StageHeading> : <h2 class="stamp">{ev.label}</h2>}
+            <Evidence evidence={ev} found={found} missed={missed} onTap={onTap} index={i} />
+          </div>
+        ),
+      )}
+      {board && c.evidence.length > 1 && (
+        <div class="row board-pager" data-board-pager>
+          <button type="button" class="btn alt" disabled={page === 0} onClick={() => setPage(page - 1)}>
+            {BOARD_TEXTS.prev}
+          </button>
+          <span class="chip">{evidenceCount(page, c.evidence.length)}</span>
+          <button type="button" class="btn alt" disabled={page >= c.evidence.length - 1} onClick={() => setPage(page + 1)}>
+            {BOARD_TEXTS.more}
+          </button>
         </div>
-      ))}
+      )}
       {/* Sticky at the bottom of the viewport, so the hint and the count are visible right after a tap (QA F1). */}
       <div class="scan-bar" ref={barRef}>
       <div class="meter">
@@ -331,6 +367,7 @@ function LockUpStep({ c, run, setRun, onDone }: { c: Case; run: CaseRun; setRun:
 
 /** "Pamätáš si?" (GDD §4): one unscored retrieval question before the brief. */
 function RecallStep({ recall, options, onNext }: { recall: Recall; options: Recall['options']; onNext: () => void }) {
+  const board = !__STORE__ && useBoard();
   const [picked, setPicked] = useState<string | null>(null);
   const nextRef = useRef<HTMLButtonElement>(null);
   const right = recall.options.find((o) => o.correct);
@@ -345,6 +382,9 @@ function RecallStep({ recall, options, onNext }: { recall: Recall; options: Reca
     <section class="screen">
       <StageHeading>{recall.title}</StageHeading>
       <p>{recall.question}</p>
+      {board && picked === null ? (
+        <BoardVote options={options} question={BOARD_TEXTS.why} attr="data-recall" onReveal={pick} />
+      ) : (
       <div class="choices">
         {options.map((o, i) => (
           <button
@@ -363,8 +403,9 @@ function RecallStep({ recall, options, onNext }: { recall: Recall; options: Reca
           </button>
         ))}
       </div>
+      )}
       <p class="tip" aria-live="polite">
-        {picked === null ? 'Vyber jednu možnosť. Za túto otázku sa nedávajú hviezdy.' : `${ok ? 'Správne.' : 'Tentoraz nie.'} ${recall.feedback}`}
+        {picked === null ? (board ? '' : 'Vyber jednu možnosť. Za túto otázku sa nedávajú hviezdy.') : `${ok ? 'Správne.' : 'Tentoraz nie.'} ${recall.feedback}`}
       </p>
       {picked !== null && (
         <button type="button" class="btn" ref={nextRef} onClick={onNext}>
@@ -389,6 +430,8 @@ const DEBRIEF_PAGES = ['Pravidlo', 'Stopy', 'Ak sa to už stalo', 'Stopa v príb
  */
 function DebriefStep(props: { c: Case; track: Track; run: CaseRun; info: DebriefInfo; help: Help; nextCase: Case | null; startPage?: number; onScene: () => void; onNext: () => void; onAgain: () => void; onList: () => void; onComplete?: (() => void) | undefined }) {
   const { c, track, run, info, help, nextCase } = props;
+  // Projector mode saves nothing: no stars, rank or checklist for the class; „Ukončiť tabuľu“ replaces the case list.
+  const board = !__STORE__ && useBoard();
   const [page, setPage] = useState(props.startPage ?? 0);
   const d = c.debrief;
   const found = new Set(run.found);
@@ -411,7 +454,7 @@ function DebriefStep(props: { c: Case; track: Track; run: CaseRun; info: Debrief
         <>
           <div class="closed">
             <div class="closed-top">
-              <Stars count={info.stars} max={maxStars(c)} big />
+              {!board && <Stars count={info.stars} max={maxStars(c)} big />}
               <span class="rubber" aria-hidden="true">
                 UZAVRETÉ
               </span>
@@ -420,7 +463,7 @@ function DebriefStep(props: { c: Case; track: Track; run: CaseRun; info: Debrief
             <h3 class="rule">{d.rule}</h3>
             {d.note && <p>{d.note}</p>}
           </div>
-          {info.rankAfter !== info.rankBefore && (
+          {!board && info.rankAfter !== info.rankBefore && (
             <p class="rank" role="status">
               {track.rank_new ?? `Nový ${track.rank_label.toLowerCase()}`}: {info.rankAfter}.
             </p>
@@ -476,6 +519,7 @@ function DebriefStep(props: { c: Case; track: Track; run: CaseRun; info: Debrief
               {d.story_clue.text}
             </div>
           </div>
+          {!board && (
           <div>
             <b>Hviezdy</b>
             <ul class="checklist">
@@ -496,6 +540,7 @@ function DebriefStep(props: { c: Case; track: Track; run: CaseRun; info: Debrief
               })}
             </ul>
           </div>
+          )}
           {d.next_teaser && <p class="muted small">{d.next_teaser}</p>}
         </>
       )}
@@ -531,9 +576,11 @@ function DebriefStep(props: { c: Case; track: Track; run: CaseRun; info: Debrief
           <button type="button" class={nextCase || c.arc_scene || props.onComplete ? 'btn alt' : 'btn'} onClick={props.onAgain}>
             Hrať znova
           </button>
-          <button type="button" class="btn alt" onClick={props.onList}>
-            Späť na prípady
-          </button>
+          {!board && (
+            <button type="button" class="btn alt" onClick={props.onList}>
+              Späť na prípady
+            </button>
+          )}
         </div>
       )}
       {(page === 2 || last) && <HelpLine help={help} />}
@@ -569,6 +616,7 @@ export interface CaseViewProps {
 /** Plays one case: intro, scan, decision, (verify), trust-or-trap, (lock-up), debrief. */
 export function CaseView(props: CaseViewProps) {
   const { c, track } = props;
+  const board = !__STORE__ && useBoard();
   const [stage, setStage] = useState<Stage>(() => firstStage(c));
   // Worked example: clues explained in the brief start as found.
   const [run, setRun] = useState<CaseRun>(() => ({ ...emptyRun(), found: [...c.scan.pre_found] }));
@@ -684,9 +732,11 @@ export function CaseView(props: CaseViewProps) {
                 {track.completion.button}
               </button>
             )}
-            <button type="button" class={onComplete ? 'btn alt' : 'btn'} onClick={props.onList}>
-              Späť na prípady
-            </button>
+            {!board && (
+              <button type="button" class={onComplete ? 'btn alt' : 'btn'} onClick={props.onList}>
+                Späť na prípady
+              </button>
+            )}
             <button type="button" class="btn alt" onClick={() => setStage('debrief')}>
               Späť na spis
             </button>

@@ -19,6 +19,8 @@ export const TEACHER_TEXTS = {
   what: 'Čo otvoriť',
   link: 'Odkaz pre triedu',
   launch: 'Spustiť teraz',
+  /** Projector mode (src/ui/Board.tsx): the same choice on the classroom board. */
+  board: 'Spustiť na tabuli',
   copy: 'Kopírovať odkaz pre triedu',
   qr: 'Zobraziť QR kód',
   qrHide: 'Skryť QR kód',
@@ -35,6 +37,7 @@ export const TEACHER_TEXTS = {
     'Pri prvom hraní z odkazu má celá trieda možnosti v rovnakom poradí, aj na zariadení, na ktorom sa už hralo.',
     'Po 2. hodine sa ukáže záverečná scéna aj záverečná karta. Na stránke trasy sa odznak ukáže len tam, kde sú uzavreté všetky štyri časti.',
     'Odkaz platí, kým je karta prehliadača otvorená. Žiaci môžu adresu zmeniť a otvoriť aj iný prípad. Poradie prípadov slúži príbehu, nie je to zámok.',
+    '„Spustiť na tabuli“ ukáže výber na projektore: väčšie písmo, jeden dôkaz na obrazovke. Trieda hlasuje písmenom, vy ťuknete na jej voľbu, opýtate sa „Ktorá stopa rozhodla?“ a až potom odhalíte odpoveď. Na tabuli sa nič neukladá. „Ukončiť tabuľu“ alebo kláves Escape vás vráti sem.',
     'Hra o žiakoch nič neodosiela.',
   ],
 } as const;
@@ -50,6 +53,8 @@ export interface TeacherScreenProps {
   tracks: Track[];
   items: Record<string, TrackItem>;
   onLaunch: (r: LessonRoute) => void;
+  /** „Spustiť na tabuli“: the same route in projector mode. */
+  onBoard: (r: LessonRoute) => void;
   onClose: () => void;
 }
 
@@ -60,7 +65,7 @@ function reveal(el: HTMLElement | null) {
   el.scrollIntoView({ block: 'nearest', behavior: still ? 'auto' : 'smooth' });
 }
 
-export function TeacherScreen({ tracks, items, onLaunch, onClose }: TeacherScreenProps) {
+export function TeacherScreen({ tracks, items, onLaunch, onBoard, onClose }: TeacherScreenProps) {
   const school = tracks.filter((t) => t.school);
   const [trackId, setTrackId] = useState<TrackId | undefined>(school[0]?.id);
   const [pick, setPick] = useState<Pick>({ kind: 'lesson', lesson: 1 });
@@ -162,6 +167,9 @@ export function TeacherScreen({ tracks, items, onLaunch, onClose }: TeacherScree
       <div class="row">
         <button type="button" class="btn" data-teacher-launch onClick={() => onLaunch(route)}>
           {TEACHER_TEXTS.launch}
+        </button>
+        <button type="button" class="btn alt" data-teacher-board onClick={() => onBoard(route)}>
+          {TEACHER_TEXTS.board}
         </button>
         <button type="button" class="btn alt" data-teacher-copy onClick={() => void copy()}>
           {TEACHER_TEXTS.copy}

@@ -3,7 +3,7 @@ import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { GATE_TEXTS, gateAnswer, gateCorrect, gatePrompt, gateTask } from '../../src/engine/gate.ts';
 import { buildEndpoint, storeBuild } from '../../src/config.ts';
-import { endpointHost, GATE_MARKER, helpHosts, storeProblems, TEACHER_MARKERS, urlHosts, type BuiltFile } from '../../scripts/lib/store-check.ts';
+import { BOARD_MARKERS, endpointHost, GATE_MARKER, helpHosts, storeProblems, TEACHER_MARKERS, urlHosts, type BuiltFile } from '../../scripts/lib/store-check.ts';
 
 const root = resolve(import.meta.dirname, '../..');
 
@@ -89,6 +89,10 @@ describe('store build check (scripts/lib/store-check.ts)', () => {
     for (const m of TEACHER_MARKERS) expect(storeProblems([index("'self'"), js(`"${m}","${GATE_MARKER}"`)])[0], m).toContain('Pre učiteľov');
     const teacher = readFileSync(resolve(import.meta.dirname, '../../src/ui/TeacherScreen.tsx'), 'utf8');
     for (const m of TEACHER_MARKERS) expect(teacher, m).toContain(m);
+    // projector mode („Spustiť na tabuli“) is web-only as well
+    for (const m of BOARD_MARKERS) expect(storeProblems([index("'self'"), js(`"${m}","${GATE_MARKER}"`)])[0], m).toContain('projector mode');
+    const board = readFileSync(resolve(import.meta.dirname, '../../src/ui/Board.tsx'), 'utf8');
+    for (const m of BOARD_MARKERS) expect(board, m).toContain(m);
   });
   it('refuses network APIs and URL hosts outside the allow-list', () => {
     for (const api of ['navigator.sendBeacon(u)', 'new XMLHttpRequest', 'new WebSocket(u)', 'new EventSource(u)']) expect(storeProblems([index("'self'"), js(`${api};"${GATE_MARKER}"`)]), api).toHaveLength(1);

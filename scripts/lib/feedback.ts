@@ -70,7 +70,7 @@ export const HRA_ORDER = [F.who, F.case, F.rating, F.comment, F.version] as cons
 export const AREA_OPTIONS = ['Text a jazyk', 'Vek a náročnosť', 'Tón a emočná bezpečnosť', 'Fakty a zdroje', 'Pomoc a kontakty', 'Ovládanie a prístupnosť'] as const;
 export const SEVERITY_OPTIONS = ['Blokuje vydanie', 'Dôležité', 'Drobnosť'] as const;
 /** How the teacher opened the lesson („Pre učiteľov“, docs/CONTENT_SCHEMA.md §15). No commas: answers are split on them. */
-export const LINK_OPTIONS = ['Odkaz', 'QR kód', 'Rovnaké zariadenie ako minule', 'Nepoužité'] as const;
+export const LINK_OPTIONS = ['Odkaz', 'QR kód', 'Na tabuli', 'Rovnaké zariadenie ako minule', 'Nepoužité'] as const;
 
 export interface Issue {
   number: number;

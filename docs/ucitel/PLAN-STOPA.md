@@ -44,7 +44,7 @@ Prípady trvajú v pilote 7 až 9 minút, preto sa všetky štyri do jednej hodi
 
 ## Keď zlyhá technika
 - **Málo funkčných zariadení:** hrajte v dvojiciach alebo trojiciach.
-- **Hra sa nenačíta na žiadnom zariadení:** premietnite jeden prípad na tabuľu a hrajte ho spoločne. Pri prvom hraní majú možnosti A až C, v J4 A až D, poradie rovnaké pre celú triedu, trieda hlasuje zdvihnutím ruky. Pred odhalením sa opýtajte: „Ktorá stopa rozhodla?“ Pri opakovaní prípadu sa poradie zmení.
+- **Hra sa nenačíta na žiadnom zariadení:** premietnite jeden prípad na tabuľu a hrajte ho spoločne. V „Pre učiteľov“ vyberte prípad alebo hodinu a zvoľte „Spustiť na tabuli“: väčšie písmo, jeden dôkaz na obrazovke, trieda hlasuje a odpoveď odhalíte vy tlačidlom „Odhaliť odpoveď“. Na tabuli sa nič neukladá. Pri prvom hraní majú možnosti A až C, v J4 A až D, poradie rovnaké pre celú triedu, trieda hlasuje zdvihnutím ruky. Pred odhalením sa opýtajte: „Ktorá stopa rozhodla?“ Na tabuli zostane poradie rovnaké aj pri opakovaní.
 - **Bez projektora aj bez zariadení:** urobte rozhovor podľa `OTAZKY.md` a štyroch pravidiel z certifikátu. Hru presuňte na ďalšiu hodinu.
 - **Zariadenie zamrzne uprostred prípadu:** obnovte stránku. Prípad sa začne odznova, hotové prípady zostávajú.
 

@@ -1852,3 +1852,64 @@ a.btn {
     forced-color-adjust: none;
   }
 }
+
+/*
+ * Projector mode („Spustiť na tabuli“, src/ui/Board.tsx): type about 1.5× (1280 px) to 1.75× (1920 px) the normal
+ * size, in rem, so browser zoom still scales it. No sticky bar over the evidence, full-contrast secondary text.
+ */
+html[data-board] {
+  font-size: clamp(28px, 1.9vw + 4px, 44px);
+  scroll-padding-bottom: 12px;
+}
+html[data-board] .hud,
+html[data-board] .folder,
+html[data-board] .foot {
+  max-width: 36rem;
+}
+html[data-board] .scan-bar,
+html[data-board] .sticky-tip {
+  position: static;
+  box-shadow: none;
+}
+html[data-board] .muted,
+html[data-board] .small,
+html[data-board] .star-rule {
+  color: var(--ink);
+}
+html[data-board] .choice {
+  border-width: 3px;
+}
+.hud button.board-exit {
+  background: var(--btn-bg);
+  color: var(--btn-ink);
+}
+.board-prompt,
+.board-question {
+  font-family: var(--f-display);
+  font-weight: 800;
+  font-size: 1.3rem;
+  margin: 8px 0;
+}
+.board-question {
+  font-size: 1.6rem;
+}
+.choice.voted {
+  border-color: var(--ink);
+  border-width: 4px;
+  background: var(--note-bg);
+  color: var(--note-ink);
+}
+.board-vote > .btn,
+.board-ask .row {
+  margin-top: 12px;
+}
+.board-pager {
+  align-items: center;
+}
+.board-pager .btn[disabled] {
+  opacity: 0.45;
+  cursor: default;
+}
+html[data-board] .tip:empty {
+  display: none;
+}

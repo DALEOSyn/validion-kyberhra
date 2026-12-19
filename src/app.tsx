@@ -20,6 +20,7 @@ import type { TeacherScreenProps } from './ui/TeacherScreen.tsx';
 import { StartScreen } from './ui/StartScreen.tsx';
 import { currentWallpaper, TrackScreen } from './ui/TrackScreen.tsx';
 import { setSound } from './ui/sound.ts';
+import { BOARD_TEXTS, BoardContext } from './ui/Board.tsx';
 
 /** First-play slot of every step's key option, per track (balanced from content, see `firstPlaySlots`). */
 const FIRST_SLOTS = new Map(content.tracks.map((t) => [t.id, firstPlaySlots(t, content.cases, content.episodes)]));
@@ -55,11 +56,17 @@ function ownEntry(state: unknown): boolean {
   return typeof state === 'object' && state !== null && 'stopa' in state;
 }
 
+/** Reads a link's hash. The store build has no projector mode, so a `#tabula=` link is unknown there. */
+function readLink(hash: string): LessonRoute | null {
+  const r = parseLessonHash(hash, content.tracks);
+  return __STORE__ && r?.board ? null : r;
+}
+
 /** The lesson link the page was opened with (src/engine/lesson.ts), read once on load. */
 function initialLink(): { route: LessonRoute | null; unknown: boolean } {
   const hash = typeof location === 'undefined' ? '' : location.hash;
   if (!hash) return { route: null, unknown: false };
-  const route = parseLessonHash(hash, content.tracks);
+  const route = readLink(hash);
   return { route, unknown: route === null };
 }
 
@@ -93,9 +100,18 @@ export function App() {
   const [progress, setProgress] = useState<Progress>(() => loadProgress());
   /** The lesson link (Roman, 2026-12-19): in memory only, for this page session; it never writes progress. */
   const [link] = useState(initialLink);
-  const [route, setRoute] = useState<LessonRoute | null>(link.route);
+  /**
+   * Projector mode („Spustiť na tabuli“, `#tabula=…`): from „Pre učiteľov“ it opens at once; a projector link opened
+   * any other way (load, reload, pasted) first asks the parental gate, so no child's path reaches it without the gate.
+   */
+  const [boardGate, setBoardGate] = useState<LessonRoute | null>(link.route?.board ? link.route : null);
+  const [route, setRoute] = useState<LessonRoute | null>(link.route?.board ? null : link.route);
   const [unknownLink, setUnknownLink] = useState(link.unknown);
-  const [screen, setScreen] = useState<Screen>(() => routeScreen(link.route));
+  const [screen, setScreen] = useState<Screen>(() => routeScreen(link.route?.board ? null : link.route));
+  /** True while the lesson or case is shown in projector mode: nothing is saved, the class votes before each reveal. */
+  const board = !__STORE__ && route?.board === true;
+  const boardRef = useRef(board);
+  boardRef.current = board;
   /**
    * Cases and episodes of the link not yet finished in this session: their first play uses the first-play answer
    * order (plays 0), so the whole class has the same order even on a device where someone has played before.
@@ -130,9 +146,14 @@ export function App() {
 
   useEffect(() => settleEntry(link.route), [link]);
   // Back on the start screen (QA minor 2): the lesson link leaves the address, so a reload opens the start screen.
+  // While the projector gate asks, the start screen keeps the #tabula hash, so a reload asks again.
   useEffect(() => {
-    if (screen.name === 'start' && location.hash) dropHash();
-  }, [screen]);
+    if (screen.name === 'start' && location.hash && !boardGate) dropHash();
+  }, [screen, boardGate]);
+  useEffect(() => {
+    if (board) document.documentElement.dataset['board'] = '';
+    else delete document.documentElement.dataset['board'];
+  }, [board]);
 
   useEffect(() => {
     document.documentElement.dataset['theme'] = theme;
@@ -177,7 +198,12 @@ export function App() {
       const cur = screenRef.current;
       // Forward from the start screen onto a lesson's entry: open the lesson again (that entry stays ours).
       if (cur.name === 'start' && !aboutOpenRef.current && (history.state as { stopa: unknown }).stopa === true) {
-        const r = location.hash ? parseLessonHash(location.hash, content.tracks) : null;
+        const r = location.hash ? readLink(location.hash) : null;
+        if (r?.board) {
+          pushed.current = true;
+          setBoardGate(r);
+          return;
+        }
         if (r) {
           pushed.current = true;
           applyRouteRef.current(r);
@@ -194,6 +220,9 @@ export function App() {
       } else if (aboutOpenRef.current) {
         setAboutOpen(false);
         requestAnimationFrame(() => aboutBtn.current?.focus());
+      } else if (cur.name === 'case' && boardRef.current) {
+        // Back from the board goes to „Pre učiteľov“, like „Ukončiť tabuľu“.
+        exitBoardRef.current();
       } else if (cur.name === 'case') {
         history.pushState({ stopa: true }, '');
         pushed.current = true;
@@ -221,7 +250,8 @@ export function App() {
 
   /** Opens a lesson link: its cases open in memory, the first one starts. Nothing is saved. */
   const applyRoute = (r: LessonRoute) => {
-    for (const id of routeItems(r, content.tracks)) fresh.current.add(id);
+    // the board always shows the first-play order, so its items need no fresh mark
+    if (!r.board) for (const id of routeItems(r, content.tracks)) fresh.current.add(id);
     busyRef.current = false;
     setRoute(r);
     setUnknownLink(false);
@@ -243,11 +273,24 @@ export function App() {
         history.replaceState({ stopa: 'root' }, '', location.pathname);
         return;
       }
-      const r = parseLessonHash(h, content.tracks);
+      const r = readLink(h);
       // The new entry becomes the game's base entry, with the link in its canonical form (or no hash).
       history.replaceState({ stopa: 'root' }, '', location.pathname + (r ? lessonHash(r, content.tracks) : ''));
       pushed.current = false;
       legalPushed.current = false;
+      if (r?.board) {
+        // A projector link pasted into an open game: the start screen, and the parental gate first.
+        busyRef.current = false;
+        setRoute(null);
+        setHelpOpen(false);
+        setAboutOpen(false);
+        setLegalOpen(null);
+        setLeaveTo(null);
+        setUnknownLink(false);
+        setScreen({ name: 'start' });
+        setBoardGate(r);
+        return;
+      }
       if (r) {
         applyRouteRef.current(r);
         pushAwayRef.current(false);
@@ -270,13 +313,46 @@ export function App() {
     history.replaceState(history.state, '', location.pathname + lessonHash(r, content.tracks));
     applyRoute(r);
   };
-  const openTeacher = () => {
-    // start loading the screen while the adult answers the gate
+  const fetchTeacher = () => {
     if (loadTeacher && !Teacher)
       loadTeacher().then(
         (c) => setTeacher(() => c),
         () => undefined,
       );
+  };
+  /** „Spustiť na tabuli“ on the teacher screen: the gate was passed there, so the board opens at once. */
+  const launchBoard = (r: LessonRoute) => launch({ ...r, board: true });
+  /** The projector gate passed: the board opens, with one history entry of our own (as for „Pre učiteľov“). */
+  const boardPass = () => {
+    const r = boardGate;
+    setBoardGate(null);
+    if (!r) return;
+    applyRoute(r);
+    pushAway(false);
+  };
+  const boardCancel = () => {
+    setBoardGate(null);
+    dropHash();
+  };
+  /**
+   * „Ukončiť tabuľu“, Escape and Back on the board: back to „Pre učiteľov“. The #tabula hash leaves this entry, so a
+   * reload opens the start screen; nothing was saved on the board.
+   */
+  const exitBoard = () => {
+    fetchTeacher();
+    busyRef.current = false;
+    setRoute(null);
+    setHelpOpen(false);
+    setLeaveTo(null);
+    history.replaceState(history.state, '', location.pathname);
+    pushAway(false);
+    setScreen({ name: 'teacher' });
+  };
+  const exitBoardRef = useRef(exitBoard);
+  exitBoardRef.current = exitBoard;
+  const openTeacher = () => {
+    // start loading the screen while the adult answers the gate
+    fetchTeacher();
     setHelpOpen(false);
     setAboutOpen(false);
     setLegalOpen(null);
@@ -332,15 +408,20 @@ export function App() {
   };
   useEffect(() => setSound(progress.sound), [progress.sound]);
 
+  /** Projector mode never writes (like opening a lesson link): not the sound, not a play. */
   const update = (p: Progress) => {
     setProgress(p);
-    saveProgress(p);
+    if (!boardRef.current) saveProgress(p);
   };
   /** Saves a finished play; the item's next play in this session uses its own play count again. */
   const played = (id: string) => (p: Progress) => {
     fresh.current.delete(id);
     update(p);
   };
+  /** Projector mode: a finished play is not saved. */
+  const noSave = () => undefined;
+  /** The next case after a debrief: on the board only within the lesson shown, else as any case. */
+  const nextOpen = (t: (typeof content.tracks)[number], id: string) => (board ? !!route && routeItems(route, content.tracks).includes(id) : openable(t, id));
   /** Whether a case can be opened now: by the saved progress or by this session's lesson link. */
   const openable = (t: (typeof content.tracks)[number], id: string) => canOpen(progress, t, id, route, content.tracks);
 
@@ -410,7 +491,14 @@ export function App() {
         requestAnimationFrame(() => aboutBtn.current?.focus());
         return;
       }
-      if (!helpOpenRef.current) return;
+      if (!helpOpenRef.current) {
+        // On the board, Escape ends projector mode (back to „Pre učiteľov“).
+        if (boardRef.current) {
+          e.preventDefault();
+          exitBoardRef.current();
+        }
+        return;
+      }
       setHelpOpen(false);
       requestAnimationFrame(() => helpBtn.current?.focus());
     };
@@ -441,6 +529,7 @@ export function App() {
         tracks={content.tracks}
         items={ALL_ITEMS}
         onLaunch={launch}
+        onBoard={launchBoard}
         onClose={closeTeacher}
       />
     ) : (
@@ -463,7 +552,7 @@ export function App() {
   } else if (track && screen.name === 'case' && track.kind === 'episodes') {
     const e = content.episodes[screen.caseId];
     const nextId = track.cases[caseIndex + 1];
-    const next = nextId && openable(track, nextId) ? content.episodes[nextId] : undefined;
+    const next = nextId && nextOpen(track, nextId) ? content.episodes[nextId] : undefined;
     if (e) {
       view = (
         <EpisodeView
@@ -475,13 +564,13 @@ export function App() {
           help={content.help}
           wallpaper={currentWallpaper(track, content.episodes, progress) ?? 'oblaky'}
           nextEpisode={next ?? null}
-          onProgress={played(screen.caseId)}
-          orderPlays={fresh.current.has(screen.caseId) ? 0 : undefined}
-          complete={completionOpen(progress, track, route, content.tracks)}
+          onProgress={board ? noSave : played(screen.caseId)}
+          orderPlays={board || fresh.current.has(screen.caseId) ? 0 : undefined}
+          complete={!board && completionOpen(progress, track, route, content.tracks)}
           onNext={() => nextId && setScreen({ name: 'case', track: track.id, caseId: nextId, play: Date.now() })}
           onAgain={() => setScreen({ ...screen, play: Date.now() })}
-          onList={() => setScreen({ name: 'track', track: track.id })}
-          onComplete={() => setScreen({ name: 'completion', track: track.id })}
+          onList={() => (board ? exitBoard() : setScreen({ name: 'track', track: track.id }))}
+          onComplete={board ? undefined : () => setScreen({ name: 'completion', track: track.id })}
           busyRef={busyRef}
         />
       );
@@ -489,7 +578,7 @@ export function App() {
   } else if (track && screen.name === 'case') {
     const c = content.cases[screen.caseId];
     const nextId = track.cases[caseIndex + 1];
-    const next = nextId && openable(track, nextId) ? content.cases[nextId] : undefined;
+    const next = nextId && nextOpen(track, nextId) ? content.cases[nextId] : undefined;
     if (c) {
       view = (
         <CaseView
@@ -500,13 +589,13 @@ export function App() {
           progress={progress}
           help={content.help}
           nextCase={next ?? null}
-          onProgress={played(screen.caseId)}
-          orderPlays={fresh.current.has(screen.caseId) ? 0 : undefined}
-          complete={completionOpen(progress, track, route, content.tracks)}
+          onProgress={board ? noSave : played(screen.caseId)}
+          orderPlays={board || fresh.current.has(screen.caseId) ? 0 : undefined}
+          complete={!board && completionOpen(progress, track, route, content.tracks)}
           onNextCase={() => nextId && setScreen({ name: 'case', track: track.id, caseId: nextId, play: Date.now() })}
           onAgain={() => setScreen({ ...screen, play: Date.now() })}
-          onList={() => setScreen({ name: 'track', track: track.id })}
-          onComplete={() => setScreen({ name: 'completion', track: track.id })}
+          onList={() => (board ? exitBoard() : setScreen({ name: 'track', track: track.id }))}
+          onComplete={board ? undefined : () => setScreen({ name: 'completion', track: track.id })}
           busyRef={busyRef}
         />
       );
@@ -541,9 +630,14 @@ export function App() {
     <div class="wrap">
       <header class="hud" inert={modal}>
         <div class="hud-group">
-          {screen.name !== 'start' && (
+          {screen.name !== 'start' && !board && (
             <button type="button" ref={homeBtn} onClick={goHome}>
               Úvod
+            </button>
+          )}
+          {!__STORE__ && board && (
+            <button type="button" class="board-exit" data-board-exit onClick={exitBoard}>
+              {BOARD_TEXTS.exit}
             </button>
           )}
           {track && screen.name === 'case' && (
@@ -551,7 +645,7 @@ export function App() {
               {track.item_label} <b>{caseIndex + 1}</b> z {Math.max(track.planned_cases ?? 0, track.cases.length)}
             </span>
           )}
-          {track && rank && (
+          {track && rank && !board && (
             <span class="chip">
               {track.rank_label}: <b>{rank.name}</b>
             </span>
@@ -593,9 +687,10 @@ export function App() {
           {pageH1 && <h1 class="sr-only">{pageH1}</h1>}
           {helpOpen && <HelpScreen help={content.help} onClose={closeHelp} />}
           {aboutOpen && !helpOpen && <AboutScreen about={content.about} legal={content.legal} legalOpen={legalOpen} onLegal={showLegal} onClose={closeAbout} draft={draft} onDraft={setDraft} send={{ status: sendStatus, setStatus: setSendStatus, inFlight: sendInFlight }} />}
-          <div hidden={helpOpen || aboutOpen}>{view}</div>
+          <div hidden={helpOpen || aboutOpen}>{!__STORE__ ? <BoardContext.Provider value={board}>{view}</BoardContext.Provider> : view}</div>
         </div>
         {teacherGate && <ParentalGate intro={GATE_TEXTS.teacherIntro} onPass={teacherPass} onCancel={teacherCancel} />}
+        {!__STORE__ && boardGate && <ParentalGate intro={BOARD_TEXTS.gateIntro} onPass={boardPass} onCancel={boardCancel} />}
       </main>
       <footer class="foot" inert={modal}>
         {track?.footer ?? 'Všetky aplikácie, hry, mená a adresy v hre sú vymyslené.'} Hra o tebe nič neodosiela.

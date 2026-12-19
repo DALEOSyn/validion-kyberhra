@@ -68,10 +68,11 @@ body:
     id: link
     attributes:
       label: Odkaz na hodinu alebo QR kód (nepovinné)
-      description: Ako ste hodinu otvorili. Odkaz a QR kód sú na obrazovke „Pre učiteľov“ na úvode hry.
+      description: Ako ste hodinu otvorili. Odkaz, QR kód a „Spustiť na tabuli“ sú na obrazovke „Pre učiteľov“ na úvode hry.
       options:
         - Odkaz
         - QR kód
+        - Na tabuli
         - Rovnaké zariadenie ako minule
         - Nepoužité
   - type: textarea

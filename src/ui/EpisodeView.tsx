@@ -10,6 +10,7 @@ import { StageHeading, Stars } from './Heading.tsx';
 import { HelpLine } from './Help.tsx';
 import { PhoneFrame, PhoneView, WallpaperSwatch } from './Phone.tsx';
 import { beep } from './sound.ts';
+import { BOARD_TEXTS, BoardVote, useBoard } from './Board.tsx';
 
 const LETTERS = ['A', 'B', 'C', 'D'];
 const NEXT = 'Ďalej';
@@ -85,6 +86,8 @@ function SceneStep({ b, cast, wallpaper, onDone }: BeatProps<SceneBeat>) {
 
 /** A choice: a pick that is not best plays its result and lets the player try again; the first pick scores. */
 function ChoiceStep({ b, cast, wallpaper, onDone, order }: BeatProps<ChoiceBeat>) {
+  // Projector mode: the class votes, the teacher asks „Ktorá stopa rozhodla?“, then reveals (src/ui/Board.tsx).
+  const board = !__STORE__ && useBoard();
   const options = useOrder(b.options, order, isBestChoice);
   const [tried, setTried] = useState<string[]>([]);
   const [shown, setShown] = useState<string | null>(null);
@@ -107,13 +110,13 @@ function ChoiceStep({ b, cast, wallpaper, onDone, order }: BeatProps<ChoiceBeat>
           <Phone b={opt} wallpaper={wallpaper} />
           <div>
             <p class="picked">
-              <b>{best ? 'Dobrá voľba:' : 'Tvoja voľba:'}</b> {opt.text}
+              <b>{best ? 'Dobrá voľba:' : board ? 'Voľba triedy:' : 'Tvoja voľba:'}</b> {opt.text}
             </p>
             <Dialogue lines={opt.result} cast={cast} />
           </div>
         </div>
         <p class={`calm${best ? '' : ' retry'}`} role="status">
-          {best ? (tried.length === 1 ? 'Na prvý raz. To je hviezda.' : 'Teraz to sedí.') : (opt.calm ?? DEFAULT_CALM)}
+          {best ? (tried.length === 1 ? (board ? 'Na prvý raz.' : 'Na prvý raz. To je hviezda.') : 'Teraz to sedí.') : (opt.calm ?? DEFAULT_CALM)}
         </p>
         <button
           type="button"
@@ -140,6 +143,9 @@ function ChoiceStep({ b, cast, wallpaper, onDone, order }: BeatProps<ChoiceBeat>
         {b.prompt.length > 0 && <Dialogue lines={b.prompt} cast={cast} />}
       </div>
       <p class="question">{b.question}</p>
+      {board ? (
+        <BoardVote options={options} question={BOARD_TEXTS.clue} attr="data-choice" done={tried} onReveal={pick} />
+      ) : (
       <div class="choices">
         {options.map((o, i) => {
           const done = tried.includes(o.id);
@@ -155,12 +161,14 @@ function ChoiceStep({ b, cast, wallpaper, onDone, order }: BeatProps<ChoiceBeat>
           );
         })}
       </div>
+      )}
     </>
   );
 }
 
 /** Tap the clues in one message. The star needs `min_clues` found and few decoys, before any reveal. */
 function CluesStep({ b, onDone }: BeatProps<CluesBeat>) {
+  const board = !__STORE__ && useBoard();
   const [found, setFound] = useState<string[]>([]);
   const [decoys, setDecoys] = useState<string[]>([]);
   const [revealed, setRevealed] = useState(false);
@@ -195,7 +203,7 @@ function CluesStep({ b, onDone }: BeatProps<CluesBeat>) {
         Nájdené stopy: <b>{found.length}</b> z {total}
         {!enough && !revealed && ` · potrebuješ aspoň ${b.min_clues}`}
       </p>
-      {!revealed && (
+      {!revealed && !board && (
         <p class="star-rule" data-testid="star-rule">
           {beatStarHint(b)}
         </p>
@@ -536,6 +544,7 @@ function PasswordStep({ b, cast, onDone }: BeatProps<PasswordBeat>) {
 
 /** The hero teaches someone: the student asks, the player picks the hero's answer. */
 function TeachStep({ b, cast, onDone, order }: BeatProps<TeachBeat>) {
+  const board = !__STORE__ && useBoard();
   const [i, setI] = useState(0);
   // Each question has its own order (step `b<index>-q<question>`); "Správne je B" uses the displayed letters.
   const orders = useMemo(() => b.questions.map((qq, k) => displayOrder(qq.options, order.itemId, `${order.step}-q${k}`, order.plays, isCorrect, order.firstSlots?.get(slotKey(order.itemId, `${order.step}-q${k}`)))),
@@ -560,6 +569,20 @@ function TeachStep({ b, cast, onDone, order }: BeatProps<TeachBeat>) {
       </p>
       <Dialogue key={i} lines={[{ speaker: b.student, text: q.question }]} cast={cast} />
       <p class="question">{b.question}</p>
+      {board && picked === null ? (
+        <BoardVote
+          key={i}
+          options={options}
+          question={BOARD_TEXTS.why}
+          attr="data-quiz-option"
+          onReveal={(id) => {
+            const o = options.find((x) => x.id === id);
+            setAnswers((prev) => (prev[i] != null ? prev : prev.map((a, j) => (j === i ? id : a))));
+            beep(o?.correct ? 880 : 300, 0.12);
+            focusSoon(nextRef);
+          }}
+        />
+      ) : (
       <div class="choices">
         {options.map((o, k) => (
           <button
@@ -581,12 +604,13 @@ function TeachStep({ b, cast, onDone, order }: BeatProps<TeachBeat>) {
             <span class="sr-only">{LETTERS[k]}: </span>
             <span>{o.text}</span>
             {picked !== null && o.correct && <span class="quiz-mark">✓ Správna odpoveď</span>}
-            {picked === o.id && !o.correct && <span class="quiz-mark">✗ Tvoja odpoveď</span>}
+            {picked === o.id && !o.correct && <span class="quiz-mark">{board ? '✗ Odpoveď triedy' : '✗ Tvoja odpoveď'}</span>}
           </button>
         ))}
       </div>
+      )}
       <p class="tip" aria-live="polite">
-        {picked === null ? 'Vyber jednu odpoveď.' : `${ok ? 'Správne.' : `Tentoraz nie. Správne je ${LETTERS[options.findIndex((o) => o.correct)] ?? ''}.`} ${q.feedback}`}
+        {picked === null ? (board ? '' : 'Vyber jednu odpoveď.') : `${ok ? 'Správne.' : `Tentoraz nie. Správne je ${LETTERS[options.findIndex((o) => o.correct)] ?? ''}.`} ${q.feedback}`}
       </p>
       {picked !== null && (
         <button type="button" class="btn" ref={nextRef} onClick={() => {
@@ -655,6 +679,7 @@ interface Props {
 /** Plays one „Môj prvý telefón“ episode: its beats in order, then the end card with the reward. */
 export function EpisodeView(props: Props) {
   const { e, track } = props;
+  const board = !__STORE__ && useBoard();
   const [stage, setStage] = useState<EpisodeStage>({ kind: 'beat', i: 0 });
   const [results, setResults] = useState<(boolean | undefined)[]>(() => e.beats.map(() => undefined));
   const [info, setInfo] = useState<{ stars: number; rankBefore: string; rankAfter: string } | null>(null);
@@ -712,7 +737,7 @@ export function EpisodeView(props: Props) {
       <StageHeading>
         {track.item_label} {e.number} · {e.day} · {e.title}
       </StageHeading>
-      {info && (
+      {info && !board && (
         <p class="done-line">
           Hviezdy: {info.stars} z {maxStars(e)} <Stars count={info.stars} max={maxStars(e)} big />
           {info.rankAfter !== info.rankBefore && (
@@ -729,7 +754,7 @@ export function EpisodeView(props: Props) {
           <span aria-hidden="true">✓</span> Nastavené: <b>{e.reward.item}</b>
         </p>
         <p>
-          <WallpaperSwatch id={e.reward.wallpaper} /> Nová tapeta: <b>{wpName}</b>. Vybrať ju môžeš pri zozname dielov.
+          <WallpaperSwatch id={e.reward.wallpaper} /> Nová tapeta: <b>{wpName}</b>.{!board && ' Vybrať ju môžeš pri zozname dielov.'}
         </p>
       </section>
       <section class="closed" aria-labelledby="ep-rule-h">
@@ -756,9 +781,11 @@ export function EpisodeView(props: Props) {
             Ďalší diel: {props.nextEpisode.title}
           </button>
         )}
-        <button type="button" class={onComplete || props.nextEpisode ? 'btn alt' : 'btn'} onClick={props.onList}>
-          Späť na diely
-        </button>
+        {!board && (
+          <button type="button" class={onComplete || props.nextEpisode ? 'btn alt' : 'btn'} onClick={props.onList}>
+            Späť na diely
+          </button>
+        )}
         <button type="button" class="btn alt" onClick={props.onAgain}>
           Hrať znova
         </button>

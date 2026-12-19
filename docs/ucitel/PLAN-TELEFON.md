@@ -74,7 +74,7 @@ Ak používate lístky `../pilot/LISTOK.md` (trasa Môj prvý telefón): lístok
 
 ## Keď zlyhá technika
 - **Málo funkčných zariadení:** hrajte v dvojiciach alebo trojiciach.
-- **Hra sa nenačíta na žiadnom zariadení:** premietnite jeden diel na tabuľu a hrajte ho spoločne. Pri prvom hraní majú možnosti A až C poradie rovnaké pre celú triedu, trieda hlasuje zdvihnutím ruky. Pred odhalením sa opýtajte: „Ktorá stopa rozhodla?“ Pri opakovaní dielu sa poradie zmení. Pri stopách v D2 a pri piatich upozorneniach v D3 hlasujte o každej časti zvlášť.
+- **Hra sa nenačíta na žiadnom zariadení:** premietnite jeden diel na tabuľu a hrajte ho spoločne. V „Pre učiteľov“ vyberte diel alebo hodinu a zvoľte „Spustiť na tabuli“: väčšie písmo, jeden dôkaz na obrazovke, trieda hlasuje a odpoveď odhalíte vy tlačidlom „Odhaliť odpoveď“. Na tabuli sa nič neukladá. Pri prvom hraní majú možnosti A až C poradie rovnaké pre celú triedu, trieda hlasuje zdvihnutím ruky. Pred odhalením sa opýtajte: „Ktorá stopa rozhodla?“ Na tabuli zostane poradie rovnaké aj pri opakovaní. Pri stopách v D2 a pri piatich upozorneniach v D3 hlasujte o každej časti zvlášť.
 - **Bez projektora aj bez zariadení:** urobte rozhovor podľa `OTAZKY.md` a štyroch pravidiel z certifikátu. Hru presuňte na ďalšiu hodinu alebo ju odporučte na doma s rodičom.
 - **Zariadenie zamrzne uprostred dielu:** obnovte stránku. Diel sa začne odznova, hotové diely zostávajú.
 
