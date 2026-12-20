@@ -288,15 +288,19 @@ html[data-surface='start'] .pin {
   --fade-bottom: linear-gradient(0deg, var(--hero-base) 0, transparent 22%);
   --fade-top: linear-gradient(180deg, color-mix(in srgb, var(--hero-base) 45%, transparent) 0, transparent 16%);
 }
-/* Family: Ema sits at the far left of the room, so the art shows its left side and the shading is over by about 40%
-   of the window (art-director review 2026-12-19). */
+/* Family: the whole room is wider than the box, so it is drawn a little smaller (shorter box): Ema at the left and the
+   dad's head and waving hand at the right both fit, the dad at least 24px clear of the window's edge (art-director
+   review 2026-12-20). */
 .start-art[data-theme='telefon'] {
-  --art-x: 24%;
+  --art-h: calc(min(100vh, 920px) * 0.75);
+  --art-x: 50%;
   --fade-left: linear-gradient(90deg, var(--hero-base) 0, color-mix(in srgb, var(--hero-base) 70%, transparent) 4%, transparent 11%);
 }
-/* Junior: Mira stands at the right, both hands high enough only with a little more of the ceiling cropped. */
+/* Junior: Mira stands at the right, so the art shows its right side (her lower hand clear of the right shelf card and
+   the window's edge) and a little more of the ceiling is cropped (art-director review 2026-12-20). */
 .start-art[data-theme='junior'] {
-  --art-top: calc(var(--art-h) * -0.17);
+  --art-x: 100%;
+  --art-top: calc(var(--art-h) * -0.2);
 }
 /* Teen: the shading never goes above 0.55, so the NAHRÁVAME light and the hosts read; the image's own edges fade out
    instead (a mask, not a darker wash). */
@@ -701,9 +705,20 @@ section.screen.start {
     --art-x: 55%;
     --art-top: 0px;
   }
+  /* Junior: Mira at the right edge of the art, so both her hands and her face stay inside the phone's width and above
+     the copy (art-director review 2026-12-20). */
+  .start-art[data-theme='junior'] {
+    --art-x: 88%;
+    --art-top: -24px;
+  }
+  /* Teen: the whole NAHRÁVAME sign at the top left, not cut by the phone's edge (art-director review 2026-12-20). */
+  .start-art[data-theme='teen'] {
+    --art-x: 36%;
+  }
   /* Family: the room moves about 12% to the right and a little down, so Ema's face is whole and clear of the logo
      (art-director review 2026-12-19). */
   .start-art[data-theme='telefon'] {
+    --art-h: 330px;
     --art-x: 31%;
     --art-top: 44px;
   }
@@ -1594,8 +1609,12 @@ section.scan > div.screen > .stamp {
   font-weight: 700;
   box-shadow: inset 4px 0 0 var(--accent);
 }
+/* The latest find: an amber edge, not the red of a warning (psych review 2026-12-20); at least 3:1 on the note. */
 .scan-bar .tip.flag {
-  box-shadow: inset 4px 0 0 var(--pin);
+  box-shadow: inset 4px 0 0 #b86e00;
+}
+[data-theme='teen'] .scan-bar .tip.flag {
+  box-shadow: inset 4px 0 0 #f0c060;
 }
 .found-cards {
   display: none;
