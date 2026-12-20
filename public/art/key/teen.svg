@@ -164,9 +164,10 @@
  <rect width="30" height="168" x="398" y="630" fill="#272c34" rx="12"/>
  <rect width="30" height="168" x="1404" y="630" fill="#272c34" rx="12"/>
  <g stroke-width="4">
-  <path stroke="#b3bac4" stroke-width="40" d="m522 540 46 30m110-30-46 30m268-40 110 30m40-30 36 26"/>
-  <path stroke="#272c34" stroke-width="34" d="m522 540 46 30m110-30-46 30"/>
-  <path stroke="#343a44" stroke-width="26" d="m522 540 46 30m110-30-46 30"/>
+  <path stroke="#b3bac4" stroke-width="40" d="m536 468-24 82 60 22m92-104 24 82-60 22m278-104 8 80 92 18m28-98 28 80 36 18"/>
+  <path stroke="#272c34" stroke-width="34" d="m536 468-24 82 60 22m92-104 24 82-60 22"/>
+  <path stroke="#343a44" stroke-width="26" d="m536 468-24 82 60 22m92-104 24 82-60 22"/>
+  <path fill="#343a44" d="M513.9 461.5a23 23 0 0 1 44.2 13Zm128 13a23 23 0 0 1 44.2-13Z"/>
   <ellipse cx="582" cy="576" fill="#d9a27e" stroke="#bb8462" rx="18" ry="12"/>
   <ellipse cx="618" cy="576" fill="#d9a27e" stroke="#bb8462" rx="18" ry="12"/>
   <rect width="230" height="48" x="960" y="540" fill="#272c34" stroke="#0f1215" rx="14"/>
@@ -177,10 +178,16 @@
   <rect width="16" height="10" x="1058" y="560" fill="#b3bac4" stroke="#414955" rx="12"/>
   <rect width="70" height="28" x="1100" y="550" fill="#0f1215" rx="12"/>
   <path stroke="#7fd1c4" stroke-width="6" d="M1112 570v-6m12 6v-12m12 12v-8m12 8v-14m12 14v-4"/>
-  <path stroke="#343a44" stroke-width="34" d="m900 530 110 30m40-30 36 26"/>
-  <path stroke="#414955" stroke-width="26" d="m900 530 110 30m40-30 36 26"/>
-  <ellipse cx="1022" cy="564" fill="#f0c7a8" stroke="#d9a585" rx="18" ry="12"/>
-  <ellipse cx="1094" cy="562" fill="#f0c7a8" stroke="#d9a585" rx="18" ry="12"/>
+  <path stroke="#343a44" stroke-width="34" d="m906 468 8 80 92 18m28-98 28 80 36 18"/>
+  <path stroke="#414955" stroke-width="26" d="m906 468 8 80 92 18m28-98 28 80 36 18"/>
+  <path fill="#414955" d="M883.1 470.3a23 23 0 0 1 45.8-4.6Zm129.2 5.3a23 23 0 0 1 43.4-15.2Z"/>
+  <g stroke-width="8" transform="matrix(.45 0 0 .45 855 263)">
+   <path stroke="#b8862f" stroke-width="24" d="M90 410c10-24 36-34 56-22 18 12 30 30 42 42"/>
+   <path stroke="#f0c060" stroke-width="14" d="M90 410c10-24 36-34 56-22 18 12 30 30 42 42"/>
+   <circle cx="194" cy="436" r="14" fill="#f0c060" stroke="#b8862f"/>
+  </g>
+  <ellipse cx="1002" cy="566" fill="#f0c7a8" stroke="#d9a585" rx="18" ry="12"/>
+  <ellipse cx="1104" cy="566" fill="#f0c7a8" stroke="#d9a585" rx="18" ry="12"/>
   <path fill="#4a5466" stroke="#343a44" d="M706 560h40v-12h-40z"/>
   <path stroke="#414955" stroke-width="10" d="M726 550v-46l-30-40"/>
   <rect width="40" height="70" x="660" y="410" fill="#b3bac4" stroke="#414955" rx="20" transform="rotate(-30 680 445)"/>

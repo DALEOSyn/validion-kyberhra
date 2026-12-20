@@ -44,6 +44,20 @@ export async function expectNoAnswerLeak(page: Page, evidence: Evidence | readon
   expect(n).toBeGreaterThanOrEqual(decoys + 1);
 }
 
+/**
+ * Opens a track from the start screen („Spis“): a shelf card selects the track (the hero changes, nothing opens);
+ * the main button then opens it. A card that is already selected opens the track when tapped again.
+ */
+export async function openTrack(page: Page, id: string) {
+  const card = page.locator(`[data-track="${id}"]`);
+  const selected = (await card.getAttribute('aria-pressed')) === 'true';
+  await card.click();
+  if (!selected) {
+    await expect(card).toHaveAttribute('aria-pressed', 'true');
+    await page.locator(`[data-track-start="${id}"]`).click();
+  }
+}
+
 /** Plays an open case on its best path, from the case card click to the first debrief page (all stars). */
 export async function playBestPath(page: Page, c: Case) {
   const btn = page.locator('section.screen > .btn, section.screen > .row > .btn, .scan-bar .row > .btn').first();

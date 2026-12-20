@@ -261,12 +261,12 @@ function SwipeStep({ b, wallpaper, onDone }: BeatProps<SwipeBeat>) {
   return (
     <>
       <Setting text={b.setting} />
-      <ol class="dots" aria-label={`Upozornenie ${current + 1} z ${b.items.length}`}>
+      <div class="dots" role="img" aria-label={`Upozornenie ${current + 1} z ${b.items.length}`}>
         {b.items.map((_, i) => {
           const r = answers[i];
-          return <li key={i} class={r === true ? 'y' : r === false ? 'n' : i === current ? 'c' : ''} />;
+          return <span key={i} class={r === true ? 'y' : r === false ? 'n' : i === current ? 'c' : ''} />;
         })}
-      </ol>
+      </div>
       <div class="swipe-phone" tabIndex={-1} ref={cardRef} role="group" aria-label={`Upozornenie ${current + 1} z ${b.items.length}`}>
         <PhoneFrame wallpaper={wallpaper}>
           <div class="pv pv-notification" key={current}>
@@ -496,47 +496,50 @@ function PasswordStep({ b, cast, onDone }: BeatProps<PasswordBeat>) {
           );
         })}
       </div>
-      <div class="pw-built" role="group" aria-label="Tvoje heslo">
-        {picked.length === 0 ? (
-          <span class="muted">Zatiaľ prázdne</span>
-        ) : (
-          picked.map((id) => (
-            <button key={id} type="button" class="pw-word" aria-label={`Vrátiť slovo ${word(id)}`} onClick={() => {
-                setPicked(picked.filter((x) => x !== id));
+      {/* On phones this part stays at the bottom of the screen while words are tapped (QA 2026-12-19); same order. */}
+      <div class="pw-dock">
+        <div class="pw-built" role="group" aria-label="Tvoje heslo">
+          {picked.length === 0 ? (
+            <span class="muted">Zatiaľ prázdne</span>
+          ) : (
+            picked.map((id) => (
+              <button key={id} type="button" class="pw-word" aria-label={`Vrátiť slovo ${word(id)}`} onClick={() => {
+                  setPicked(picked.filter((x) => x !== id));
+                  setMsg('');
+                  focusTiles();
+                }}>
+                {word(id)}
+              </button>
+            ))
+          )}
+        </div>
+        <div class={`pw-meter l${level}`} role="img" aria-label={`Sila hesla: ${METER[level]}`}>
+          <span />
+          <span />
+          <span />
+          <b aria-hidden="true">{METER[level]}</b>
+        </div>
+        <p class={`tip${msg ? ' flag' : ''}`} aria-live="polite">
+          {msg || `Sila hesla: ${METER[level]}. Aspoň ${b.min_words} slová, ktoré o tebe nikto nevie.`}
+        </p>
+        <div class="row">
+          <button type="button" class="btn" disabled={picked.length === 0} onClick={check}>
+            Skontrolovať heslo
+          </button>
+          {picked.length > 0 && (
+            <button
+              type="button"
+              class="btn alt"
+              onClick={() => {
+                setPicked([]);
                 setMsg('');
                 focusTiles();
-              }}>
-              {word(id)}
+              }}
+            >
+              Vymazať
             </button>
-          ))
-        )}
-      </div>
-      <div class={`pw-meter l${level}`} role="img" aria-label={`Sila hesla: ${METER[level]}`}>
-        <span />
-        <span />
-        <span />
-        <b aria-hidden="true">{METER[level]}</b>
-      </div>
-      <p class={`tip${msg ? ' flag' : ''}`} aria-live="polite">
-        {msg || `Sila hesla: ${METER[level]}. Aspoň ${b.min_words} slová, ktoré o tebe nikto nevie.`}
-      </p>
-      <div class="row">
-        <button type="button" class="btn" disabled={picked.length === 0} onClick={check}>
-          Skontrolovať heslo
-        </button>
-        {picked.length > 0 && (
-          <button
-            type="button"
-            class="btn alt"
-            onClick={() => {
-              setPicked([]);
-              setMsg('');
-              focusTiles();
-            }}
-          >
-            Vymazať
-          </button>
-        )}
+          )}
+        </div>
       </div>
     </>
   );
@@ -721,11 +724,11 @@ export function EpisodeView(props: Props) {
         <StageHeading key={`beat-${stage.i}`}>
           {track.item_label} {e.number} · {e.day} · {b.title}
         </StageHeading>
-        <ol class="beat-dots" aria-label={`Krok ${stage.i + 1} z ${e.beats.length}`}>
+        <div class="beat-dots" role="img" aria-label={`Krok ${stage.i + 1} z ${e.beats.length}`}>
           {e.beats.map((x, k) => (
-            <li key={k} aria-hidden="true" class={`${k < stage.i ? 'done' : k === stage.i ? 'now' : ''}${x.type === 'scene' ? '' : ' star'}`} />
+            <span key={k} class={`${k < stage.i ? 'done' : k === stage.i ? 'now' : ''}${x.type === 'scene' ? '' : ' star'}`} />
           ))}
-        </ol>
+        </div>
         <BeatStep key={stage.i} b={b} cast={track.cast} wallpaper={props.wallpaper} onDone={finishBeat} order={{ itemId: e.id, step: `b${stage.i}`, plays, firstSlots: props.firstSlots }} />
       </section>
     );

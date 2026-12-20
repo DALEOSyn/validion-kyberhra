@@ -44,7 +44,7 @@ export function AboutScreen({
     <>
       {page && <LegalView page={page} note={legal.note} onBack={() => onLegal(null)} />}
       <section class="screen" aria-label={about.title} data-screen="about" hidden={!!page}>
-        <StageHeading>{about.title}</StageHeading>
+        <StageHeading level={1}>{about.title}</StageHeading>
         {about.sections.map((s) => (
           <section key={s.id} class="about-section" data-about={s.id} aria-labelledby={`about-${s.id}`}>
             <h3 id={`about-${s.id}`}>{s.heading}</h3>

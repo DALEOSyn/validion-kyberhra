@@ -1,0 +1,2144 @@
+/*
+ * „Spis“: direction C (cinematic detective) as the frame, B's interaction rules inside it (Roman, 2026-12-19).
+ * Loaded after app.css and overrides its look only; the markup, the game logic and the flow are unchanged.
+ * Spec, contrast pairs and fallbacks: docs/UI_SPEC.md §Spis. Colours come from tokens.css.
+ *
+ * Surfaces: the page is the track's stage (a desk or a room, CSS only). Text sits on paper (--sheet), on glass chrome
+ * (--glass, solid --glass-solid without blur) or on the start hero's base colour. html[data-surface] says which screen
+ * shows (start, track, case, completion, teacher, help, about); html[data-stage] says which step of a case or episode.
+ */
+
+/* ---------- 1 · base: the stage, chrome, buttons, focus ---------- */
+
+html {
+  background-color: var(--stage-base);
+}
+body {
+  background: var(--stage-bg);
+  background-color: var(--stage-base);
+  background-attachment: fixed;
+}
+.wrap {
+  position: relative;
+  z-index: 0;
+  /* Focus rings on the stage are bright (sun or amber); paper surfaces set their own darker ring below. */
+  --focus: var(--stage-focus);
+  --focus-in: var(--stage-focus-in);
+}
+
+/* Two-tone focus ring (WCAG technique C40, QA and sceptic review 2026-12-19): an inner band in --focus-in fills the
+   3px gap, the outline in --focus sits outside it. The two colours are at least 9:1 apart, so on any surface at least
+   one band reaches 3:1 (tests/e2e/smoke.spec.ts checks the pair). The band replaces the element's own shadow while it
+   has keyboard focus, so it is never hidden under a card's edge. */
+:focus-visible,
+.stamp:focus-visible,
+h1.logo:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px var(--focus-in) !important;
+}
+
+/* Top bar: separate glass pills, as in the C mockups. The bar itself is transparent. */
+.hud {
+  background: none;
+  border: 0;
+  box-shadow: none;
+  padding: 0;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  gap: 8px;
+}
+.hud-group {
+  gap: 8px;
+}
+.chip,
+.hud button,
+.foot,
+.case-progress {
+  background: var(--glass-solid);
+  color: var(--glass-ink);
+  border: 1px solid var(--glass-line);
+  box-shadow: 0 6px 20px -8px rgba(0, 0, 0, 0.45);
+}
+.hud button {
+  min-height: 46px;
+  padding: 4px 18px;
+  font-size: 0.86rem;
+}
+.chip {
+  min-height: 46px;
+  padding: 4px 16px;
+  font-size: 0.82rem;
+}
+.chip b {
+  color: var(--hero-kick);
+}
+[data-theme='junior'] .chip b,
+[data-theme='start'] .chip b {
+  color: #ffe9a8;
+}
+@media (hover: hover) {
+  .hud button:hover {
+    border-color: rgba(255, 255, 255, 0.6);
+    box-shadow: 0 6px 20px -8px rgba(0, 0, 0, 0.45);
+  }
+}
+/* Pressed (sound on) and open (help, „O hre“): a solid ring in the stage focus colour plus a filled dot. */
+.hud button[aria-pressed='true'],
+.hud button[aria-expanded='true'] {
+  box-shadow: inset 0 0 0 2px var(--stage-focus), 0 6px 20px -8px rgba(0, 0, 0, 0.45);
+}
+.hud button[aria-pressed='true']::before {
+  content: '';
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--stage-focus);
+  margin-right: 4px;
+}
+/* „Pomoc“ is the one white pill, in the same corner on every screen (PSYCHOLOGY §3). */
+.hud button.help-btn {
+  background: #ffffff;
+  color: #14171c;
+  border-color: #ffffff;
+}
+.hud button.help-btn[aria-expanded='true'] {
+  box-shadow: 0 0 0 3px var(--stage-base), 0 0 0 6px var(--stage-focus);
+}
+.foot {
+  border-radius: 999px;
+  font-size: 0.76rem;
+  padding: 8px 18px;
+}
+
+/* Glass only where the browser blurs cheaply and the player has not asked for less transparency. */
+@supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+  @media (prefers-reduced-transparency: no-preference) {
+    .chip,
+    .hud button:not(.help-btn),
+    .foot,
+    .case-progress {
+      background: var(--glass);
+      -webkit-backdrop-filter: blur(12px) saturate(1.2);
+      backdrop-filter: blur(12px) saturate(1.2);
+    }
+  }
+}
+
+/* Paper: the sheet on the stage. Help, „O hre“, „Pre učiteľov“, the completion screen and case steps that are one
+   card (recall, result, trust-or-trap, lock-up, debrief, arc scene, episode beats) use it. */
+.folder {
+  background: var(--sheet);
+  border: 0;
+  border-radius: 20px;
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.06), 0 30px 60px -22px rgba(0, 0, 0, 0.6);
+  --focus: var(--paper-focus);
+  --focus-in: var(--paper-focus-in);
+}
+/* A strip of tape on the paper (junior, telefon); the teen sheet gets a thin amber rule instead. */
+.pin {
+  display: block;
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  width: 96px;
+  height: 24px;
+  margin-left: -48px;
+  background: var(--tape);
+  transform: rotate(-2deg);
+  pointer-events: none;
+}
+[data-theme='teen'] .pin {
+  top: 0;
+  height: 3px;
+  width: 30%;
+  margin-left: -15%;
+  transform: none;
+  background: #f0c060;
+  border-radius: 0 0 3px 3px;
+}
+
+/* B's chunky buttons: at least 52px high, a hard bottom edge, pressed moves down onto it. */
+.btn {
+  background: var(--cta-bg);
+  color: var(--cta-ink);
+  border: 2.5px solid var(--edge);
+  border-radius: 16px;
+  min-height: 54px;
+  padding: 12px 24px;
+  box-shadow: 0 5px 0 var(--edge), 0 14px 24px -12px rgba(0, 0, 0, 0.5);
+}
+.btn:active {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 var(--edge);
+}
+.btn.alt {
+  background: var(--sheet);
+  color: var(--ink);
+  border-color: var(--alt-edge);
+  box-shadow: 0 4px 0 var(--alt-edge), 0 12px 22px -14px rgba(0, 0, 0, 0.45);
+}
+.btn.alt:active {
+  box-shadow: 0 1px 0 var(--alt-edge);
+}
+.btn[disabled],
+.btn[aria-disabled='true'] {
+  cursor: default;
+  box-shadow: 0 2px 0 var(--alt-edge);
+  opacity: 0.62;
+}
+.btn.danger {
+  border-color: #6e1d15;
+  box-shadow: 0 5px 0 #6e1d15;
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn:active {
+    transform: none;
+  }
+}
+
+/* Answer cards: paper tiles with the hard edge; the letter sits in a square key like a keyboard key. */
+.choice {
+  border: 2.5px solid var(--alt-edge);
+  border-radius: 18px;
+  box-shadow: 0 4px 0 var(--alt-edge), 0 14px 24px -16px rgba(0, 0, 0, 0.45);
+  min-height: 58px;
+  padding: 14px 18px;
+  font-weight: 700;
+  font-size: 1.04rem;
+}
+.choice:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--alt-edge);
+}
+@media (hover: hover) {
+  .choice:not([aria-disabled='true']):hover {
+    border-color: var(--edge);
+    box-shadow: 0 4px 0 var(--edge), 0 0 0 3px var(--cta-bg), 0 14px 24px -16px rgba(0, 0, 0, 0.45);
+  }
+}
+.choice .k {
+  min-width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  background: var(--tip-bg);
+  color: var(--ink);
+  border: 2px solid var(--alt-edge);
+  margin-top: -5px;
+}
+.choice.right {
+  border-color: var(--good);
+  box-shadow: 0 4px 0 var(--good);
+}
+.choice.right .k {
+  background: var(--good);
+  border-color: var(--good);
+  color: #ffffff;
+}
+[data-theme='teen'] .choice.right .k {
+  color: #10201d;
+}
+.choice.wrong {
+  border-style: dashed;
+  box-shadow: none;
+}
+
+/* Teen: a calmer, editorial take on the same rules (Nunito, thinner edge, glass-dark cards). */
+[data-theme='teen'] .btn {
+  font-family: var(--f-body);
+}
+
+/* ---------- 2 · start screen: hero of the selected track, shelf of the three tracks ---------- */
+
+html[data-surface='start'] .hud,
+html[data-surface='start'] .folder,
+html[data-surface='start'] .foot {
+  max-width: 1240px;
+}
+html[data-surface='start'] .hud {
+  justify-content: flex-end;
+  position: relative;
+  z-index: 2;
+}
+/* The folder is no sheet here, and not the art's containing block: the art covers the whole page (.wrap). */
+html[data-surface='start'] .folder {
+  position: static;
+  background: none;
+  box-shadow: none;
+  border-radius: 0;
+  padding: 0;
+}
+html[data-surface='start'] .pin {
+  display: none;
+}
+.start-art {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background: var(--hero-base);
+  /* The art box: right-aligned, a little shorter than the window, so the characters' faces and hands sit above the
+     shelf and the shelf only ever covers the floor (art-director review 2026-12-19). */
+  --art-w: 64%;
+  --art-h: calc(min(100vh, 920px) * 0.84);
+  --art-x: 50%;
+  /* Lifted a little: the ceiling is cropped, so the faces and the hands on the desk sit well above the shelf. */
+  --art-top: calc(var(--art-h) * -0.09);
+  --fade-left: linear-gradient(90deg, var(--hero-base) 0, color-mix(in srgb, var(--hero-base) 82%, transparent) 14%, color-mix(in srgb, var(--hero-base) 30%, transparent) 30%, transparent 46%);
+  --fade-bottom: linear-gradient(0deg, var(--hero-base) 0, transparent 22%);
+  --fade-top: linear-gradient(180deg, color-mix(in srgb, var(--hero-base) 45%, transparent) 0, transparent 16%);
+}
+/* Family: the whole room is wider than the box, so it is drawn a little smaller (shorter box): Ema at the left and the
+   dad's head and waving hand at the right both fit, the dad at least 24px clear of the window's edge (art-director
+   review 2026-12-20). */
+.start-art[data-theme='telefon'] {
+  --art-h: calc(min(100vh, 920px) * 0.75);
+  --art-x: 50%;
+  --fade-left: linear-gradient(90deg, var(--hero-base) 0, color-mix(in srgb, var(--hero-base) 70%, transparent) 4%, transparent 11%);
+}
+/* Junior: Mira stands at the right, so the art shows its right side (her lower hand clear of the right shelf card and
+   the window's edge) and a little more of the ceiling is cropped (art-director review 2026-12-20). */
+.start-art[data-theme='junior'] {
+  --art-x: 100%;
+  --art-top: calc(var(--art-h) * -0.2);
+}
+/* Teen: the shading never goes above 0.55, so the NAHRÁVAME light and the hosts read; the image's own edges fade out
+   instead (a mask, not a darker wash). */
+.start-art[data-theme='teen'] {
+  --art-x: 30%;
+  --fade-left: linear-gradient(90deg, rgba(11, 13, 16, 0.55) 0, rgba(11, 13, 16, 0.3) 22%, transparent 44%);
+  --fade-bottom: linear-gradient(0deg, rgba(11, 13, 16, 0.55) 0, transparent 22%);
+  --fade-top: linear-gradient(180deg, rgba(11, 13, 16, 0.4) 0, transparent 16%);
+}
+.start-art img {
+  position: absolute;
+  top: var(--art-top);
+  right: 0;
+  width: var(--art-w);
+  height: var(--art-h);
+  min-height: 470px;
+  object-fit: cover;
+  object-position: var(--art-x) 40%;
+  display: block;
+}
+.start-art[data-theme='teen'] img {
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 9%), linear-gradient(0deg, transparent 0, #000 10%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(90deg, transparent 0, #000 9%), linear-gradient(0deg, transparent 0, #000 10%);
+  mask-composite: intersect;
+}
+/* Fades from the hero base: from the left behind the copy, from the bottom under the shelf, a little at the top. */
+.start-art::after {
+  content: '';
+  position: absolute;
+  top: var(--art-top);
+  right: 0;
+  width: var(--art-w);
+  height: var(--art-h);
+  min-height: 470px;
+  background: var(--fade-left), var(--fade-bottom), var(--fade-top);
+}
+/* Browsers without color-mix: a plain fade (same look, one stop fewer). */
+@supports not (background: color-mix(in srgb, red 50%, transparent)) {
+  .start-art::after {
+    background: linear-gradient(90deg, var(--hero-base) 0, transparent 40%), linear-gradient(0deg, var(--hero-base) 0, transparent 22%);
+  }
+  .start-art[data-theme='telefon']::after {
+    background: linear-gradient(90deg, var(--hero-base) 0, transparent 11%), linear-gradient(0deg, var(--hero-base) 0, transparent 22%);
+  }
+  .start-art[data-theme='teen']::after {
+    background: var(--fade-left), var(--fade-bottom), var(--fade-top);
+  }
+}
+/* Teen: the studio's own amber lamp glow behind the hosts. */
+.start-art[data-theme='teen']::before {
+  content: '';
+  position: absolute;
+  left: 46%;
+  top: 30%;
+  width: 46%;
+  height: 50%;
+  z-index: 1;
+  background: radial-gradient(closest-side, rgba(240, 192, 96, 0.2), transparent);
+  pointer-events: none;
+}
+
+section.screen.start {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) min(720px, 58%);
+  /* The copy keeps to the left column, the shelf to the bottom of the right one: neither covers the other or a face. */
+  grid-template-areas:
+    'copy .'
+    'copy shelf'
+    'cast shelf'
+    'more more';
+  gap: 18px 24px;
+  min-height: calc(100vh - 92px);
+  grid-template-rows: 1fr auto auto auto;
+}
+.start-logo {
+  position: absolute;
+  top: 14px;
+  left: max(16px, calc((100% - 1240px) / 2));
+  z-index: 2;
+  height: 52px;
+  width: auto;
+  background: rgba(255, 250, 240, 0.95);
+  border-radius: 16px;
+  padding: 7px 12px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+}
+.start-copy {
+  grid-area: copy;
+  align-self: center;
+  max-width: min(35rem, 44vw);
+  padding: 8px 0 0;
+  color: var(--hero-ink);
+  --focus: var(--stage-focus);
+  --focus-in: var(--stage-focus-in);
+}
+.start-copy[data-theme='junior'] {
+  --focus: #1f2330;
+  --focus-in: #ffffff;
+}
+.start-eyebrow {
+  font-family: var(--f-body);
+  font-size: 0.95rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: var(--hero-muted);
+}
+/* The one general line, in the text column, never on the art (art-director review 2026-12-19). */
+.start-lede {
+  margin-top: 4px;
+  max-width: 30rem;
+  font-size: 0.92rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--hero-muted);
+}
+/* Family: the copy stops where the room starts, so the text never sits on the light wall. */
+[data-hero='telefon'] .start-copy {
+  max-width: min(35rem, 37vw);
+}
+.start-kick {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 18px;
+  font-size: 0.95rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: var(--hero-kick);
+}
+.start-kick i {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--hero-kick);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--hero-kick) 30%, transparent);
+}
+.start-copy[data-theme='teen'] .start-kick i {
+  background: #e0533f;
+  box-shadow: 0 0 0 4px rgba(224, 83, 63, 0.3), 0 0 14px #ff9b8c;
+}
+.start-title {
+  font-family: 'Baloo 2', var(--f-body);
+  font-weight: 800;
+  font-size: clamp(2.7rem, 5.2vw, 4.6rem);
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  margin: 10px 0 14px;
+  color: var(--hero-ink);
+  text-wrap: balance;
+}
+.start-copy:not([data-theme='junior']) .start-title {
+  text-shadow: 0 8px 36px rgba(0, 0, 0, 0.45);
+}
+.start-intro {
+  font-size: 1.02rem;
+  line-height: 1.5;
+  font-weight: 600;
+  color: var(--hero-ink);
+  max-width: 32rem;
+}
+.start-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 22px;
+}
+.btn.start-go {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 60px;
+  padding: 12px 28px;
+  font-size: 1.18rem;
+  border-radius: 999px;
+  box-shadow: 0 5px 0 var(--edge), 0 16px 34px -10px color-mix(in srgb, var(--cta-bg) 60%, transparent);
+}
+.btn.start-go:active {
+  box-shadow: 0 1px 0 var(--edge);
+}
+/* The age is a plain line of text next to the button, not a pill: nothing here may look like a second button (QA). */
+.start-age {
+  font-weight: 700;
+  font-size: 0.92rem;
+  line-height: 1.35;
+  color: var(--hero-muted);
+  max-width: 18rem;
+}
+.start-cast {
+  grid-area: cast;
+  align-self: end;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 0;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--hero-muted);
+}
+.start-cast .faces {
+  display: flex;
+}
+.start-cast img {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 3px solid var(--cta-bg);
+  margin-right: -14px;
+  background: var(--paper-2);
+  display: block;
+}
+.start-cast .faces + span {
+  margin-left: 14px;
+}
+.start-unknown {
+  margin-top: 14px;
+  font-weight: 700;
+  color: var(--hero-ink);
+}
+
+/* The shelf: three thumbnails like episodes of a series. Selected: lifted, sun outline and a tick. */
+.start-shelf {
+  grid-area: shelf;
+  align-self: end;
+}
+.start .tracks {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  align-items: end;
+}
+.start .track-card {
+  padding: 0;
+  gap: 0;
+  border: 0;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #171a20;
+  color: #ffffff;
+  box-shadow: 0 18px 40px -12px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.2);
+  text-align: left;
+}
+.start .track-card::before {
+  display: none;
+}
+.start .track-card .thumb {
+  display: block;
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: var(--desk);
+}
+/* The age on every card and every size (psych review 2026-12-19): a short chip on the thumbnail. */
+.start .track-card .age-chip {
+  position: absolute;
+  left: 8px;
+  bottom: 8px;
+  padding: 1px 9px;
+  border-radius: 999px;
+  background: #171a20;
+  color: #ffffff;
+  border: 1.5px solid rgba(255, 255, 255, 0.7);
+  font-weight: 800;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+.start .track-card .thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.start .track-card .label {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 14px 12px;
+}
+.start .track-card .name {
+  font-family: var(--f-body);
+  font-weight: 800;
+  font-size: 1.02rem;
+  line-height: 1.2;
+  color: #ffffff;
+}
+.start .track-card .track-age {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+.start .track-card .track-progress {
+  color: #d5dae1;
+  font-weight: 700;
+  font-size: 0.78rem;
+  margin: 0;
+  padding: 0;
+}
+.start .track-card .track-start {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 1;
+  background: #ffe066;
+  color: #1f2330;
+  border: 2px solid #1f2330;
+  border-radius: 999px;
+  padding: 1px 10px;
+  font-weight: 800;
+  font-size: 0.78rem;
+}
+.start .track-card .tick {
+  display: none;
+}
+.start .track-card[aria-pressed='true'] {
+  box-shadow: 0 0 0 3px #ffd84a, 0 22px 44px -12px rgba(0, 0, 0, 0.7);
+  transform: translateY(-10px);
+}
+.start .track-card[aria-pressed='true'] .tick {
+  display: grid;
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #ffd84a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12l4 4 8-9' fill='none' stroke='%231f2330' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 18px no-repeat;
+  border: 2px solid #1f2330;
+}
+@media (hover: hover) {
+  .start .track-card:hover {
+    border: 0;
+    box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.7), 0 22px 44px -12px rgba(0, 0, 0, 0.7);
+  }
+  .start .track-card[aria-pressed='true']:hover {
+    box-shadow: 0 0 0 3px #ffd84a, 0 22px 44px -12px rgba(0, 0, 0, 0.7);
+  }
+}
+.start-more {
+  grid-area: more;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 24px;
+  color: var(--hero-muted);
+  padding-top: 16px;
+}
+[data-hero='teen'] .start-more,
+[data-hero='telefon'] .start-more {
+  color: #e3e7ec;
+}
+[data-hero='junior'] .start-more {
+  color: #3f4452;
+}
+.start-more .teacher-slot {
+  border: 0;
+  padding: 0;
+  flex-direction: row;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.start-more .pilot-label {
+  margin-left: auto;
+  /* the line's own colour on the hero base (the track's muted grey was too faint on the dark bases) */
+  color: inherit;
+  border-color: currentColor;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .start-art img {
+    animation: hero-in 0.4s ease-out;
+  }
+  .start .track-card {
+    transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease);
+  }
+}
+@keyframes hero-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Phones and narrow windows: the art on top, the copy under it, the shelf as three compact cards. */
+@media (max-width: 760px) {
+  section.screen.start {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'logo' 'copy' 'shelf' 'more';
+    grid-template-rows: auto auto auto;
+    min-height: 0;
+    gap: 18px;
+  }
+  .start-art,
+  .start-art[data-theme='junior'],
+  .start-art[data-theme='teen'] {
+    --art-w: 100%;
+    --art-h: 330px;
+    --art-x: 55%;
+    --art-top: 0px;
+  }
+  /* Junior: Mira at the right edge of the art, so both her hands and her face stay inside the phone's width and above
+     the copy (art-director review 2026-12-20). */
+  .start-art[data-theme='junior'] {
+    --art-x: 88%;
+    --art-top: -24px;
+  }
+  /* Teen: the whole NAHRÁVAME sign at the top left, not cut by the phone's edge (art-director review 2026-12-20). */
+  .start-art[data-theme='teen'] {
+    --art-x: 36%;
+  }
+  /* Family: the room moves about 12% to the right and a little down, so Ema's face is whole and clear of the logo
+     (art-director review 2026-12-19). */
+  .start-art[data-theme='telefon'] {
+    --art-h: 330px;
+    --art-x: 24%;
+    --art-top: 44px;
+  }
+  .start-art img,
+  .start-art::after {
+    min-height: 0;
+  }
+  .start-art img {
+    object-position: var(--art-x) 45%;
+  }
+  .start-art[data-theme='teen'] img {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .start-art::after,
+  .start-art[data-theme='telefon']::after,
+  .start-art[data-theme='teen']::after {
+    background: linear-gradient(0deg, var(--hero-base) 0, var(--hero-base) 14%, transparent 58%), linear-gradient(180deg, rgba(0, 0, 0, 0.28) 0, transparent 30%);
+  }
+  .start-logo {
+    position: static;
+    grid-area: logo;
+    height: 42px;
+    justify-self: start;
+    margin-top: -4px;
+  }
+  .start-copy,
+  [data-hero='telefon'] .start-copy {
+    padding-top: 150px;
+    max-width: none;
+  }
+  [data-hero='telefon'] .start-copy {
+    padding-top: 194px;
+  }
+  .start-kick {
+    margin-top: 0;
+  }
+  .start-title {
+    font-size: clamp(2.3rem, 11vw, 3.2rem);
+    margin: 6px 0 8px;
+  }
+  .start-intro {
+    font-size: 0.95rem;
+  }
+  .start-row {
+    margin-top: 16px;
+  }
+  .start-cast {
+    display: none;
+  }
+  .start-shelf {
+    justify-self: stretch;
+  }
+  .start .tracks {
+    gap: 10px;
+  }
+  .start .track-card .label {
+    padding: 8px 9px 10px;
+  }
+  .start .track-card .name {
+    font-size: 0.86rem;
+  }
+  .start .track-card .track-progress {
+    font-size: 0.72rem;
+  }
+  .start .track-card .track-start {
+    top: 6px;
+    left: 6px;
+    font-size: 0.7rem;
+    padding: 0 7px;
+  }
+  .start .track-card .age-chip {
+    left: 6px;
+    bottom: 6px;
+    padding: 0 7px;
+    font-size: 0.72rem;
+  }
+  .start .track-card[aria-pressed='true'] {
+    transform: translateY(-6px);
+  }
+  .start .track-card[aria-pressed='true'] .tick {
+    width: 24px;
+    height: 24px;
+    top: 6px;
+    right: 6px;
+    background-size: 14px;
+  }
+}
+
+/* ---------- 3 · track screen and case flow: the room, the desk, the evidence on it ---------- */
+
+html[data-surface='track'] .hud,
+html[data-surface='track'] .folder,
+html[data-surface='track'] .foot,
+html[data-surface='case'] .hud,
+html[data-surface='case'] .folder,
+html[data-surface='case'] .foot {
+  max-width: 1240px;
+}
+/* No sheet: the screen's own cards and panels sit on the stage. */
+html[data-surface='track'] .folder,
+html[data-surface='case'] .folder {
+  background: none;
+  box-shadow: none;
+  border-radius: 0;
+  padding: 0;
+  --pad: 0px;
+  --focus: var(--stage-focus);
+  --focus-in: var(--stage-focus-in);
+}
+html[data-surface='track'] .pin,
+html[data-surface='case'] .pin {
+  display: none;
+}
+
+/* Track screen: the room as a banner, then the case files. */
+.track-hero {
+  position: relative;
+  overflow: hidden;
+  border-radius: 26px;
+  background: var(--hero-base);
+  color: var(--hero-ink);
+  min-height: 300px;
+  box-shadow: 0 30px 60px -24px rgba(0, 0, 0, 0.6);
+  --focus: var(--stage-focus);
+  --focus-in: var(--stage-focus-in);
+}
+[data-theme='junior'] .track-hero {
+  --focus: #1f2330;
+  --focus-in: #ffffff;
+}
+.track-hero-art {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  width: 62%;
+}
+.track-hero-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 40%;
+  display: block;
+}
+.track-hero-art::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, var(--hero-base) 0, color-mix(in srgb, var(--hero-base) 75%, transparent) 22%, transparent 60%);
+}
+.track-hero-copy {
+  position: relative;
+  max-width: 34rem;
+  padding: clamp(22px, 4vw, 40px);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.track-hero .stamp {
+  color: var(--hero-kick);
+}
+.track-hero .logo {
+  font-family: 'Baloo 2', var(--f-body);
+  font-size: clamp(2.3rem, 4.6vw, 3.8rem);
+  line-height: 0.98;
+  letter-spacing: -0.025em;
+  color: var(--hero-ink);
+}
+.track-hero .note {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: var(--hero-ink);
+  font-weight: 600;
+}
+.track-hero .rank {
+  align-self: flex-start;
+  font-size: 0.85rem;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1.5px solid color-mix(in srgb, var(--hero-ink) 35%, transparent);
+  background: color-mix(in srgb, var(--hero-base) 70%, transparent);
+}
+.track-screen > .cases {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr));
+  gap: 18px;
+}
+.track-screen .case-card {
+  min-height: 132px;
+  height: 100%;
+  padding: 18px 20px 16px 82px;
+  border: 2.5px solid var(--alt-edge);
+  border-radius: 20px;
+  background: var(--sheet);
+  box-shadow: 0 5px 0 var(--alt-edge), 0 18px 30px -18px rgba(0, 0, 0, 0.6);
+  gap: 6px;
+  --focus: var(--paper-focus);
+  --focus-in: var(--paper-focus-in);
+}
+.track-screen .case-card::before {
+  display: none;
+}
+.track-screen .case-card .num {
+  position: absolute;
+  left: 18px;
+  top: 18px;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  font-family: 'Baloo 2', var(--f-body);
+  font-weight: 800;
+  font-size: 1.4rem;
+  line-height: 1;
+  background: var(--cta-bg);
+  color: var(--cta-ink);
+  border: 2px solid var(--edge);
+}
+.track-screen .case-card:not(.locked):active {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 var(--alt-edge);
+}
+@media (hover: hover) {
+  .track-screen .case-card:not(.locked):hover {
+    border-color: var(--edge);
+    box-shadow: 0 5px 0 var(--edge), 0 0 0 3px var(--cta-bg), 0 18px 30px -18px rgba(0, 0, 0, 0.6);
+  }
+}
+.track-screen .case-card.locked {
+  background: var(--paper-2);
+  border-style: dashed;
+  border-color: var(--dashed);
+  box-shadow: none;
+}
+.track-screen .case-card.locked .num {
+  background: transparent;
+  color: var(--muted);
+  border: 2px dashed var(--dashed);
+}
+[data-theme='teen'] .track-screen .case-card.locked {
+  background: #1c2026;
+}
+.track-screen .track-done,
+.track-screen .phone-panel {
+  background: var(--sheet);
+  border-radius: 22px;
+  padding: 18px 20px;
+  box-shadow: 0 18px 36px -20px rgba(0, 0, 0, 0.6);
+  --focus: var(--paper-focus);
+  --focus-in: var(--paper-focus-in);
+}
+.track-tools {
+  align-self: flex-start;
+  background: var(--glass-solid);
+  color: var(--glass-ink);
+  border: 1px solid var(--glass-line);
+  border-radius: 22px;
+  padding: 12px;
+}
+.track-screen .reset-msg:not(:empty) {
+  align-self: flex-start;
+  background: var(--glass-solid);
+  color: var(--glass-ink);
+  border-radius: 12px;
+  padding: 6px 12px;
+}
+@media (max-width: 760px) {
+  .track-hero-art {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 190px;
+  }
+  .track-hero-art::after {
+    background: linear-gradient(0deg, var(--hero-base) 0, transparent 60%);
+  }
+  .track-hero-copy {
+    padding-top: 0;
+    margin-top: -24px;
+  }
+}
+
+/* The case: the step bar as a glass pill with dots, like the C top bar. */
+.case-progress {
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto 18px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  gap: 14px;
+}
+.case-progress .bar {
+  flex: 0 1 auto;
+  gap: 7px;
+  height: 12px;
+}
+.case-progress .bar span {
+  flex: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.34);
+}
+.case-progress .bar span.done {
+  background: #ffffff;
+}
+.case-progress .bar span.now {
+  width: 30px;
+  height: 12px;
+  border-radius: 6px;
+  background: var(--cta-bg);
+  box-shadow: none;
+}
+.case-progress .step-label {
+  color: var(--glass-ink);
+  font-weight: 800;
+  font-size: 0.8rem;
+}
+
+/* The track's room behind intro, decision and result: key art, dimmed by the track's wash. Fixed and decorative. */
+.scene-art {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: var(--stage-base);
+  overflow: hidden;
+}
+.scene-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 40%;
+  display: block;
+}
+.scene-art::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--scene-wash);
+}
+[data-theme='telefon'] .scene-art::after {
+  background: linear-gradient(180deg, rgba(24, 48, 80, 0.7), rgba(24, 48, 80, 0.86)), radial-gradient(50% 50% at 80% 85%, rgba(253, 222, 168, 0.22), transparent);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .scene-art img {
+    animation: hero-in 0.4s ease-out;
+  }
+}
+
+/* One card per step (recall, result, trust-or-trap, lock-up, debrief, arc scene; episode beats): paper on the stage. */
+html[data-surface='case'] .folder > div > div > section.screen:not(.intro):not(.decide):not(.scan) {
+  background: var(--sheet);
+  color: var(--ink);
+  border-radius: 24px;
+  padding: clamp(18px, 4vw, 34px);
+  max-width: 46rem;
+  margin-inline: auto;
+  width: 100%;
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.06), 0 34px 64px -24px rgba(0, 0, 0, 0.65);
+  --focus: var(--paper-focus);
+  --focus-in: var(--paper-focus-in);
+  --pad: clamp(18px, 4vw, 34px);
+  position: relative;
+}
+/* a strip of tape on the junior and telefon cards */
+html[data-surface='case'][data-theme='junior'] .folder > div > div > section.screen:not(.intro):not(.decide):not(.scan)::before,
+html[data-surface='case'][data-theme='telefon'] .folder > div > div > section.screen:not(.intro):not(.decide):not(.scan)::before {
+  content: '';
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  width: 96px;
+  height: 24px;
+  margin-left: -48px;
+  background: var(--tape);
+  transform: rotate(-2deg);
+}
+
+/* Headings on the stage (intro, decision, evidence): a paper label, slightly turned on the warm tracks. */
+section.intro > .stamp,
+section.scan .stamp {
+  align-self: flex-start;
+  background: var(--sheet);
+  color: var(--ink);
+  padding: 8px 18px;
+  border-radius: 8px;
+  box-shadow: 0 12px 22px -12px rgba(0, 0, 0, 0.55);
+  transform: rotate(calc(var(--paper-tilt) * -1deg));
+  font-size: 1.15rem;
+}
+section.intro .skip-link {
+  background: var(--glass-solid);
+  color: var(--glass-ink);
+  border-radius: 999px;
+  padding: 10px 16px;
+  min-height: 44px;
+}
+
+/* Intro: each line a polaroid of the speaker and a paper note, alternating sides like a pinned board. */
+section.intro {
+  max-width: 54rem;
+  margin-inline: auto;
+}
+section.intro > .btn {
+  align-self: center;
+  min-width: 14rem;
+}
+.intro .chat,
+.arc-step .chat {
+  gap: 18px;
+}
+.intro .msg,
+.decide .msg {
+  align-items: center;
+}
+.intro .ava,
+.decide .ava {
+  flex: 0 0 auto;
+  width: 96px;
+  height: 112px;
+  border-radius: 4px;
+  padding: 6px 6px 18px;
+  background: #fbf8f1;
+  box-shadow: 0 14px 24px -10px rgba(0, 0, 0, 0.55);
+  overflow: hidden;
+  transform: rotate(-4deg);
+}
+.intro .msg:nth-child(even) .ava {
+  transform: rotate(4deg);
+}
+.intro .msg:nth-child(even) {
+  flex-direction: row-reverse;
+}
+.intro .ava img,
+.intro .ava svg,
+.decide .ava img,
+.decide .ava svg {
+  width: 84px;
+  height: 84px;
+  display: block;
+  background: var(--paper-2);
+}
+.intro .bubble {
+  background: var(--sheet);
+  border: 0;
+  border-radius: 4px;
+  padding: 14px 18px 16px;
+  font-size: 1.06rem;
+  font-weight: 600;
+  line-height: 1.45;
+  box-shadow: 0 14px 26px -14px rgba(0, 0, 0, 0.6);
+  position: relative;
+  transform: rotate(calc(var(--paper-tilt) * 0.6deg));
+  --focus: var(--paper-focus);
+  --focus-in: var(--paper-focus-in);
+}
+.intro .msg:nth-child(even) .bubble {
+  transform: rotate(calc(var(--paper-tilt) * -0.6deg));
+}
+.intro .who,
+.decide .who,
+.found-card .k,
+.guide-name {
+  font-family: var(--f-type);
+  font-weight: 400;
+  letter-spacing: 0.03em;
+  font-size: 0.85rem;
+}
+[data-theme='teen'] .intro .ava,
+[data-theme='teen'] .decide .ava {
+  background: #2f353e;
+}
+
+/* Decision: the asker on the left, the question and the answer cards on the right (C decision). */
+section.decide {
+  max-width: 1160px;
+  margin-inline: auto;
+  width: 100%;
+}
+section.decide > .stamp {
+  font-family: 'Baloo 2', var(--f-body);
+  font-size: clamp(1.6rem, 3.2vw, 2.6rem);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+  text-shadow: 0 6px 30px rgba(0, 0, 0, 0.5);
+}
+[data-theme='junior'] section.decide > .stamp {
+  color: #1f2330;
+  text-shadow: none;
+}
+[data-theme='teen'] section.decide > .stamp {
+  font-family: var(--f-body);
+}
+.decide .chat .msg {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+.decide .ava {
+  width: 132px;
+  height: 132px;
+  padding: 0;
+  border-radius: 50%;
+  transform: none;
+  box-shadow: 0 0 0 4px var(--cta-bg), 0 24px 50px -14px rgba(0, 0, 0, 0.7);
+}
+.decide .ava img,
+.decide .ava svg {
+  width: 132px;
+  height: 132px;
+}
+.decide .bubble {
+  border-radius: 20px;
+  border: 0;
+  background: var(--sheet);
+  font-size: 1.12rem;
+  font-weight: 700;
+  padding: 16px 18px;
+  box-shadow: 0 18px 36px -18px rgba(0, 0, 0, 0.7);
+  --focus: var(--paper-focus);
+  --focus-in: var(--paper-focus-in);
+}
+.decide .choices {
+  gap: 16px;
+}
+.decide .choice {
+  font-size: 1.08rem;
+  line-height: 1.4;
+  padding: 18px 20px;
+  --focus: var(--stage-focus);
+  --focus-in: var(--stage-focus-in);
+}
+[data-theme='teen'] .decide .choice {
+  background: rgba(35, 40, 47, 0.94);
+  border-color: #59616d;
+  box-shadow: 0 18px 36px -20px rgba(0, 0, 0, 0.8);
+}
+@supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+  @media (prefers-reduced-transparency: no-preference) {
+    [data-theme='teen'] .decide .choice {
+      background: rgba(35, 40, 47, 0.86);
+      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(14px);
+    }
+  }
+}
+@media (hover: hover) {
+  [data-theme='teen'] .decide .choice:not([aria-disabled='true']):hover {
+    border-color: #f0c060;
+    box-shadow: 0 0 0 2px #f0c060, 0 18px 36px -20px rgba(0, 0, 0, 0.8);
+  }
+}
+@media (min-width: 700px) {
+  html:not([data-board]) .decide .choices {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  html:not([data-board]) .decide .choice {
+    min-height: 116px;
+  }
+}
+@media (min-width: 960px) {
+  html:not([data-board]) section.decide.has-prompt {
+    display: grid;
+    grid-template-columns: minmax(220px, 320px) minmax(0, 1fr);
+    grid-template-areas:
+      'chat head'
+      'chat choices';
+    grid-template-rows: auto 1fr;
+    gap: 22px 44px;
+    align-items: start;
+  }
+  html:not([data-board]) .decide.has-prompt > .stamp {
+    grid-area: head;
+  }
+  html:not([data-board]) .decide.has-prompt > .chat {
+    grid-area: chat;
+  }
+  html:not([data-board]) .decide.has-prompt > .choices {
+    grid-area: choices;
+  }
+}
+@media (max-width: 959px) {
+  .decide .chat .msg {
+    flex-direction: row;
+    align-items: center;
+  }
+  .decide .ava,
+  .decide .ava img,
+  .decide .ava svg {
+    width: 76px;
+    height: 76px;
+  }
+}
+
+/* Result: the outcome card, then the calm line big and kind („Toto sa môže stať komukoľvek.“ stays prominent). */
+.result-step .result {
+  border-width: 2.5px;
+  border-left-width: 10px;
+  border-radius: 20px;
+}
+/* After a slip: no red box and no red heading (psych review 2026-12-19). A neutral paper card with an amber edge; the
+   label still says the outcome in words, and the calm line below is the loudest thing on the screen. */
+.result.bad {
+  background: var(--surface);
+  border-color: var(--paper-line, #d9cfb8);
+  border-left-color: var(--callout-edge);
+}
+.result.bad .label {
+  color: var(--ink);
+}
+.result-step .calm,
+.debrief .calm {
+  font-size: 1.14rem;
+  font-weight: 800;
+  line-height: 1.4;
+  color: var(--ink);
+  background: var(--callout-bg);
+  border-radius: 16px;
+  padding: 16px 18px 16px 62px;
+  position: relative;
+}
+/* a small, friendly hand on the calm line (no alarm, no exclamation) */
+.result-step .calm::before,
+.debrief .calm::before {
+  content: '';
+  position: absolute;
+  left: 16px;
+  top: 14px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z' fill='%23ffffff'/%3E%3C/svg%3E") center / 18px no-repeat;
+}
+
+/* Trust or trap and lock-up: B's big two-way buttons, the cards as paper. */
+.tt-btns button {
+  border: 2.5px solid var(--edge);
+  border-radius: 18px;
+  min-height: 60px;
+  box-shadow: 0 5px 0 var(--edge);
+}
+.tt-btns button:active {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 var(--edge);
+}
+.tt-step .card {
+  border-radius: 20px;
+  border: 2px solid var(--line);
+}
+
+/* Debrief: the closed case file. */
+.debrief .closed {
+  border-radius: 18px;
+  border: 2px solid var(--line);
+  background: var(--surface);
+}
+.debrief .closed .rubber {
+  font-size: 1rem;
+  border-width: 3px;
+  padding: 4px 14px;
+}
+.debrief .rule {
+  font-size: clamp(1.4rem, 3vw, 1.9rem);
+}
+
+/* ---- the scan: evidence as a phone on the desk, the clue tray ---- */
+section.scan {
+  max-width: 1240px;
+  margin-inline: auto;
+  width: 100%;
+}
+section.scan > div.screen {
+  align-items: center;
+  gap: 14px;
+}
+section.scan > div.screen > .stamp {
+  align-self: center;
+}
+/* The device: a plain dark bezel around the app screen. It looks like no real phone (Red Line 1). */
+.evidence {
+  width: 100%;
+  max-width: 430px;
+  margin-inline: auto;
+  background: #1d2027;
+  border: 0;
+  border-radius: 44px;
+  padding: 12px;
+  box-shadow: inset 0 2px 0 #3a3f4a, 0 40px 60px -24px rgba(0, 0, 0, 0.65), 0 10px 18px rgba(0, 0, 0, 0.3);
+  overflow: visible;
+  --focus: var(--paper-focus);
+  --focus-in: var(--paper-focus-in);
+}
+.evbar {
+  background: var(--surface);
+  color: var(--ink);
+  border-radius: 32px 32px 0 0;
+  padding: 18px 18px 12px;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.86rem;
+  justify-content: flex-start;
+  gap: 10px;
+}
+.evbar > span:first-child::before {
+  display: none;
+}
+.evbar .ev-name {
+  font-weight: 800;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.evbar > span:last-child:not(.ev-name) {
+  color: var(--muted);
+  font-weight: 700;
+}
+.ev-icon {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+  display: grid;
+  place-items: center;
+  background: var(--accent);
+  color: #ffffff;
+}
+[data-theme='teen'] .ev-icon {
+  color: #10201d;
+}
+.ev-body,
+.ev-sms .ev-body,
+.ev-chat .ev-body,
+.ev-email .ev-body,
+.ev-webpage .ev-body,
+.ev-popup .ev-body {
+  margin: 0;
+  border: 0;
+  border-radius: 0 0 32px 32px;
+  background: var(--surface);
+  padding: 14px 16px 22px;
+  gap: 6px;
+  box-shadow: none;
+}
+/* the message itself sits in one light bubble on the app screen */
+.ev-sms .ev-body,
+.ev-chat .ev-body {
+  background: linear-gradient(var(--surface), var(--surface)) padding-box;
+}
+.ev-call .ev-body {
+  font-size: 0.98rem;
+}
+
+/* Clue tiles (B): every tappable part is the same chunky tile before a tap, clue or not (aria-pressed only).
+   Found: sun fill, bold, a magnifier in a dark disc (shape and colour). Not a tick: next to a user name a tick reads
+   like a "verified account" badge (sceptic and psych review 2026-12-19). Tapped but no clue: a dashed, quiet tile. */
+.evidence .tap {
+  display: inline-block;
+  vertical-align: middle;
+  max-width: 100%;
+  min-height: 44px;
+  margin: 3px 0;
+  padding: 7px 12px;
+  line-height: 1.4;
+  background: var(--surface);
+  border: 2px solid var(--tile-edge, #1f2330);
+  border-bottom-width: 2px;
+  border-radius: 12px;
+  box-shadow: 0 3px 0 var(--tile-edge, #1f2330);
+  cursor: pointer;
+  text-align: left;
+}
+[data-theme='teen'] .evidence .tap {
+  --tile-edge: #8a94a2;
+  background: #2a3038;
+  box-shadow: none;
+  border-width: 1.5px;
+}
+[data-theme='telefon'] .evidence .tap {
+  --tile-edge: #1c3f61;
+}
+@media (hover: hover) {
+  .evidence .tap:hover {
+    background: var(--surface);
+    box-shadow: 0 3px 0 var(--tile-edge, #1f2330), 0 0 0 3px var(--found-bg);
+  }
+  [data-theme='teen'] .evidence .tap:hover {
+    background: #2a3038;
+    box-shadow: 0 0 0 2px var(--found-bg);
+  }
+}
+.evidence .tap:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--tile-edge, #1f2330);
+}
+.evidence .tap.hit,
+[data-theme='teen'] .evidence .tap.hit {
+  background: var(--found-bg);
+  color: var(--found-ink);
+  font-weight: 800;
+  border: 2px solid #1f2330;
+  box-shadow: 0 3px 0 #1f2330;
+  padding-right: 42px;
+  position: relative;
+}
+.evidence .tap.hit::after {
+  content: '';
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  width: 26px;
+  height: 26px;
+  margin-top: -13px;
+  border-radius: 50%;
+  background: #1f2330 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='10' cy='10' r='5.5' fill='none' stroke='%23ffd84a' stroke-width='3'/%3E%3Cpath d='M14.2 14.2l5 5' stroke='%23ffd84a' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E") center / 17px no-repeat;
+}
+.evidence .line-link .tap.hit {
+  color: #12417a;
+}
+.evidence .tap.miss {
+  border-style: dashed;
+  box-shadow: none;
+  background: transparent;
+  color: var(--muted);
+}
+
+/* The clue tray: glass with the count, the star rule, the guide's note and the buttons. */
+.scan-bar {
+  background: var(--glass-solid);
+  color: var(--glass-ink);
+  border: 1px solid var(--glass-line);
+  border-bottom: 0;
+  margin-inline: 0;
+  padding: 10px 14px max(10px, env(safe-area-inset-bottom, 0px));
+  border-radius: 24px 24px 0 0;
+  box-shadow: 0 -16px 34px -16px rgba(0, 0, 0, 0.55);
+  --focus: var(--stage-focus);
+  --focus-in: var(--stage-focus-in);
+  --muted: #e3e7ec;
+}
+.scan-bar .meter {
+  color: var(--glass-ink);
+}
+.scan-bar .mag i {
+  border-color: rgba(255, 255, 255, 0.7);
+}
+.scan-bar .mag i.on {
+  background: var(--cta-bg);
+  border-color: var(--cta-bg);
+  box-shadow: none;
+}
+.scan-bar .star-rule,
+.scan-bar .row .muted {
+  color: #e3e7ec;
+}
+.scan-bar .say {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+.scan-bar .guide {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+.scan-bar .guide img,
+.scan-bar .guide svg {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--paper-2);
+  border: 2px solid var(--cta-bg);
+  display: block;
+}
+.scan-bar .guide-name {
+  display: none;
+}
+.scan-bar .tip {
+  flex: 1 1 auto;
+  background: var(--sheet);
+  color: var(--ink);
+  border-left: 0;
+  border-radius: 4px 16px 16px 16px;
+  font-weight: 700;
+  box-shadow: inset 4px 0 0 var(--accent);
+}
+/* The latest find: an amber edge, not the red of a warning (psych review 2026-12-20); at least 3:1 on the note. */
+.scan-bar .tip.flag {
+  box-shadow: inset 4px 0 0 #b86e00;
+}
+[data-theme='teen'] .scan-bar .tip.flag {
+  box-shadow: inset 4px 0 0 #f0c060;
+}
+.found-cards {
+  display: none;
+}
+@media (max-height: 500px) {
+  .scan-bar .guide {
+    display: none;
+  }
+  .scan-bar {
+    padding: 4px 12px max(4px, env(safe-area-inset-bottom, 0px));
+    border-radius: 16px 16px 0 0;
+  }
+}
+
+/* Phones: a compact tray (QA and psych review 2026-12-19), so the message stays in view when the scan opens: no face,
+   the count and the buttons share a line, the star rule is one small line, the tip sits below. About a third of a
+   320×640 screen at most; the evidence scrolls fully above it (the tray is sticky in the flow, not on top of it). */
+@media (max-width: 600px) {
+  html:not([data-board]) .scan-bar {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 10px;
+    padding: 8px 12px max(8px, env(safe-area-inset-bottom, 0px));
+    border-radius: 18px 18px 0 0;
+  }
+  html:not([data-board]) .scan-bar .guide {
+    display: none;
+  }
+  html:not([data-board]) .scan-bar .meter {
+    font-size: 0.9rem;
+  }
+  html:not([data-board]) .scan-bar .mag i {
+    width: 14px;
+    height: 14px;
+  }
+  html:not([data-board]) .scan-bar .meter {
+    flex: 0 0 auto;
+  }
+  html:not([data-board]) .scan-bar .row {
+    flex: 1 1 8rem;
+    justify-content: flex-end;
+    margin: 0;
+    gap: 8px;
+    flex-wrap: nowrap;
+  }
+  html:not([data-board]) .scan-bar .row .muted {
+    flex: 0 1 auto;
+    min-width: 0;
+    text-align: right;
+    font-size: 0.78rem;
+    line-height: 1.25;
+  }
+  html:not([data-board]) .scan-bar .star-rule {
+    order: 3;
+    flex: 1 1 100%;
+    font-size: 0.74rem;
+  }
+  html:not([data-board]) .scan-bar .say {
+    order: 4;
+    flex: 1 1 100%;
+  }
+  html:not([data-board]) .scan-bar .tip {
+    min-height: 0;
+    padding: 6px 10px 6px 14px;
+    font-size: 0.88rem;
+    line-height: 1.35;
+  }
+  html:not([data-board]) .scan-bar .btn {
+    padding: 4px 14px;
+  }
+}
+@media (max-width: 380px) {
+  /* the dots give way to the count, as in the short-viewport band */
+  html:not([data-board]) .scan-bar .mag {
+    display: none;
+  }
+}
+
+/* Wide desks: the evidence lies on the desk, the clue tray becomes a side panel with the found-clue cards. */
+@media (min-width: 1000px) and (min-height: 600px) {
+  html:not([data-board]) section.scan {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 360px;
+    gap: 22px 40px;
+    align-items: start;
+  }
+  html:not([data-board]) section.scan.multi {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 360px;
+    gap: 22px 28px;
+  }
+  html:not([data-board]) section.scan > .scan-bar {
+    grid-column: -2 / -1;
+    grid-row: 1 / span 6;
+    position: sticky;
+    top: 16px;
+    bottom: auto;
+    max-height: calc(100vh - 32px);
+    overflow: auto;
+    border-radius: 26px;
+    border: 1px solid var(--glass-line);
+    padding: 18px;
+    gap: 14px;
+  }
+  html:not([data-board]) section.scan > div.screen:nth-of-type(odd) .evidence {
+    transform: rotate(calc(var(--paper-tilt) * -1.4deg));
+  }
+  html:not([data-board]) section.scan > div.screen:nth-of-type(even) .evidence {
+    transform: rotate(calc(var(--paper-tilt) * 1.2deg));
+  }
+  html:not([data-board]) .scan-bar .say {
+    order: -1;
+    align-items: flex-start;
+  }
+  html:not([data-board]) .scan-bar .guide {
+    background: #fbf8f1;
+    padding: 6px 6px 4px;
+    border-radius: 3px;
+    transform: rotate(-5deg);
+    box-shadow: 0 10px 18px -8px rgba(0, 0, 0, 0.6);
+  }
+  html:not([data-board]) .scan-bar .guide img,
+  html:not([data-board]) .scan-bar .guide svg {
+    width: 76px;
+    height: 76px;
+    border: 0;
+    border-radius: 0;
+  }
+  html:not([data-board]) .scan-bar .guide-name {
+    display: block;
+    color: #1f2330;
+  }
+  html:not([data-board]) .found-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    list-style: none;
+    padding: 6px 0 0;
+    margin: 0;
+  }
+  .found-card {
+    position: relative;
+    background: #fffaf0;
+    color: #1f2330;
+    border-left: 6px solid #c0392b;
+    padding: 10px 14px 10px 16px;
+    box-shadow: 0 12px 20px -12px rgba(0, 0, 0, 0.6);
+    font-weight: 800;
+    font-size: 0.92rem;
+    line-height: 1.3;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .found-card:nth-child(odd) {
+    transform: rotate(0.8deg);
+  }
+  .found-card:nth-child(even) {
+    transform: rotate(-0.6deg);
+    margin-left: 10px;
+  }
+  .found-card::before {
+    content: '';
+    position: absolute;
+    top: -8px;
+    left: 50%;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #ff7a6a, #c0392b 60%, #7d2318);
+    box-shadow: 0 3px 4px rgba(0, 0, 0, 0.45);
+  }
+  .found-card .k {
+    color: #b0331f;
+  }
+  .found-card .t::first-letter {
+    text-transform: uppercase;
+  }
+  .found-card.ghost {
+    background: none;
+    border: 2px dashed rgba(255, 240, 210, 0.5);
+    box-shadow: none;
+    min-height: 44px;
+    transform: none;
+    margin-left: 0;
+  }
+  .found-card.ghost::before {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .found-card.new {
+    animation: card-in 0.3s var(--ease);
+  }
+}
+@keyframes card-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) rotate(-3deg);
+  }
+}
+
+/* ---- layout fixes after the first look (desk 1280×720, phone 390×844) ---- */
+section.scan > div.screen {
+  display: flex;
+  flex-direction: column;
+}
+.intro .bubble {
+  max-width: 36rem;
+}
+@media (min-width: 1000px) and (min-height: 600px) {
+  html:not([data-board]) section.scan > .scan-bar {
+    max-height: calc(100vh - 150px);
+    display: flex;
+    flex-direction: column;
+  }
+  html:not([data-board]) .scan-bar .found-cards {
+    padding: 10px 4px 6px;
+  }
+  html:not([data-board]) .found-card.ghost {
+    min-height: 28px;
+  }
+  /* the panel scrolls when many clues are found; its buttons stay in view at its bottom */
+  html:not([data-board]) .scan-bar > .row {
+    position: sticky;
+    bottom: -18px;
+    margin: auto -18px -18px;
+    padding: 12px 18px 18px;
+    background: var(--glass-solid);
+    border-radius: 0 0 26px 26px;
+  }
+}
+@media (max-width: 600px) {
+  .hud {
+    gap: 6px;
+  }
+  .hud-group {
+    gap: 6px;
+  }
+  .chip {
+    min-height: 36px;
+    padding: 2px 11px;
+    font-size: 0.74rem;
+  }
+  .hud button {
+    min-height: 44px;
+    padding: 2px 14px;
+    font-size: 0.8rem;
+  }
+  .intro .ava {
+    width: 66px;
+    height: 78px;
+    padding: 4px 4px 12px;
+  }
+  .intro .ava img,
+  .intro .ava svg {
+    width: 58px;
+    height: 58px;
+  }
+  .intro .msg {
+    gap: 8px;
+  }
+  .intro .bubble {
+    font-size: 1rem;
+    padding: 12px 14px;
+  }
+}
+/* Phones: the top bar is one row (psych review 2026-12-19). The rank chip waits for the track screen and the
+   debrief, which show the rank themselves; up to 380px the sound button shows its speaker only (its name is unchanged). */
+.hud .sound-icon {
+  display: none;
+}
+@media (max-width: 600px) {
+  .hud,
+  .hud-group {
+    flex-wrap: nowrap;
+    gap: 5px;
+  }
+  .hud .chip.rank {
+    display: none;
+  }
+  .hud .chip {
+    white-space: nowrap;
+  }
+}
+@media (max-width: 380px) {
+  .hud .sound-btn {
+    padding: 2px 11px;
+    min-width: 44px;
+    justify-content: center;
+  }
+  .hud .sound-icon {
+    display: block;
+  }
+  .hud .sound-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+  }
+  .hud button[aria-pressed='true']::before {
+    display: none;
+  }
+  .hud button,
+  .hud .chip {
+    padding-inline: 11px;
+  }
+}
+/* the footer rests at the bottom of the page, under short screens too */
+.foot {
+  margin-top: auto;
+}
+.folder {
+  margin-bottom: 20px;
+}
+
+/* ---------- 4 · family episodes and the other screens ---------- */
+
+/* Episodes: a wider paper card, so Kubo's phone lies beside the talk on a desk; faces as small polaroids. */
+html[data-surface='case'] .folder > div > div > section.screen.episode,
+html[data-surface='case'] .folder > div > div > section.screen[data-screen='episode-end'] {
+  max-width: 58rem;
+}
+.episode .chat .ava {
+  flex: 0 0 auto;
+  width: 60px;
+  height: 70px;
+  border-radius: 3px;
+  padding: 4px 4px 10px;
+  background: #fbf8f1;
+  box-shadow: 0 0 0 1px var(--line), 0 10px 18px -10px rgba(0, 0, 0, 0.5);
+  transform: rotate(-3deg);
+}
+.episode .chat .msg:nth-child(even) .ava {
+  transform: rotate(3deg);
+}
+.episode .chat .ava img,
+.episode .chat .ava svg {
+  width: 52px;
+  height: 52px;
+  display: block;
+  background: var(--paper-2);
+}
+.episode .bubble {
+  border: 1.5px solid var(--line);
+  font-size: 1.04rem;
+}
+.episode .who {
+  font-family: var(--f-type);
+  font-weight: 400;
+  font-size: 0.85rem;
+}
+.episode .scene-setting {
+  font-family: var(--f-type);
+  font-style: normal;
+  color: var(--muted);
+}
+.phone-frame {
+  border-radius: 34px;
+  padding: 10px;
+  background: #1d2027;
+  box-shadow: inset 0 2px 0 #3a3f4a, 0 30px 46px -20px rgba(0, 0, 0, 0.6), 0 8px 14px rgba(0, 0, 0, 0.25);
+}
+@media (min-width: 900px) {
+  html:not([data-board]) .beat-body > .phone-frame {
+    width: 16rem;
+    transform: rotate(-2deg);
+    margin: 6px 8px 0 4px;
+  }
+}
+/* Beat dots: B's level path, bigger and clearer. */
+.beat-dots {
+  gap: 8px;
+}
+.episode .choice .k {
+  background: var(--cta-bg);
+  color: var(--cta-ink);
+  border-color: var(--edge);
+}
+.pw-tile,
+.pw-word {
+  border-width: 2.5px;
+  border-radius: 14px;
+  min-height: 46px;
+}
+
+/* Sheets (help, „O hre“, „Pre učiteľov“, completion, legal): paper with the eyebrow and a big title. */
+html[data-surface='help'] .folder,
+html[data-surface='about'] .folder,
+html[data-surface='teacher'] .folder,
+html[data-surface='completion'] .folder {
+  max-width: 50rem;
+  padding: clamp(20px, 4.5vw, 40px);
+}
+html[data-surface='help'] .hud,
+html[data-surface='about'] .hud,
+html[data-surface='teacher'] .hud,
+html[data-surface='completion'] .hud,
+html[data-surface='help'] .foot,
+html[data-surface='about'] .foot,
+html[data-surface='teacher'] .foot,
+html[data-surface='completion'] .foot {
+  max-width: 50rem;
+}
+html[data-surface='help'] .folder .stamp:first-child,
+html[data-surface='about'] .folder .stamp:first-child,
+html[data-surface='teacher'] .folder .stamp:first-child {
+  font-family: 'Baloo 2', var(--f-body);
+  font-size: clamp(1.6rem, 3.4vw, 2.2rem);
+  line-height: 1.1;
+}
+.help-entry {
+  border-radius: 18px;
+  border: 2px solid var(--line);
+}
+.help-entry .phone {
+  font-family: 'Baloo 2', var(--f-body);
+}
+.badge-card {
+  border-radius: 20px;
+}
+
+/* Password beat: the built password, the meter, the tip and „Skontrolovať heslo“ in one dock. On phones it stays at
+   the bottom of the screen while words are tapped (QA 2026-12-19: at 360×740 it fell below the fold). Same order. */
+.pw-dock {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.pw-dock > .pw-built {
+  margin: 0;
+}
+@media (max-width: 600px) {
+  html:not([data-board]) .pw-dock {
+    position: sticky;
+    bottom: 0;
+    z-index: 2;
+    margin-inline: calc(-1 * var(--pad, 0px));
+    padding: 10px var(--pad, 0px) max(10px, env(safe-area-inset-bottom, 0px));
+    background: var(--sheet);
+    border-radius: 18px 18px 0 0;
+    box-shadow: 0 -14px 24px -16px rgba(0, 0, 0, 0.45);
+  }
+  html:not([data-board]) .pw-dock > .pw-built {
+    min-height: 44px;
+    padding: 4px 6px;
+  }
+  html:not([data-board]) .pw-dock > .tip {
+    font-size: 0.88rem;
+    line-height: 1.35;
+    padding-block: 6px;
+  }
+  html:not([data-board]) .pw-dock > .row {
+    flex-wrap: nowrap;
+    gap: 8px;
+    margin: 0;
+  }
+  html:not([data-board]) .pw-dock > .row .btn {
+    min-height: 48px;
+    padding: 6px 14px;
+    font-size: 0.95rem;
+  }
+}
+
+/* Board (projector): the same look, one column, no tilt, type as before. */
+html[data-board] .evidence,
+html[data-board] .beat-body > .phone-frame {
+  transform: none;
+}
+/* Board at 1280×720 (QA 2026-12-19): the asker's face beside the line, tighter answer cards, so the vote, the note and
+   the sticky action row fit with less scrolling. Type size is unchanged (board e2e checks ≥1.4×). */
+html[data-board] .decide .chat .msg {
+  flex-direction: row;
+  align-items: center;
+  gap: 16px;
+}
+html[data-board] .decide .ava,
+html[data-board] .decide .ava img,
+html[data-board] .decide .ava svg {
+  width: 2.6rem;
+  height: 2.6rem;
+}
+html[data-board] .decide .ava {
+  box-shadow: 0 0 0 3px var(--cta-bg);
+}
+html[data-board] .decide .bubble {
+  padding: 8px 14px;
+}
+html[data-board] .decide .chat {
+  margin-block: 4px;
+}
+html[data-board] .board-prompt {
+  margin: 4px 0;
+}
+html[data-board] .decide .choices,
+html[data-board] .board-vote .choices {
+  gap: 8px;
+}
+html[data-board] .decide .choice,
+html[data-board] .board-vote .choice {
+  padding: 8px 16px;
+  min-height: 0;
+}
+html[data-board] .board-vote > .small {
+  margin: 6px 0 0;
+}
+
+/* Forced colours (Windows contrast themes): borders where fills carried the shape. */
+@media (forced-colors: active) {
+  .evidence .tap,
+  .choice,
+  .btn,
+  .track-card,
+  .case-card,
+  .found-card {
+    border: 2px solid CanvasText;
+  }
+  .evidence .tap.hit {
+    border-width: 4px;
+  }
+  .scene-art,
+  .start-art {
+    display: none;
+  }
+}

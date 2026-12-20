@@ -10,17 +10,29 @@ import type { ComponentChildren } from 'preact';
  * and the following Enter did nothing. That was the phone-360 flake of smoke.spec.ts („O hre“ … like help). A layout
  * effect focuses the heading in the same commit that shows the screen, before any later input is handled.
  */
-export function StageHeading({ children, focus = true }: { children: ComponentChildren; focus?: boolean }) {
+export function StageHeading({
+  children,
+  focus = true,
+  level = 2,
+  cls = 'stamp',
+}: {
+  children: ComponentChildren;
+  focus?: boolean;
+  /** 1 where the visible title is the page's only h1 (help, „O hre“, „Pre učiteľov“, the track screen; QA 2026-12-19). */
+  level?: 1 | 2;
+  cls?: string;
+}) {
   const ref = useRef<HTMLHeadingElement>(null);
   useLayoutEffect(() => {
     if (!focus) return;
     ref.current?.focus({ preventScroll: true });
     if (typeof window.scrollTo === 'function') window.scrollTo(0, 0);
   }, [focus]);
+  const H = level === 1 ? 'h1' : 'h2';
   return (
-    <h2 class="stamp" tabIndex={-1} ref={ref}>
+    <H class={cls} tabIndex={-1} ref={ref}>
       {children}
-    </h2>
+    </H>
   );
 }
 

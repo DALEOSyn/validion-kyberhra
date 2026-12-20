@@ -147,13 +147,23 @@ export function App() {
   useEffect(() => settleEntry(link.route), [link]);
   // Back on the start screen (QA minor 2): the lesson link leaves the address, so a reload opens the start screen.
   // While the projector gate asks, the start screen keeps the #tabula hash, so a reload asks again.
+  // Effects run after paint, so a new link may have arrived in between (typed, pasted or opened again): drop only the hash
+  // this render saw, and only on the game's own entry. hashchange opens the new link.
+  const renderHash = typeof location === 'undefined' ? '' : location.hash;
   useEffect(() => {
-    if (screen.name === 'start' && location.hash && !boardGate) dropHash();
+    if (screen.name === 'start' && location.hash && location.hash === renderHash && !boardGate && ownEntry(history.state)) dropHash();
   }, [screen, boardGate]);
   useEffect(() => {
     if (board) document.documentElement.dataset['board'] = '';
     else delete document.documentElement.dataset['board'];
   }, [board]);
+
+  // Presentation only („Spis“, docs/UI_SPEC.md): which surface is showing, so the stylesheet can lay the start screen out
+  // as a hero, a case as a desk, and help, „O hre“ or „Pre učiteľov“ as a paper sheet.
+  const surface = helpOpen ? 'help' : aboutOpen ? 'about' : screen.name;
+  useEffect(() => {
+    document.documentElement.dataset['surface'] = surface;
+  }, [surface]);
 
   useEffect(() => {
     document.documentElement.dataset['theme'] = theme;
@@ -610,21 +620,20 @@ export function App() {
     view = <CompletionScreen track={track} cases={itemsFor(track.kind)} help={content.help} onList={() => setScreen({ name: 'track', track: track.id })} />;
   }
 
-  // Case, completion and help screens get a page-level h1 for screen-reader navigation (QA F18); the start and track screens
-  // show their own visible h1.
+  // Case, completion and legal screens get a page-level h1 for screen-reader navigation (QA F18); the start, track, help,
+  // „O hre“ and „Pre učiteľov“ screens show their own visible h1.
   const caseItem = screen.name === 'case' ? (content.cases[screen.caseId] ?? content.episodes[screen.caseId]) : undefined;
   // „Môj prvý telefón: Môj prvý telefón“ reads oddly: when an item shares the track's title, name it by number (QA 2).
   const caseTitle = caseItem && track && caseItem.title === track.title ? `${track.item_label} ${caseItem.number}` : caseItem?.title;
   const legalTitle = aboutOpen && legalOpen ? content.legal.pages.find((p) => p.id === legalOpen)?.title : undefined;
+  // Help, „O hre“ and „Pre učiteľov“ show their title as a visible h1 themselves (no second, identical sr-only h1).
   const pageH1 = helpOpen
-    ? 'Pomoc'
+    ? null
     : legalTitle
       ? `O hre: ${legalTitle}`
-      : aboutOpen
-        ? 'O hre'
-        : screen.name === 'teacher'
-          ? 'Pre učiteľov'
-          : track && caseTitle
+      : aboutOpen || screen.name === 'teacher'
+        ? null
+        : track && caseTitle
           ? `${track.title}: ${caseTitle}`
           : track && screen.name === 'completion'
             ? `${track.title}: ${track.completion.badge}`
@@ -652,14 +661,23 @@ export function App() {
             </span>
           )}
           {track && rank && !board && (
-            <span class="chip">
+            <span class="chip rank">
               {track.rank_label}: <b>{rank.name}</b>
             </span>
           )}
         </div>
         <div class="hud-group">
-          <button type="button" aria-pressed={progress.sound} onClick={() => update({ ...progress, sound: !progress.sound })}>
-            Zvuk: {progress.sound ? 'zap' : 'vyp'}
+          <button type="button" class="sound-btn" aria-pressed={progress.sound} onClick={() => update({ ...progress, sound: !progress.sound })}>
+            {/* On narrow phones only the speaker shows (the words stay as the button's name), so the bar fits one row. */}
+            <svg class="sound-icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
+              <path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor" />
+              {progress.sound ? (
+                <path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+              ) : (
+                <path d="M16 9.5l5 5M21 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+              )}
+            </svg>
+            <span class="sound-label">Zvuk: {progress.sound ? 'zap' : 'vyp'}</span>
           </button>
           {screen.name === 'start' && (
             <button type="button" class="about-btn" ref={aboutBtn} aria-expanded={aboutOpen} onClick={() => (aboutOpen ? closeAbout() : openAbout())}>

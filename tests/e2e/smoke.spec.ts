@@ -2,7 +2,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { resolve } from 'node:path';
 import { loadContent } from '../../scripts/lib/content.ts';
 import { displayOrder, firstPlaySlots, slotKey } from '../../src/engine/flow.ts';
-import { axe, clue, playBestPath } from './play.ts';
+import { axe, clue, openTrack, playBestPath } from './play.ts';
 import { startOwnServer } from './own-server.ts';
 
 const loaded = loadContent(resolve(import.meta.dirname, '../../content'));
@@ -36,6 +36,153 @@ test.beforeEach(async ({ page }) => {
   });
 });
 
+test('start screen („Spis“): a shelf card selects its track and changes the hero, the main button or a second tap opens it', async ({ page }) => {
+  await page.goto('./');
+  const tracks = loaded.content?.tracks ?? [];
+  const first = tracks[0];
+  if (!first) throw new Error('no tracks');
+  // a fresh browser starts on the first track (the home track with „Začni tu“)
+  await expect(page.locator(`[data-track="${first.id}"]`)).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('.start-title')).toHaveText(first.title);
+  // the others first: a tap on the card that is already selected opens its track (checked below)
+  for (const t of [...tracks.slice(1), first]) {
+    await page.locator(`[data-track="${t.id}"]`).click();
+    // selecting changes the hero only: still the start screen, one card pressed, nothing stored
+    await expect(page.getByRole('heading', { name: 'Vyber si trasu', level: 1 })).toBeVisible();
+    await expect(page.locator('[data-track][aria-pressed="true"]')).toHaveCount(1);
+    await expect(page.locator(`[data-track="${t.id}"]`)).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('.start-title')).toHaveText(t.title);
+    await expect(page.locator('.start-intro')).toHaveText(t.intro);
+    await expect(page.locator(`[data-track-start="${t.id}"]`)).toHaveAccessibleName(new RegExp(`^Začať\\s*:\\s*${t.title}$`));
+    expect(await page.evaluate(() => localStorage.getItem('stopa.progress.v1'))).toBeNull();
+    await axe(page);
+  }
+  // the main button opens the selected track
+  const junior = tracks.find((t) => t.id === 'junior');
+  await page.locator('[data-track="junior"]').click();
+  await page.locator('[data-track-start="junior"]').click();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'junior');
+  await expect(page.getByRole('heading', { name: junior?.title ?? 'x', level: 1 })).toBeVisible();
+  // back on the start screen, the hero shows the track played last
+  await page.getByRole('button', { name: 'Úvod' }).click();
+  await expect(page.locator('[data-track="junior"]')).toHaveAttribute('aria-pressed', 'true');
+  // keyboard: Enter on a card selects it, Enter again on the selected card opens it
+  await page.locator('[data-track="teen"]').focus();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('[data-track="teen"]')).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('[data-track="teen"]')).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'teen');
+});
+
+test('start screen: every card shows its age range on every size; „Začni tu“ only on a first visit, on the selected home card', async ({ page }) => {
+  const tracks = loaded.content?.tracks ?? [];
+  const home = tracks.find((t) => t.start_here);
+  if (!home) throw new Error('no track with start_here');
+  await page.goto('./');
+  // the age chip: the numbers of the track's own age line (no new copy), visible on the card on phones too
+  for (const t of tracks) {
+    const m = /(\d+)\s*[–-]\s*(\d+)/.exec(t.age);
+    if (!m) throw new Error(`no age range in ${t.id}`);
+    const chip = page.locator(`[data-track="${t.id}"] .age-chip`);
+    await expect(chip).toBeVisible();
+    await expect(chip).toHaveText(`${m[1]} – ${m[2]}`);
+    // the full line is still what a screen reader hears
+    await expect(page.locator(`[data-track="${t.id}"]`)).toHaveAccessibleName(new RegExp(t.age.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
+  }
+  // first visit: the pill on the selected home card only
+  const pill = page.locator('.track-start');
+  await expect(pill).toHaveCount(1);
+  await expect(page.locator(`[data-track="${home.id}"] .track-start`)).toContainText(home.start_here ?? 'x');
+  // another track selected: no pill pointing back to the home track
+  const other = tracks.find((t) => t.id !== home.id);
+  if (!other) throw new Error('one track only');
+  await page.locator(`[data-track="${other.id}"]`).click();
+  await expect(pill).toHaveCount(0);
+  await page.locator(`[data-track="${home.id}"]`).click();
+  await expect(pill).toHaveCount(1);
+  // once any track has been opened, never again
+  await page.locator(`[data-track-start="${home.id}"]`).click();
+  await page.getByRole('button', { name: 'Úvod' }).click();
+  await expect(page.locator(`[data-track="${home.id}"]`)).toHaveAttribute('aria-pressed', 'true');
+  await expect(pill).toHaveCount(0);
+  await page.reload();
+  await expect(page.getByRole('heading', { name: 'Vyber si trasu', level: 1 })).toBeVisible();
+  await expect(pill).toHaveCount(0);
+});
+
+/**
+ * The focus ring is two-tone (WCAG technique C40): an inner band (box-shadow) and the outline, at least 2px each, no gap,
+ * and at least 9:1 apart. Then on any surface at least one band reaches 3:1, so it is never lost on cream, wood or dark
+ * glass (QA and sceptic review 2026-12-19). Checked with keyboard focus on light and dark surfaces of each track.
+ */
+async function expectTwoToneRing(page: Page, selector: string) {
+  const target = page.locator(selector).first();
+  await expect(target).toBeVisible();
+  let ok = false;
+  for (let i = 0; i < 60 && !ok; i++) {
+    await page.keyboard.press('Tab');
+    ok = await target.evaluate((el) => el === document.activeElement);
+  }
+  expect(ok, `${selector} reached with Tab`).toBe(true);
+  // the ring is read once the element's own short box-shadow transition has finished
+  await page.waitForTimeout(400);
+  const ring = await target.evaluate((el) => {
+    const cs = getComputedStyle(el);
+    const rgb = (c: string) => (c.match(/[\d.]+/g) ?? []).slice(0, 3).map(Number);
+    const lum = ([r, g, b]: number[]) => {
+      const f = (v: number) => {
+        const x = v / 255;
+        return x <= 0.04045 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4;
+      };
+      return 0.2126 * f(r ?? 0) + 0.7152 * f(g ?? 0) + 0.0722 * f(b ?? 0);
+    };
+    const shadow = /^(rgba?\([^)]*\))\s+0px\s+0px\s+0px\s+([\d.]+)px/.exec(cs.boxShadow);
+    const a = lum(rgb(cs.outlineColor));
+    const b = shadow ? lum(rgb(shadow[1] ?? '')) : a;
+    return {
+      visible: el.matches(':focus-visible'),
+      style: cs.outlineStyle,
+      width: parseFloat(cs.outlineWidth),
+      offset: parseFloat(cs.outlineOffset),
+      band: shadow ? parseFloat(shadow[2] ?? '0') : 0,
+      ratio: (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05),
+    };
+  });
+  expect(ring.visible, selector).toBe(true);
+  expect(ring.style, selector).toBe('solid');
+  expect(ring.width, selector).toBeGreaterThanOrEqual(2);
+  expect(ring.band, selector).toBeGreaterThanOrEqual(2);
+  // the inner band fills the offset, so the outline never floats over the surface with a gap of it showing
+  expect(ring.band, selector).toBeGreaterThanOrEqual(ring.offset);
+  expect(ring.ratio, selector).toBeGreaterThanOrEqual(9);
+}
+
+test('the focus ring is two-tone on cream, wood, paper and dark surfaces', async ({ page }) => {
+  // start screen, junior hero (cream base) and the shelf
+  await page.goto('./');
+  await page.locator('[data-track="junior"]').click();
+  await page.locator('body').click({ position: { x: 1, y: 1 } });
+  await expectTwoToneRing(page, '[data-track-start="junior"]');
+  await expectTwoToneRing(page, '[data-track="teen"]');
+  // junior case intro (the cream room) and the scan on the wooden desk
+  for (const [hash, track] of [
+    ['#pripad=j1', 'junior'],
+    ['#pripad=t1', 'teen'],
+  ] as const) {
+    await page.goto(`./${hash}`);
+    await expect(page.locator('html')).toHaveAttribute('data-theme', track);
+    await expectTwoToneRing(page, 'section.screen > .btn');
+  }
+  // a case card on the track screen (paper) and the help sheet
+  await page.goto('./');
+  await page.locator('[data-track="junior"]').click();
+  await page.locator('[data-track-start="junior"]').click();
+  await expectTwoToneRing(page, '.case-card');
+  await page.getByRole('button', { name: 'Pomoc' }).click();
+  await expectTwoToneRing(page, 'section.screen .btn');
+});
+
 test('J1 "Drak zadarmo" plays from the start screen to the closed case file', async ({ page }) => {
   await page.goto('./');
   await expect(page.getByRole('heading', { name: 'Vyber si trasu' })).toBeVisible();
@@ -43,7 +190,7 @@ test('J1 "Drak zadarmo" plays from the start screen to the closed case file', as
   await expect(page.locator('[data-track="junior"]')).toContainText('Uzavreté: 0/');
   await axe(page);
 
-  await page.locator('[data-track="junior"]').click();
+  await openTrack(page, 'junior');
   await page.locator('[data-case="j1-drak-zadarmo"]').click();
   await expect(page.getByText('Vitaj v STOPE. Práve prišla klientka.')).toBeVisible();
   await page.getByRole('button', { name: 'Vziať lupu' }).click();
@@ -92,7 +239,7 @@ test('J1 "Drak zadarmo" plays from the start screen to the closed case file', as
 
   // progress survives a reload
   await page.reload();
-  await page.locator('[data-track="junior"]').click();
+  await openTrack(page, 'junior');
   await expect(page.locator('[data-case="j1-drak-zadarmo"]')).toContainText('Uzavretý');
 });
 
@@ -104,7 +251,7 @@ test('help is reachable from every screen and returns to the same place', async 
   await axe(page);
   await page.getByRole('button', { name: 'Späť do hry' }).click();
 
-  await page.locator('[data-track="junior"]').click();
+  await openTrack(page, 'junior');
   await page.locator('[data-case="j1-drak-zadarmo"]').click();
   await page.getByRole('button', { name: 'Vziať lupu' }).click();
   await page.locator(clue(ev('j1-drak-zadarmo'), 'sender')).click();
@@ -127,7 +274,7 @@ test('pilot build: the start screen shows the pilot label and the page is noinde
   const html = await (await request.get('./index.html')).text();
   expect(html).toContain('<meta name="robots" content="noindex" />');
   // the label stays on the start screen only
-  await page.locator('[data-track="junior"]').click();
+  await openTrack(page, 'junior');
   await expect(page.getByTestId('pilot-label')).toHaveCount(0);
 });
 
@@ -136,7 +283,7 @@ test('„O hre“ opens from the start screen and closes by keyboard like help',
   const aboutBtn = page.getByRole('button', { name: 'O hre' });
   await aboutBtn.focus();
   await page.keyboard.press('Enter');
-  await expect(page.getByRole('heading', { name: 'O hre', level: 2 })).toBeFocused();
+  await expect(page.getByRole('heading', { name: 'O hre', level: 1 })).toBeFocused();
   await expect(page.getByRole('heading', { name: 'Pre dospelých: pripomienky a chyby' })).toBeVisible();
   await expect(page.getByText('github.com/DALEOSyn/validion-kyberhra/issues')).toBeVisible();
   await expect(page.getByText('Ak ťa niečo trápi, povedz to dospelému, ktorému dôveruješ, alebo zavolaj na Linku detskej istoty 116 111.')).toBeVisible();
@@ -154,7 +301,7 @@ test('„O hre“ opens from the start screen and closes by keyboard like help',
   await page.keyboard.press('Enter');
   // the heading has focus at once, so focusing the back button next is not undone by a late heading focus
   // (read once, no waiting: a retrying assertion would hide the old late-focus race)
-  expect(await page.evaluate(() => `${document.activeElement?.tagName} ${document.activeElement?.textContent}`)).toBe('H2 O hre');
+  expect(await page.evaluate(() => `${document.activeElement?.tagName} ${document.activeElement?.textContent}`)).toBe('H1 O hre');
   // and still has it after a frame and a task, when a late (post-paint) focus call would have run
   expect(
     await page.evaluate(
@@ -163,7 +310,7 @@ test('„O hre“ opens from the start screen and closes by keyboard like help',
           requestAnimationFrame(() => setTimeout(() => done(`${document.activeElement?.tagName} ${document.activeElement?.textContent}`), 0)),
         ),
     ),
-  ).toBe('H2 O hre');
+  ).toBe('H1 O hre');
   const back = page.getByRole('button', { name: 'Späť do hry' });
   await back.focus();
   await page.keyboard.press('Enter');
@@ -177,7 +324,7 @@ test('„O hre“ opens from the start screen and closes by keyboard like help',
   await page.keyboard.press('Escape');
 
   // the entry is on the start screen only
-  await page.locator('[data-track="junior"]').click();
+  await openTrack(page, 'junior');
   await expect(page.getByRole('button', { name: 'O hre' })).toHaveCount(0);
 });
 
@@ -186,7 +333,7 @@ test('after a clue tap the hint and the count are on screen without scrolling (Q
   for (const [track, caseId] of [['junior', 'j1-drak-zadarmo'], ['teen', 't2-cheat-zadarmo']] as const) {
     await page.evaluate(() => localStorage.setItem('stopa.progress.v1', JSON.stringify({ version: 1, cases: { 't1-lahka-brigada': { stars: 1, closed: true } }, lastTrack: null, sound: false })));
     await page.goto('./');
-    await page.locator(`[data-track="${track}"]`).click();
+    await openTrack(page, track);
     await page.locator(`[data-case="${caseId}"]`).click();
     // cases 2+ open with a recall question: answer it with any option, then continue
     const recall = page.locator('[data-recall]');
@@ -210,7 +357,7 @@ test('J1: the clues star is stated at the counter from the start in plain words,
   for (const size of [{ width: 360, height: 740 }, { width: 640, height: 400 }]) {
     await page.setViewportSize(size);
     await page.goto('./');
-    await page.locator('[data-track="junior"]').click();
+    await openTrack(page, 'junior');
     await page.locator('[data-case="j1-drak-zadarmo"]').click();
     await page.getByRole('button', { name: j1.intro.button, exact: true }).click();
     const line = page.getByTestId('star-rule');
@@ -236,7 +383,7 @@ test('keyboard focus on evidence is never hidden under the scan bar (QA F16, WCA
   for (const size of [{ width: 640, height: 400 }, { width: 320, height: 568 }, { width: 360, height: 740 }]) {
     await page.setViewportSize(size);
     await page.goto('./');
-    await page.locator('[data-track="teen"]').click();
+    await openTrack(page, 'teen');
     await page.locator('[data-case="t1-lahka-brigada"]').click();
     await page.locator('section.screen .btn').first().click();
     await expect(page.locator('.scan-bar')).toBeVisible();
@@ -261,9 +408,33 @@ test('keyboard focus on evidence is never hidden under the scan bar (QA F16, WCA
   }
 });
 
+test('scrolled to the end, the whole evidence of every case shows above the sticky clue tray (psych review 2026-12-19)', async ({ page }) => {
+  const cases = Object.values(loaded.content?.cases ?? {});
+  expect(cases.length).toBeGreaterThan(0);
+  for (const size of [{ width: 390, height: 844 }, { width: 360, height: 740 }, { width: 640, height: 400 }]) {
+    await page.setViewportSize(size);
+    for (const c of cases) {
+      await page.goto(`./#pripad=${c.id.split('-')[0]}`);
+      if (c.recall) {
+        await page.locator('[data-recall]').first().click();
+        await page.getByRole('button', { name: c.recall.button, exact: true }).click();
+      }
+      await page.getByRole('button', { name: c.intro.button, exact: true }).click();
+      await expect(page.locator('.scan-bar')).toBeVisible();
+      await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+      const box = await page.evaluate(() => {
+        const evs = [...document.querySelectorAll('.evidence')];
+        const bar = document.querySelector('.scan-bar')!.getBoundingClientRect();
+        return { bottom: evs[evs.length - 1]!.getBoundingClientRect().bottom, barTop: bar.top };
+      });
+      expect(box.bottom, `${c.id} at ${size.width}×${size.height}`).toBeLessThanOrEqual(box.barTop);
+    }
+  }
+});
+
 test('leaving a case mid-play asks first, with the Úvod button and with browser Back (QA F7)', async ({ page }) => {
   await page.goto('./');
-  await page.locator('[data-track="junior"]').click();
+  await openTrack(page, 'junior');
   await page.locator('[data-case="j1-drak-zadarmo"]').click();
   await page.getByRole('button', { name: 'Vziať lupu' }).click();
   await page.locator(clue(ev('j1-drak-zadarmo'), 'sender')).click();
@@ -288,7 +459,7 @@ test('leaving a case mid-play asks first, with the Úvod button and with browser
   await expect(page.getByRole('heading', { name: 'Vyber si trasu' })).toBeVisible();
 
   // Back from a track goes to the start screen; Back from an unstarted case goes to its track without asking
-  await page.locator('[data-track="junior"]').click();
+  await openTrack(page, 'junior');
   await page.locator('[data-case="j1-drak-zadarmo"]').click();
   await page.goBack();
   await expect(page.locator('[data-case="j1-drak-zadarmo"]')).toBeVisible();
@@ -298,7 +469,7 @@ test('leaving a case mid-play asks first, with the Úvod button and with browser
 
 test('teen track renders in its own theme and plays T1 to the debrief', async ({ page }) => {
   await page.goto('./');
-  await page.locator('[data-track="teen"]').click();
+  await openTrack(page, 'teen');
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'teen');
   await axe(page);
   await page.locator('[data-case="t1-lahka-brigada"]').click();
@@ -340,7 +511,7 @@ test('reset progress asks first, then clears stars', async ({ page }) => {
   await page.goto('./');
   await page.evaluate(() => localStorage.setItem('stopa.progress.v1', JSON.stringify({ version: 1, cases: { 'j1-drak-zadarmo': { stars: 2, closed: true } }, lastTrack: 'junior', sound: false })));
   await page.reload();
-  await page.locator('[data-track="junior"]').click();
+  await openTrack(page, 'junior');
   await expect(page.locator('[data-case="j1-drak-zadarmo"]')).toContainText('Uzavretý');
   await page.getByRole('button', { name: 'Vymazať postup' }).click();
   await page.getByRole('button', { name: 'Áno, vymazať' }).click();
@@ -368,7 +539,7 @@ test('works offline after the first load', async ({ page, context, browserName }
     if (browserName !== 'webkit') await context.setOffline(true);
     await page.reload();
     await expect(page.getByRole('heading', { name: 'Vyber si trasu' })).toBeVisible();
-    await page.locator('[data-track="junior"]').click();
+    await openTrack(page, 'junior');
     await expect(page.locator('[data-case="j1-drak-zadarmo"]')).toBeVisible();
     await context.setOffline(false);
   } finally {
@@ -387,7 +558,7 @@ for (const t of loaded.content?.tracks ?? []) {
       const cases = Object.fromEntries(t.cases.map((x) => [x, { stars: 0, closed: true }]));
       await page.evaluate((v) => localStorage.setItem('stopa.progress.v1', v), JSON.stringify({ version: 1, cases, lastTrack: null, sound: false }));
       await page.goto('./');
-      await page.locator(`[data-track="${t.id}"]`).click();
+      await openTrack(page, t.id);
       await page.locator(`[data-case="${c.id}"]`).click();
       await playBestPath(page, c);
       await expect(page.getByText(c.debrief.rule)).toBeVisible();
@@ -430,7 +601,7 @@ test('decision options: seeded order on the first play, letters A–D follow it,
   const expected = (plays: number) => displayOrder(c.decision.options, c.id, 'decision', plays, isBest, slot).map((o, i) => `${'ABCD'[i]}:${o.id}`);
 
   await page.goto('./');
-  await page.locator('[data-track="junior"]').click();
+  await openTrack(page, 'junior');
   await page.locator(`[data-case="${c.id}"]`).click();
   await toDecision();
   const first = expected(0);
@@ -445,7 +616,7 @@ test('decision options: seeded order on the first play, letters A–D follow it,
   expect(first[slot ?? -1]?.slice(2)).toBe(c.decision.options.find(isBest)?.id);
 
   await page.goto('./');
-  await page.locator('[data-track="junior"]').click();
+  await openTrack(page, 'junior');
   await page.locator(`[data-case="${c.id}"]`).click();
   await playBestPath(page, c);
   const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('stopa.progress.v1') ?? '{}') as { cases: Record<string, { plays?: number }> });

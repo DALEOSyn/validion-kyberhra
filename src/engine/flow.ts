@@ -20,6 +20,24 @@ export function nextStage(c: Case, current: Stage): Stage {
   return s[Math.min(i + 1, s.length - 1)] ?? 'debrief';
 }
 
+/** A result belongs to its question on the step bar. */
+const RESULT_OF: Partial<Record<Stage, Stage>> = { 'decision-result': 'decision', 'verify-result': 'verify' };
+
+/**
+ * The steps on a case's step bar, from the intro to the debrief (the debrief is the last step). The recall comes
+ * before the case and the arc scene after it, so neither is a step; a result shares its question's step.
+ */
+export function progressSteps(c: Case): Stage[] {
+  return stagesFor(c).filter((s) => s !== 'recall' && s !== 'arc-scene' && !RESULT_OF[s]);
+}
+
+/** Where a stage sits on the step bar: `{ at, of }` with `at` counted from 1, or null when the bar is not shown. */
+export function progressAt(c: Case, stage: Stage): { at: number; of: number } | null {
+  const steps = progressSteps(c);
+  const i = steps.indexOf(RESULT_OF[stage] ?? stage);
+  return i < 0 ? null : { at: i + 1, of: steps.length };
+}
+
 export function firstStage(c: Case): Stage {
   return c.recall ? 'recall' : 'intro';
 }

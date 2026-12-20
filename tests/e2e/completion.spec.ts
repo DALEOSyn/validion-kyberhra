@@ -1,7 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import { resolve } from 'node:path';
 import { loadContent } from '../../scripts/lib/content.ts';
-import { axe, playBestPath } from './play.ts';
+import { axe, openTrack, playBestPath } from './play.ts';
 
 /** Track completion (GDD §7): the last case's arc scene leads to the completion screen, which reopens from the track. */
 const loaded = loadContent(resolve(import.meta.dirname, '../../content'));
@@ -44,7 +44,7 @@ for (const t of (loaded.content?.tracks ?? []).filter((x) => x.kind === 'cases')
     const before = Object.fromEntries(t.cases.slice(0, -1).map((x) => [x, { stars: 1, closed: true }]));
     await page.evaluate((v) => localStorage.setItem('stopa.progress.v1', v), JSON.stringify({ version: 1, cases: before, lastTrack: null, sound: false }));
     await page.goto('./');
-    await page.locator(`[data-track="${t.id}"]`).click();
+    await openTrack(page, t.id);
     await expect(page.getByTestId('track-done')).toHaveCount(0);
 
     await page.locator(`[data-case="${last.id}"]`).click();
@@ -84,7 +84,7 @@ for (const t of (loaded.content?.tracks ?? []).filter((x) => x.kind === 'cases')
 
     // it is derived from saved progress, so it survives a reload
     await page.reload();
-    await page.locator(`[data-track="${t.id}"]`).click();
+    await openTrack(page, t.id);
     await page.getByTestId('track-done').getByRole('button', { name: t.completion.button }).click();
     await expect(heading).toBeFocused();
     await expect(page.locator('.done-rules .rule')).toHaveText(rules);
@@ -110,7 +110,7 @@ test('the completed state and the completion button stay hidden until every case
   const all = Object.fromEntries(junior.cases.map((x) => [x, { stars: 0, closed: true }]));
   await page.evaluate((v) => localStorage.setItem('stopa.progress.v1', v), JSON.stringify({ version: 1, cases: all, lastTrack: null, sound: false }));
   await page.goto('./');
-  await page.locator('[data-track="junior"]').click();
+  await openTrack(page, 'junior');
   // any stars are enough (0 here)
   await expect(page.getByTestId('track-done')).toBeVisible();
   await page.getByRole('button', { name: 'Vymazať postup' }).click();

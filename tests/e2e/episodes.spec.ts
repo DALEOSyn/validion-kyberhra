@@ -4,7 +4,7 @@ import { loadContent } from '../../scripts/lib/content.ts';
 import type { Beat, Episode } from '../../src/content/schema.ts';
 import { maxStars } from '../../src/engine/scoring.ts';
 import { displayOrder, firstPlaySlots, slotKey } from '../../src/engine/flow.ts';
-import { axe, clue, expectNoAnswerLeak } from './play.ts';
+import { axe, clue, expectNoAnswerLeak, openTrack } from './play.ts';
 
 /**
  * „Môj prvý telefón“ (rework, package C): Kubo's first week. Every beat type on its best path, the retry paths, the
@@ -34,7 +34,7 @@ async function setProgress(page: Page, cases: Record<string, { stars: number; cl
 }
 
 async function open(page: Page, id: string) {
-  await page.locator('[data-track="telefon"]').click();
+  await openTrack(page, 'telefon');
   await page.locator(`[data-case="${id}"]`).click();
 }
 
@@ -248,7 +248,7 @@ test('leaving after a scored beat asks first; leaving before it does not', async
 test('the phone panel ticks watched days and keeps the picked wallpaper', async ({ page }) => {
   if (!track?.phone) throw new Error('track missing');
   await setProgress(page, { 'd1-zamok': { stars: 2, closed: true }, 'd2-krystaly-zadarmo': { stars: 1, closed: true } });
-  await page.locator('[data-track="telefon"]').click();
+  await openTrack(page, 'telefon');
   const panel = page.getByTestId('phone-panel');
   await expect(panel.locator('.setup-list li.done')).toHaveCount(2);
   await expect(panel.locator('[data-setup="d1-zamok"]')).toContainText('hotovo');
@@ -256,7 +256,7 @@ test('the phone panel ticks watched days and keeps the picked wallpaper', async 
   await panel.getByRole('radio', { name: /Kryštály/ }).check();
   await expect(panel.locator('.phone-frame')).toHaveAttribute('data-wallpaper', 'krystaly');
   await page.reload();
-  await page.locator('[data-track="telefon"]').click();
+  await openTrack(page, 'telefon');
   await expect(page.getByTestId('phone-panel').locator('.phone-frame')).toHaveAttribute('data-wallpaper', 'krystaly');
   // The episode's phone frame uses the picked wallpaper too.
   await page.locator('[data-case="d1-zamok"]').click();
@@ -269,7 +269,7 @@ test('after the last episode the completion screen lists every rule and the refr
   if (!last) throw new Error('fixture missing');
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await setProgress(page, Object.fromEntries(track.cases.slice(0, -1).map((x) => [x, { stars: 1, closed: true }])));
-  await page.locator('[data-track="telefon"]').click();
+  await openTrack(page, 'telefon');
   await expect(page.getByTestId('track-done')).toHaveCount(0);
   await page.locator(`[data-case="${last.id}"]`).click();
   await playBest(page, last);

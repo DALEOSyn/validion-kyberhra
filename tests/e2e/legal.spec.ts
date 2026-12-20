@@ -41,14 +41,14 @@ test.afterEach(async ({ page }) => {
 async function openAbout(page: Page) {
   await page.goto('./');
   await page.getByRole('button', { name: 'O hre' }).click();
-  await expect(page.getByRole('heading', { name: 'O hre', level: 2 })).toBeFocused();
+  await expect(page.getByRole('heading', { name: 'O hre', level: 1 })).toBeFocused();
   await expect(page.getByRole('heading', { name: legal?.heading ?? '' })).toBeVisible();
 }
 
 test('default build: the legal block and every page show, with no placeholder left', async ({ page }) => {
   await page.goto('./');
   await page.getByRole('button', { name: 'O hre' }).click();
-  await expect(page.getByRole('heading', { name: 'O hre', level: 2 })).toBeFocused();
+  await expect(page.getByRole('heading', { name: 'O hre', level: 1 })).toBeFocused();
   await expect(page.locator('[data-about="pravne"]')).toHaveCount(1);
   await expect(page.locator('[data-legal-open]')).toHaveCount(PAGES.length);
   await expect(page.locator('main')).not.toContainText('DOPLNI');
@@ -87,7 +87,9 @@ test.describe('preview build (e-mail build with VITE_LEGAL_DRAFT_PREVIEW)', () =
       await expect(view).toHaveCount(0);
       await expect(page.locator('[data-screen="about"]')).toBeVisible();
       await expect(opener).toBeFocused();
-      await expect(page.locator('main h1.sr-only')).toHaveText('O hre');
+      // „O hre“ shows its own visible h1 (no second, identical sr-only h1; QA 2026-12-19)
+      await expect(page.getByRole('heading', { name: 'O hre', level: 1 })).toBeVisible();
+      await expect(page.locator('main h1:visible')).toHaveCount(1);
 
       // Escape goes back one level only: from the page to „O hre“, then from „O hre“ to the start screen
       await opener.click();
