@@ -719,7 +719,7 @@ section.screen.start {
      (art-director review 2026-12-19). */
   .start-art[data-theme='telefon'] {
     --art-h: 330px;
-    --art-x: 31%;
+    --art-x: 24%;
     --art-top: 44px;
   }
   .start-art img,
