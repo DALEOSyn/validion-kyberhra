@@ -35,10 +35,10 @@ Po hodine dieťa vie:
 
 Ak používate lístky `../pilot/LISTOK.md`: lístok A dajte v čase 5–9 (4 minúty), hranie 9–35. Lístok B sa pýta len na prvé dva prípady. Dajte ho na začiatku hodiny 2 v čase 0–4, pred opakovaním, potom opakovanie 4–9 a hranie 9–35. Ak druhú hodinu nemáte, dajte lístok B o týždeň (4 minúty). Riešenia preberte až po odovzdaní lístkov. S lístkom B ostane v hodine 2 na hranie len 26 minút. Na J3, J4 a záverečná scéna s Tieňom je to tesné. Ak čas nestačí, nech deti pri dlhom úvode ťuknú na „Preskočiť úvod“, alebo záver dohrajte na začiatku ďalšej hodiny.
 
-**„Ktorá stopa rozhodla?“** Pred ťuknutím na odpoveď si dvojica povie, ktorá stopa rozhodla. Pri hlasovaní v triede sa to opýtajte vy, až potom ťuknite. Je to krok pre učiteľa, hra na odpoveď nečaká.
+**„Ktorá stopa rozhodla?“** Pred ťuknutím na odpoveď si dvojica povie, ktorá stopa rozhodla. Pri hlasovaní v triede sa to opýtajte vy, až potom ťuknite. Je to krok pre učiteľa, hra na odpoveď nečaká. V J2 po rozhodnutí nasleduje overenie „Veď sám píše, že je to on.“: kam sa obrátiť, keď Tomášov účet píše znova. Pred ťuknutím nech dvojica povie, prečo si vyberá práve tento spôsob. Nesprávnu voľbu hra vysvetlí a dá vybrať znova.
 
 ## Variant na dve hodiny
-Prípady trvajú v pilote 7 až 9 minút, preto sa všetky štyri do jednej hodiny nezmestia.
+Prípady trvajú v pilote 7 až 9 minút, J2 pre krok overenia asi o minútu dlhšie. Preto sa všetky štyri do jednej hodiny nezmestia.
 - **Hodina 1:** úvod 5 min, J1 a J2 30 min, rozhovor 5 min, hlasovanie 5 min.
 - **Hodina 2 (najlepšie do týždňa):** 5 min opakovanie: deti doplnia konce pravidiel J1 a J2 z tabule. Potom 30 min J3, J4 a záverečná scéna s Tieňom. 5 min rozhovor, 5 min hlasovanie a certifikáty pre všetkých naraz.
 - Postup sa ukladá len v prehliadači daného zariadenia. Ďalší prípad sa odomkne, keď je predošlý dohraný. Na druhú hodinu nemusia deti sedieť pri tom istom zariadení. V hre otvorte na úvodnej obrazovke „Pre učiteľov“, vyberte trasu a „2. hodina“ a skopírujte odkaz pre triedu (napríklad `…/#hodina=stopa-2`). Pošlite ho do školského systému, napíšte na tabuľu alebo ukážte QR kód, ktorý hra vytvorí priamo v prehliadači. Odkaz otvorí prvý prípad hodiny aj v prehliadači, kde sa ešte nehralo, a na konci ukáže záverečnú scénu a kartu. Postup, ktorý už v prehliadači je, sa nezmení. Deťom povedzte, že kód je od vás, a nech po otvorení skontrolujú, že sa otvorila táto hra a nič nepýta, ani prihlásenie, ani kód. Ak zariadenie odznak neukáže, certifikát dostanú všetci rovnako.

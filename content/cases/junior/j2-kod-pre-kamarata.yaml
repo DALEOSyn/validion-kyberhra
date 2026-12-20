@@ -13,6 +13,7 @@ sources:
   - sk-minv-pk-podvod-leaflet
   - sk-skcert-report-incident
   - sk-skcert-hacked-accounts-2018
+  - eu-esas-ai-scams-factsheet-sk
 
 recall:
   question: "Pamätáš si pravidlo z minulého prípadu? Vyber koniec vety. „Keď výhra chce prihlásenie cez odkaz, …“"
@@ -95,28 +96,62 @@ decision:
   prompt:
     - speaker: mira
       text: Tomáš čaká. Čo urobíš?
-  next_button: "Rýchly výcvik: Dôvera alebo pasca"
+  next_button: "Ďalej: kde to overiť"
   options:
     - id: send
       text: Najprv pozrieť, či je to naozaj Tomášov profil. Ak áno, kód poslať.
       outcome: bad
       label: Účet je preč
-      consequence: Profil je naozaj Tomášov, ale niekto mu ho ukradol. Do tvojho Bzuku sa prihlási niekto cudzí. O chvíľu z neho idú rovnaké správy tvojim kamarátom.
+      consequence: Profil je naozaj Tomášov. Do tvojho Bzuku sa však prihlási niekto cudzí. O chvíľu z neho idú rovnaké správy tvojim kamarátom.
       calm: "Toto sa môže stať komukoľvek. Ďalší krok: povedať to dospelému a v nastaveniach Bzuku odpojiť cudzie zariadenia."
     - id: ask
       text: Ukázať chat Babi Zore a v ňom sa opýtať „Si to naozaj ty, Tomáš?“
       outcome: ok
       tells_adult: true
       label: Skoro
-      consequence: Odpoveď príde hneď, „jasné, že som to ja, rýchlo“. Kto ukradol účet, sa neprizná.
-      calm: "Toto sa môže stať komukoľvek. Ďalší krok: overiť to inou cestou, napríklad hovorom."
-    - id: verify
-      text: Kód neposlať, Tomášovi zavolať na známe číslo a povedať to Babi Zore.
+      consequence: Kód ostal u teba. Odpoveď príde hneď, „jasné, že som to ja, rýchlo“. Kto ukradol účet, sa neprizná.
+      calm: "Toto sa môže stať komukoľvek. Ďalší krok: overiť to inou cestou, nie v tom istom chate."
+    - id: keep
+      text: Kód nikomu neposlať a hneď to povedať Babi Zore.
+      outcome: best
+      tells_adult: true
+      label: Kód je v bezpečí
+      consequence: Kód ostáva v tvojom mobile. Babi Zora si nasadí okuliare a číta chat. Vtom mobil znova zabzučí.
+      calm: Presne tak. Kód si nechať a povedať to dospelému. Teraz ešte overiť, kto píše.
+
+# Verify step, first named „Veď mi práve odpísal“ (school reviewer's proposal, návrhy pre pilot 17. 12. 2026, p. 3; plan verdict: fits as a
+# verify step with an adult in option A). The same account answering proves nothing: it is controlled by whoever took
+# it (sk-skcert-whatsapp-vote-2026, sk-skcert-nova-vlna-2025). Verify on the number you already know, by a trusted
+# channel (eu-esas-ai-scams-factsheet-sk; sk-skcert-whatsapp-vote-2026 „telefonicky kontaktujte odosielateľa“).
+# The code stays private in every option.
+verify:
+  title: „Veď sám píše, že je to on.“ Kam sa obrátiš?
+  prompt:
+    - speaker: fuzik
+      text: "Haf. Tomáš píše znova: „som to ja, fakt 😅 keby niečo, píš mi na nové číslo 09•• ••• 318“"
+    - speaker: mira
+      text: Píše hneď. Ako zistiť, čo je naozaj s Tomášom?
+  next_button: "Rýchly výcvik: Dôvera alebo pasca"
+  options:
+    - id: saved-number
+      text: S Babi Zorou zavolať Tomášovi na číslo, ktoré už máš uložené.
       outcome: best
       tells_adult: true
       label: Prípad vyriešený
-      consequence: "Ešte kým vytáčaš, otvoria sa dvere. Tomáš: „Niekto mi ukradol Bzuk. Neviem sa prihlásiť.“ S Babi Zorou obnoví účet a kamarátov varuje inou cestou."
-      calm: Presne tak. Kód si nechať a overiť inou cestou.
+      consequence: "Babi Zora vytáča Tomášovo uložené číslo. Ešte kým zvoní, otvoria sa dvere. Tomáš: „Niekto mi ukradol Bzuk. Neviem sa prihlásiť.“ S Babi Zorou potom zabezpečíte účty a kamarátov varujete inou cestou."
+      calm: Presne tak. Uložené číslo máš ešte spred tej správy. Ukradnutý účet ho nezmení.
+    - id: same-chat
+      text: Napísať do toho istého chatu, nech to Tomáš ešte raz potvrdí.
+      outcome: bad
+      label: Odpíše ten istý
+      consequence: "Odpoveď: „prisahám, som to ja 🐉“. Chat teraz ovláda ten, kto ukradol účet. Na každú otázku odpíše áno."
+      calm: "Toto sa môže stať komukoľvek. Ďalší krok: overiť to inou cestou, nie v tom istom chate."
+    - id: new-number
+      text: Zavolať alebo napísať na nové číslo, ktoré prišlo v chate.
+      outcome: bad
+      label: Číslo od toho istého
+      consequence: Nové číslo poslal ten istý, kto píše z Tomášovho účtu. Ozve sa tam zase on. Číslo zo správy nič neoverí.
+      calm: "Toto sa môže stať komukoľvek. Ďalší krok: overiť to na čísle, ktoré už máš uložené."
 
 trust_or_trap:
   items:
@@ -148,7 +183,7 @@ debrief:
       clue: hurry
     - text: Nechce hovor. Práve hovor by to overil.
       clue: nocall
-  note: Kamarátovi radšej zavolaj na jeho známe číslo.
+  note: Odpoveď z toho istého účtu nič nedokazuje. Kamarátovi zavolaj na číslo, ktoré už máš uložené.
   if_it_happened:
     - Povedz to hneď dospelému, ktorému dôveruješ. Môže to aj nahlásiť.
     - V nastaveniach Bzuku odpoj zariadenia, ktoré nepoznáš. Zmazať aplikáciu nestačí.

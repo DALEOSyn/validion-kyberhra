@@ -82,6 +82,8 @@ This was the original design target. Play-tests measured about 7–9 minutes per
 
 ### 4.4 Mechanic M2v: verify channel (teen; a decision variant)
 
+- **Junior exception: J2 „Veď sám píše, že je to on.“** (school reviewer's proposal „Veď mi práve odpísal“, 17. 12. 2026; Roman's plan verdict). Three channels instead of four, the best one includes a trusted adult, retries as below, and the pick is not scored (junior stars unchanged). It adds about 0:45 to J2.
+
 - One question "Ako/kde to overiť?" with 4 channels. Exactly one is `correct` (an independent channel the player opens or already knows); the other three are plausible wrong channels (the same thread, a number or link the suspect supplied, a search result or a crowd guess).
 - A wrong pick shows why, then lets the player pick again until correct. Only the first pick counts for scoring.
 - Implemented with M2's component (options + feedback), so no new engine work.
@@ -275,7 +277,7 @@ Writers should not add a fourth repetition of the same trick in a new episode or
 | Clues needed to continue / for the star | 3 / 4 | 4 / about 75 % and ≤ 2 decoys |
 | Decision options | 3 | 4, two of them plausible |
 | Consequence | One step | Chained in two beats ("Hneď:" / "Neskôr:") |
-| Verify channel step | No (the habit is inside the best option) | Yes, every case; first pick scored |
+| Verify channel step | No (the habit is inside the best option), except J2 (3 channels, not scored, §4.4) | Yes, every case; first pick scored |
 | Drill | TT in J1, J2, J4; passphrase + order in J3 | Ordered recovery timelines with distractors (T1, T2); TT with calibration items (T3, T4) |
 | Recovery | Listed in the debrief | Played as a scored drill in two cases, listed in all |
 | Story | One mystery, comic, warm | Chained investigation, each case enables the next |
