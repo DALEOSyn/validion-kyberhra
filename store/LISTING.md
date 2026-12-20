@@ -163,7 +163,7 @@ The same facts for every questionnaire:
 | Users interact or share content | No | No chat, no accounts, no user content leaves the device. |
 | Shares location | No | No location access. |
 | Unrestricted web access | No | The game opens nothing on the web. The one outside link (mailto: for adults) is behind the parental gate. |
-| Digital purchases | No | Free, no in-app purchases. |
+| Digital purchases | No | No in-app purchases. |
 | Ads | No | – |
 | Medical / health information | No | Help cards list helplines only. If the console counts helpline listings here, answer Yes with „contacts only“. |
 

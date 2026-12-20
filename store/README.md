@@ -139,7 +139,7 @@ build, the kids categories and Slovak texts.
 | Category | Education (LISTING §7) |
 | Age rating (IARC) | LISTING §8 |
 | Privacy | LISTING §9; privacy policy URL LISTING §11 |
-| Price | Free, no add-ons |
+| Price | Not free: price to be set by Roman (open question 8); no add-ons |
 
 ### Google Play (Play Console)
 
@@ -170,7 +170,7 @@ build, the kids categories and Slovak texts.
 | Age rating | LISTING §8 |
 | App Privacy | LISTING §9 |
 | Support URL, privacy policy URL, copyright | LISTING §11 |
-| Price | Free, no in-app purchases |
+| Price | Not free: price to be set by Roman (open question 8); no in-app purchases |
 
 ## 5. Open questions for Roman
 
@@ -197,3 +197,4 @@ build, the kids categories and Slovak texts.
      build (no `VITE_FEEDBACK_EMAIL`) there is no e-mail button.
    - „Postup sa ukladá len v tomto prehliadači na tomto zariadení.“: in an app shell there is no browser from the
      player's point of view; „len v tejto aplikácii na tomto zariadení“ (and the „Vymazať postup“ line) for stores.
+8. **Store price (Roman, 2026-12-20: the store forms must no longer say „free“).** The price per store, or whether the store app is only for licensed schools, is still to be set. Until then, every price field says „not free“.
