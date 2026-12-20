@@ -1,0 +1,79 @@
+name: Deploy to GitHub Pages (GitHub-hosted)
+
+# The same deploy as pages.yml, on GitHub's own runners, so the site still updates while the self-hosted runner is
+# offline (Roman, 2026-12-20). A push to main runs the hosted checks first (the same steps as CI's `checks-hosted`);
+# only when they pass is the site built and published. It does not wait for the e2e, axe and offline tests, which run
+# only in CI on the self-hosted runner (pages.yml waits for all of CI). No pull-request or fork code reaches it. The site
+# is static: the build output in dist/ and nothing else. Both deploy workflows share the `pages` concurrency group, so
+# they never publish at the same time, and each publishes only a commit that is still the head of main.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# No token rights by default; each job gets only what it needs. The build (npm) never holds the Pages token.
+permissions: {}
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      current: ${{ steps.head.outputs.current }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npm audit signatures
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm run validate
+      - run: npm test
+      - run: npm run redline
+      - run: npm run build
+        env:
+          # Optional: the adult comment box shows „Poslať e-mailom“ only when this repository variable is set.
+          VITE_FEEDBACK_EMAIL: ${{ vars.FEEDBACK_EMAIL }}
+          # Optional: „Odoslať“ (server/feedback/) shows only when this repository variable is set, and the CSP then
+          # adds only its origin to connect-src. Unset: the build is the same as without the feature.
+          VITE_FEEDBACK_ENDPOINT: ${{ vars.FEEDBACK_ENDPOINT }}
+      # Only the current head of main is published: a run that finishes late must not replace a newer deploy.
+      - id: head
+        run: |
+          if [ "$(git ls-remote origin refs/heads/main | cut -f1)" = "$(git rev-parse HEAD)" ]; then
+            echo "current=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::main has moved on since this commit; not publishing it."
+            echo "current=false" >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.head.outputs.current == 'true'
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    if: needs.build.outputs.current == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

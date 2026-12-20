@@ -1,7 +1,7 @@
 # Hosting: hra.validion.sk
 
 The game moves from `https://daleosyn.github.io/validion-kyberhra/` to **`https://hra.validion.sk`** (Roman,
-2026-11-29). It stays on GitHub Pages, deployed by `.github/workflows/pages.yml`. Only the address changes. The build
+2026-11-29). It stays on GitHub Pages, deployed by `.github/workflows/pages.yml` (self-hosted runner) and, so the site updates while that runner is offline, by `.github/workflows/pages-hosted.yml` (GitHub-hosted, Roman 2026-12-20; the hosted checks before the build, but not the e2e, axe and offline tests, which need the self-hosted runner; same `pages` concurrency group; each workflow publishes only a commit that is still the head of main). Only the address changes. The build
 keeps `base: './'`, so the same build works at both addresses, and there is no `CNAME` file (with an Actions
 deploy, the custom domain is a repository setting). Agents never change DNS, Pages settings or the Cloudflare
 account: Roman does steps 1 to 5.
