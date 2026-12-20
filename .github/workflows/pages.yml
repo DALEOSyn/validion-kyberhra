@@ -23,6 +23,8 @@ jobs:
     runs-on: [self-hosted]
     permissions:
       contents: read
+    outputs:
+      current: ${{ steps.head.outputs.current }}
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -41,12 +43,23 @@ jobs:
           # Optional: „Odoslať“ (server/feedback/) shows only when this repository variable is set, and the CSP then
           # adds only its origin to connect-src. Unset: the build is the same as without the feature.
           VITE_FEEDBACK_ENDPOINT: ${{ vars.FEEDBACK_ENDPOINT }}
-      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+      # Only the current head of main is published: a run that finishes late must not replace a newer deploy.
+      - id: head
+        run: |
+          if [ "$(git ls-remote origin refs/heads/main | cut -f1)" = "$(git rev-parse HEAD)" ]; then
+            echo "current=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::main has moved on since this commit; not publishing it."
+            echo "current=false" >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.head.outputs.current == 'true'
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
           path: dist
 
   deploy:
     needs: build
+    if: needs.build.outputs.current == 'true'
     runs-on: [self-hosted]
     permissions:
       pages: write

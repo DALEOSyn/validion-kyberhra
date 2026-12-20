@@ -145,8 +145,9 @@ describe('placeholders hide the legal pages in the live game', () => {
     expect(hasPlaceholder(legal)).toBe(false);
     expect(legalVisible(legal, false)).toBe(true);
   });
-  it('the deploy workflow never sets the preview flag', () => {
-    expect(readFileSync(resolve(ROOT, '.github/workflows/pages.yml'), 'utf8')).not.toMatch(/LEGAL_DRAFT_PREVIEW/);
+  it('the deploy workflows never set the preview flag', () => {
+    for (const f of ['pages.yml', 'pages-hosted.yml'])
+      expect(readFileSync(resolve(ROOT, '.github/workflows', f), 'utf8')).not.toMatch(/LEGAL_DRAFT_PREVIEW/);
   });
 });
 

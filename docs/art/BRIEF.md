@@ -46,7 +46,7 @@ Master 512×512 SVG, head and shoulders on a round backdrop disc in the track co
 | Teen | Dax "lifestyle" persona | glossy, generic, clearly drawn (not photo-real). Also the **4-faces "mask" reveal** for the T4 arc | N + reveal |
 | Telefon | Kubo (11) | short brown hair, blue band, new phone | N W H |
 | Telefon | Ema (7, sister) | chestnut long hair, cheeky | N H |
-| Telefon | Mama, Otec | clearly different silhouettes (Otec: beard or glasses) | N W H |
+| Telefon | Mama, Otec | clearly different silhouettes (Otec: clean-shaven, Roman 2026-12-20; glasses or build may set him apart) | N W H |
 | Telefon | Babka Viera | grey bun, reading glasses on a chain | N W H |
 | Telefon | Nina (classmate) | long dark hair, a distinctive accessory | N H |
 
