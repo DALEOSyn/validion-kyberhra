@@ -96,7 +96,7 @@ pages:
       - id: hra
         heading: O obsahu
         text:
-          - Hra je bezplatná a nemá reklamu.
+          - Hra nemá reklamu.
           - Všetky aplikácie, hry, firmy, mená a adresy v prípadoch sú vymyslené. Skutočné organizácie sa spomínajú len na obrazovke „Pomoc“, na obrazovke „O hre“ a na týchto stránkach.
           - Kód hry má licenciu MIT. Texty hry majú licenciu CC BY-SA 4.0. Zdrojový kód je na tejto adrese.
         address: github.com/DALEOSyn/validion-kyberhra
@@ -133,4 +133,4 @@ pages:
         heading: Ak odpoveď nestačí
         text:
           - Ak s našou odpoveďou nebudete spokojní, alebo neodpovieme včas, napíšte nám znova na DPO@daleosynergy.eu.
-          - Hra je bezplatná a nič nepredáva. Preto pre ňu nie je určený osobitný orgán dohľadu nad prístupnosťou. Ak sa to zmení, uvedieme ho tu.
+          - Orgán dohľadu nad prístupnosťou uvedieme tu, keď ho potvrdí právna kontrola.

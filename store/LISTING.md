@@ -50,7 +50,7 @@ Hra o bezpečnosti na internete pre deti od 9 do 15 rokov. Bez reklám a účtov
 ## 3. Promotional text (App Store, limit 170) and short description (Microsoft Store)
 
 ```text
-Bezplatná hra pre deti od 9 do 15 rokov. Deti riešia internetové prípady, hľadajú stopy a overujú si veci inou cestou. Bez reklám, účtov a zberu údajov.
+Hra pre deti od 9 do 15 rokov. Deti riešia internetové prípady, hľadajú stopy a overujú si veci inou cestou. Bez reklám, účtov a zberu údajov.
 ```
 152 characters.
 
@@ -59,7 +59,7 @@ Bezplatná hra pre deti od 9 do 15 rokov. Deti riešia internetové prípady, h�
 Plain text (no store renders Markdown); headings in capitals, bullets „•“.
 
 ```text
-Validko · internetové prípady je bezplatná hra o bezpečnosti na internete pre deti od 9 do 15 rokov. Vydáva ju VALIDION ako súčasť programu o kybernetickej bezpečnosti.
+Validko · internetové prípady je hra o bezpečnosti na internete pre deti od 9 do 15 rokov. Vydáva ju VALIDION ako súčasť programu o kybernetickej bezpečnosti.
 
 Deti prezrú správy, nájdu stopy a vyberú bezpečný krok. Niekde je to falošná výhra, inde ukradnutý účet alebo podvodný odkaz.
 

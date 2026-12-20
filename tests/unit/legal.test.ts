@@ -74,10 +74,12 @@ describe('content/legal.yaml (adults’ pages from „O hre“)', () => {
     expect(imp).toContain('E-mail: DPO@daleosynergy.eu');
     const acc = pageText('pristupnost', false);
     for (const t of ['WCAG 2.1', 'AA', 'axe-core', 'klávesnic', '320 px', '200 %', 'obmedzenie pohybu', 'Chromium', 'skutočných', 'do 30 dní', 'WebKit', 'Firefox']) expect(acc).toContain(t);
-    // no supervisory body applies to this game (Roman, 2026-11-30): say so, never name a body as fact
+    // the supervisory body waits for the lawyer (Roman, 2026-12-20; the 2026-11-30 "none applies" rested on a free game):
+    // say it will be named, never name a body as fact
     const podnet = page('pristupnost').sections.find((s) => s.id === 'podnet');
     expect(podnet?.address).toBeUndefined();
-    expect(podnet?.text.join(' ')).toMatch(/nie je určený osobitný orgán dohľadu/);
+    expect(podnet?.text.join(' ')).toMatch(/Orgán dohľadu nad prístupnosťou uvedieme tu, keď ho potvrdí právna kontrola/);
+    expect(podnet?.text.join(' ')).not.toMatch(/nie je určený osobitný orgán dohľadu/);
     expect(JSON.stringify(legal)).not.toMatch(/obchodn\p{L}* inšpekci/u);
     expect(page('pristupnost').sections.find((s) => s.id === 'kontakt')?.text).toEqual([
       'Ak vám v hre niečo prekáža v prístupnosti, napíšte nám. Na e-mail odpovieme do 30 dní a pokúsime sa to opraviť.',
