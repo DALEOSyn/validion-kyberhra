@@ -1,6 +1,6 @@
 # Validko · internetové prípady
 
-A short, free browser game in Slovak that teaches children aged 9–15 to recognise online scams and to respond
+A short browser game in Slovak that teaches children aged 9–15 to recognise online scams and to respond
 safely, for VALIDION's cybersecurity awareness programme. Three tracks, chosen on the start screen:
 **Môj prvý telefón** (family, about 9–11, played at home with a parent, four episodes), **Kancelária STOPA**
 (junior, 11–12, warm comic detective club) and **Ozvena** (teen, 13–15, investigation desk).
