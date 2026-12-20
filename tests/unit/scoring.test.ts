@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { resolve } from 'node:path';
 import { loadContent } from '../../scripts/lib/content.ts';
-import { beatMaxDecoys, beatStarHint, cluesPhrase, computeStars, decoyCount, decoyNote, decoyPhrase, defaultMaxDecoys, emptyRun, episodeStars, maxStars, rankFor, ruleLabel, scanStarHint, scoredBeats, skPlural } from '../../src/engine/scoring.ts';
+import { beatMaxDecoys, beatStarHint, cluesPhrase, cluesWaiting, computeStars, decoyCount, decoyNote, decoyPhrase, defaultMaxDecoys, emptyRun, episodeStars, maxStars, rankFor, ruleLabel, scanStarHint, scoredBeats, skPlural } from '../../src/engine/scoring.ts';
 import { answerSteps, checkPassword, clueIds, emptyLockUp, noPicks, offersDecisionRetry, recordPick, firstStage, inProgress, nextAllowed, nextEpisodeStage, nextStage, displayOrder, firstPlaySlots, optionSeed, passwordLevel, pinAttempt, replaySlot, seededShuffle, slotKey, shuffledOrder, stagesFor, tapLockUp, type EpisodeStage } from '../../src/engine/flow.ts';
 
 const content = loadContent(resolve(import.meta.dirname, '../../content')).content;
@@ -71,6 +71,16 @@ describe('star rule at the scan counter (Roman, 2026-12-18; QA2 item 2)', () => 
   it('Slovak count forms: 1 stopa, 2–4 stopy, 0 and 5+ stôp', () => {
     expect([0, 1, 2, 4, 5, 11].map((n) => cluesPhrase(n))).toEqual(['0 stôp', '1 stopa', '2 stopy', '4 stopy', '5 stôp', '11 stôp']);
     expect(cluesPhrase(1, true)).toBe('1 stopu');
+  });
+
+  it('says how many clues still wait, with the Slovak count and verb, and where (one message, one artefact, several)', () => {
+    expect(cluesWaiting(1, ['chat'])).toBe('Ešte 1 stopa čaká v správe.');
+    expect(cluesWaiting(2, ['sms'])).toBe('Ešte 2 stopy čakajú v správe.');
+    expect(cluesWaiting(4, ['email'])).toBe('Ešte 4 stopy čakajú v správe.');
+    expect(cluesWaiting(5, ['chat'])).toBe('Ešte 5 stôp čaká v správe.');
+    expect(cluesWaiting(3, ['webpage'])).toBe('Ešte 3 stopy čakajú v dôkaze.');
+    expect(cluesWaiting(3, ['chat', 'profile'])).toBe('Ešte 3 stopy čakajú v dôkazoch.');
+    expect(cluesWaiting(0, ['chat'])).toBeNull();
     expect(skPlural(3, 'a', 'b', 'c')).toBe('b');
   });
 

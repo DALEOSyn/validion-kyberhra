@@ -44,9 +44,16 @@ export async function expectNoAnswerLeak(page: Page, evidence: Evidence | readon
   expect(n).toBeGreaterThanOrEqual(decoys + 1);
 }
 
+/** The accessible name of the start screen's main button: its label, then the track title after a colon. */
+export function startName(label: string, title: string): RegExp {
+  const esc = (x: string) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return new RegExp(`^${esc(label)}\\s*:\\s*${esc(title)}$`);
+}
+
 /**
- * Opens a track from the start screen („Spis“): a shelf card selects the track (the hero changes, nothing opens);
- * the main button then opens it. A card that is already selected opens the track when tapped again.
+ * Opens a track's list of cases or episodes from the start screen („Spis“): a shelf card selects the track (the hero
+ * changes, nothing opens); tapping the selected card again opens its list. (The main button opens case or episode n
+ * itself, see `startItem`.)
  */
 export async function openTrack(page: Page, id: string) {
   const card = page.locator(`[data-track="${id}"]`);
@@ -54,8 +61,17 @@ export async function openTrack(page: Page, id: string) {
   await card.click();
   if (!selected) {
     await expect(card).toHaveAttribute('aria-pressed', 'true');
-    await page.locator(`[data-track-start="${id}"]`).click();
+    await card.click();
   }
+  await expect(page.locator('section.screen.start')).toHaveCount(0);
+}
+
+/** Selects a track on the start screen and presses its main button, which opens the item it names. */
+export async function startItem(page: Page, id: string) {
+  const card = page.locator(`[data-track="${id}"]`);
+  if ((await card.getAttribute('aria-pressed')) !== 'true') await card.click();
+  await expect(card).toHaveAttribute('aria-pressed', 'true');
+  await page.locator(`[data-track-start="${id}"]`).click();
 }
 
 /** Plays an open case on its best path, from the case card click to the first debrief page (all stars). */

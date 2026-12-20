@@ -1,7 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import { resolve } from 'node:path';
 import { loadContent } from '../../scripts/lib/content.ts';
-import { axe, openTrack, playBestPath } from './play.ts';
+import { axe, openTrack, playBestPath, startName } from './play.ts';
 
 /** Track completion (GDD §7): the last case's arc scene leads to the completion screen, which reopens from the track. */
 const loaded = loadContent(resolve(import.meta.dirname, '../../content'));
@@ -110,6 +110,10 @@ test('the completed state and the completion button stay hidden until every case
   const all = Object.fromEntries(junior.cases.map((x) => [x, { stars: 0, closed: true }]));
   await page.evaluate((v) => localStorage.setItem('stopa.progress.v1', v), JSON.stringify({ version: 1, cases: all, lastTrack: null, sound: false }));
   await page.goto('./');
+  // the start button offers a calm replay once every case is closed
+  await page.locator('[data-track="junior"]').click();
+  await expect(page.locator('[data-track-start="junior"]')).toHaveAttribute('data-start-kind', 'again');
+  await expect(page.locator('[data-track-start="junior"]')).toHaveAccessibleName(startName(junior.start.again, junior.title));
   await openTrack(page, 'junior');
   // any stars are enough (0 here)
   await expect(page.getByTestId('track-done')).toBeVisible();

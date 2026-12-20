@@ -529,6 +529,19 @@ section.screen.start {
   grid-area: shelf;
   align-self: end;
 }
+/* „Tri trasy“ above the shelf: a small caps label on a dark glass chip (it sits over the key art), not a headline. */
+.start-shelf .shelf-h {
+  display: inline-block;
+  margin: 0 0 18px;
+  padding: 2px 12px;
+  border-radius: 999px;
+  background: rgba(11, 13, 16, 0.72);
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
 .start .tracks {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -617,18 +630,33 @@ section.screen.start {
   font-weight: 800;
   font-size: 0.78rem;
 }
-.start .track-card .tick {
+/* Selected: the tag „Vybraná“ with the tick, top right of the thumbnail (redesign C). */
+.start .track-card .picked {
   display: none;
 }
 .start .track-card[aria-pressed='true'] {
   box-shadow: 0 0 0 3px #ffd84a, 0 22px 44px -12px rgba(0, 0, 0, 0.7);
   transform: translateY(-10px);
 }
-.start .track-card[aria-pressed='true'] .tick {
-  display: grid;
+.start .track-card[aria-pressed='true'] .picked {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   position: absolute;
   top: 10px;
   right: 10px;
+  z-index: 1;
+  padding: 0 0 0 10px;
+  border-radius: 999px;
+  background: #1f2330;
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+}
+.start .track-card[aria-pressed='true'] .tick {
+  display: block;
+  flex: none;
   width: 30px;
   height: 30px;
   border-radius: 50%;
@@ -800,12 +828,34 @@ section.screen.start {
   .start .track-card[aria-pressed='true'] {
     transform: translateY(-6px);
   }
+  /* Too narrow for both pills: with „Začni tu“ on the card, the tick alone says „selected“. */
+  .start .track-card[aria-pressed='true'] .track-start ~ .picked {
+    padding-left: 0;
+  }
+  .start .track-card .track-start ~ .picked .picked-word {
+    display: none;
+  }
+  .start .track-card[aria-pressed='true'] .picked {
+    top: 6px;
+    right: 6px;
+    gap: 4px;
+    padding-left: 7px;
+    font-size: 0.7rem;
+    letter-spacing: 0;
+  }
   .start .track-card[aria-pressed='true'] .tick {
     width: 24px;
     height: 24px;
-    top: 6px;
-    right: 6px;
     background-size: 14px;
+  }
+}
+/* A narrow phone (360 px): the word would cover the thumbnail, so the tick alone says „selected“. */
+@media (max-width: 480px) {
+  .start .track-card[aria-pressed='true'] .picked {
+    padding-left: 0;
+  }
+  .start .track-card .picked-word {
+    display: none;
   }
 }
 
@@ -1435,9 +1485,39 @@ section.scan > div.screen > .stamp {
   flex: 1 1 auto;
   min-width: 0;
 }
-.evbar > span:last-child:not(.ev-name) {
+/* With „Simulácia“ the bar is fuller: on a narrow phone the time and the tag move to a second line, right-aligned,
+   so the app name is not squeezed to one word per line. */
+.evbar {
+  flex-wrap: wrap;
+  row-gap: 4px;
+}
+.evbar .ev-name {
+  flex-basis: 10rem;
+}
+/* The time and „Simulácia“ as one group at the end of the bar: always right-aligned, on one line or wrapped (360 px). */
+.evbar > .ev-tail {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 4px 10px;
+  margin-left: auto;
+}
+.evbar .ev-meta {
   color: var(--muted);
   font-weight: 700;
+}
+/* „Simulácia“: a quiet outlined tag at the end of the bar, so the artefact reads as part of the game (Red Line 2). */
+.evbar .ev-sim {
+  flex: none;
+  border: 1.5px solid currentColor;
+  border-radius: 999px;
+  padding: 1px 8px;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
 }
 .ev-icon {
   flex: none;
@@ -1837,6 +1917,15 @@ section.scan > div.screen {
   }
   html:not([data-board]) .found-card.ghost {
     min-height: 28px;
+  }
+  /* „Ešte 3 stopy čakajú v správe.“ in the first dashed slot (the slots show only in this side panel). */
+  html:not([data-board]) .found-card.found-left {
+    justify-content: center;
+    padding: 4px 12px;
+    color: #fff3dc;
+    font-weight: 700;
+    font-size: 0.86rem;
+    line-height: 1.3;
   }
   /* the panel scrolls when many clues are found; its buttons stay in view at its bottom */
   html:not([data-board]) .scan-bar > .row {

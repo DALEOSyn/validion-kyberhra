@@ -45,6 +45,11 @@ tracks:
     tagline: Detektívny klub · Lipovec
     age: 11 – 12 rokov
     start_here: Začni tu   # optional pill above the title on the start card (the family track uses it)
+    start:                     # start-screen copy (redesign C, 2026-12-20)
+      cast_line: Mira, Lea a Fúzik čakajú v kancelárii   # beside the drawn cast portraits; present tense, no pressure
+      open: Otvoriť prípad č. {n}        # main button while nothing is closed; {n} = number of the next item
+      continue: Pokračovať prípadom č. {n}   # once some items are closed (closed items are saved, not half-played ones)
+      again: Prejsť prípady znova        # when every item is closed
     theme: junior              # junior (warm comic) | teen (dark investigation desk)
     intro: >-                  # sticky note on the case list
       V meste niekto rozposiela falošné výhry ...

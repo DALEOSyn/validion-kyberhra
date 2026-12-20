@@ -139,6 +139,23 @@ export function isTrackComplete(p: Progress, track: Track): boolean {
   return track.cases.every((id) => p.cases[id]?.closed === true);
 }
 
+/**
+ * The label of the start screen's main button for a track (`start` in tracks.yaml): `open` with the first item while
+ * nothing is closed, `continue` with the first item not closed yet, `again` once every listed item is closed. The game saves
+ * closed items only, so „continue“ names the next item, not a half-played one. `item` is the id of item n, the one the
+ * button opens; null for „again“.
+ */
+export function startLabel(
+  p: Progress,
+  track: Pick<Track, 'cases' | 'start'>,
+): { kind: 'open' | 'continue' | 'again'; text: string; item: string | null } {
+  const next = track.cases.findIndex((id) => p.cases[id]?.closed !== true);
+  // Every listed item closed (even while more are planned): nothing new to open, so „again“ (the button opens the list).
+  if (next < 0) return { kind: 'again', text: track.start.again, item: null };
+  const kind = next > 0 ? 'continue' : 'open';
+  return { kind, text: track.start[kind].replace('{n}', String(next + 1)), item: track.cases[next] ?? null };
+}
+
 /** The rule of a case (`debrief.rule`) or of an episode (`rule`). */
 export function itemRule(item: TrackItem): string {
   return 'debrief' in item ? item.debrief.rule : item.rule;

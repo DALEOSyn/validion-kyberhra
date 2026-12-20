@@ -94,6 +94,15 @@ describe('cross-reference checks', () => {
     expect(trackIssues({ ...junior, ranks: [{ min_stars: 1, name: 'x' }] })[0]).toMatch(/min_stars: 0/);
   });
 
+  it('checks the start-screen copy: {n} in open and continue, no placeholder elsewhere', () => {
+    if (!junior) throw new Error('fixtures missing');
+    expect(trackIssues(junior)).toEqual([]);
+    expect(trackIssues({ ...junior, start: { ...junior.start, open: 'Otvoriť prípad' } }).join('\n')).toMatch(/start.open needs \{n\}/);
+    expect(trackIssues({ ...junior, start: { ...junior.start, continue: 'Ďalej {n} {m}' } }).join('\n')).toMatch(/start.continue takes one \{n\}/);
+    expect(trackIssues({ ...junior, start: { ...junior.start, again: 'Znova {n}' } }).join('\n')).toMatch(/start.again takes no placeholder/);
+    expect(trackIssues({ ...junior, start: { ...junior.start, cast_line: '{n} čaká' } }).join('\n')).toMatch(/start.cast_line takes no placeholder/);
+  });
+
   it('the schema rejects a decision without exactly one best option', () => {
     if (!j1) throw new Error('fixtures missing');
     const raw = JSON.parse(JSON.stringify(j1)) as Record<string, unknown> & { decision: { options: { outcome: string }[] } };

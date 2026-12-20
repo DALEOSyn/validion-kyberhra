@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'preact/hooks';
 import type { Case, CastMember, Decision, DialogueLine, Option, Recall, Track } from '../content/schema.ts';
 import { clueIds, displayOrder, emptyLockUp, firstStage, inProgress, nextAllowed, nextStage, noPicks, offersDecisionRetry, progressAt, recordPick, shuffledOrder, slotKey, tapLockUp, type Stage } from '../engine/flow.ts';
-import { bestOptionId, computeStars, decoyNote, emptyRun, maxDecoysFor, maxStars, rankFor, ruleMet, ruleLabel, scanStarHint, type CaseRun } from '../engine/scoring.ts';
+import { bestOptionId, cluesWaiting, computeStars, decoyNote, emptyRun, maxDecoysFor, maxStars, rankFor, ruleMet, ruleLabel, scanStarHint, type CaseRun } from '../engine/scoring.ts';
 import { isTrackComplete, recordCase, timesPlayed, trackStars, type Progress } from '../engine/progress.ts';
 import { Portrait, keyArtSrc } from './Avatar.tsx';
 import { Evidence, type TapResult } from './Evidence.tsx';
@@ -222,6 +222,9 @@ function ScanStep({ c, run, setRun, onNext, guide, track }: { c: Case; run: Case
     setTip({ text: ev ? `Tip: pozri sa ešte raz na „${ev.label}“.${c.scan.tip ? ` ${c.scan.tip}` : ''}` : 'Všetky stopy sú nájdené. Môžeš pokračovať.', flag: false });
   };
   const n = found.size;
+  // Only once enough clues are found to go on, so it reads as optional extra clues and never disagrees with
+  // „Nájdi ešte n stopy.“ below (sceptic 2026-12-20); before that the slots stay empty.
+  const waiting = n >= c.scan.min_clues ? cluesWaiting(total - n, c.evidence.map((e) => e.kind)) : null;
   // A presentation clicker turns the evidence pages on the board (QA 9). At either end the key keeps its default.
   const pageRef = useRef(page);
   pageRef.current = page;
@@ -337,9 +340,16 @@ function ScanStep({ c, run, setRun, onNext, guide, track }: { c: Case; run: Case
             <span class="t">{hints.get(id)}</span>
           </li>
         ))}
-        {Array.from({ length: Math.max(0, total - n) }, (_, i) => (
-          <li key={`g${i}`} class="found-card ghost" aria-hidden="true" />
-        ))}
+        {/* The first empty slot says how many clues are left, never which (no answer leak); the rest are decorative. */}
+        {Array.from({ length: Math.max(0, total - n) }, (_, i) =>
+          i === 0 && waiting ? (
+            <li key="g0" class="found-card ghost found-left" data-testid="clues-waiting">
+              {waiting}
+            </li>
+          ) : (
+            <li key={`g${i}`} class="found-card ghost" aria-hidden="true" />
+          ),
+        )}
       </ol>
       <div class="row">
         {n >= c.scan.min_clues ? (

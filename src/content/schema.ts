@@ -67,6 +67,17 @@ export const TrackSchema = z.strictObject({
   age: text,
   /** Optional pill on the start card, above the title, e.g. „Začni tu“ on the family track. */
   start_here: text.optional(),
+  /**
+   * Start screen copy (redesign C, 2026-12-20). `cast_line` sits beside the drawn cast portraits („Sára a Matej čakajú
+   * v štúdiu“). The main button says `open` when nothing of the track is closed yet, `continue` once some items are
+   * closed, and `again` when the whole track is done. `{n}` is the number of the next item („Otvoriť spis č. {n}“).
+   */
+  start: z.strictObject({
+    cast_line: text,
+    open: text,
+    continue: text,
+    again: text,
+  }),
   theme: z.enum(TRACK_IDS),
   /**
    * `cases` (default): detective cases in content/cases/<track>/. `episodes`: family episodes in

@@ -12,6 +12,13 @@ tracks:
     age: odporúčame 9 – 11 rokov, doma spolu s rodičom
     # First card on the start screen with the pill „Začni tu“ (design review P0-3; Roman, 2026-12-12).
     start_here: Začni tu
+    # Start screen copy (redesign C, 2026-12-20): the line beside Kubo's and Ema's portraits and the main button.
+    # {n} is the number of the next episode. „Pokračovať dielom č. 2“: the game saves closed episodes, not a half-played one.
+    start:
+      cast_line: Kubo a Ema rozbaľujú nový telefón
+      open: Začať diel č. {n}
+      continue: Pokračovať dielom č. {n}
+      again: Prejsť diely znova
     theme: telefon
     intro: >-
       Kubo dostal na narodeniny prvý telefón. Za jeden týždeň s ním zažije zámok, falošného správcu hry, neznáme
@@ -88,6 +95,12 @@ tracks:
     title: Kancelária STOPA
     tagline: Detektívny klub · Lipovec
     age: odporúčame 11 – 12 rokov
+    # Start screen copy (redesign C): „prípad“ as on the case cards and on the completion screen of this track.
+    start:
+      cast_line: Mira, Lea a Fúzik čakajú v kancelárii
+      open: Otvoriť prípad č. {n}
+      continue: Pokračovať prípadom č. {n}
+      again: Prejsť prípady znova
     theme: junior
     intro: >-
       V meste niekto rozposiela falošné výhry, kradne účty a nastražuje podvodné odkazy.
@@ -152,8 +165,16 @@ tracks:
 
   - id: teen
     title: Ozvena
+    # „Spis“ like the case stamps and the start button: the top bar reads „Spis 1 z 4“, the cards „Spis č. 1“.
+    item_label: Spis
     tagline: Overovací stôl · školský podcast
     age: odporúčame 13 – 15 rokov
+    # Start screen copy (redesign C): „spis“ as on the completion screen of this track.
+    start:
+      cast_line: Sára a Matej čakajú v štúdiu
+      open: Otvoriť spis č. {n}
+      continue: Pokračovať spisom č. {n}
+      again: Prejsť spisy znova
     theme: teen
     placeholder: false
     intro: >-

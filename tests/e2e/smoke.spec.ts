@@ -2,7 +2,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { resolve } from 'node:path';
 import { loadContent } from '../../scripts/lib/content.ts';
 import { displayOrder, firstPlaySlots, slotKey } from '../../src/engine/flow.ts';
-import { axe, clue, openTrack, playBestPath } from './play.ts';
+import { axe, clue, openTrack, playBestPath, startItem, startName } from './play.ts';
 import { startOwnServer } from './own-server.ts';
 
 const loaded = loadContent(resolve(import.meta.dirname, '../../content'));
@@ -36,7 +36,7 @@ test.beforeEach(async ({ page }) => {
   });
 });
 
-test('start screen („Spis“): a shelf card selects its track and changes the hero, the main button or a second tap opens it', async ({ page }) => {
+test('start screen („Spis“): a shelf card selects its track and changes the hero, the main button opens item 1, a second tap opens the list', async ({ page }) => {
   await page.goto('./');
   const tracks = loaded.content?.tracks ?? [];
   const first = tracks[0];
@@ -53,16 +53,37 @@ test('start screen („Spis“): a shelf card selects its track and changes the 
     await expect(page.locator(`[data-track="${t.id}"]`)).toHaveAttribute('aria-pressed', 'true');
     await expect(page.locator('.start-title')).toHaveText(t.title);
     await expect(page.locator('.start-intro')).toHaveText(t.intro);
-    await expect(page.locator(`[data-track-start="${t.id}"]`)).toHaveAccessibleName(new RegExp(`^Začať\\s*:\\s*${t.title}$`));
+    // nothing closed yet: the button opens item 1, and its name says which track
+    await expect(page.locator(`[data-track-start="${t.id}"]`)).toHaveAccessibleName(startName(t.start.open.replace('{n}', '1'), t.title));
+    await expect(page.locator(`[data-track-start="${t.id}"]`)).toHaveAttribute('data-start-kind', 'open');
+    // the track's own line beside the cast portraits (hidden on phones with the portraits), the shelf heading, and
+    // „Vybraná“ on the selected card only (on a 360 px phone the word is hidden and the tick stays)
+    await expect(page.locator('.start-cast .cast-line')).toHaveText(t.start.cast_line);
+    await expect(page.getByRole('heading', { name: 'Tri trasy', level: 2 })).toBeVisible();
+    await expect(page.getByRole('group', { name: 'Tri trasy' })).toBeVisible();
+    await expect(page.locator(`[data-track="${t.id}"] .picked`)).toBeVisible();
+    await expect(page.locator(`[data-track="${t.id}"] .picked`)).toHaveText('Vybraná');
+    await expect(page.locator(`[data-track="${t.id}"] .picked-word`)).toBeVisible({ visible: (page.viewportSize()?.width ?? 0) > 480 });
+    await expect(page.locator('.track-card .picked:visible')).toHaveCount(1);
     expect(await page.evaluate(() => localStorage.getItem('stopa.progress.v1'))).toBeNull();
     await axe(page);
   }
-  // the main button opens the selected track
+  // the main button opens case 1 of the selected track itself; Back from it lands on the track screen
   const junior = tracks.find((t) => t.id === 'junior');
-  await page.locator('[data-track="junior"]').click();
-  await page.locator('[data-track-start="junior"]').click();
+  if (!junior) throw new Error('junior track missing');
+  const j1 = loaded.content?.cases[junior.cases[0] ?? ''];
+  await startItem(page, 'junior');
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'junior');
-  await expect(page.getByRole('heading', { name: junior?.title ?? 'x', level: 1 })).toBeVisible();
+  await expect(page.getByRole('heading', { name: `${junior.title}: ${j1?.title ?? 'x'}`, level: 1 })).toBeAttached();
+  await expect(page.locator('.chip').first()).toContainText(`${junior.item_label} 1 z`);
+  await page.goBack();
+  await expect(page.getByRole('heading', { name: junior.title, level: 1 })).toBeVisible();
+  await expect(page.locator('[data-case]').first()).toBeVisible();
+  await page.goBack();
+  await expect(page.getByRole('heading', { name: 'Vyber si trasu', level: 1 })).toBeVisible();
+  // the selected card, tapped again, opens the track's list
+  await openTrack(page, 'junior');
+  await expect(page.getByRole('heading', { name: junior.title, level: 1 })).toBeVisible();
   // back on the start screen, the hero shows the track played last
   await page.getByRole('button', { name: 'Úvod' }).click();
   await expect(page.locator('[data-track="junior"]')).toHaveAttribute('aria-pressed', 'true');
@@ -102,7 +123,7 @@ test('start screen: every card shows its age range on every size; „Začni tu�
   await page.locator(`[data-track="${home.id}"]`).click();
   await expect(pill).toHaveCount(1);
   // once any track has been opened, never again
-  await page.locator(`[data-track-start="${home.id}"]`).click();
+  await startItem(page, home.id);
   await page.getByRole('button', { name: 'Úvod' }).click();
   await expect(page.locator(`[data-track="${home.id}"]`)).toHaveAttribute('aria-pressed', 'true');
   await expect(pill).toHaveCount(0);
@@ -176,8 +197,7 @@ test('the focus ring is two-tone on cream, wood, paper and dark surfaces', async
   }
   // a case card on the track screen (paper) and the help sheet
   await page.goto('./');
-  await page.locator('[data-track="junior"]').click();
-  await page.locator('[data-track-start="junior"]').click();
+  await openTrack(page, 'junior');
   await expectTwoToneRing(page, '.case-card');
   await page.getByRole('button', { name: 'Pomoc' }).click();
   await expectTwoToneRing(page, 'section.screen .btn');
@@ -200,8 +220,21 @@ test('J1 "Drak zadarmo" plays from the start screen to the closed case file', as
   await expect(page.locator('.tip')).toContainText('Toto samo osebe stopa nie je');
   // the sender is the worked example from the brief (pre_found), so the count starts at 1
   await expect(page.getByTestId('clue-count')).toHaveText('1/5');
+  // the evidence says it is part of the game (Red Line 2), and the note beside the empty slots counts what is left
+  await expect(page.locator('.evidence .ev-sim')).toBeVisible();
+  await expect(page.locator('.evidence .ev-sim')).toHaveText('Simulácia');
+  // the tag sits at the right end of the bar on every size, wrapped or not (360 px QA)
+  for (const bar of await page.locator('.evidence .evbar').all()) {
+    const [barBox, simBox] = [await bar.boundingBox(), await bar.locator('.ev-sim').boundingBox()];
+    const pad = await bar.evaluate((el) => parseFloat(getComputedStyle(el).paddingRight));
+    expect(Math.abs((barBox?.x ?? 0) + (barBox?.width ?? 0) - pad - ((simBox?.x ?? 0) + (simBox?.width ?? 0)))).toBeLessThan(2);
+  }
+  // fewer than min_clues found: only „Nájdi ešte n stopy.“ counts, the empty slots stay empty
+  await expect(page.getByTestId('clues-waiting')).toHaveCount(0);
+  await expect(page.getByText('Nájdi ešte 2 stopy.')).toBeVisible();
   for (const id of ['prize', 'hurry', 'link']) await page.locator(clue(ev('j1-drak-zadarmo'), id)).click();
   await expect(page.getByTestId('clue-count')).toHaveText('4/5');
+  await expect(page.getByTestId('clues-waiting')).toHaveText('Ešte 1 stopa čaká v správe.');
   await axe(page);
 
   // keyboard: the continue button is reachable and works with Enter
@@ -237,10 +270,43 @@ test('J1 "Drak zadarmo" plays from the start screen to the closed case file', as
   await expect(page.getByText('Stopa k Tieňovi č. 1')).toBeVisible();
   await axe(page);
 
-  // progress survives a reload
+  // progress survives a reload, and the start button now continues with case 2
   await page.reload();
-  await openTrack(page, 'junior');
+  const junior = loaded.content?.tracks.find((t) => t.id === 'junior');
+  if (!junior) throw new Error('junior track missing');
+  await expect(page.locator('[data-track-start="junior"]')).toHaveAttribute('data-start-kind', 'continue');
+  await expect(page.locator('[data-track-start="junior"]')).toHaveAccessibleName(startName(junior.start.continue.replace('{n}', '2'), junior.title));
+  // „Pokračovať … č. 2“ opens case 2 itself; Back lands on the track screen with case 1 closed
+  await startItem(page, 'junior');
+  const j2 = loaded.content?.cases[junior.cases[1] ?? ''];
+  await expect(page.getByRole('heading', { name: `${junior.title}: ${j2?.title ?? 'x'}`, level: 1 })).toBeAttached();
+  await expect(page.locator('.chip').first()).toContainText(`${junior.item_label} 2 z`);
+  await page.goBack();
+  await expect(page.getByRole('heading', { name: junior.title, level: 1 })).toBeVisible();
   await expect(page.locator('[data-case="j1-drak-zadarmo"]')).toContainText('Uzavretý');
+});
+
+test('the start button of every track opens its first case or episode, named by the item noun of the track; Back goes to the track', async ({ page }) => {
+  const content = loaded.content;
+  if (!content) throw new Error('content missing');
+  for (const t of content.tracks) {
+    await page.goto('./');
+    await startItem(page, t.id);
+    const first = t.cases[0] ?? '';
+    const item = content.cases[first] ?? content.episodes[first];
+    if (!item) throw new Error(`no first item in ${t.id}`);
+    await expect(page.locator('html')).toHaveAttribute('data-theme', t.theme);
+    // the case or episode screen, the same one its card on the track screen opens
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(new RegExp(`^${t.title}: `));
+    await expect(page.locator('.chip').first()).toContainText(`${t.item_label} 1 z ${Math.max(t.planned_cases ?? 0, t.cases.length)}`);
+    if (t.kind === 'episodes') await expect(page.locator('section.screen')).toBeVisible();
+    await page.goBack();
+    await expect(page.getByRole('heading', { name: t.title, level: 1 })).toBeVisible();
+    await expect(page.locator(`[data-case="${first}"]`)).toBeVisible();
+  }
+  // the teen track calls its items „spis“ in the top bar too
+  const teen = content.tracks.find((t) => t.id === 'teen');
+  expect(teen?.item_label).toBe('Spis');
 });
 
 test('help is reachable from every screen and returns to the same place', async ({ page }) => {

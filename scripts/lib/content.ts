@@ -328,6 +328,12 @@ export function trackIssues(t: Track): string[] {
   if (t.kind === 'episodes' && !t.phone) out.push(`track ${t.id}: an episodes track needs its phone panel (phone:)`);
   if (t.kind === 'cases' && t.phone) out.push(`track ${t.id}: phone is for episodes tracks only`);
   if (t.kind === 'cases' && t.refrain) out.push(`track ${t.id}: refrain is for episodes tracks only`);
+  for (const k of ['open', 'continue'] as const) {
+    if (!t.start[k].includes('{n}')) out.push(`track ${t.id}: start.${k} needs {n}, the number of the next item`);
+    else if (/[{}]/.test(t.start[k].replace('{n}', ''))) out.push(`track ${t.id}: start.${k} takes one {n} and no other placeholder`);
+  }
+  if (/[{}]/.test(t.start.again)) out.push(`track ${t.id}: start.again takes no placeholder`);
+  if (/[{}]/.test(t.start.cast_line)) out.push(`track ${t.id}: start.cast_line takes no placeholder`);
   return out;
 }
 
