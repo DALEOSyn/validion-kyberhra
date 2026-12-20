@@ -645,3 +645,31 @@ Code: `src/engine/lesson.ts` (pure, tests in `tests/unit/lesson.test.ts`), e2e i
     forms, no exclamation marks. Not in the store build: every use is behind `!__STORE__`, and `scripts/store-check.ts`
     refuses `BOARD_MARKERS`; a `#tabula=` link in the store app opens the start screen like an unknown link.
 
+
+## 16. recap: „Opakovanie“ after the completion card (plan package 6, issue #16)
+
+An optional 2-minute recap per track, in `tracks.yaml` under the track (`recap:`). The completion screen shows the
+button `button` (default „Opakovanie (2 minúty)“) next to „Späť na prípady / diely“; it swaps the card for the recap and
+„Späť na záverečnú kartu“ swaps it back (src/ui/Recap.tsx). It blocks nothing and can be left at any time.
+
+| Field | Meaning |
+|---|---|
+| `button` | Button on the completion screen. Default „Opakovanie (2 minúty)“. |
+| `title` | Heading. Default „Opakovanie“. |
+| `intro` | One or two lines: how many questions, nothing is saved, leave any time. |
+| `questions` | 4–5 questions. Each: `item` (a case or episode id of this track), `question`, exactly 3 `options` (`id`, `text`, `correct`, `tells_adult`), `feedback` (why the right answer is right). |
+| `done` | Shown after the last answer. |
+
+- **The rule is not written here.** After each answer the screen shows `feedback` and the rule of `item` (its
+  `debrief.rule` or `rule`). After a wrong pick it also shows „Toto sa môže stať komukoľvek.“.
+- **Validator** (`recapIssues`): exactly one `correct` option (schema); every case or episode of the track is asked at
+  least once; an option with `tells_adult: true` must be the right answer (Red Line 8); no „all of the above“, „none“
+  or „both“ options and no negated questions; no exclamation marks. Option-length warnings as for cases.
+- **Order.** Options are shuffled with the shared seeded order (`recapOrder` in src/engine/flow.ts). The first open
+  uses the content-only order, the same on every device and on the printed sheet `docs/ucitel/OPAKOVANIE.md`; a second
+  open on the same screen moves the right answer.
+- **Nothing is saved and nothing is scored.** No score, stars, timer or count of right answers. The board (projector
+  mode) never shows the completion screen, so it has no recap; teachers use the printed sheet.
+- **Feedback.** The recap has no entry of its own in `CASE_OPTIONS`; a comment about it goes under „Celá hra“.
+- Keep `docs/ucitel/OPAKOVANIE.md` in step: `tests/unit/recap.test.ts` checks that it lists every question and option
+  and that its answer key matches the first-open order.

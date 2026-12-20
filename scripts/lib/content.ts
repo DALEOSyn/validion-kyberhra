@@ -363,6 +363,51 @@ export function completionIssues(t: Track, cases: Record<string, TrackItem>): st
   return out;
 }
 
+/** „All of the above“ style options (and „none“, „both“): never in a recap (plan package 6). */
+export const ALL_OF_ABOVE_RE = /všetk[oy]\s+(?:vyššie|uveden|možnost|odpoved)|žiadn[aáey]\s+z\s+(?:nich|vyššie|možností|odpovedí)|obe\s+(?:možnosti|odpovede)|aj\s+[A-C]\s+aj\s+[A-C]/iu;
+/** A negated or trick question („Čo nie je správne?“, „Ktorá NIE…“): never in a recap. */
+export const NEGATED_QUESTION_RE = /nesprávn|nie\s+je\s+(?:správn|bezpečn|dobr|pravd)|\bNIE\b|ktor\S*\s+(?:z\s+\S+\s+)?nie\b|čo\s+by\s+sa\s+nemalo/u;
+
+/**
+ * „Opakovanie“ rules (plan package 6): every question is about a case or episode of the track and every one of them is
+ * asked at least once; an option with `tells_adult: true` is the right answer (Red Line 8: telling a trusted adult is
+ * never wrong); no „all of the above“ options, no negated questions, no exclamation marks (Red Line 5). Three options
+ * and one right answer are schema rules (RecapQuestionSchema). Pure, unit-tested.
+ */
+export function recapIssues(t: Track): string[] {
+  const r = t.recap;
+  if (!r) return [];
+  const out: string[] = [];
+  const where = `track ${t.id} recap`;
+  const asked = new Set(r.questions.map((q) => q.item));
+  r.questions.forEach((q, k) => {
+    const at = `${where} question ${k + 1}`;
+    if (!t.cases.includes(q.item)) out.push(`${at}: item "${q.item}" is not a case or episode of this track`);
+    for (const o of q.options) {
+      if (o.tells_adult && !o.correct) out.push(`${at}: option "${o.id}" has tells_adult: true but is a wrong answer (Red Line 8)`);
+      if (ALL_OF_ABOVE_RE.test(o.text)) out.push(`${at}: option "${o.id}" is an „all of the above“ style option`);
+    }
+    if (NEGATED_QUESTION_RE.test(q.question)) out.push(`${at}: the question is negated; ask for the safe action instead`);
+  });
+  for (const id of t.cases) if (!asked.has(id)) out.push(`${where}: no question about ${id}; ask about every rule of the track`);
+  for (const [path, s] of strings(r)) if (s.includes('!')) out.push(`${where}: ${path.join('.')}: no exclamation marks in teaching text (Red Line 5)`);
+  return out;
+}
+
+/** Option-length warnings for a recap, as `optionLengthWarnings` does for cases and episodes. */
+export function recapLengthWarnings(t: Track): string[] {
+  const out: string[] = [];
+  t.recap?.questions.forEach((q, k) => {
+    const key = q.options.find((o) => o.correct);
+    const others = q.options.filter((o) => !o.correct);
+    if (!key || others.length === 0) return;
+    const avg = others.reduce((n, o) => n + o.text.trim().length, 0) / others.length;
+    const len = key.text.trim().length;
+    if (len > LENGTH_RATIO * avg) out.push(`track ${t.id} recap question ${k + 1}: right option "${key.id}" is ${len} characters, ${(len / avg).toFixed(1)}× the average ${Math.round(avg)} of the others`);
+  });
+  return out;
+}
+
 /**
  * Keeps „O hre“ and the adults' feedback lists in step with the content (Roman, 2026-12-15: they must be updated with
  * every change prepared for deployment). Every track title is named in about.yaml, and every case and episode has
@@ -407,7 +452,7 @@ export function loadContent(root: string, pilot: boolean = PILOT): LoadResult {
 
   const tracks = tracksFile?.tracks ?? [];
   if (new Set(tracks.map((t) => t.id)).size !== tracks.length) errors.push('tracks.yaml: track ids must be unique');
-  for (const t of tracks) errors.push(...trackIssues(t));
+  for (const t of tracks) errors.push(...trackIssues(t), ...recapIssues(t));
   errors.push(...schoolIssues(tracks));
 
   const cases: Record<string, Case> = {};
@@ -464,7 +509,7 @@ export function loadContent(root: string, pilot: boolean = PILOT): LoadResult {
   for (const e of Object.values(episodes)) checked.push([`episodes/${e.id}.yaml`, e]);
   for (const [file, value] of checked) errors.push(...placeholderIssues(file, value, pilot));
 
-  const warnings = [...Object.values(cases), ...Object.values(episodes)].flatMap(optionLengthWarnings);
+  const warnings = [...[...Object.values(cases), ...Object.values(episodes)].flatMap(optionLengthWarnings), ...tracks.flatMap(recapLengthWarnings)];
 
   const ok = errors.length === 0 && tracksFile && help && about && legal;
   return { content: ok ? { tracks, cases, episodes, help, about, legal } : null, sources, errors, warnings, files };

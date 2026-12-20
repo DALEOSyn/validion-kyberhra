@@ -1112,6 +1112,20 @@ ol {
 .completion h3 {
   margin: 0;
 }
+/* „Opakovanie“ (src/ui/Recap.tsx): the reason and the rule in the tip box, one paragraph each. */
+.recap-why p {
+  margin: 0 0 6px;
+}
+.recap-why p:last-child {
+  margin-bottom: 0;
+}
+.recap-rule {
+  font-weight: 700;
+}
+.recap-done {
+  font-weight: 700;
+  font-size: 1.05rem;
+}
 
 /* help */
 .help-entries {
@@ -1985,7 +1999,8 @@ a.btn {
     border: 1px solid CanvasText;
   }
 }
-.episode .quiz-mark {
+.episode .quiz-mark,
+.recap .quiz-mark {
   white-space: normal;
 }
 .clue-list {

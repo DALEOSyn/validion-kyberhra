@@ -331,3 +331,13 @@ export function offersDecisionRetry(c: Pick<Case, 'track' | 'decision'>, st: Pic
   const shown = c.decision.options.find((o) => o.id === st.shown);
   return c.track === 'teen' && !!shown && shown.outcome !== 'best' && c.decision.options.some((o) => !st.tried.includes(o.id));
 }
+
+/**
+ * Display order of a recap question's options („Opakovanie“, plan package 6): the shared seeded `displayOrder`, keyed
+ * by the track (`recap-<track>`) and the question (`q<index>`). `opens` is how often the recap was opened on this
+ * screen (in memory only, never saved): 0 gives the first-play order, the same on every device, which the printed
+ * sheet docs/ucitel/OPAKOVANIE.md uses; a second open shows the right answer in another place.
+ */
+export function recapOrder<T extends { correct: boolean }>(trackId: string, options: readonly T[], k: number, opens: number): T[] {
+  return displayOrder(options, `recap-${trackId}`, `q${k}`, opens, (o) => o.correct);
+}
