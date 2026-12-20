@@ -304,3 +304,30 @@ export function passwordLevel(tiles: { id: string; personal?: string | undefined
   if (c.kind === 'personal' || picked.length < 2) return 1;
   return c.kind === 'short' ? 2 : 3;
 }
+
+/**
+ * Picks on a step that may be tried again (a case's verify step; a teen case's main decision): `first` scores, `shown`
+ * is the result on screen, `tried` marks the options already picked („✗ Už vyskúšané“).
+ */
+export interface Picks {
+  first: string | null;
+  shown: string | null;
+  tried: string[];
+}
+
+export const noPicks = (): Picks => ({ first: null, shown: null, tried: [] });
+
+/** Records one pick. The first pick stays the scored one; later picks are practice and only change what is shown. Pure. */
+export function recordPick(st: Picks, id: string): Picks {
+  return { first: st.first ?? id, shown: id, tried: st.tried.includes(id) ? st.tried : [...st.tried, id] };
+}
+
+/**
+ * Whether the result of a main decision offers „Skúsiť inú radu“ (school pilot review 2026-12-17): only in the teen
+ * track, only after a pick that is not `best`, and only while an option is left to try. The junior track keeps the
+ * consequence as the lesson (GDD §4.3).
+ */
+export function offersDecisionRetry(c: Pick<Case, 'track' | 'decision'>, st: Picks): boolean {
+  const shown = c.decision.options.find((o) => o.id === st.shown);
+  return c.track === 'teen' && !!shown && shown.outcome !== 'best' && c.decision.options.some((o) => !st.tried.includes(o.id));
+}

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { resolve } from 'node:path';
 import { loadContent } from '../../scripts/lib/content.ts';
 import { beatMaxDecoys, beatStarHint, cluesPhrase, computeStars, decoyCount, decoyNote, decoyPhrase, defaultMaxDecoys, emptyRun, episodeStars, maxStars, rankFor, ruleLabel, scanStarHint, scoredBeats, skPlural } from '../../src/engine/scoring.ts';
-import { answerSteps, checkPassword, clueIds, emptyLockUp, firstStage, inProgress, nextAllowed, nextEpisodeStage, nextStage, displayOrder, firstPlaySlots, optionSeed, passwordLevel, pinAttempt, replaySlot, seededShuffle, slotKey, shuffledOrder, stagesFor, tapLockUp, type EpisodeStage } from '../../src/engine/flow.ts';
+import { answerSteps, checkPassword, clueIds, emptyLockUp, noPicks, offersDecisionRetry, recordPick, firstStage, inProgress, nextAllowed, nextEpisodeStage, nextStage, displayOrder, firstPlaySlots, optionSeed, passwordLevel, pinAttempt, replaySlot, seededShuffle, slotKey, shuffledOrder, stagesFor, tapLockUp, type EpisodeStage } from '../../src/engine/flow.ts';
 
 const content = loadContent(resolve(import.meta.dirname, '../../content')).content;
 const j1 = content?.cases['j1-drak-zadarmo'];
@@ -392,5 +392,39 @@ describe('episodes („Môj prvý telefón“)', () => {
     expect(beatMaxDecoys(ev(1))).toBe(1);
     expect(beatMaxDecoys(ev(4))).toBe(2);
     expect(beatMaxDecoys({ ...ev(4), max_decoys: 0 })).toBe(0);
+  });
+});
+
+describe('teen decision retry („Skúsiť inú radu“, school pilot review 2026-12-17)', () => {
+  const picks = (...ids: string[]) => ids.reduce(recordPick, noPicks());
+
+  it('keeps the first pick as the scored one; later picks only change what is shown and what is tried', () => {
+    const st = picks('pay-now', 'quiz', 'wait-old');
+    expect(st).toEqual({ first: 'pay-now', shown: 'wait-old', tried: ['pay-now', 'quiz', 'wait-old'] });
+    expect(picks('quiz', 'quiz').tried).toEqual(['quiz']);
+  });
+
+  it('scores the first pick: a slip then the best advice gives the stars of the slip, not of the best advice', () => {
+    const base = { ...emptyRun(), found: clueIds(t4), verify: 'known-numbers', trustTrap: [true, true, true, true, true] };
+    const retried = picks('pay-now', 'wait-old');
+    expect(computeStars(t4, { ...base, decision: retried.first })).toBe(2);
+    expect(computeStars(t4, { ...base, decision: picks('wait-old').first })).toBe(3);
+  });
+
+  it('is offered only in the teen track, only after a pick that is not best', () => {
+    expect(offersDecisionRetry(t4, picks('pay-now'))).toBe(true);
+    expect(offersDecisionRetry(t4, picks('quiz'))).toBe(true);
+    expect(offersDecisionRetry(t4, picks('pay-now', 'wait-old'))).toBe(false);
+    expect(offersDecisionRetry(t4, picks('wait-old'))).toBe(false);
+    expect(offersDecisionRetry(t4, noPicks())).toBe(false);
+    const slip = j1.decision.options.find((o) => o.outcome !== 'best');
+    if (!slip) throw new Error('j1 slip');
+    expect(offersDecisionRetry(j1, picks(slip.id))).toBe(false);
+  });
+
+  it('every teen slip result keeps the calm line and a fixing step', () => {
+    for (const c of Object.values(content?.cases ?? {}))
+      if (c.track === 'teen')
+        for (const o of c.decision.options) if (o.outcome !== 'best') expect(o.calm, `${c.id} ${o.id}`).toMatch(/^Toto sa môže stať komukoľvek\..* Ďalší krok: /u);
   });
 });

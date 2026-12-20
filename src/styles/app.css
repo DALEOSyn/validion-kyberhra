@@ -733,7 +733,8 @@ h1.logo:focus {
   font-size: 1.02rem;
 }
 @media (hover: hover) {
-  .choice:hover {
+  /* data-hover-off: the board vote just came back under a still pointer (Board.tsx), so no hover look until it moves. */
+  .choice:not([data-hover-off]):hover {
     border-color: var(--accent);
     box-shadow: var(--shadow-2);
   }
@@ -1407,7 +1408,7 @@ a.btn {
     .btn:not(:active):not([disabled]):hover,
     .track-card:hover,
     .case-card:not(.locked):hover,
-    .choice:not([aria-disabled='true']):hover {
+    .choice:not([aria-disabled='true']):not([data-hover-off]):hover {
       transform: translateY(-1px);
     }
   }
@@ -1542,6 +1543,26 @@ a.btn {
 }
 .choice.wrong .quiz-mark {
   color: var(--bad);
+}
+/* Tried but not a slip (an `ok` pick, often „tell a trusted adult“, Red Line 8): the same used shape, a neutral mark. */
+.choice.tried {
+  border-style: dashed;
+}
+/* Phone width: the tried mark gets its own line under the option text instead of squeezing it (QA, 360 px). */
+@media (max-width: 699px) {
+  .decide .choice {
+    flex-wrap: wrap;
+  }
+  .decide .choice > .t {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+  .decide .choice > .quiz-mark {
+    flex-basis: 100%;
+    margin-left: 0;
+    text-align: right;
+    white-space: normal;
+  }
 }
 
 /* „Môj prvý telefón“ rework: beats, the phone frame, the PIN game, the password builder, the phone panel. */

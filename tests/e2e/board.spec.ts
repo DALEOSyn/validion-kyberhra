@@ -47,7 +47,7 @@ const opened = (page: Page, title: string) => expect(page.getByRole('heading', {
 
 /** One class vote: tap the option (only marked), then the question, then „Odhaliť odpoveď“. */
 async function vote(page: Page, attr: string, id: string, question: string, outcome: string) {
-  await expect(page.locator('.board-prompt')).toHaveText(/^Hlasujte: A(, [BC])* alebo [B-D]\.$/);
+  await expect(page.locator('.board-prompt')).toHaveText(/^Hlasujte: ([A-D], )*([A-D] alebo )?[A-D]\.$/);
   const opt = page.locator(`[${attr}="${id}"]`);
   await opt.click();
   await expect(opt).toHaveAttribute('aria-pressed', 'true');
@@ -272,7 +272,37 @@ test('board retries: a tried verify way is marked, „Skúsiť inak“ focuses t
   const best = t1.decision.options.find((o) => o.outcome === 'best');
   const wrongWay = t1.verify?.options.find((o) => o.outcome !== 'best');
   if (!best || !t1.verify || !wrongWay) throw new Error('t1 verify');
+  // a teen decision: a slip, „Skúsiť inú radu“, the class votes again with the tried option marked (school pilot review)
+  const slip = t1.decision.options.find((o) => o.outcome === 'bad');
+  const okPick = t1.decision.options.find((o) => o.outcome === 'ok');
+  if (!slip || !okPick) throw new Error('t1 slip');
+  const letterOf = async (id: string) => (await page.locator(`[data-option="${id}"] .k`).textContent()) ?? '?';
+  await vote(page, 'data-option', slip.id, 'Ktorá stopa rozhodla?', '.result');
+  await page.getByRole('button', { name: 'Skúsiť inú radu' }).click();
+  const triedSlip = page.locator(`[data-option="${slip.id}"]`);
+  await expect(triedSlip.locator('.quiz-mark')).toHaveText('✗ Už vyskúšané');
+  await expect(triedSlip).toHaveAttribute('aria-disabled', 'true');
+  await expect(page.locator('[data-option]:not([aria-disabled])').first()).toBeFocused();
+  // open options carry no aria-disabled at all; the prompt names only the open letters
+  await expect(page.locator('[data-option][aria-disabled="false"]')).toHaveCount(0);
+  await expect(page.locator('.board-prompt')).not.toContainText(await letterOf(slip.id));
+  // the retry was a mouse click: no hover ring under the still pointer until it moves
+  await expect(page.locator('[data-option][data-hover-off]')).toHaveCount(t1.decision.options.length);
+  // nothing is scored on the board, so no practice note
+  await expect(page.getByTestId('practice-note')).toHaveCount(0);
+  // an `ok` pick (telling an adult, Red Line 8) is marked neutrally on the board too, never with ✗
+  await vote(page, 'data-option', okPick.id, 'Ktorá stopa rozhodla?', '.result');
+  await page.getByRole('button', { name: 'Skúsiť inú radu' }).click();
+  const triedOk = page.locator(`[data-option="${okPick.id}"]`);
+  await expect(triedOk.locator('.quiz-mark')).toHaveText('Už vyskúšané');
+  await expect(triedOk).toHaveClass(/\btried\b/);
+  await expect(triedOk).not.toHaveClass(/\bwrong\b/);
+  await expect(page.locator('.board-prompt')).not.toContainText(await letterOf(okPick.id));
+  await page.mouse.move(5, 5);
+  await page.mouse.move(60, 60);
+  await expect(page.locator('[data-option][data-hover-off]')).toHaveCount(0);
   await vote(page, 'data-option', best.id, 'Ktorá stopa rozhodla?', '.result');
+  await expect(page.getByRole('button', { name: 'Skúsiť inú radu' })).toHaveCount(0);
   await page.locator('section.screen > .btn').first().click();
   await vote(page, 'data-option', wrongWay.id, 'Ktorá stopa rozhodla?', '.result');
   await page.getByRole('button', { name: 'Vybrať iný spôsob overenia' }).click();

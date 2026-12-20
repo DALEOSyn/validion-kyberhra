@@ -212,7 +212,7 @@ h1.logo:focus-visible {
   box-shadow: 0 1px 0 var(--alt-edge);
 }
 @media (hover: hover) {
-  .choice:not([aria-disabled='true']):hover {
+  .choice:not([aria-disabled='true']):not([data-hover-off]):hover {
     border-color: var(--edge);
     box-shadow: 0 4px 0 var(--edge), 0 0 0 3px var(--cta-bg), 0 14px 24px -16px rgba(0, 0, 0, 0.45);
   }
@@ -238,7 +238,8 @@ h1.logo:focus-visible {
 [data-theme='teen'] .choice.right .k {
   color: #10201d;
 }
-.choice.wrong {
+.choice.wrong,
+.choice.tried {
   border-style: dashed;
   box-shadow: none;
 }
@@ -1270,7 +1271,7 @@ section.decide > .stamp {
   }
 }
 @media (hover: hover) {
-  [data-theme='teen'] .decide .choice:not([aria-disabled='true']):hover {
+  [data-theme='teen'] .decide .choice:not([aria-disabled='true']):not([data-hover-off]):hover {
     border-color: #f0c060;
     box-shadow: 0 0 0 2px #f0c060, 0 18px 36px -20px rgba(0, 0, 0, 0.8);
   }

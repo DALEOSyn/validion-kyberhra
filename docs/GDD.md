@@ -78,7 +78,8 @@ This was the original design target. Play-tests measured about 7–9 minutes per
 - Each option has `class: best | ok | bad` and a consequence.
 - **Junior consequence:** one paragraph. **Teen consequence:** a chained consequence in two beats, "Hneď:" and "Neskôr:" (an hour, a night or two days later), so the player sees how one tap grows.
 - Every `ok` and `bad` consequence ends with the fixed line "Toto sa môže stať komukoľvek." and one "Ďalší krok:" sentence. `best` ends with a short confirmation of the habit (no cheerleading).
-- No retry inside the case (the consequence is the lesson). "Hrať znova" on the debrief replays the whole case.
+- **Junior:** no retry inside the case (the consequence is the lesson). "Hrať znova" on the debrief replays the whole case.
+- **Teen (school pilot review 2026-12-17):** after a pick that is not `best`, the result offers „Skúsiť inú radu“ beside the continue button (continue stays the main button). It returns to the same decision in the same order; tried options are disabled and marked: a `bad` one „✗ Už vyskúšané“, an `ok` one (often telling a trusted adult, always valid under Red Line 8) a neutral „Už vyskúšané“ with no ✗. Focus goes to the first option not tried. Only the first pick scores (stars, debrief calm line); a note over the options, linked to them for screen readers, says „Cvičný pokus. Hviezdy ostávajú z prvej voľby.“ The slip card keeps its calm line and „Ďalší krok:“. On the board the class votes again with the same marks, and the vote prompt names only the open letters (nothing is scored there, so no note). Engine: `recordPick` and `offersDecisionRetry` in `src/engine/flow.ts`.
 
 ### 4.4 Mechanic M2v: verify channel (teen; a decision variant)
 
@@ -218,7 +219,7 @@ The 2026-12-11 design review found that the family track repeats junior lessons:
 
 - **Family:** younger, with a parent beside them; one habit per beat, retries until the safe choice, the family as the trusted adult, no mystery and no recovery drill.
 - **Junior:** a classroom track, one trick per case, more evidence, no retry inside the case, a story arc.
-- **Teen:** several pieces of evidence, decoys that cost a star, chained consequences, verify-channel and recovery drills (§9).
+- **Teen:** several pieces of evidence, decoys that cost a star, chained consequences, a practice retry of the main decision after a slip („Skúsiť inú radu“, §4.3; stars stay from the first pick), verify-channel and recovery drills (§9).
 
 Writers should not add a fourth repetition of the same trick in a new episode or case without a new setting or angle.
 

@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { loadContent } from '../../scripts/lib/content.ts';
-import { BOARD_TEXTS, inTextField, pagerKey } from '../../src/ui/Board.tsx';
+import { BOARD_TEXTS, inTextField, pagerKey, triedMark, votePrompt } from '../../src/ui/Board.tsx';
 import { foundClueTexts } from '../../src/ui/CaseView.tsx';
 
 const ROOT = resolve(import.meta.dirname, '../..');
@@ -22,6 +22,27 @@ describe('projector mode helpers (src/ui/Board.tsx)', () => {
     expect(pagerKey(key('ArrowDown'))).toBe(0);
     expect(pagerKey(key('PageDown', { ctrlKey: true }))).toBe(0);
     expect(pagerKey(key('ArrowRight', { altKey: true }))).toBe(0);
+  });
+
+  it('the vote prompt names only the letters still open after a retry', () => {
+    expect(votePrompt(4)).toBe('Hlasujte: A, B, C alebo D.');
+    expect(votePrompt(3)).toBe('Hlasujte: A, B alebo C.');
+    expect(votePrompt(4, [false, true, true, true])).toBe('Hlasujte: B, C alebo D.');
+    expect(votePrompt(4, [true, false, true, false])).toBe('Hlasujte: A alebo C.');
+    expect(votePrompt(4, [false, false, false, true])).toBe('Hlasujte: D.');
+  });
+
+  it('a tried `ok` option (often telling a trusted adult, Red Line 8) is marked neutrally; only `bad` gets ✗', () => {
+    expect(triedMark('ok')).toEqual({ cls: 'tried', mark: 'Už vyskúšané' });
+    expect(triedMark('best')).toEqual({ cls: 'tried', mark: 'Už vyskúšané' });
+    expect(triedMark('bad')).toEqual({ cls: 'wrong', mark: '✗ Už vyskúšané' });
+    expect(triedMark(undefined)).toEqual({ cls: 'wrong', mark: '✗ Už vyskúšané' });
+    // every teen decision and verify option that tells an adult is never `bad`, so it is never marked with ✗ once tried
+    for (const c of Object.values(content.cases)) {
+      for (const o of [...c.decision.options, ...(c.verify?.options ?? [])]) {
+        if (o.tells_adult) expect(triedMark(o.outcome).mark, `${c.id}/${o.id}`).not.toContain('✗');
+      }
+    }
   });
 
   it('a key event without a DOM target is not from a text field', () => {

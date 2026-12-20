@@ -507,6 +507,82 @@ test('teen track renders in its own theme and plays T1 to the debrief', async ({
   await axe(page);
 });
 
+test('teen: after a slip the result offers „Skúsiť inú radu“; the retry is practice and the stars keep the first pick (school pilot review 2026-12-17)', async ({ page }) => {
+  const t1 = loaded.content?.cases['t1-lahka-brigada'];
+  if (!t1?.verify || !t1.lock_up) throw new Error('t1 missing');
+  await page.goto('./');
+  await openTrack(page, 'teen');
+  await page.locator('[data-case="t1-lahka-brigada"]').click();
+  await page.getByRole('button', { name: t1.intro.button, exact: true }).click();
+  for (const e of t1.evidence) for (const l of e.lines) for (const sg of l.segments) if (sg.clue && !t1.scan.pre_found.includes(sg.clue.id)) await page.locator(clue(t1.evidence, sg.clue.id)).click();
+  await page.getByRole('button', { name: t1.scan.button, exact: true }).click();
+
+  // first pick: a slip. The slip card keeps the calm line and its fixing step; moving on stays the main button.
+  await page.locator('[data-option="try-once"]').click();
+  await expect(page.locator('.calm')).toHaveText(/^Toto sa môže stať komukoľvek\. Ďalší krok: /);
+  await expect(page.locator('section.screen .row > .btn').first()).toHaveText(/ako to overiť/);
+  await axe(page);
+  await page.getByRole('button', { name: 'Skúsiť inú radu' }).click();
+
+  // the same decision in the same order: the tried option is marked and disabled, focus is on the first open option
+  const tried = page.locator('[data-option="try-once"]');
+  await expect(tried).toContainText('✗ Už vyskúšané');
+  await expect(tried).toHaveAttribute('aria-disabled', 'true');
+  await expect(page.locator('[data-option]:not([aria-disabled])').first()).toBeFocused();
+  await expect(page.getByTestId('practice-note')).toHaveText('Cvičný pokus. Hviezdy ostávajú z prvej voľby.');
+  // the note sits above the options; the option group points to it, so a screen reader reads it with the focused option
+  await expect(page.getByRole('group', { name: t1.decision.title })).toHaveAttribute('aria-describedby', 'practice-note');
+  await tried.click({ force: true });
+  await expect(page.locator('.result')).toHaveCount(0);
+  await axe(page);
+
+  // a second slip offers the retry again; then the best advice, which offers only moving on
+  await page.locator('[data-option="contract"]').click();
+  await expect(page.getByTestId('practice-note')).toBeVisible();
+  await page.getByRole('button', { name: 'Skúsiť inú radu' }).click();
+  await expect(page.locator('[data-option][aria-disabled="true"]')).toHaveCount(2);
+  // Red Line 8: an `ok` pick (here telling an adult) is marked neutrally, never with ✗; only the `bad` one keeps ✗
+  const triedOk = page.locator('[data-option="contract"]');
+  await expect(triedOk.locator('.quiz-mark')).toHaveText('Už vyskúšané');
+  await expect(triedOk).toHaveClass(/\btried\b/);
+  await expect(triedOk).not.toHaveClass(/\bwrong\b/);
+  await expect(tried.locator('.quiz-mark')).toHaveText('✗ Už vyskúšané');
+  await expect(tried).toHaveClass(/\bwrong\b/);
+  await axe(page);
+  await page.locator('[data-option="refuse"]').click();
+  await expect(page.locator('.result.best')).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Skúsiť inú radu' })).toHaveCount(0);
+  await page.getByRole('button', { name: /ako to overiť/ }).click();
+
+  // the rest on the best path
+  const vb = t1.verify.options.find((o) => o.outcome === 'best');
+  await page.locator(`[data-option="${vb?.id}"]`).click();
+  await page.locator('section.screen > .btn').first().click();
+  for (const st of t1.lock_up.steps) await page.locator(`[data-card="${st.id}"]`).click();
+  await page.getByRole('button', { name: 'Uzavrieť prípad' }).click();
+
+  // stars, debrief and the stored progress reflect the first pick (the slip)
+  await expect(page.getByRole('img', { name: 'Hviezdy: 2 z 3' })).toBeVisible();
+  await expect(page.locator('.debrief .calm')).toHaveText(t1.debrief.calm);
+  const stored = await page.evaluate(() => JSON.parse(localStorage.getItem('stopa.progress.v1') ?? '{}') as { cases?: Record<string, { stars: number }> });
+  expect(stored.cases?.['t1-lahka-brigada']?.stars).toBe(2);
+});
+
+test('junior: a slip in the decision has no retry; the consequence is the lesson (GDD §4.3)', async ({ page }) => {
+  const j1 = loaded.content?.cases['j1-drak-zadarmo'];
+  const slip = j1?.decision.options.find((o) => o.outcome !== 'best');
+  if (!j1 || !slip) throw new Error('j1 missing');
+  await page.goto('./');
+  await openTrack(page, 'junior');
+  await page.locator('[data-case="j1-drak-zadarmo"]').click();
+  await page.getByRole('button', { name: j1.intro.button, exact: true }).click();
+  for (const e of j1.evidence) for (const l of e.lines) for (const sg of l.segments) if (sg.clue && !j1.scan.pre_found.includes(sg.clue.id)) await page.locator(clue(j1.evidence, sg.clue.id)).click();
+  await page.getByRole('button', { name: j1.scan.button, exact: true }).click();
+  await page.locator(`[data-option="${slip.id}"]`).click();
+  await expect(page.locator('.result')).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Skúsiť inú radu' })).toHaveCount(0);
+});
+
 test('reset progress asks first, then clears stars', async ({ page }) => {
   await page.goto('./');
   await page.evaluate(() => localStorage.setItem('stopa.progress.v1', JSON.stringify({ version: 1, cases: { 'j1-drak-zadarmo': { stars: 2, closed: true } }, lastTrack: 'junior', sound: false })));
