@@ -10,6 +10,7 @@ import {
   saveProgress,
   timesPlayed,
   isTrackComplete,
+  startLabel,
   trackRules,
   trackStars,
   type StorageLike,
@@ -124,5 +125,20 @@ describe('progress', () => {
     const cases = { c3: mk('c3', 3), c1: mk('c1', 1), c2: mk('c2', 2) };
     expect(trackRules(track, cases).map((r) => r.rule)).toEqual(['Keď c1, tak 1.', 'Keď c2, tak 2.', 'Keď c3, tak 3.']);
     expect(trackRules(track, { c1: mk('c1', 1) })).toHaveLength(1);
+  });
+
+  it('names the start button by what is closed and the item it opens: item 1, the next item, the list (again) when all are closed', () => {
+    const start = { cast_line: 'x', open: 'Otvoriť spis č. {n}', continue: 'Pokračovať spisom č. {n}', again: 'Prejsť spisy znova' };
+    const t = { cases: ['c1', 'c2', 'c3'], start };
+    let p = emptyProgress();
+    expect(startLabel(p, t)).toEqual({ kind: 'open', text: 'Otvoriť spis č. 1', item: 'c1' });
+    // stars without a close (an unfinished save) do not count as progress
+    expect(startLabel({ ...p, cases: { c1: { stars: 2, closed: false } } }, t)).toEqual({ kind: 'open', text: 'Otvoriť spis č. 1', item: 'c1' });
+    p = recordCase(p, 'c1', 1);
+    expect(startLabel(p, t)).toEqual({ kind: 'continue', text: 'Pokračovať spisom č. 2', item: 'c2' });
+    p = recordCase(p, 'c2', 0);
+    expect(startLabel(p, t)).toEqual({ kind: 'continue', text: 'Pokračovať spisom č. 3', item: 'c3' });
+    p = recordCase(p, 'c3', 3);
+    expect(startLabel(p, t)).toEqual({ kind: 'again', text: 'Prejsť spisy znova', item: null });
   });
 });

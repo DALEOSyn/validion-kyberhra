@@ -112,6 +112,19 @@ export function cluesPhrase(n: number, accusative = false): string {
 }
 
 /**
+ * The note beside the empty clue slots of the scan: how many clues are still to find, never which ones. „v správe“ for
+ * one message (chat, SMS, e-mail), „v dôkaze“ for one other artefact, „v dôkazoch“ for several. The verb agrees as
+ * Slovak counts do: „1 stopa čaká“, „3 stopy čakajú“, „5 stôp čaká“. Null when every clue is found.
+ */
+export function cluesWaiting(left: number, kinds: readonly string[]): string | null {
+  if (left <= 0) return null;
+  // The place word stays case-level (every evidence kind of the case), never per item: naming the artefact or the
+  // evidence that still holds a clue would leak where the clues are.
+  const where = kinds.length > 1 ? 'v dôkazoch' : kinds[0] === 'chat' || kinds[0] === 'sms' || kinds[0] === 'email' ? 'v správe' : 'v dôkaze';
+  return `Ešte ${cluesPhrase(left)} ${skPlural(left, 'čaká', 'čakajú', 'čaká')} ${where}.`;
+}
+
+/**
  * The decoy limit in words. Teen: „najviac 1 neutrálny detail“, „najviac 2 neutrálne detaily“, „žiadny neutrálny detail“.
  * Junior and family (`plain`, learning-psychologist PR2 must-fix 2): „najviac 1 ťuknutie vedľa“, „najviac 2 ťuknutia vedľa“,
  * „najviac 5 ťuknutí vedľa“, „ani jedno ťuknutie vedľa“.

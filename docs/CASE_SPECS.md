@@ -96,11 +96,11 @@
 |---|---|
 | Threat | A3.1 `messenger-account-takeover-code` (with A3.3 flavour) |
 | LO | LO-J2, LO-X1, LO-X2 |
-| Steps | brief → scan (2 artefacts) → decision (3) → TT (5) → debrief |
-| Sources | sk-skcert-whatsapp-vote-2026, sk-skcert-nova-vlna-2025, sk-minv-pk-podvod-leaflet, sk-skcert-report-incident |
+| Steps | brief → scan (2 artefacts) → decision (3) → verify „Veď sám píše, že je to on.“ (3, retry until right, not scored) → TT (4) → debrief |
+| Sources | sk-skcert-whatsapp-vote-2026, sk-skcert-nova-vlna-2025, sk-minv-pk-podvod-leaflet, sk-skcert-report-incident, sk-skcert-hacked-accounts-2018, eu-esas-ai-scams-factsheet-sk (verify: known number, trusted channel) |
 | Sourcing | High. Teach: hijacked accounts message the whole contact list; they want your code; never share or forward a code; call the friend on the usual number; turn on two-step login. Do NOT present "a friend asks you to forward a code" as a quoted SK-CERT case (it is our framing of the general rule). |
 
-**Story beat.** A quiet afternoon. The player's phone buzzes twice: an SMS code from Bzuk and a message from "Tomáš" asking for it. The real Tomáš walks in during the best outcome: his account was stolen.
+**Story beat.** A quiet afternoon. The player's phone buzzes twice: an SMS code from Bzuk and a message from "Tomáš" asking for it. The real Tomáš walks in during the best verify outcome (call on the saved number): his account was stolen.
 
 **Brief.**
 - Mira: „Dnes je pokoj. Aspoň zatiaľ.“
@@ -122,31 +122,40 @@
 
 No "unusual writing style" clue: it is not in SOURCES.md. The "omylom" excuse stays as plain flavour inside the `askcode` span, not as a separate tell.
 
-**Decision.**
+**Decision.** (Final wording in the YAML; the best option no longer verifies, the verify step does.)
 
 | Opt | Text | Class | Consequence |
 |---|---|---|---|
-| A | „Poslať kód. Veď je to Tomáš.“ | bad | „Do tvojho Bzuku sa prihlási niekto cudzí. O chvíľu z neho idú rovnaké správy tvojim kamarátom.“ + „Toto sa môže stať komukoľvek. Ďalší krok: povedať to dospelému a obnoviť účet cez „Zabudnuté heslo“.“ |
-| B | „Opýtať sa v chate: „Si to naozaj ty?““ | ok | „Odpoveď príde hneď: „jasné, že som to ja, rýchlo“. Kto ukradol účet, sa neprizná.“ + „Ďalší krok: overiť inou cestou, napríklad hovorom.“ |
-| C | „Kód neposlať. Overiť si to u Tomáša inou cestou: zavolať mu alebo sa ho opýtať osobne.“ | best | „Vtom sa otvoria dvere. Tomáš: „Niekto mi ukradol Bzuk. Neviem sa prihlásiť.“ S Babi Zorou obnoví účet a kamarátov varuje inou cestou.“ |
+| A | „Najprv pozrieť, či je to naozaj Tomášov profil. Ak áno, kód poslať.“ | bad | „Profil je naozaj Tomášov. Do tvojho Bzuku sa však prihlási niekto cudzí. …“ + „Toto sa môže stať komukoľvek. Ďalší krok: povedať to dospelému a v nastaveniach Bzuku odpojiť cudzie zariadenia.“ |
+| B | „Ukázať chat Babi Zore a v ňom sa opýtať „Si to naozaj ty, Tomáš?““ | ok (adult) | „Kód ostal u teba. Odpoveď príde hneď, „jasné, že som to ja, rýchlo“. Kto ukradol účet, sa neprizná.“ |
+| C | „Kód nikomu neposlať a hneď to povedať Babi Zore.“ | best (adult) | „Kód ostáva v tvojom mobile. Babi Zora si nasadí okuliare a číta chat. Vtom mobil znova zabzučí.“ |
+
+**Verify „Veď sám píše, že je to on.“ Kam sa obrátiš?** (school reviewer's proposal „Veď mi práve odpísal“, 17. 12. 2026, p. 3; M2v with retry, 3 options as in the junior decision). The scene fits every decision path (the player may not have written to Tomáš, or may already have sent the code), so the theft is revealed only in the best verify result. The decision result button reads „Ďalej: kde to overiť“. Mira: „Píše hneď. Ako zistiť, čo je naozaj s Tomášom?“ Fúzik reads the new message („Tomáš píše znova“): „som to ja, fakt 😅 keby niečo, píš mi na nové číslo 09•• ••• 318“. Teaches: a reply from the same account proves nothing; use the number you already have; the code stays private in every option. Wrong picks show who controls the chosen channel, then „Vybrať iný spôsob overenia“.
+
+| Opt | Text | Class | Result |
+|---|---|---|---|
+| A | „S Babi Zorou zavolať Tomášovi na číslo, ktoré už máš uložené.“ | best (adult) | Tomáš comes in: his Bzuk was stolen. „S Babi Zorou potom zabezpečíte účty a kamarátov varujete inou cestou.“ „Uložené číslo máš ešte spred tej správy. Ukradnutý účet ho nezmení.“ |
+| B | „Napísať do toho istého chatu, nech to Tomáš ešte raz potvrdí.“ | bad | „Chat teraz ovláda ten, kto ukradol účet. Na každú otázku odpíše áno.“ + „Toto sa môže stať komukoľvek. Ďalší krok: overiť to inou cestou, nie v tom istom chate.“ |
+| C | „Zavolať alebo napísať na nové číslo, ktoré prišlo v chate.“ | bad | „Nové číslo poslal ten istý, kto píše z Tomášovho účtu. … Číslo zo správy nič neoverí.“ + „Toto sa môže stať komukoľvek. Ďalší krok: overiť to na čísle, ktoré už máš uložené.“ |
+
+Sources: sk-skcert-whatsapp-vote-2026 (message from a compromised account; phone the sender), sk-skcert-nova-vlna-2025 (the attacker sends from the victim's account to all contacts), eu-esas-ai-scams-factsheet-sk („pomocou známeho čísla prostredníctvom dôveryhodného kanála“). Time: about +0:45 with a right first pick, up to about +1:30 with two wrong picks.
 
 **TT.**
 
 | # | Source | Text | Answer | Why |
 |---|---|---|---|---|
-| 1 | Práve sa prihlasuješ do Bzuku na novom tablete. SMS · BZUK | „Tvoj kód je 731 205. Nikomu ho neposielaj.“ | safe | Kód patrí k prihláseniu, ktoré práve robíš. Zadaj ho len do aplikácie. |
-| 2 | Bzuk · Lea | „ahoj, môžeš mi poslať kód, čo ti príde? chcem ťa pridať do súťaže“ | trap | Kód nikdy nikomu, ani kamarátke. Jej účet mohol niekto ukradnúť. |
-| 3 | Bzuk · Babi Zora | „Mám čerstvé rožky. Príďte dole, kým sú teplé.“ | safe | Bežná správa. Nič od teba nechce. |
-| 4 | E-mail · „Podpora Kryštálovo“ | „Napíšte nám kód z SMS, aby sme overili váš účet.“ | trap | Žiadna podpora kód nepotrebuje. |
-| 5 | Bzuk · neznáme číslo | „Ahoj, to som ja, Tomáš, mám nové číslo. Pošli mi kód, čo ti príde.“ | trap | Nové číslo a prosba o kód. Over si to u Tomáša na starom čísle. |
+| 1 | Práve sa prihlasuješ do Bzuku na novom tablete · SMS BZUK | „Tvoj kód je 731 205. Nikomu ho neposielaj.“ | trust | Kód patrí k prihláseniu, ktoré práve robíš. Zadaj ho len do aplikácie, nikomu ho neposielaj. |
+| 2 | Bzuk · Lea | „ahoj, môžeš mi poslať kód, čo ti príde? chcem ťa pridať do súťaže“ | trap | Kód nikdy nikomu, ani kamarátke. Jej účet mohol niekto ukradnúť. Zavolaj jej. |
+| 3 | Bzuk · Babi Zora | „Mám čerstvé rožky. Príďte dole, kým sú teplé.“ | trust | Bežná správa. Nič od teba nechce. |
+| 4 | E-mail · Podpora Kryštálovo | „Napíšte nám kód zo SMS, aby sme overili váš účet.“ | trap | Kód zo SMS sa zadáva len do aplikácie. Nikomu ho nepíš, ani „podpore“. |
 
 **Debrief.**
-- Rule: „Keď niekto chce kód z tvojho telefónu, tak ho nepošli nikomu.“ Extra line: „Kamarátovi zavolaj na jeho známe číslo.“
+- Rule: „Keď niekto chce kód z tvojho telefónu, tak ho nepošli nikomu.“ Extra line: „Odpoveď z toho istého účtu nič nedokazuje. Kamarátovi zavolaj na číslo, ktoré už máš uložené.“
 - Clues: kód, o ktorý nežiadaš · niekto ho chce · zhon · nechce hovor.
 - Ak sa to už stalo: 1. Povedz to hneď dospelému, ktorému dôveruješ. 2. V nastaveniach Bzuku odpoj všetky zariadenia, ktoré nepoznáš. Zmazať aplikáciu nestačí. 3. Zmeň heslo a zapni dvojstupňové overenie. 4. Varuj kamarátov, nech na správy a odkazy z tvojho účtu nereagujú. 5. Dospelý to môže nahlásiť cez formulár SK-CERT. (sk-skcert-whatsapp-vote-2026, sk-skcert-nova-vlna-2025, sk-skcert-report-incident)
 - Story clue: „Stopa k Tieňovi č. 2: V ukradnutom Tomášovom profile sa objavil drak 🐉. Tieň píše z ukradnutých účtov.“
 
-**Stars.** ★ ≥ 4 of 5 clues · ★ option C · ★ TT ≥ 4/5.
+**Stars.** ★ ≥ 4 of 5 clues · ★ decision option C (the verify pick is not scored, as junior has no verify star) · ★ TT ≥ 3 of 4.
 
 ---
 
@@ -605,7 +614,7 @@ Engineering note: the last row needs a `neutral: true` flag on a decoy so it sho
 | Case | Title | Threat | Artefacts | Clues / decoys | Decision | Verify | Drill | Star thresholds |
 |---|---|---|---|---|---|---|---|---|
 | J1 | Drak zadarmo | A15.1 | 1 | 5 / 2 | 3 | – | TT | 4 clues · C · TT 4 |
-| J2 | Kód pre kamaráta | A3.1 | 2 | 5 / 3 | 3 | – | TT | 4 clues · C · TT 4 |
+| J2 | Kód pre kamaráta | A3.1 | 2 | 5 / 3 | 3 | yes (not scored) | TT | 4 clues · C · TT 3 of 4 |
 | J3 | Zámok na účte | B3.2 | 2 | 4 / 2 | 3 | – | Passphrase + order | 3 clues · C · ≤2 errors |
 | J4 | Kričiaca obrazovka | B2 (A9.2 setting) | 2 | 5(+1) / 4 | 4 | – | TT review | 4 clues · D · TT 4 |
 | T1 | Ľahká brigáda | A8.2 | 2 | 6 / 5 | 4 | yes | Order (Oto) | 5 clues ≤2 decoys · D+c · ≤1 error |

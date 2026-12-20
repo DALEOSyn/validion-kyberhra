@@ -1,5 +1,5 @@
 import { createContext } from 'preact';
-import { useContext, useRef, useState } from 'preact/hooks';
+import { useContext, useEffect, useRef, useState } from 'preact/hooks';
 
 /**
  * Projector mode („Spustiť na tabuli“, Roman 2026-12-19; docs/CONTENT_SCHEMA.md §15). The teacher opens a lesson or
@@ -31,11 +31,23 @@ export const BOARD_TEXTS = {
   more: 'Ďalší dôkaz',
 } as const;
 
-/** „Hlasujte: A, B alebo C.“ for the letters of the options shown. */
-export function votePrompt(n: number): string {
-  const letters = LETTERS.slice(0, Math.max(1, Math.min(n, LETTERS.length)));
+/**
+ * „Hlasujte: A, B alebo C.“ for the options shown. `open` (by position) leaves out letters already tried, so after a
+ * retry the prompt names only the letters the class can still vote for („Hlasujte: B alebo D.“).
+ */
+export function votePrompt(n: number, open?: readonly boolean[]): string {
+  const letters = LETTERS.slice(0, Math.max(1, Math.min(n, LETTERS.length))).filter((_, i) => open?.[i] ?? true);
   const last = letters.pop() ?? 'A';
   return `Hlasujte: ${letters.length ? `${letters.join(', ')} alebo ${last}` : last}.`;
+}
+
+/**
+ * The mark on an option already tried (case decisions and verify steps, episode choices; solo and board). Only a `bad`
+ * pick (or one without an outcome) gets „✗ Už vyskúšané“ and the `wrong` look. An `ok` pick is often „tell a trusted
+ * adult“, which is always a valid choice (Red Line 8), so it gets a neutral „Už vyskúšané“ and the `tried` look.
+ */
+export function triedMark(outcome?: string): { cls: 'wrong' | 'tried'; mark: string } {
+  return outcome === 'bad' || outcome === undefined ? { cls: 'wrong', mark: '✗ Už vyskúšané' } : { cls: 'tried', mark: 'Už vyskúšané' };
 }
 
 /** „Dôkaz 1 z 3“ */
@@ -77,6 +89,8 @@ export function useBoard(): boolean {
 interface VoteOption {
   id: string;
   text: string;
+  /** The option's outcome, for the mark once tried (`triedMark`). */
+  outcome?: string;
 }
 
 /**
@@ -106,6 +120,22 @@ export function BoardVote({
 }) {
   const [picked, setPicked] = useState<string | null>(null);
   const [asking, setAsking] = useState(false);
+  // After a retry the vote returns under a still mouse pointer: no hover ring until the pointer really moves, so the
+  // option under it does not look chosen on the projector (QA). `start` is the first pointer position seen.
+  const [hoverOff, setHoverOff] = useState(done.length > 0);
+  const start = useRef<{ x: number; y: number } | null>(null);
+  useEffect(() => {
+    if (!hoverOff) return undefined;
+    // A browser may send a pointer move at the same spot when the page changes under the pointer, so only a real move
+    // (a few pixels from the first position seen) turns the hover look back on.
+    const onMove = (e: PointerEvent) => {
+      const s = start.current;
+      if (!s) start.current = { x: e.clientX, y: e.clientY };
+      else if (Math.abs(e.clientX - s.x) + Math.abs(e.clientY - s.y) > 4) setHoverOff(false);
+    };
+    window.addEventListener('pointermove', onMove);
+    return () => window.removeEventListener('pointermove', onMove);
+  }, [hoverOff]);
   const askRef = useRef<HTMLParagraphElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
   const open = options.filter((o) => !done.includes(o.id));
@@ -153,20 +183,31 @@ export function BoardVote({
   }
   return (
     <div class="board-vote" data-board-vote>
-      <p class="board-prompt">{votePrompt(options.length)}</p>
+      <p class="board-prompt">{votePrompt(options.length, options.map((o) => !done.includes(o.id)))}</p>
       <div class="choices" ref={listRef}>
         {options.map((o, i) => {
           const tried = done.includes(o.id);
+          const tm = tried ? triedMark(o.outcome) : null;
           const on = picked === o.id;
           return (
-            <button key={o.id} ref={firstRef && o.id === open[0]?.id ? firstRef : undefined} type="button" class={`choice${on ? ' voted' : ''}${tried ? ' wrong' : ''}`} {...{ [attr]: o.id }} aria-pressed={on} aria-disabled={tried} onClick={() => !tried && setPicked(o.id)}>
+            <button
+              key={o.id}
+              ref={firstRef && o.id === open[0]?.id ? firstRef : undefined}
+              type="button"
+              class={`choice${on ? ' voted' : ''}${tm ? ` ${tm.cls}` : ''}`}
+              {...{ [attr]: o.id }}
+              data-hover-off={hoverOff || undefined}
+              aria-pressed={on}
+              aria-disabled={tried || undefined}
+              onClick={() => !tried && setPicked(o.id)}
+            >
               <span class="k" aria-hidden="true">
                 {LETTERS[i]}
               </span>
               <span class="sr-only">{LETTERS[i]}: </span>
-              <span>{o.text}</span>
+              <span class="t">{o.text}</span>
               {on && <span class="quiz-mark">{BOARD_TEXTS.picked}</span>}
-              {tried && <span class="quiz-mark">✗ Už vyskúšané</span>}
+              {tm && <span class="quiz-mark">{tm.mark}</span>}
             </button>
           );
         })}

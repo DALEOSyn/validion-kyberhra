@@ -1,7 +1,9 @@
+import { useRef, useState } from 'preact/hooks';
 import type { Help, Track, TrackItem } from '../content/schema.ts';
 import { trackRules } from '../engine/progress.ts';
 import { StageHeading } from './Heading.tsx';
 import { HelpLine } from './Help.tsx';
+import { Recap } from './Recap.tsx';
 
 interface Props {
   track: Track;
@@ -13,11 +15,30 @@ interface Props {
 /**
  * The end of a track (GDD §7): the final card, the badge for finishing every case, the track's rules, a short
  * „Ak sa to už stalo“ pointer and the help line. No totals of mistakes, no ranking. Reached after the arc scene of the
- * last case and reopenable from the track screen.
+ * last case and reopenable from the track screen. With a `recap` in the track, the button „Opakovanie (2 minúty)“
+ * swaps the card for the optional recap (src/ui/Recap.tsx) and back; nothing of it is saved.
  */
 export function CompletionScreen({ track, cases, help, onList }: Props) {
   const done = track.completion;
   const rules = trackRules(track, cases);
+  /** The recap is open; `opens` counts opens on this screen (in memory only) so a second open has another order. */
+  const [recapOpen, setRecapOpen] = useState(false);
+  const [opens, setOpens] = useState(0);
+  const recapBtn = useRef<HTMLButtonElement>(null);
+  if (recapOpen && track.recap) {
+    return (
+      <Recap
+        track={track}
+        items={cases}
+        opens={opens - 1}
+        onLeave={() => {
+          setRecapOpen(false);
+          // Back on the card: focus returns to the button that opened the recap (WCAG 2.4.3).
+          requestAnimationFrame(() => recapBtn.current?.focus());
+        }}
+      />
+    );
+  }
   return (
     <section class="screen completion" data-screen="completion">
       <StageHeading>{done.stamp}</StageHeading>
@@ -68,6 +89,20 @@ export function CompletionScreen({ track, cases, help, onList }: Props) {
         <p>{done.if_it_happened}</p>
       </section>
       <div class="row">
+        {track.recap && (
+          <button
+            type="button"
+            class="btn alt"
+            ref={recapBtn}
+            data-recap-open
+            onClick={() => {
+              setOpens(opens + 1);
+              setRecapOpen(true);
+            }}
+          >
+            {track.recap.button}
+          </button>
+        )}
         <button type="button" class="btn" onClick={onList}>
           {track.kind === 'episodes' ? 'Späť na diely' : 'Späť na prípady'}
         </button>

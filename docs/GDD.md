@@ -78,9 +78,12 @@ This was the original design target. Play-tests measured about 7–9 minutes per
 - Each option has `class: best | ok | bad` and a consequence.
 - **Junior consequence:** one paragraph. **Teen consequence:** a chained consequence in two beats, "Hneď:" and "Neskôr:" (an hour, a night or two days later), so the player sees how one tap grows.
 - Every `ok` and `bad` consequence ends with the fixed line "Toto sa môže stať komukoľvek." and one "Ďalší krok:" sentence. `best` ends with a short confirmation of the habit (no cheerleading).
-- No retry inside the case (the consequence is the lesson). "Hrať znova" on the debrief replays the whole case.
+- **Junior:** no retry inside the case (the consequence is the lesson). "Hrať znova" on the debrief replays the whole case.
+- **Teen (school pilot review 2026-12-17):** after a pick that is not `best`, the result offers „Skúsiť inú radu“ beside the continue button (continue stays the main button). It returns to the same decision in the same order; tried options are disabled and marked: a `bad` one „✗ Už vyskúšané“, an `ok` one (often telling a trusted adult, always valid under Red Line 8) a neutral „Už vyskúšané“ with no ✗. Focus goes to the first option not tried. Only the first pick scores (stars, debrief calm line); a note over the options, linked to them for screen readers, says „Cvičný pokus. Hviezdy ostávajú z prvej voľby.“ The slip card keeps its calm line and „Ďalší krok:“. On the board the class votes again with the same marks, and the vote prompt names only the open letters (nothing is scored there, so no note). Engine: `recordPick` and `offersDecisionRetry` in `src/engine/flow.ts`.
 
 ### 4.4 Mechanic M2v: verify channel (teen; a decision variant)
+
+- **Junior exception: J2 „Veď sám píše, že je to on.“** (school reviewer's proposal „Veď mi práve odpísal“, 17. 12. 2026; Roman's plan verdict). Three channels instead of four, the best one includes a trusted adult, retries as below, and the pick is not scored (junior stars unchanged). It adds about 0:45 to J2.
 
 - One question "Ako/kde to overiť?" with 4 channels. Exactly one is `correct` (an independent channel the player opens or already knows); the other three are plausible wrong channels (the same thread, a number or link the suspect supplied, a search result or a crowd guess).
 - A wrong pick shows why, then lets the player pick again until correct. Only the first pick counts for scoring.
@@ -216,7 +219,7 @@ The 2026-12-11 design review found that the family track repeats junior lessons:
 
 - **Family:** younger, with a parent beside them; one habit per beat, retries until the safe choice, the family as the trusted adult, no mystery and no recovery drill.
 - **Junior:** a classroom track, one trick per case, more evidence, no retry inside the case, a story arc.
-- **Teen:** several pieces of evidence, decoys that cost a star, chained consequences, verify-channel and recovery drills (§9).
+- **Teen:** several pieces of evidence, decoys that cost a star, chained consequences, a practice retry of the main decision after a slip („Skúsiť inú radu“, §4.3; stars stay from the first pick), verify-channel and recovery drills (§9).
 
 Writers should not add a fourth repetition of the same trick in a new episode or case without a new setting or angle.
 
@@ -275,7 +278,7 @@ Writers should not add a fourth repetition of the same trick in a new episode or
 | Clues needed to continue / for the star | 3 / 4 | 4 / about 75 % and ≤ 2 decoys |
 | Decision options | 3 | 4, two of them plausible |
 | Consequence | One step | Chained in two beats ("Hneď:" / "Neskôr:") |
-| Verify channel step | No (the habit is inside the best option) | Yes, every case; first pick scored |
+| Verify channel step | No (the habit is inside the best option), except J2 (3 channels, not scored, §4.4) | Yes, every case; first pick scored |
 | Drill | TT in J1, J2, J4; passphrase + order in J3 | Ordered recovery timelines with distractors (T1, T2); TT with calibration items (T3, T4) |
 | Recovery | Listed in the debrief | Played as a scored drill in two cases, listed in all |
 | Story | One mystery, comic, warm | Chained investigation, each case enables the next |

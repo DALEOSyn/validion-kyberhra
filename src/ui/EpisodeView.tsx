@@ -10,7 +10,7 @@ import { StageHeading, Stars } from './Heading.tsx';
 import { HelpLine } from './Help.tsx';
 import { PhoneFrame, PhoneView, WallpaperSwatch } from './Phone.tsx';
 import { beep } from './sound.ts';
-import { BOARD_TEXTS, BoardVote, useBoard } from './Board.tsx';
+import { BOARD_TEXTS, BoardVote, triedMark, useBoard } from './Board.tsx';
 
 const LETTERS = ['A', 'B', 'C', 'D'];
 const NEXT = 'Ďalej';
@@ -149,14 +149,15 @@ function ChoiceStep({ b, cast, wallpaper, onDone, order }: BeatProps<ChoiceBeat>
       <div class="choices">
         {options.map((o, i) => {
           const done = tried.includes(o.id);
+          const tm = done ? triedMark(o.outcome) : null;
           return (
-            <button key={o.id} type="button" class={`choice${done ? ' wrong' : ''}`} data-choice={o.id} aria-disabled={done} ref={i === options.findIndex((x) => !tried.includes(x.id)) ? firstRef : undefined} onClick={() => !done && pick(o.id)}>
+            <button key={o.id} type="button" class={`choice${tm ? ` ${tm.cls}` : ''}`} data-choice={o.id} aria-disabled={done} ref={i === options.findIndex((x) => !tried.includes(x.id)) ? firstRef : undefined} onClick={() => !done && pick(o.id)}>
               <span class="k" aria-hidden="true">
                 {LETTERS[i]}
               </span>
               <span class="sr-only">{LETTERS[i]}: </span>
               <span>{o.text}</span>
-              {done && <span class="quiz-mark">✗ Už vyskúšané</span>}
+              {tm && <span class="quiz-mark">{tm.mark}</span>}
             </button>
           );
         })}

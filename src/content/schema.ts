@@ -60,6 +60,37 @@ export const CompletionSchema = z.strictObject({
 });
 
 
+/**
+ * „Opakovanie“ (plan package 6, issue #16): an optional 2-minute recap opened from the track's completion screen. Each
+ * question is about the rule of one case or episode (`item`); the screen shows that item's rule after the answer, so the
+ * rule is written once. Exactly 3 options, one `correct`; an option with `tells_adult: true` is never a wrong answer
+ * (Red Line 8). No score, no stars, no timer, nothing saved (src/ui/Recap.tsx). Validator: scripts/lib/content.ts
+ * recapIssues.
+ */
+export const RecapQuestionSchema = z
+  .strictObject({
+    /** Id of the case or episode of this track whose rule the question is about. */
+    item: id,
+    question: text,
+    options: z.array(z.strictObject({ id, text, correct: z.boolean().default(false), tells_adult: z.boolean().optional() })).length(3),
+    /** Shown after any answer: why the right answer is right, in one or two calm sentences. */
+    feedback: text,
+  })
+  .refine((q) => q.options.filter((o) => o.correct).length === 1, 'exactly one recap option has correct: true')
+  .refine((q) => new Set(q.options.map((o) => o.id)).size === q.options.length, 'recap option ids must be unique');
+
+export const RecapSchema = z.strictObject({
+  /** The button on the completion screen. */
+  button: text.default('Opakovanie (2 minúty)'),
+  /** Heading of the recap. */
+  title: text.default('Opakovanie'),
+  /** One or two lines under the heading: how many questions, nothing is saved, leave any time. */
+  intro: text,
+  questions: z.array(RecapQuestionSchema).min(4).max(5),
+  /** Shown after the last answer. */
+  done: text,
+});
+
 export const TrackSchema = z.strictObject({
   id: z.enum(TRACK_IDS),
   title: text,
@@ -67,6 +98,17 @@ export const TrackSchema = z.strictObject({
   age: text,
   /** Optional pill on the start card, above the title, e.g. „Začni tu“ on the family track. */
   start_here: text.optional(),
+  /**
+   * Start screen copy (redesign C, 2026-12-20). `cast_line` sits beside the drawn cast portraits („Sára a Matej čakajú
+   * v štúdiu“). The main button says `open` when nothing of the track is closed yet, `continue` once some items are
+   * closed, and `again` when the whole track is done. `{n}` is the number of the next item („Otvoriť spis č. {n}“).
+   */
+  start: z.strictObject({
+    cast_line: text,
+    open: text,
+    continue: text,
+    again: text,
+  }),
   theme: z.enum(TRACK_IDS),
   /**
    * `cases` (default): detective cases in content/cases/<track>/. `episodes`: family episodes in
@@ -104,6 +146,8 @@ export const TrackSchema = z.strictObject({
   cases: z.array(id).min(1),
   footer: text.optional(),
   completion: CompletionSchema,
+  /** Optional „Opakovanie“ after the completion card (RecapSchema). */
+  recap: RecapSchema.optional(),
   /**
    * The teacher screen („Pre učiteľov“) and the lesson links (Roman, 2026-12-19; docs/CONTENT_SCHEMA.md §15). `link` is
    * the track's name in a lesson link (`#hodina=<link>-<n>`), `grades` the school years from docs/ucitel/PLAN-*.md
@@ -674,6 +718,8 @@ export type Avatar = z.output<typeof AvatarSchema>;
 export type CastMember = z.output<typeof CastMemberSchema>;
 export type Rank = z.output<typeof RankSchema>;
 export type Completion = z.output<typeof CompletionSchema>;
+export type Recap = z.output<typeof RecapSchema>;
+export type RecapQuestion = z.output<typeof RecapQuestionSchema>;
 export type Track = z.output<typeof TrackSchema>;
 export type TrackId = Track['id'];
 export type Segment = SegmentData;

@@ -1,7 +1,7 @@
-import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'preact/hooks';
 import type { Case, CastMember, Decision, DialogueLine, Option, Recall, Track } from '../content/schema.ts';
-import { clueIds, displayOrder, emptyLockUp, firstStage, inProgress, nextAllowed, nextStage, progressAt, shuffledOrder, slotKey, tapLockUp, type Stage } from '../engine/flow.ts';
-import { bestOptionId, computeStars, decoyNote, emptyRun, maxDecoysFor, maxStars, rankFor, ruleMet, ruleLabel, scanStarHint, type CaseRun } from '../engine/scoring.ts';
+import { clueIds, displayOrder, emptyLockUp, firstStage, inProgress, nextAllowed, nextStage, noPicks, offersDecisionRetry, progressAt, recordPick, shuffledOrder, slotKey, tapLockUp, type Stage } from '../engine/flow.ts';
+import { bestOptionId, cluesWaiting, computeStars, decoyNote, emptyRun, maxDecoysFor, maxStars, rankFor, ruleMet, ruleLabel, scanStarHint, type CaseRun } from '../engine/scoring.ts';
 import { isTrackComplete, recordCase, timesPlayed, trackStars, type Progress } from '../engine/progress.ts';
 import { Portrait, keyArtSrc } from './Avatar.tsx';
 import { Evidence, type TapResult } from './Evidence.tsx';
@@ -9,10 +9,13 @@ import { StageHeading, Stars } from './Heading.tsx';
 import { beep } from './sound.ts';
 import { HelpLine } from './Help.tsx';
 import type { Help } from '../content/schema.ts';
-import { BOARD_TEXTS, BoardVote, evidenceCount, pagerKey, useBoard } from './Board.tsx';
+import { BOARD_TEXTS, BoardVote, evidenceCount, pagerKey, triedMark, useBoard } from './Board.tsx';
 
 const LETTERS = ['A', 'B', 'C', 'D'];
 const isBest = (o: Option) => o.outcome === 'best';
+/** Teen decision retry (school pilot review 2026-12-17): the button on the result and the practice note. */
+export const RETRY_DECISION = 'Skúsiť inú radu';
+export const PRACTICE_NOTE = 'Cvičný pokus. Hviezdy ostávajú z prvej voľby.';
 
 /** Dialogue lines with the speaker's face: the drawn portrait where there is one (`track` names its folder). */
 export function Dialogue({ lines, cast, track }: { lines: DialogueLine[]; cast: CastMember[]; track?: string }) {
@@ -60,8 +63,9 @@ function DecisionStep({
   options,
   cast,
   track,
-  done,
+  done = [],
   recap,
+  retry = false,
   onChoose,
 }: {
   decision: Decision;
@@ -69,13 +73,24 @@ function DecisionStep({
   cast: CastMember[];
   /** The track id, for the speakers' portraits. */
   track: string;
-  /** Board only: verify options already tried, marked „✗ Už vyskúšané“ as in episodes (QA 3). */
+  /**
+   * Options already tried, disabled and marked as in episodes (QA 3): a verify step on the board, and a teen decision
+   * after „Skúsiť inú radu“ (solo and board). `bad` gets „✗ Už vyskúšané“, `ok` a neutral „Už vyskúšané“ (`triedMark`).
+   */
   done?: readonly string[];
+  /** After „Skúsiť inú radu“: focus goes to the first option not tried yet, and solo play shows the practice note. */
+  retry?: boolean;
   /** Board only: the clues found, shown with „Ktorá stopa rozhodla?“. */
   recap?: readonly string[];
   onChoose: (o: Option) => void;
 }) {
   const board = !__STORE__ && useBoard();
+  const firstRef = useRef<HTMLButtonElement>(null);
+  const firstOpen = options.findIndex((o) => !done.includes(o.id));
+  // Runs after the heading has taken focus (a child's layout effect runs first), so the retry lands on an open option.
+  useLayoutEffect(() => {
+    if (retry) firstRef.current?.focus();
+  }, [retry]);
   return (
     <section class={`screen decide${decision.prompt.length > 0 ? ' has-prompt' : ''}`} aria-labelledby="stage-h">
       <StageHeading>{decision.title}</StageHeading>
@@ -87,29 +102,47 @@ function DecisionStep({
           attr="data-option"
           done={done}
           recap={recap}
+          firstRef={firstRef}
           onReveal={(id) => {
             const o = options.find((x) => x.id === id);
             if (o) onChoose(o);
           }}
         />
       ) : (
-      <div class="choices">
-        {options.map((o, i) => (
-          <button key={o.id} type="button" class="choice" data-option={o.id} onClick={() => onChoose(o)}>
-            <span class="k" aria-hidden="true">
-              {LETTERS[i]}
-            </span>
-            <span class="sr-only">{LETTERS[i]}: </span>
-            <span>{o.text}</span>
-          </button>
-        ))}
-      </div>
+        <>
+          {retry && (
+            <p class="small muted" id="practice-note" data-testid="practice-note">
+              {PRACTICE_NOTE}
+            </p>
+          )}
+          {/* A named group, so a screen reader reads the practice note when focus lands on an option after the retry. */}
+          <div class="choices" role="group" aria-label={decision.title} aria-describedby={retry ? 'practice-note' : undefined}>
+            {options.map((o, i) => {
+              const tried = done.includes(o.id);
+              const tm = tried ? triedMark(o.outcome) : null;
+              return (
+                <button key={o.id} ref={i === firstOpen ? firstRef : undefined} type="button" class={`choice${tm ? ` ${tm.cls}` : ''}`} data-option={o.id} aria-disabled={tried || undefined} onClick={() => !tried && onChoose(o)}>
+                  <span class="k" aria-hidden="true">
+                    {LETTERS[i]}
+                  </span>
+                  <span class="sr-only">{LETTERS[i]}: </span>
+                  <span class="t">{o.text}</span>
+                  {tm && <span class="quiz-mark">{tm.mark}</span>}
+                </button>
+              );
+            })}
+          </div>
+        </>
       )}
     </section>
   );
 }
 
-function ResultStep({ option, button, onNext }: { option: Option; button: string; onNext: () => void }) {
+/**
+ * The result of a pick. `retry` adds a second button after the continue button (a teen decision that was not `best`);
+ * `note` is a small line under the calm line (the practice note on a retried decision).
+ */
+function ResultStep({ option, button, onNext, retry, note }: { option: Option; button: string; onNext: () => void; retry?: { label: string; onRetry: () => void } | undefined; note?: string | undefined }) {
   return (
     <section class="screen result-step">
       <StageHeading>Čo sa stalo ďalej</StageHeading>
@@ -129,9 +162,21 @@ function ResultStep({ option, button, onNext }: { option: Option; button: string
         )}
       </div>
       <p class="calm">{option.calm}</p>
-      <button type="button" class="btn" onClick={onNext}>
-        {button}
-      </button>
+      {note && <p class="small muted" data-testid="practice-note">{note}</p>}
+      {retry ? (
+        <div class="row">
+          <button type="button" class="btn" onClick={onNext}>
+            {button}
+          </button>
+          <button type="button" class="btn alt" data-retry onClick={retry.onRetry}>
+            {retry.label}
+          </button>
+        </div>
+      ) : (
+        <button type="button" class="btn" onClick={onNext}>
+          {button}
+        </button>
+      )}
     </section>
   );
 }
@@ -177,6 +222,9 @@ function ScanStep({ c, run, setRun, onNext, guide, track }: { c: Case; run: Case
     setTip({ text: ev ? `Tip: pozri sa ešte raz na „${ev.label}“.${c.scan.tip ? ` ${c.scan.tip}` : ''}` : 'Všetky stopy sú nájdené. Môžeš pokračovať.', flag: false });
   };
   const n = found.size;
+  // Only once enough clues are found to go on, so it reads as optional extra clues and never disagrees with
+  // „Nájdi ešte n stopy.“ below (sceptic 2026-12-20); before that the slots stay empty.
+  const waiting = n >= c.scan.min_clues ? cluesWaiting(total - n, c.evidence.map((e) => e.kind)) : null;
   // A presentation clicker turns the evidence pages on the board (QA 9). At either end the key keeps its default.
   const pageRef = useRef(page);
   pageRef.current = page;
@@ -292,9 +340,16 @@ function ScanStep({ c, run, setRun, onNext, guide, track }: { c: Case; run: Case
             <span class="t">{hints.get(id)}</span>
           </li>
         ))}
-        {Array.from({ length: Math.max(0, total - n) }, (_, i) => (
-          <li key={`g${i}`} class="found-card ghost" aria-hidden="true" />
-        ))}
+        {/* The first empty slot says how many clues are left, never which (no answer leak); the rest are decorative. */}
+        {Array.from({ length: Math.max(0, total - n) }, (_, i) =>
+          i === 0 && waiting ? (
+            <li key="g0" class="found-card ghost found-left" data-testid="clues-waiting">
+              {waiting}
+            </li>
+          ) : (
+            <li key={`g${i}`} class="found-card ghost" aria-hidden="true" />
+          ),
+        )}
       </ol>
       <div class="row">
         {n >= c.scan.min_clues ? (
@@ -759,18 +814,17 @@ export function CaseView(props: CaseViewProps) {
     setStage(next);
   };
 
-  // The verify step may be retried; the run keeps the first pick (for scoring) and `lastVerify` shows feedback.
-  const [lastVerify, setLastVerify] = useState<string | null>(null);
-  const [triedVerify, setTriedVerify] = useState<string[]>([]);
+  // The verify step, and a teen case's decision (school pilot review 2026-12-17), may be tried again: the run keeps the
+  // first pick (stars, debrief), and the picks state holds what is shown and what was tried (`recordPick`).
+  const [verifyPicks, setVerifyPicks] = useState(noPicks);
+  const [decisionPicks, setDecisionPicks] = useState(noPicks);
   // Board: the clues the class found, by clue id in the order of the evidence (the text as it stands in the evidence).
   const recap = useMemo(() => (board ? foundClueTexts(c, run.found) : []), [board, c, run.found]);
   const choose = (field: 'decision' | 'verify') => (o: Option) => {
-    if (field === 'decision') setRun({ ...run, decision: o.id });
-    else {
-      setLastVerify(o.id);
-      if (!triedVerify.includes(o.id)) setTriedVerify([...triedVerify, o.id]);
-      if (run.verify === null) setRun({ ...run, verify: o.id });
-    }
+    const picks = recordPick(field === 'decision' ? decisionPicks : verifyPicks, o.id);
+    if (field === 'decision') setDecisionPicks(picks);
+    else setVerifyPicks(picks);
+    if (run[field] === null) setRun({ ...run, [field]: picks.first });
     beep(o.outcome === 'bad' ? 160 : o.outcome === 'ok' ? 440 : 990, 0.25);
     setStage(field === 'decision' ? 'decision-result' : 'verify-result');
   };
@@ -818,16 +872,19 @@ export function CaseView(props: CaseViewProps) {
     case 'scan':
       return <ScanStep c={c} run={run} setRun={setRun} onNext={() => advance()} guide={track.cast[0]} track={track.id} />;
     case 'decision':
-      return <DecisionStep decision={c.decision} options={order.decision} cast={track.cast} track={track.id} recap={recap} onChoose={choose('decision')} />;
+      return <DecisionStep decision={c.decision} options={order.decision} cast={track.cast} track={track.id} done={decisionPicks.tried} retry={decisionPicks.tried.length > 0} recap={recap} onChoose={choose('decision')} />;
     case 'decision-result': {
-      const o = chosen(c.decision, run.decision);
+      const o = chosen(c.decision, decisionPicks.shown);
       const button = c.decision.next_button ?? (c.verify ? 'Ďalej: ako to overiť' : (c.trust_or_trap?.start_button ?? 'Ďalej'));
-      return o ? <ResultStep option={o} button={button} onNext={() => advance()} /> : null;
+      const retry = offersDecisionRetry(c, decisionPicks) ? { label: RETRY_DECISION, onRetry: () => setStage('decision') } : undefined;
+      // Nothing is scored on the board, so the practice note is for solo play only.
+      const note = !board && decisionPicks.tried.length > 1 ? PRACTICE_NOTE : undefined;
+      return o ? <ResultStep key={o.id} option={o} button={button} onNext={() => advance()} retry={retry} note={note} /> : null;
     }
     case 'verify':
-      return c.verify ? <DecisionStep decision={c.verify} options={order.verify} cast={track.cast} track={track.id} done={board ? triedVerify : undefined} recap={recap} onChoose={choose('verify')} /> : null;
+      return c.verify ? <DecisionStep decision={c.verify} options={order.verify} cast={track.cast} track={track.id} done={board ? verifyPicks.tried : undefined} recap={recap} onChoose={choose('verify')} /> : null;
     case 'verify-result': {
-      const o = chosen(c.verify, lastVerify);
+      const o = chosen(c.verify, verifyPicks.shown);
       if (!o) return null;
       if (o.outcome !== 'best') return <ResultStep key={o.id} option={o} button="Vybrať iný spôsob overenia" onNext={() => setStage('verify')} />;
       return <ResultStep key={o.id} option={o} button={c.verify?.next_button ?? c.trust_or_trap?.start_button ?? 'Ďalej'} onNext={() => advance()} />;

@@ -1,7 +1,7 @@
 import type { Ref } from 'preact';
 import { useState } from 'preact/hooks';
 import type { Track, TrackId } from '../content/schema.ts';
-import type { Progress } from '../engine/progress.ts';
+import { startLabel, type Progress } from '../engine/progress.ts';
 import { ART_BASE, keyArtSrc, portraitSrc } from './Avatar.tsx';
 
 /** The age range of a track's age line („odporúčame 9 – 11 rokov, …“ gives „9 – 11“); null when it has none. */
@@ -11,10 +11,17 @@ export function ageRange(age: string): string | null {
 }
 const range = (t: Track) => ageRange(t.age);
 
+const COUNT_WORDS: Readonly<Record<number, string>> = { 2: 'Dve trasy', 3: 'Tri trasy', 4: 'Štyri trasy' };
+/** The shelf heading: „Tri trasy“ for three tracks; plain „Trasy“ for a count without a word here. */
+export const shelfHeading = (n: number): string => COUNT_WORDS[n] ?? 'Trasy';
+
 /**
  * Start screen („Spis“, direction C): a hero of the selected track (its key art, tagline, title, intro, age and the
- * drawn cast) over a shelf of the three tracks. Tapping a shelf card selects it and changes the hero; the main button
- * opens the selected track, and tapping the selected card again opens it too. Nothing is saved by selecting: the
+ * drawn cast with the track's `start.cast_line`) over a shelf of the three tracks („Tri trasy“; the selected card shows
+ * „Vybraná“ and a tick). The main button's label comes from `startLabel` (open, continue or again). Tapping a shelf card
+ * selects it and changes the hero. The main button opens the item it names (case or episode n, the same screen as its
+ * card on the track screen, so Back lands on the track screen); in the „again“ state it opens the track's list.
+ * Tapping the selected card again opens the track's list. Nothing is saved by selecting: the
  * hero starts on the last track played (`lastTrack`), else on the first track (the home track with „Začni tu“).
  * Each card still carries its own theme tokens (data-theme), so the tracks stay framed equally (PSYCHOLOGY finding 3).
  */
@@ -23,6 +30,7 @@ export function StartScreen({
   tracks,
   progress,
   onPick,
+  onStart,
   pilot = null,
   onTeacher,
   teacherRef,
@@ -31,7 +39,10 @@ export function StartScreen({
   title: string;
   tracks: Track[];
   progress: Progress;
+  /** Opens a track's list of cases or episodes. */
   onPick: (id: TrackId) => void;
+  /** The main button: opens the named item of the track, or (null, the „again“ state) the track's list. */
+  onStart: (id: TrackId, item: string | null) => void;
   pilot?: string | null;
   /** Opens „Pre učiteľov“ (behind the parental gate); left out in the store build. */
   onTeacher?: (() => void) | undefined;
@@ -48,6 +59,7 @@ export function StartScreen({
   // never points a teen who picked another card back to the 9–11 track (psych review 2026-12-19).
   const fresh = progress.lastTrack === null && Object.keys(progress.cases).length === 0;
   const cast = sel.cast.filter((m) => portraitSrc(sel.id, m.id));
+  const go = startLabel(progress, sel);
   return (
     <section class="screen start" data-hero={sel.theme}>
       {/* The hero art: the selected track's key art over its base colour, decorative (the copy says what it is). */}
@@ -67,8 +79,8 @@ export function StartScreen({
         <h2 class="start-title">{sel.title}</h2>
         <p class="start-intro">{sel.intro}</p>
         <div class="start-row">
-          <button type="button" class="btn start-go" data-track-start={sel.id} onClick={() => onPick(sel.id)}>
-            {closedIn(sel) > 0 ? 'Pokračovať' : 'Začať'}
+          <button type="button" class="btn start-go" data-track-start={sel.id} data-start-kind={go.kind} onClick={() => onStart(sel.id, go.item)}>
+            {go.text}
             <span class="sr-only">: {sel.title}</span>
             <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false">
               <path d="M4 2l10 6-10 6z" fill="currentColor" />
@@ -89,11 +101,12 @@ export function StartScreen({
               <img key={m.id} src={portraitSrc(sel.id, m.id) ?? ''} alt="" loading="lazy" decoding="async" width={52} height={52} />
             ))}
           </span>
-          <span>{cast.map((m) => m.name).join(', ')}</span>
+          <span class="cast-line">{sel.start.cast_line}</span>
         </p>
       )}
       <div class="start-shelf">
-        <div class="tracks" role="group" aria-labelledby="start-h">
+        <h2 class="shelf-h" id="shelf-h">{shelfHeading(tracks.length)}</h2>
+        <div class="tracks" role="group" aria-labelledby="shelf-h">
           {tracks.map((t) => {
             const closed = closedIn(t);
             const total = Math.max(t.planned_cases ?? 0, t.cases.length);
@@ -127,7 +140,12 @@ export function StartScreen({
                     {t.kind === 'episodes' ? 'Prejdené' : 'Uzavreté'}: {closed}/{total}
                   </span>
                 </span>
-                <span class="tick" aria-hidden="true" />
+                {/* „Vybraná“ (trasa) beside the tick: seen, not heard twice (the button already says it is pressed). On a
+                    narrow phone, or beside „Začni tu“, the word is hidden; the tick stays. */}
+                <span class="picked" aria-hidden="true">
+                  <span class="picked-word">Vybraná</span>
+                  <span class="tick" />
+                </span>
               </button>
             );
           })}

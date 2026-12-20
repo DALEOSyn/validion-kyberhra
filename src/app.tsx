@@ -444,6 +444,19 @@ export function App() {
     update({ ...progress, lastTrack: id });
     setScreen({ name: 'track', track: id });
   };
+  /**
+   * The start screen's main button: opens item n directly (the same screen as its card on the track screen, so Back
+   * lands on the track screen), or the track's list in the „again“ state or when the item cannot be opened yet.
+   */
+  const startTrack = (id: TrackId, item: string | null) => {
+    const t = content.tracks.find((x) => x.id === id);
+    if (!t || item === null || !openable(t, item)) {
+      pickTrack(id);
+      return;
+    }
+    update({ ...progress, lastTrack: id });
+    setScreen({ name: 'case', track: id, caseId: item, play: Date.now() });
+  };
 
   const closeHelp = () => {
     setHelpOpen(false);
@@ -533,6 +546,7 @@ export function App() {
         tracks={content.tracks}
         progress={progress}
         onPick={pickTrack}
+        onStart={startTrack}
         pilot={pilotLabel(__APP_VERSION__)}
         onTeacher={TEACHER ? openTeacher : undefined}
         teacherRef={teacherBtn}

@@ -18,6 +18,7 @@ Pravidlo: *Keď výhra chce prihlásenie cez odkaz, tak otvor hru vlastnou cesto
 Pravidlo: *Keď niekto chce kód z tvojho telefónu, tak ho nepošli nikomu.*
 1. **Prečo sa kód neposiela ani kamarátovi?** Návyk: kód patrí len do aplikácie (LO-J2). Dobrá odpoveď: kamarátov účet mohol niekto ukradnúť. Kód otvára tvoj účet.
 2. **Prečo nestačí opýtať sa v chate „Si to naozaj ty?“** Návyk: overiť inou cestou (LO-X1). Dobrá odpoveď: kto ukradol účet, odpíše „áno“. Treba zavolať na známe číslo alebo sa opýtať osobne.
+   Doplňujúca otázka po scéne „Veď sám píše, že je to on.“: **Prečo je lepšie číslo, ktoré už máš uložené, než nové číslo z chatu?** Dobrá odpoveď: uložené číslo je spred tej správy. Nové číslo poslal ten istý, kto píše z ukradnutého účtu.
 3. **Čo robiť, keď kód už odišiel?** Návyk: Ak sa to už stalo (LO-X3). Dobrá odpoveď: hneď to povedať dospelému, odpojiť cudzie zariadenia, zmeniť heslo a varovať kamarátov inou cestou.
 
 ### J3 Zámok na účte

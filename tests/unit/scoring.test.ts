@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { resolve } from 'node:path';
 import { loadContent } from '../../scripts/lib/content.ts';
-import { beatMaxDecoys, beatStarHint, cluesPhrase, computeStars, decoyCount, decoyNote, decoyPhrase, defaultMaxDecoys, emptyRun, episodeStars, maxStars, rankFor, ruleLabel, scanStarHint, scoredBeats, skPlural } from '../../src/engine/scoring.ts';
-import { answerSteps, checkPassword, clueIds, emptyLockUp, firstStage, inProgress, nextAllowed, nextEpisodeStage, nextStage, displayOrder, firstPlaySlots, optionSeed, passwordLevel, pinAttempt, replaySlot, seededShuffle, slotKey, shuffledOrder, stagesFor, tapLockUp, type EpisodeStage } from '../../src/engine/flow.ts';
+import { beatMaxDecoys, beatStarHint, cluesPhrase, cluesWaiting, computeStars, decoyCount, decoyNote, decoyPhrase, defaultMaxDecoys, emptyRun, episodeStars, maxStars, rankFor, ruleLabel, scanStarHint, scoredBeats, skPlural } from '../../src/engine/scoring.ts';
+import { answerSteps, checkPassword, clueIds, emptyLockUp, noPicks, offersDecisionRetry, recordPick, firstStage, inProgress, nextAllowed, nextEpisodeStage, nextStage, displayOrder, firstPlaySlots, optionSeed, passwordLevel, pinAttempt, replaySlot, seededShuffle, slotKey, shuffledOrder, stagesFor, tapLockUp, type EpisodeStage } from '../../src/engine/flow.ts';
 
 const content = loadContent(resolve(import.meta.dirname, '../../content')).content;
 const j1 = content?.cases['j1-drak-zadarmo'];
@@ -71,6 +71,16 @@ describe('star rule at the scan counter (Roman, 2026-12-18; QA2 item 2)', () => 
   it('Slovak count forms: 1 stopa, 2–4 stopy, 0 and 5+ stôp', () => {
     expect([0, 1, 2, 4, 5, 11].map((n) => cluesPhrase(n))).toEqual(['0 stôp', '1 stopa', '2 stopy', '4 stopy', '5 stôp', '11 stôp']);
     expect(cluesPhrase(1, true)).toBe('1 stopu');
+  });
+
+  it('says how many clues still wait, with the Slovak count and verb, and where (one message, one artefact, several)', () => {
+    expect(cluesWaiting(1, ['chat'])).toBe('Ešte 1 stopa čaká v správe.');
+    expect(cluesWaiting(2, ['sms'])).toBe('Ešte 2 stopy čakajú v správe.');
+    expect(cluesWaiting(4, ['email'])).toBe('Ešte 4 stopy čakajú v správe.');
+    expect(cluesWaiting(5, ['chat'])).toBe('Ešte 5 stôp čaká v správe.');
+    expect(cluesWaiting(3, ['webpage'])).toBe('Ešte 3 stopy čakajú v dôkaze.');
+    expect(cluesWaiting(3, ['chat', 'profile'])).toBe('Ešte 3 stopy čakajú v dôkazoch.');
+    expect(cluesWaiting(0, ['chat'])).toBeNull();
     expect(skPlural(3, 'a', 'b', 'c')).toBe('b');
   });
 
@@ -392,5 +402,39 @@ describe('episodes („Môj prvý telefón“)', () => {
     expect(beatMaxDecoys(ev(1))).toBe(1);
     expect(beatMaxDecoys(ev(4))).toBe(2);
     expect(beatMaxDecoys({ ...ev(4), max_decoys: 0 })).toBe(0);
+  });
+});
+
+describe('teen decision retry („Skúsiť inú radu“, school pilot review 2026-12-17)', () => {
+  const picks = (...ids: string[]) => ids.reduce(recordPick, noPicks());
+
+  it('keeps the first pick as the scored one; later picks only change what is shown and what is tried', () => {
+    const st = picks('pay-now', 'quiz', 'wait-old');
+    expect(st).toEqual({ first: 'pay-now', shown: 'wait-old', tried: ['pay-now', 'quiz', 'wait-old'] });
+    expect(picks('quiz', 'quiz').tried).toEqual(['quiz']);
+  });
+
+  it('scores the first pick: a slip then the best advice gives the stars of the slip, not of the best advice', () => {
+    const base = { ...emptyRun(), found: clueIds(t4), verify: 'known-numbers', trustTrap: [true, true, true, true, true] };
+    const retried = picks('pay-now', 'wait-old');
+    expect(computeStars(t4, { ...base, decision: retried.first })).toBe(2);
+    expect(computeStars(t4, { ...base, decision: picks('wait-old').first })).toBe(3);
+  });
+
+  it('is offered only in the teen track, only after a pick that is not best', () => {
+    expect(offersDecisionRetry(t4, picks('pay-now'))).toBe(true);
+    expect(offersDecisionRetry(t4, picks('quiz'))).toBe(true);
+    expect(offersDecisionRetry(t4, picks('pay-now', 'wait-old'))).toBe(false);
+    expect(offersDecisionRetry(t4, picks('wait-old'))).toBe(false);
+    expect(offersDecisionRetry(t4, noPicks())).toBe(false);
+    const slip = j1.decision.options.find((o) => o.outcome !== 'best');
+    if (!slip) throw new Error('j1 slip');
+    expect(offersDecisionRetry(j1, picks(slip.id))).toBe(false);
+  });
+
+  it('every teen slip result keeps the calm line and a fixing step', () => {
+    for (const c of Object.values(content?.cases ?? {}))
+      if (c.track === 'teen')
+        for (const o of c.decision.options) if (o.outcome !== 'best') expect(o.calm, `${c.id} ${o.id}`).toMatch(/^Toto sa môže stať komukoľvek\..* Ďalší krok: /u);
   });
 });

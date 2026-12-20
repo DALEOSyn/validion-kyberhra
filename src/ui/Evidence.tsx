@@ -86,7 +86,12 @@ export function Evidence({ evidence, found, missed, onTap, index }: Props) {
       <div class="evbar">
         <KindIcon kind={evidence.kind} />
         <span class="ev-name">{breakable(evidence.header)}</span>
-        {evidence.meta && <span>{evidence.meta}</span>}
+        {/* The time and the tag move together, so on a narrow phone they wrap as one right-aligned group. */}
+        <span class="ev-tail">
+          {evidence.meta && <span class="ev-meta">{evidence.meta}</span>}
+          {/* Plainly part of the game, never a real app (Red Line 2; redesign C). */}
+          <span class="ev-sim">Simulácia</span>
+        </span>
       </div>
       <div class="ev-body">
         {evidence.lines.map((line, li) => (
