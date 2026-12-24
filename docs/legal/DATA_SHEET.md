@@ -4,7 +4,7 @@
 > vydaním verzie 1.0. Hodnoty doplnil Roman 30. 11. 2026. Znenie pre verejnosť je v hre:
 > „O hre“ → „Zásady ochrany súkromia“ (`content/legal.yaml`). Pri zmene upravte oba texty.
 
-Stav k 30. novembru 2026, pilotná verzia 0.2.0.
+Stav k 24. decembru 2026, pilotná verzia 0.2.0.
 
 ## Prevádzkovateľ
 
@@ -40,12 +40,12 @@ vymazať tlačidlom „Vymazať postup“ alebo použiť súkromné okno prehlia
 - Doba uchovávania v súkromnom repozitári: kým sa pripomienka nevybaví, najdlhšie 12 mesiacov od doručenia.
   Pripomienka, ktorú zrejme napísalo dieťa alebo ktorá obsahuje
   niečo osobné o dieťati, sa nezverejní a vymaže sa hneď po vybavení.
-- Schválená pripomienka bez osobných údajov sa môže exportovať do verejného súboru `docs/feedback/feedback.csv` vo
-  verejnom repozitári hry. Ten má verejnú históriu zmien, preto tam pripomienka zostane verejná aj po uplynutí doby
-  uchovávania.
+- Schválená pripomienka bez osobných údajov sa môže exportovať do interného súboru `docs/feedback/feedback.csv` v
+  súkromnom repozitári hry. Ten má históriu zmien, preto tam pripomienka zostane aj po uplynutí doby uchovávania.
+  Verejne sa nezobrazuje.
 - Účel: zlepšovanie hry. Právny základ: oprávnený záujem prevádzkovateľa zlepšovať hru (čl. 6 ods. 1 písm. f) GDPR).
 - Pripomienku možno namiesto odoslania aj skopírovať alebo poslať vlastným e-mailom. Pri e-maile VALIDION dostane
-  adresu odosielateľa. Pripomienka sa po kontrole prepíše bez adresy do verejného záznamu (issue) v repozitári hry a
+  adresu odosielateľa. Pripomienka sa po kontrole prepíše bez adresy do neverejného záznamu (issue) v súkromnom repozitári hry a
   e-mail sa vymaže, najneskôr 12 mesiacov po skončení pilotu.
 
 ## Webhosting

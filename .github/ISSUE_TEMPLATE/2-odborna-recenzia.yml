@@ -6,7 +6,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Jedna pripomienka = jeden formulár, aby sa dala samostatne vyriešiť a uzavrieť. **Formulár je verejný**, nepíšte doň osobné údaje.
+        Jedna pripomienka = jeden formulár, aby sa dala samostatne vyriešiť a uzavrieť. **Formulár vidí len tím hry.** Nepíšte doň osobné údaje.
   - type: dropdown
     id: role
     attributes:

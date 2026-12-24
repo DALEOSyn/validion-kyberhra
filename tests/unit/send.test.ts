@@ -99,7 +99,7 @@ describe('the client sender (src/feedback/send.ts)', () => {
     expect(TEXTS.sendFailed).toContain('„Kopírovať text“');
     expect(TEXTS.offline).toContain('„Kopírovať text“');
     expect(TEXTS.introSend).toContain('Nič iné sa neodošle.');
-    expect(TEXTS.sendNote).toContain('na stránke hry na GitHube');
+    expect(TEXTS.sendNote).toContain('Verejne ju nezobrazujeme');
     expect(TEXTS.sendNote).toContain('USA');
     expect(TEXTS.sendNote).toContain('Cloudflare');
     expect(TEXTS.sent).toBe('Ďakujeme. Pripomienka je odoslaná. Na pripomienky neodpovedáme. Ak niekto potrebuje pomoc hneď, volajte Linku detskej istoty 116 111.');

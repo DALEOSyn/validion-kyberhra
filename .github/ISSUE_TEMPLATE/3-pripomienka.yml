@@ -6,8 +6,8 @@ body:
   - type: markdown
     attributes:
       value: |
-        **Formulár je verejný.** Nepíšte doň mená, kontakty ani iné osobné údaje. Ak ste dieťa, povedzte svoj názor
-        učiteľovi alebo rodičovi, ktorý ho sem zapíše.
+        **Formulár vidí len tím hry.** Nepíšte doň mená, kontakty ani iné osobné údaje. Ak ste dieťa, povedzte svoj názor
+        učiteľovi alebo rodičovi.
   - type: dropdown
     id: type
     attributes:

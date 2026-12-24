@@ -48,7 +48,7 @@ lint and build, then the Playwright e2e job (`--trace off`, one retry in CI).
 - **Fallback:** `checks-hosted` runs typecheck, lint, validation, unit tests, red lines and build on `ubuntu-latest`,
   with no secrets, so those checks report even when the self-hosted runner is offline. e2e needs the self-hosted runner.
 - **Fork safety:** jobs run only on pushes and on pull requests from branches of this repository, never on fork PRs.
-  Before the repository is made public, also turn on "Require approval for all outside collaborators"
+  If the repository is ever made public again, first turn on "Require approval for all outside collaborators"
   (Settings > Actions > General).
 
 ## Add a case

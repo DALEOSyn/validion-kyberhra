@@ -45,7 +45,8 @@ describe('content/legal.yaml (adults’ pages from „O hre“)', () => {
       expect(t).toMatch(/uzavreté prípady/);
       expect(t).toMatch(/12 mesiacov po skončení pilotu/);
       expect(t).toMatch(/nikdy nezverejníme a vymažeme ju hneď, ako ju vybavíme/);
-      expect(t).toMatch(/verejnom repozitári s históriou zmien/);
+      expect(t).toMatch(/v súkromnom repozitári s históriou zmien/);
+      expect(t).not.toMatch(/verejnom repozitári/);
       expect(t).not.toMatch(/anonymn/);
       expect(t).toMatch(/len podľa textu, prípadu a času odoslania/);
     }
