@@ -6,12 +6,12 @@ body:
   - type: markdown
     attributes:
       value: |
-        Ďakujeme za pilot. **Tento formulár je verejný.** Nepíšte mená detí, názov školy, mesto ani označenie triedy.
-        Deti samy GitHub nepoužívajú. Ich názory zbierate v triede, napríklad hlasovaním rukou, a zapíšete ich sem.
+        Ďakujeme za pilot. Nepíšte mená detí, názov školy, mesto ani označenie triedy.
+        Deti samy GitHub nepoužívajú. Ich názory zbiera učiteľ v triede, napríklad hlasovaním rukou.
         Ak niektoré dieťa prezradí, že je v ohrození, postupujte podľa pravidiel vašej školy a dajte mu číslo 116 111.
         Podrobnosti o dieťati, ktoré bolo rozrušené, sem nepíšte a neposielajte ich ani koordinátorovi pilotu. Zostávajú v škole a riešia sa podľa jej pravidiel. Stačí uviesť, ktorý prípad alebo obrazovka dieťa rozrušili.
-        Odporúčame osobný účet GitHub bez názvu školy v profile. Ak ho nemáte, pošlite záznam koordinátorovi pilotu a ten ho sem zapíše.
-        Záznam sa zverejní v súhrne až po kontrole správcom.
+        Formulár vidí len tím hry. Vypĺňa ho koordinátor pilotu podľa papierového záznamu od učiteľa.
+        Záznam sa zaradí do interného súhrnu až po kontrole správcom.
   - type: dropdown
     id: track
     attributes:

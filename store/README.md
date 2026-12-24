@@ -188,11 +188,8 @@ build, the kids categories and Slovak texts.
 7. **Store variants of other „O hre“ lines** (content/about.yaml, section `pripomienky` and `sukromie`). These are
    right for the web pilot but not for a store app, and need a store variant (like `when_send`, e.g. `when_store`)
    before packaging:
-   - „Učiteľ alebo rodič môže pripomienku alebo chybu zapísať na tejto adrese.“ with the public
-     `github.com/DALEOSyn/validion-kyberhra/issues` address and the note that the forms there are public: a public
-     issue tracker reached from a kids app (even as plain text) is questionable for the Kids / Families reviews.
-   - „Bez účtu GitHub môže učiteľ poslať pripomienku koordinátorovi pilotu od VALIDION.“: names a GitHub account and
-     the pilot coordinator, neither of which fits a released store app.
+   - „Učiteľ môže poslať pripomienku alebo záznam z hodiny aj koordinátorovi pilotu od VALIDION.“: names the pilot
+     coordinator, which does not fit a released store app.
    - „Pripomienku z rámčeka nižšie môžete aj skopírovať alebo poslať zo svojho vlastného e-mailu.“: in a copy-only store
      build (no `VITE_FEEDBACK_EMAIL`) there is no e-mail button.
    - „Postup sa ukladá len v tomto prehliadači na tomto zariadení.“: in an app shell there is no browser from the

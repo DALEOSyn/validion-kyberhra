@@ -1,5 +1,5 @@
 # The „O hre“ screen (start screen → O hre). Docs: docs/CONTENT_SCHEMA.md §11b.
-# Real organisations (VALIDION, GitHub, Linka detskej istoty) and one real address may be named here, as on the help
+# Real organisations (VALIDION, Linka detskej istoty) and real addresses may be named here, as on the help
 # screen (Red Line 1 exemption in scripts/lib/redline.ts). Gender, exclamation-mark and IBAN rules still apply.
 # Addresses are shown as plain text only, never as links (no links except the comment box's mailto:).
 title: O hre
@@ -42,10 +42,7 @@ sections:
       - Odkaz alebo QR kód odtiaľ otvorí vybranú hodinu alebo prípad na ktoromkoľvek zariadení. Uložený postup sa tým nezmení.
       - „Spustiť na tabuli“ ukáže hodinu na projektore. Trieda hlasuje a odpoveď odhalí učiteľ. Nič sa pritom neukladá.
       - Pripomienky zbierame cez učiteľov a rodičov, nie priamo od detí. Môžu sa týkať celej hry alebo jedného prípadu či dielu na ktorejkoľvek trase.
-      - Učiteľ alebo rodič môže pripomienku alebo chybu zapísať na tejto adrese.
-      - Bez účtu GitHub môže učiteľ poslať pripomienku koordinátorovi pilotu od VALIDION.
+      - Učiteľ môže poslať pripomienku alebo záznam z hodiny aj koordinátorovi pilotu od VALIDION.
       - Pripomienku z rámčeka nižšie môžete aj skopírovať alebo poslať zo svojho vlastného e-mailu.
-    address: github.com/DALEOSyn/validion-kyberhra/issues
-    address_note: Formuláre tam sú verejné. Nepíšte do nich mená detí ani iné osobné údaje.
     comment_box: true
 help_line: Ak ťa niečo trápi, povedz to dospelému, ktorému dôveruješ, alebo zavolaj na Linku detskej istoty 116 111.

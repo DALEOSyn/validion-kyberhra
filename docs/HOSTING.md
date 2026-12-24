@@ -8,6 +8,10 @@ account: Roman does steps 1 to 5.
 
 Menu paths below were written from memory. Check them on the day: if GitHub's screens differ, GitHub wins.
 
+**The repository is meant to be private (Roman, 2026-12-24).** GitHub Pages from a private repository needs a paid plan (GitHub Pro
+for this personal account). If the plan lapses, GitHub takes the site down: renew it, or move the build to another
+host first. The published site itself stays open to everyone.
+
 ## 1. Verify validion.sk for the GitHub account
 
 This stops anyone else's GitHub repository from claiming a `*.validion.sk` name.

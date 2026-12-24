@@ -1,7 +1,6 @@
 # Záznam z pilotnej hodiny (papierová verzia)
 
-Pre učiteľov, ktorí nechcú použiť formulár na GitHube. Má rovnaké otázky ako formulár „Pilotná hodina (učiteľ)“ na GitHube.
-Vyplnený záznam (fotku alebo sken) pošlite koordinátorovi pilotu. Ten ho prepíše do formulára a fotku zmaže.
+Vyplnený záznam (fotku alebo sken) pošlite koordinátorovi pilotu. Ten ho prepíše do neverejného formulára a fotku zmaže.
 
 **Nepíšte sem mená detí, názov školy, mesto ani označenie triedy.** Ak bolo niektoré dieťa rozrušené, podrobnosti
 o ňom sem nepíšte a neposielajte ich ani koordinátorovi pilotu. Zostávajú v škole a riešia sa podľa jej pravidiel. Ak dieťa

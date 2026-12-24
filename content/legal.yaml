@@ -11,7 +11,7 @@ note: Táto stránka je pre rodičov a učiteľov. Do hry sa vrátiš tlačidlom
 pages:
   - id: sukromie
     title: Zásady ochrany súkromia
-    updated: "Posledná úprava: 30. novembra 2026"
+    updated: "Posledná úprava: 24. decembra 2026"
     intro: Táto stránka vysvetľuje, aké údaje hra spracúva. O dieťati hra nezbiera nič.
     sections:
       - id: prevadzkovatel
@@ -48,7 +48,7 @@ pages:
             when_send: true
           - text: Táto verzia hry neodosiela nič, ani pripomienky. Pripomienku z rámčeka „Pripomienka pre dospelých“ môžete skopírovať alebo poslať zo svojho e-mailu.
             when_send: false
-          - Ak nám pripomienku pošlete e-mailom, dostaneme aj vašu e-mailovú adresu. Pripomienku po kontrole prepíšeme bez adresy do verejného záznamu v repozitári hry a e-mail vymažeme.
+          - Ak nám pripomienku pošlete e-mailom, dostaneme aj vašu e-mailovú adresu. Pripomienku po kontrole prepíšeme bez adresy do neverejného záznamu v súkromnom repozitári a e-mail vymažeme.
           - "Účel: zlepšovanie hry. Právny základ: oprávnený záujem prevádzkovateľa zlepšovať hru (čl. 6 ods. 1 písm. f) GDPR)."
       - id: uchovavanie
         heading: Ako dlho pripomienky uchovávame
@@ -57,7 +57,7 @@ pages:
             when_send: true
           - "Pripomienky číta tím VALIDION. Pripomienku, ktorú zrejme napísalo dieťa alebo ktorá obsahuje niečo osobné o dieťati, nikdy nezverejníme a vymažeme ju hneď, ako ju vybavíme."
           - "E-mail s pripomienkou vymažeme po prepísaní, najneskôr 12 mesiacov po skončení pilotu."
-          - Schválenú pripomienku bez osobných údajov môžeme zaradiť do verejného prehľadu pripomienok k hre. Ten je vo verejnom repozitári s históriou zmien, preto tam pripomienka zostane verejná aj po uplynutí tejto doby.
+          - Schválenú pripomienku bez osobných údajov môžeme zaradiť do interného prehľadu pripomienok k hre. Ten je v súkromnom repozitári s históriou zmien, preto tam pripomienka zostane aj po uplynutí tejto doby. Verejne ju nezobrazujeme.
       - id: hosting
         heading: Webová stránka
         text:
@@ -77,7 +77,7 @@ pages:
 
   - id: prevadzkovatel
     title: Prevádzkovateľ hry
-    updated: "Posledná úprava: 30. novembra 2026"
+    updated: "Posledná úprava: 24. decembra 2026"
     sections:
       - id: vydavatel
         heading: Kto hru vydáva
@@ -98,8 +98,7 @@ pages:
         text:
           - Hra nemá reklamu.
           - Všetky aplikácie, hry, firmy, mená a adresy v prípadoch sú vymyslené. Skutočné organizácie sa spomínajú len na obrazovke „Pomoc“, na obrazovke „O hre“ a na týchto stránkach.
-          - Kód hry má licenciu MIT. Texty hry majú licenciu CC BY-SA 4.0. Zdrojový kód je na tejto adrese.
-        address: github.com/DALEOSyn/validion-kyberhra
+          - Kód hry má licenciu MIT. Texty hry majú licenciu CC BY-SA 4.0.
 
   - id: pristupnost
     title: Vyhlásenie o prístupnosti

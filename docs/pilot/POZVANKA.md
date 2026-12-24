@@ -30,8 +30,7 @@ zaberie dve hodiny. Druhá hodina je dobrovoľná.
    je trasa **Môj prvý telefón** (9–11 rokov). Doma sa dá hrať aj spolu s rodičom.
 2. Poslať rodičom krátky list (v prílohe, dá sa vložiť aj do Edupage).
 3. Odučiť hodinu podľa návodu v prílohe. Dôležité je zmerať, koľko minút trval jeden prípad.
-4. Po hodine vyplniť krátky záznam (asi 10 minút): online formulár (verejný, na GitHube, bez mien detí a školy) alebo
-   papierový záznam v prílohe, ktorý pošlete nám.
+4. Po hodine vyplniť krátky papierový záznam v prílohe (asi 10 minút, bez mien detí a školy) a poslať ho nám.
 5. Ak chcete, môžete použiť aj lístky A a B: deti vlastnými slovami odpovedia na dve nové situácie. Lístok A
    vyplnia pred hraním (4 minúty, uberú sa z hrania), lístok B na začiatku druhej hodiny alebo o týždeň (4 minúty).
    Ukážu, či deti použijú pravidlá v novej situácii. Nedokazujú, že sa budú inak správať.
@@ -42,7 +41,7 @@ zaberie dve hodiny. Druhá hodina je dobrovoľná.
 hodín pre vybranú trasu.
 
 **Kontakt na koordinátora pilotu:** [meno, e-mail, telefón]. Na tento kontakt píšte aj vtedy, keď sa počas hodiny
-stane niečo, čo nepatrí do formulára. Ak dieťa povie niečo osobné, podrobnosti zostávajú v škole a riešia sa
+stane niečo, čo nepatrí do záznamu. Ak dieťa povie niečo osobné, podrobnosti zostávajú v škole a riešia sa
 podľa jej pravidiel; koordinátorovi napíšte len to, ktorý prípad alebo obrazovka dieťa rozrušili.
 
 Ďakujeme, že nám pomôžete hru vylepšiť.

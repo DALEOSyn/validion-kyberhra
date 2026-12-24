@@ -1,5 +1,8 @@
 # Pilot feedback in the repository
 
+> **The repository is meant to be private (Roman, 2026-12-24).** Teachers and parents can't open the issue forms: they use the
+> comment box in the game or the paper record `docs/pilot/ZAZNAM.md`, and the coordinator or a maintainer fills in the form.
+
 Comments about the game are captured as **GitHub issues**: in this repository through three issue forms and pasted
 comments, and in the private repository `DALEOSyn/validion-kyberhra-feedback` for comments an adult sends from the
 game. Both are exported weekly into `docs/feedback/` so they are versioned next to the code they change. The game
@@ -17,7 +20,7 @@ only link is the optional mailto: in the comment box. Release plan: the "Plán: 
 | Komentár z hry (e-mail or copied) | Any adult, from the comment box on the game's "O hre" screen, without a GitHub account; a maintainer pastes it | `spatna-vazba`, `hra` |
 | Komentár z hry (Odoslať) | Any adult, from the same box; `server/feedback/` files it in the private feedback repository | `spatna-vazba`, `hra` |
 
-**Children never file issues.** GitHub accounts need age 13+ and issues are public. Children give their views in class
+**Children never file issues.** GitHub accounts need age 13+. Children give their views in class
 (the teacher records the counts and anonymous quotes) or to a parent, who files a comment. Blank issues are off, and
 the issue chooser shows Linka detskej istoty 116 111 for any child who lands there.
 
@@ -54,7 +57,7 @@ the pilot. The "Kto píše" answers are "Zo školy", "Z rodiny", "Odborná verej
 
 ## Privacy rules for maintainers
 
-- Every form says it is public and ends with a required "no personal data" check box.
+- Every form says who sees it (the game team) and ends with a required "no personal data" check box.
 - **Nothing is exported until a maintainer approves it.** Check each new feedback issue within 2 working days. If it
   holds a name, school, contact or anything that could identify a child, edit the text out and delete the older
   revision from the edit history (issue "edited" menu > the revision > "Delete revision from history"). Then add
@@ -70,16 +73,15 @@ the pilot. The "Kto píše" answers are "Zo školy", "Z rodiny", "Odborná verej
   step).** A comment issue in the private repository is kept until it is handled and deleted at the latest 12 months
   after it was received (Roman confirmed 2026-11-30). One that a child seems to have
   written, or that holds anything personal about a child, is deleted as soon as it is handled. An approved comment
-  without personal data may be exported into the public `docs/feedback/feedback.csv`; it is then in a public git
-  history and stays public after the private issue is deleted. E-mails: deleted once filed, at the latest 12 months
+  without personal data may be exported into `docs/feedback/feedback.csv` in this private repository; it is then in the git
+  history and stays there after the private issue is deleted. E-mails: deleted once filed, at the latest 12 months
   after the pilot.
 - **Comments sent from the game (private repo `validion-kyberhra-feedback`).** Roman reads them (Roman,
   2026-11-26). If one looks like a child wrote it, or it holds anything personal about a child: never publish or
   approve it, add `skryt`, tell Roman, and delete the issue once it is handled. The sender is anonymous, so nobody
   can reply; the box already points to Linka detskej istoty 116 111. Click "Watch > All Activity" on that repo to
   get an e-mail for each new comment.
-- The issue author's login is public. The lesson form suggests a personal account with no school in the profile, or
-  sending the report to the coordinator, who files it.
+- The coordinator files the lesson form from the teacher's paper record; teachers need no GitHub account.
 - The export never copies the author's login or the privacy box. `SUMMARY.md` shows only dropdown answers; free text
   is only in `feedback.csv`.
 
@@ -88,7 +90,7 @@ the pilot. The "Kto píše" answers are "Zo školy", "Z rodiny", "Odborná verej
 - `npm run feedback:export` (with `GITHUB_TOKEN` set, as it uses the GraphQL API; or `--input issues.json` offline) also
   reads the private feedback repository (`--feedback-repo`, default `DALEOSyn/validion-kyberhra-feedback`) when
   `FEEDBACK_REPO_TOKEN` is set, and logs that it skipped it when not. Its rows show the issue as `feedback#12`. Approved
-  free text from the private repository ends up in the public `feedback.csv`, like any approved issue. The export
+  free text from the private repository ends up in `feedback.csv`, like any approved issue. The export
   writes `docs/feedback/feedback.csv` (one row per approved issue, one column per question, safe to open in a spreadsheet) and
   `docs/feedback/SUMMARY.md` (counts per kind and case, median minutes per case against the 7–9 minute target, open
   expert items by severity).

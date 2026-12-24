@@ -383,8 +383,6 @@ sections:
     heading: "Pre dospelých: pripomienky a chyby"
     text:
       - Pripomienky zbierame cez učiteľov a rodičov, nie priamo od detí.
-    address: github.com/DALEOSyn/validion-kyberhra/issues
-    address_note: Formuláre tam sú verejné. Nepíšte do nich mená detí ani iné osobné údaje.
 help_line: Ak ťa niečo trápi, zavolaj na Linku detskej istoty 116 111.
 ```
 

@@ -182,13 +182,11 @@ describe('optional case fields', () => {
 
 describe('about.yaml („O hre“)', () => {
   const about = res.content?.about;
-  it('is loaded, names 116 111 and shows the issues address as plain text', () => {
+  it('is loaded, names 116 111 and points nobody to the private repository', () => {
     if (!about) throw new Error('about missing');
     expect(aboutIssues(about)).toEqual([]);
     expect(about.help_line).toMatch(/116 111/);
-    const fb = about.sections.find((s) => s.address);
-    expect(fb?.address).toBe('github.com/DALEOSyn/validion-kyberhra/issues');
-    expect(fb?.address_note).toMatch(/verejné/);
+    expect(JSON.stringify([about, res.content?.legal])).not.toMatch(/github\.com/i);
   });
   it('stays in step with the tracks and the feedback case list (Roman, 2026-12-15)', () => {
     const c = res.content;
